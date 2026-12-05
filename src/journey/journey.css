@@ -210,3 +210,26 @@
     border-top: 1px solid var(--color-hairline-faint);
   }
 }
+
+/* Links between the Journey and the Car Explorer (#10) */
+.location-panel__entry {
+  margin: var(--space-md) 0 0;
+}
+
+a.button {
+  text-decoration: none;
+}
+
+.owned-assemblies__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.owned-assemblies__list li {
+  margin-bottom: var(--space-xs);
+}
+
+.info-card .owned-assemblies {
+  margin-top: var(--space-sm);
+}
