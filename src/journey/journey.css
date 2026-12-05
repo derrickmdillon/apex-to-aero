@@ -275,6 +275,18 @@ a.button {
   font-size: var(--size-caption);
 }
 
+.on-the-car {
+  max-width: 72ch;
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: var(--rule-height) solid var(--color-hairline);
+}
+
+.on-the-car__title {
+  margin: 0 0 var(--space-sm);
+  color: var(--color-muted);
+}
+
 .deep-dive__contents {
   max-width: 72ch;
   margin-bottom: var(--space-xl);

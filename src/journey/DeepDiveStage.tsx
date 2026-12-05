@@ -1,9 +1,67 @@
 import { useEffect, useState } from "react";
 import { catalogue, type DeepDive } from "../catalogue/index.ts";
+import { placeOf } from "../content-ui/places.ts";
 import { Prose } from "../content-ui/Prose.tsx";
 import { Sourcing } from "../content-ui/Sourcing.tsx";
 import { stageTitle } from "./stageTitle.ts";
 import type { JourneyState } from "./useJourney.ts";
+
+/** Links that open the Car Explorer at each Component a section discusses. */
+function OnTheCar({ components }: { components: readonly string[] }) {
+  if (components.length === 0) return null;
+  return (
+    <section className="on-the-car" aria-labelledby="deep-dive-on-the-car">
+      <h3 id="deep-dive-on-the-car" className="label on-the-car__title">
+        See it on the Reference Car
+      </h3>
+      <ul className="owned-assemblies__list">
+        {components.map((id) => {
+          const place = placeOf({ kind: "component", id });
+          return (
+            <li key={id}>
+              <a className="label text-link" href={place.href ?? undefined}>
+                {place.name}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+/*
+ * The section being read is kept in the browser history entry, so that after
+ * following a link out (such as to the Car Explorer) Back returns to the same
+ * section rather than to section 1.
+ */
+const SECTION_KEY = "deepDiveSection";
+
+function sectionInHistory(deepDive: string): number {
+  const state: unknown = window.history.state;
+  if (typeof state !== "object" || state === null) return 0;
+  const saved: unknown = (state as Record<string, unknown>)[SECTION_KEY];
+  if (typeof saved !== "object" || saved === null) return 0;
+  const { id, index } = saved as Record<string, unknown>;
+  return id === deepDive && typeof index === "number" ? index : 0;
+}
+
+function withSection(section: { id: string; index: number } | undefined) {
+  const state: unknown = window.history.state;
+  const base =
+    typeof state === "object" && state !== null
+      ? (state as Record<string, unknown>)
+      : {};
+  window.history.replaceState({ ...base, [SECTION_KEY]: section }, "");
+}
+
+function rememberSection(deepDive: string, index: number) {
+  withSection({ id: deepDive, index });
+}
+
+function forgetSection() {
+  withSection(undefined);
+}
 
 /**
  * A Deep Dive the Learner entered from a Location: its introduction, then
@@ -17,11 +75,21 @@ export function DeepDiveStage({
   deepDive: DeepDive;
   journey: JourneyState;
 }) {
-  const { progress, dispatch } = journey;
-  const [index, setIndex] = useState(0);
+  const { progress, dispatch: dispatchJourney } = journey;
+  const [index, setIndex] = useState(() =>
+    Math.max(
+      0,
+      Math.min(sectionInHistory(deepDive.id), deepDive.sections.length - 1)
+    )
+  );
   useEffect(() => {
+    rememberSection(deepDive.id, index);
     window.scrollTo({ top: 0 });
-  }, [index]);
+  }, [deepDive.id, index]);
+  const dispatch: typeof dispatchJourney = (event) => {
+    forgetSection();
+    dispatchJourney(event);
+  };
 
   const series = catalogue.get("series", deepDive.series);
   const from = stageTitle(progress.current);
@@ -75,6 +143,7 @@ export function DeepDiveStage({
             {section.title}
           </h2>
           <Prose prose={section.body} />
+          <OnTheCar components={section.components} />
         </section>
       )}
 
