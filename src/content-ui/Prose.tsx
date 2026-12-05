@@ -1,4 +1,5 @@
 import type { Prose as ProseModel, ProseInline } from "../catalogue/index.ts";
+import { TermLink } from "./TermLink.tsx";
 
 function Inlines({ inlines }: { inlines: readonly ProseInline[] }) {
   return inlines.map((inline, i) => <Inline key={i} inline={inline} />);
@@ -28,14 +29,17 @@ function Inline({ inline }: { inline: ProseInline }) {
       );
     case "term":
       return (
-        <span className="term" data-term={inline.term}>
+        <TermLink term={inline.term}>
           <Inlines inlines={inline.children} />
-        </span>
+        </TermLink>
       );
   }
 }
 
-/** Learner-facing text from the Content Catalogue. */
+/**
+ * Learner-facing text from the Content Catalogue. Terms in it are
+ * highlighted and show their definition on hover or click (see `TermLink`).
+ */
 export function Prose({ prose }: { prose: ProseModel }) {
   return (
     <div className="prose">

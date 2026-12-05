@@ -1,0 +1,66 @@
+import { catalogue, type ContentRef } from "../catalogue/index.ts";
+import { pathFor } from "../screens.ts";
+
+/** A place in the app where an entity is shown, as a Learner would name it. */
+export interface Place {
+  /** What kind of place it is, such as "Location" or "Component". */
+  readonly kind: string;
+  readonly name: string;
+  /** Where to open it, or `null` while the screen that shows it doesn't exist. */
+  readonly href: string | null;
+}
+
+/** Where a Term's Dictionary entry is. */
+export function dictionaryHref(term: string): string {
+  return `${pathFor("dictionary")}#${term}`;
+}
+
+/**
+ * Where an entity is shown, for links such as the Dictionary's "where it's
+ * taught". A screen that shows a kind of entity gives it an `href` here.
+ */
+export function placeOf(ref: ContentRef): Place {
+  switch (ref.kind) {
+    case "overview-section": {
+      const section = catalogue.get(ref.kind, ref.id);
+      return {
+        kind: "Series Overview",
+        name: section.title,
+        href: `/journey/${section.series}#${section.id}`,
+      };
+    }
+    case "term":
+      return {
+        kind: "Term",
+        name: catalogue.get(ref.kind, ref.id).name,
+        href: dictionaryHref(ref.id),
+      };
+    case "component": {
+      const component = catalogue.get(ref.kind, ref.id);
+      const assembly = catalogue.get("assembly", component.assembly);
+      return {
+        kind: "Component",
+        name: `${assembly.name}: ${component.name}`,
+        href: null,
+      };
+    }
+    case "location":
+      return named("Location", catalogue.get(ref.kind, ref.id).name);
+    case "department":
+      return named("Department", catalogue.get(ref.kind, ref.id).name);
+    case "role":
+      return named("Role", catalogue.get(ref.kind, ref.id).name);
+    case "assembly":
+      return named("Assembly", catalogue.get(ref.kind, ref.id).name);
+    case "deep-dive":
+      return named("Deep Dive", catalogue.get(ref.kind, ref.id).title);
+    case "ecosystem":
+      return named("Ecosystem", catalogue.get(ref.kind, ref.id).name);
+    case "series":
+      return named("Series", catalogue.get(ref.kind, ref.id).name);
+  }
+}
+
+function named(kind: string, name: string): Place {
+  return { kind, name, href: null };
+}
