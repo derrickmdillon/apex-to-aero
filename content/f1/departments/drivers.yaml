@@ -1,0 +1,13 @@
+name: Drivers
+responsibility: >-
+  Drives the car in every session and race, and tells the engineers how it
+  behaves so they can improve it. A team runs two cars, each with its own
+  Driver.
+sources:
+  - title: "FIA 2026 F1 Regulations – Section B: Sporting (Issue 6)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_b_sporting_-_iss_06_-_2026-04-28.pdf
+  - title: "F1 race engineers: Who works with each driver and what is their role?"
+    publisher: Autosport
+    url: https://www.autosport.com/f1/news/f1-race-engineers-who-works-with-each-driver-and-what-is-their-role/10580876/
+verified: false
