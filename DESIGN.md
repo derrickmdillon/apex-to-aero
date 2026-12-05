@@ -182,15 +182,26 @@ one that chose the Car Explorer look is on `prototype/reference-car`.
 
 Scenes come in two styles:
 
-- **Stylised** (the landing hero and the Journey world): low-poly and
-  flat-shaded, as described below. These scenes show how places and people
-  relate, so simple shapes read best.
-- **Studio** (the Car Explorer only): physically lit and close to
-  photoreal, because close inspection of parts is the whole point. See
-  [Car Explorer](#car-explorer).
+- **Stylised** (the Journey world): low-poly and flat-shaded, as described
+  below. These scenes show how places and people relate, so simple shapes read
+  best.
+- **Studio** (the Car Explorer and landing hero): physically lit and close to
+  photoreal, because the Reference Car should make the parts worth exploring.
+  See [Car Explorer](#car-explorer) and [Landing hero](#landing-hero).
 
 Both styles share the black background, unbranded neutral paint and the
 one-lime-part rule.
+
+### Landing hero
+
+- **Studio-lite Reference Car.** The landing hero uses the same procedural,
+  unbranded F1 Reference Car materials as the Car Explorer, but only its
+  exterior, recognisable Assemblies. It is a static three-quarter view, not an
+  interactive explorer.
+- **Budget:** render at 1x pixel density and on demand. Use direct studio
+  lighting and a painted contact shadow; omit shadow maps, reflections,
+  post-processing and the hidden power-unit/electronic Assemblies. The Car
+  Explorer keeps those higher-cost details for deliberate inspection.
 
 - **Background:** `canvas` black, no fog or skybox, so the scene sits inside
   the page.
