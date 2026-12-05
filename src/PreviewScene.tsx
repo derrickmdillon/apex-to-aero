@@ -2,10 +2,15 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 import type { Group } from "three";
 
-function Placeholder() {
+function Placeholder({ onFirstFrame }: { onFirstFrame: () => void }) {
   const group = useRef<Group>(null);
+  const drawn = useRef(false);
   useFrame((_, delta) => {
     if (group.current) group.current.rotation.y += delta * 0.4;
+    if (!drawn.current) {
+      drawn.current = true;
+      onFirstFrame();
+    }
   });
 
   return (
@@ -39,12 +44,16 @@ function Placeholder() {
 }
 
 /** A placeholder scene until the prototype session sets the visual style. */
-export default function PreviewScene() {
+export default function PreviewScene({
+  onFirstFrame,
+}: {
+  onFirstFrame: () => void;
+}) {
   return (
     <Canvas camera={{ position: [3.5, 2.2, 3.5], fov: 45 }}>
       <ambientLight intensity={0.6} />
       <directionalLight position={[5, 8, 5]} intensity={1.2} />
-      <Placeholder />
+      <Placeholder onFirstFrame={onFirstFrame} />
     </Canvas>
   );
 }

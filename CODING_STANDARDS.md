@@ -26,7 +26,8 @@ Enforced by type-aware oxlint (`typescript/switch-exhaustiveness-check`).
 No function has a cyclomatic complexity over 15 (oxlint `complexity`,
 `modified` variant, so a whole `switch` counts once). Over the limit, split it:
 extract named helpers, or move the decision into a reducer. Never a disable
-comment. Tests are exempt.
+comment (review checks this; lint only blocks blanket disables). Tests are
+exempt.
 
 ## Errors
 
@@ -64,7 +65,9 @@ constrained to the real thing.
 An assertion (`as`, `<T>x`, `x!`) is a hidden `any`: narrow instead.
 `as const` and `satisfies` pass. Narrow third-party data once, at the edge (for
 example, when the Content Catalogue validates content files). A helper that
-must cast is a generic whose type parameter is constrained.
+must cast is a generic function (the only place `local/no-unsafe-as` allows an
+assertion), and by convention its type parameter is constrained to the real
+thing; review checks the constraint, lint does not.
 
 Enforced by oxlint, tests too: `local/no-unsafe-as` (in `lint/`),
 `no-non-null-assertion`, `no-explicit-any`, `ban-ts-comment`, `no-unsafe-*`.

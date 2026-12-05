@@ -10,5 +10,7 @@ test("a Learner sees the landing screen with the F1 Journey and Car Explorer", a
   ).toBeVisible();
   await expect(page.getByRole("link", { name: /F1 Journey/ })).toBeVisible();
   await expect(page.getByRole("link", { name: /Car Explorer/ })).toBeVisible();
-  await expect(page.locator("canvas")).toBeVisible();
+  await expect(page.getByRole("status")).toHaveText("Preparing 3D…");
+  await expect(page.getByRole("status")).toBeHidden();
+  await expect(page.getByRole("alert")).toBeHidden();
 });

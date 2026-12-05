@@ -28,9 +28,5 @@ playwright-report
 test-results
 coverage
 
-# Vercel
+# Vercel (.env.local is covered by *.local)
 .vercel
-.env*.local
-
-.vercel
-.env*

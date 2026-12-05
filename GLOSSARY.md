@@ -66,6 +66,10 @@ _Avoid_: Model, replica
 A major, top-level part of a reference car, such as the floor, power unit or front suspension. Each assembly is owned by exactly one department.
 _Avoid_: System, module, part
 
+**Car Explorer**:
+The exploded 3D view of a reference car, where a learner opens each assembly and its components.
+_Avoid_: Car viewer, BOM viewer
+
 **Component**:
 A part within an assembly, such as a wishbone within the front suspension.
 _Avoid_: Part, piece, sub-assembly

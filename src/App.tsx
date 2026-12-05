@@ -1,11 +1,11 @@
-import { pathFor, screenFor, type Screen } from "./screens.ts";
+import { pathFor, screenFor, titleOf, type Screen } from "./screens.ts";
 import { Stage } from "./Stage.tsx";
 
 function Landing() {
   return (
     <main className="landing">
       <header>
-        <h1>Apex to Aero</h1>
+        <h1>{titleOf("landing")}</h1>
         <p>
           Learn how a racing series works, how a team is organised, and what
           goes into the car.
@@ -14,11 +14,11 @@ function Landing() {
       <Stage />
       <nav className="entries" aria-label="Start">
         <a className="entry" href={pathFor("f1-journey")}>
-          <strong>F1 Journey</strong>
+          <strong>{titleOf("f1-journey")}</strong>
           <span>From the cockpit outwards, through the whole team.</span>
         </a>
         <a className="entry" href={pathFor("car-explorer")}>
-          <strong>Car Explorer</strong>
+          <strong>{titleOf("car-explorer")}</strong>
           <span>Take the Reference Car apart, Assembly by Assembly.</span>
         </a>
       </nav>
@@ -26,12 +26,12 @@ function Landing() {
   );
 }
 
-function ComingSoon({ title }: { title: string }) {
+function ComingSoon({ screen }: { screen: Screen }) {
   return (
     <main className="coming-soon">
-      <h1>{title}</h1>
+      <h1>{titleOf(screen)}</h1>
       <p>Coming soon.</p>
-      <a href={pathFor("landing")}>Back to Apex to Aero</a>
+      <a href={pathFor("landing")}>Back to {titleOf("landing")}</a>
     </main>
   );
 }
@@ -41,13 +41,12 @@ function ScreenView({ screen }: { screen: Screen }) {
     case "landing":
       return <Landing />;
     case "f1-journey":
-      return <ComingSoon title="F1 Journey" />;
     case "car-explorer":
-      return <ComingSoon title="Car Explorer" />;
+      return <ComingSoon screen={screen} />;
   }
 }
 
-/** The app: picks the screen from the URL path. */
-export function App() {
-  return <ScreenView screen={screenFor(window.location.pathname)} />;
+/** The app: shows the screen the URL path opens. */
+export function App({ pathname }: { pathname: string }) {
+  return <ScreenView screen={screenFor(pathname)} />;
 }

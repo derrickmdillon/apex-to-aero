@@ -14,7 +14,10 @@ Tests go at these seams only (spec #1). Add a new seam only after agreeing it.
 2. **Journey Progress**: a pure module driven by events, with a storage adapter
    that falls back to memory.
 3. **Playwright smoke tests** (`e2e/`): the app loads, the landing screen is
-   visible, and a browser without WebGL gets an explanation.
+   visible, the 3D stage draws, and a browser without WebGL gets an
+   explanation.
+4. **Lint rules** (`lint/rules/`): each custom Oxlint rule has a RuleTester
+   suite beside it.
 
 Small pure helpers (such as `screenFor`) may get a unit test when a plausible
 bug lives there.

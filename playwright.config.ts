@@ -8,7 +8,18 @@ export default defineConfig({
   retries: 0,
   reporter: "list",
   use: { baseURL: `http://localhost:${port}` },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  projects: [
+    {
+      name: "chromium",
+      use: {
+        ...devices["Desktop Chrome"],
+        // Software WebGL, so the 3D stage draws on CI runners with no GPU.
+        launchOptions: {
+          args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
+        },
+      },
+    },
+  ],
   webServer: {
     command: `npm run build && npm run preview -- --port ${port} --strictPort`,
     port,

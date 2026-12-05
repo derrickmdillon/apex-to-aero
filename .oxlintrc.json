@@ -61,7 +61,7 @@
       {
         "object": "Math",
         "property": "random",
-        "message": "Take randomness as a parameter so the code stays testable."
+        "message": "No module owns randomness yet. Take it as a parameter so the code stays testable, and give it one owner module (listed in overrides) when something needs it."
       }
     ]
   },

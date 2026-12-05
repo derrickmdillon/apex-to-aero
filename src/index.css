@@ -36,6 +36,7 @@ h1 {
 }
 
 .stage {
+  position: relative;
   height: 50vh;
   min-height: 300px;
   margin: 1.5rem 0;
@@ -50,6 +51,11 @@ h1 {
   margin: 0;
   padding: 2rem;
   text-align: center;
+}
+
+.stage__overlay {
+  position: absolute;
+  inset: 0;
 }
 
 .entries {

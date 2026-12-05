@@ -1,4 +1,8 @@
-/** @type {import("./rule.ts").Rule} */
+/**
+ * Fails `as` and angle-bracket assertions outside a generic function, except
+ * `as const`. Copied from mattpocock/course-video-manager.
+ * @type {import("./rule.ts").Rule}
+ */
 const rule = {
   meta: {
     type: "problem",
@@ -19,13 +23,13 @@ const rule = {
           return;
         }
         if (context.sourceCode.getText(node.typeAnnotation) === "const") return;
-        for (let n = node.parent; n; n = n.parent) {
+        for (let ancestor = node.parent; ancestor; ancestor = ancestor.parent) {
           if (
-            (n.type === "FunctionDeclaration" ||
-              n.type === "FunctionExpression" ||
-              n.type === "ArrowFunctionExpression") &&
-            n.typeParameters &&
-            n.typeParameters.params.length > 0
+            (ancestor.type === "FunctionDeclaration" ||
+              ancestor.type === "FunctionExpression" ||
+              ancestor.type === "ArrowFunctionExpression") &&
+            ancestor.typeParameters &&
+            ancestor.typeParameters.params.length > 0
           ) {
             return;
           }
