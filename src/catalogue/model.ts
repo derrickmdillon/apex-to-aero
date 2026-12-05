@@ -159,16 +159,28 @@ export interface Assembly extends Sourced {
 export type DeepDiveSubject =
   "data-performance-engineering" | "strategy" | "simulation" | "lifing";
 
-/** An optional, in-depth branch off the Journey at one Location. */
+/** One section of a Deep Dive, which the Learner works through in order. */
+export interface DeepDiveSection {
+  readonly title: string;
+  readonly body: Prose;
+}
+
+/**
+ * An optional, in-depth branch off the Journey at the Locations where its
+ * subject happens.
+ */
 export interface DeepDive extends Sourced {
   readonly kind: "deep-dive";
   readonly id: string;
   readonly series: SeriesId;
   readonly title: string;
   readonly subject: DeepDiveSubject;
-  /** The ID of the Location the Deep Dive branches off. */
-  readonly location: string;
+  /** IDs of the Locations the Deep Dive branches off (at least one). */
+  readonly locations: readonly string[];
+  /** A short introduction, shown where the Deep Dive is offered and at its start. */
   readonly body: Prose;
+  /** In reading order (at least one). */
+  readonly sections: readonly DeepDiveSection[];
 }
 
 /** A single item of jargon, collected in the Dictionary. */

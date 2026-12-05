@@ -166,10 +166,40 @@ verified: false
     expectProblems(
       edited(
         "f1/deep-dives/lifing.md",
-        "location: garage",
-        "location: factory"
+        "locations: [garage, cockpit]",
+        "locations: [garage, factory]"
       ),
       [["f1/deep-dives/lifing.md", /f1\/factory/]]
+    );
+  });
+
+  it("rejects a Deep Dive with no anchor Location", () => {
+    expectProblems(
+      edited(
+        "f1/deep-dives/lifing.md",
+        "locations: [garage, cockpit]",
+        "locations: []"
+      ),
+      [["f1/deep-dives/lifing.md", /"locations".*at least one/]]
+    );
+  });
+
+  it("rejects a Deep Dive with no sections to work through", () => {
+    const text = validFixture["f1/deep-dives/lifing.md"] ?? "";
+    const withoutSections = text.replace(
+      /sections:\n(?: {2}.*\n)+/,
+      "sections: []\n"
+    );
+    expectProblems(
+      fixtureWith({ "f1/deep-dives/lifing.md": withoutSections }),
+      [["f1/deep-dives/lifing.md", /"sections".*at least one/]]
+    );
+  });
+
+  it("rejects a Deep Dive section without a title", () => {
+    expectProblems(
+      edited("f1/deep-dives/lifing.md", "  - title: Penalties\n", "  - \n"),
+      [["f1/deep-dives/lifing.md", /sections\[1\].*"title"/]]
     );
   });
 
