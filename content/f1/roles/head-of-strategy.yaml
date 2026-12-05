@@ -1,0 +1,16 @@
+name: Head of Strategy
+department: strategy
+locations: [pit-wall]
+comparableTo: []
+summary: >-
+  Leads the strategy team and makes the strategy calls during the race, such
+  as when to bring a car in for a pit stop and whether to try an undercut,
+  using the analysis of the strategists at the track and at the factory.
+sources:
+  - title: "The insider’s guide to… The Pit Wall"
+    publisher: Formula 1
+    url: https://www.formula1.com/en/latest/article/the-insiders-guide-to-the-pit-wall.CFwHwjTcLNO5Gf4B3Dy4o
+  - title: "F1 strategy explained: What’s an undercut, overcut, a DRS train and more"
+    publisher: Autosport
+    url: https://www.autosport.com/f1/news/f1-strategy-explained-whats-an-undercut-overcut-a-drs-train-and-more/10488979/
+verified: false

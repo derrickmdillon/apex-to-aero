@@ -1,6 +1,14 @@
-import { catalogue, type Department, type Role } from "../catalogue/index.ts";
+import {
+  catalogue,
+  type Department,
+  type Location,
+  type Role,
+} from "../catalogue/index.ts";
 import { Prose } from "../content-ui/Prose.tsx";
 import { Sourcing } from "../content-ui/Sourcing.tsx";
+import { pathFor } from "../screens.ts";
+import { OwnedAssemblies } from "./DepartmentStage.tsx";
+import { localName } from "./diorama/board.ts";
 
 function RoleCard({ role }: { role: Role }) {
   const department = catalogue.get("department", role.department);
@@ -23,8 +31,32 @@ function DepartmentCard({ department }: { department: Department }) {
         {department.name}
       </h3>
       <Prose prose={department.responsibility} />
+      <OwnedAssemblies
+        department={department}
+        heading="h4"
+        className="owned-assemblies"
+        headingClassName="label info-card__tag"
+      />
       <Sourcing item={department} label={department.name} />
     </article>
+  );
+}
+
+/** Locations, by name within their Series, where the car is close enough to open the Car Explorer. */
+const CAR_EXPLORER_ENTRIES: ReadonlySet<string> = new Set([
+  "cockpit",
+  "garage",
+]);
+
+function CarExplorerEntry({ location }: { location: Location }) {
+  if (!CAR_EXPLORER_ENTRIES.has(localName(location.id))) return null;
+
+  return (
+    <p className="location-panel__entry">
+      <a className="button" href={pathFor("car-explorer")}>
+        Open the Car Explorer
+      </a>
+    </p>
   );
 }
 
@@ -41,6 +73,7 @@ export function LocationPanel({ locationId }: { locationId: string }) {
       <h1 className="location-panel__title">{location.name}</h1>
       <Prose prose={location.body} />
       <Sourcing item={location} label={location.name} />
+      <CarExplorerEntry location={location} />
 
       <section aria-labelledby="roles-here">
         <h2 id="roles-here" className="label location-panel__heading">

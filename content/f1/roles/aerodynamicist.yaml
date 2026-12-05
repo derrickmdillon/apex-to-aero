@@ -1,0 +1,17 @@
+name: Aerodynamicist
+department: aerodynamics
+locations: [factory]
+comparableTo: []
+summary: >-
+  Develops the shapes of the wings, floor and bodywork to make more downforce
+  with less drag. New ideas are tested in CFD and then on a scale model in
+  the wind tunnel, within the hours the aerodynamic testing restrictions
+  allow.
+sources:
+  - title: "Insider’s guide: Who does what in an F1 team?"
+    publisher: Motorsport.com
+    url: https://www.motorsport.com/f1/news/insiders-guide-f1-team-who-does-what/8025042/
+  - title: "How F1’s new sliding scale aero testing rules work – and what impact they will have on racing"
+    publisher: Formula 1
+    url: https://www.formula1.com/en/latest/article/how-f1s-new-sliding-scale-aero-testing-rules-work-and-what-impact-they-will.pn0sG8N4A0cjbNRbdYx8a
+verified: false

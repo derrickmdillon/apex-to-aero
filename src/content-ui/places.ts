@@ -1,4 +1,5 @@
 import { catalogue, type ContentRef } from "../catalogue/index.ts";
+import { assemblyHref, departmentHref } from "../deepLinks.ts";
 import { pathFor } from "../screens.ts";
 
 /** A place in the app where an entity is shown, as a Learner would name it. */
@@ -46,12 +47,22 @@ export function placeOf(ref: ContentRef): Place {
     }
     case "location":
       return named("Location", catalogue.get(ref.kind, ref.id).name);
-    case "department":
-      return named("Department", catalogue.get(ref.kind, ref.id).name);
+    case "department": {
+      const department = catalogue.get(ref.kind, ref.id);
+      return {
+        kind: "Department",
+        name: department.name,
+        href: departmentHref(department),
+      };
+    }
     case "role":
       return named("Role", catalogue.get(ref.kind, ref.id).name);
     case "assembly":
-      return named("Assembly", catalogue.get(ref.kind, ref.id).name);
+      return {
+        kind: "Assembly",
+        name: catalogue.get(ref.kind, ref.id).name,
+        href: assemblyHref(ref.id),
+      };
     case "deep-dive":
       return named("Deep Dive", catalogue.get(ref.kind, ref.id).title);
     case "ecosystem":

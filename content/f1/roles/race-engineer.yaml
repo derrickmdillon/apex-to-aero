@@ -1,6 +1,6 @@
 name: Race Engineer
 department: trackside-engineering
-locations: [cockpit, garage]
+locations: [cockpit, garage, pit-wall]
 comparableTo: []
 summary: >-
   The Driver's main link to the team. On the radio during sessions they pass

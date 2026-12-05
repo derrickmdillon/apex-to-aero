@@ -1,0 +1,19 @@
+name: Sporting Director
+department: team-management
+locations: [pit-wall]
+comparableTo: []
+summary: >-
+  Makes sure the team runs within the Sporting Regulations. From the pit wall
+  they interpret the rules, deal with race control and the stewards, and keep
+  the team's race operations working together.
+sources:
+  - title: "The insider’s guide to… The Pit Wall"
+    publisher: Formula 1
+    url: https://www.formula1.com/en/latest/article/the-insiders-guide-to-the-pit-wall.CFwHwjTcLNO5Gf4B3Dy4o
+  - title: "Insider’s guide: Who does what in an F1 team?"
+    publisher: Motorsport.com
+    url: https://www.motorsport.com/f1/news/insiders-guide-f1-team-who-does-what/8025042/
+  - title: "FIA 2026 F1 Regulations – Section B: Sporting (Issue 6)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_b_sporting_-_iss_06_-_2026-04-28.pdf
+verified: false

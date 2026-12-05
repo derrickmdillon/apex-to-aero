@@ -1,0 +1,13 @@
+name: Design Engineer
+department: design
+locations: [factory]
+comparableTo: []
+summary: >-
+  Designs parts of the car in computer-aided design software, from layout
+  studies to the finished drawings, working with the aerodynamicists who
+  shape them and the manufacturing teams who make them.
+sources:
+  - title: "Insider’s guide: Who does what in an F1 team?"
+    publisher: Motorsport.com
+    url: https://www.motorsport.com/f1/news/insiders-guide-f1-team-who-does-what/8025042/
+verified: false

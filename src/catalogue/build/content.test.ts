@@ -88,6 +88,53 @@ describe("the real content files", () => {
     );
   });
 
+  it("continue the F1 Journey from the garage to the pit wall, the remote operations room and the factory", () => {
+    if (!result.ok) return;
+    const locations = createCatalogue(result.content).list("location", "f1");
+
+    expect(locations.slice(1, 5).map((l) => l.id)).toEqual([
+      "f1/garage",
+      "f1/pit-wall",
+      "f1/remote-operations",
+      "f1/factory",
+    ]);
+  });
+
+  it("meet the race leadership on the pit wall, strategists at remote operations, and the car's makers at the factory", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const namesAt = (location: string) =>
+      catalogue.rolesAt(location).map((role) => role.name);
+    const departmentsAt = (location: string) =>
+      catalogue.rolesAt(location).map((role) => role.department);
+
+    expect(namesAt("f1/pit-wall")).toEqual(
+      expect.arrayContaining([
+        "Race Engineer",
+        "Team Principal",
+        "Sporting Director",
+        "Head of Strategy",
+      ])
+    );
+    expect(namesAt("f1/remote-operations")).toEqual(
+      expect.arrayContaining(["Strategy Engineer"])
+    );
+    expect(namesAt("f1/factory")).toEqual(
+      expect.arrayContaining([
+        "Aerodynamicist",
+        "Design Engineer",
+        "Simulator Driver",
+      ])
+    );
+    expect(departmentsAt("f1/factory")).toEqual(
+      expect.arrayContaining([
+        "f1/aerodynamics",
+        "f1/design",
+        "f1/manufacturing",
+      ])
+    );
+  });
+
   it("give the F1 Reference Car a floor, front wing and power unit, with Aerodynamics owning the aero parts", () => {
     if (!result.ok) return;
     const catalogue = createCatalogue(result.content);
