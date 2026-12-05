@@ -74,9 +74,9 @@ _Avoid_: Car viewer, BOM viewer
 A part within an assembly, such as a wishbone within the front suspension.
 _Avoid_: Part, piece, sub-assembly
 
-**Part Life**:
-How much use a component may see (distance, sessions or cycles) before it must be inspected, serviced or replaced. Some series also cap how many of a component a team may use per season.
-_Avoid_: Lifing, mileage, wear
+**Lifing**:
+Tracking how much use a component may see (distance, sessions or cycles) before it must be inspected, serviced or replaced, and how much it has used so far. Some series also cap how many of a component a team may use per season.
+_Avoid_: Part life, mileage, wear
 
 ## Learning content
 
