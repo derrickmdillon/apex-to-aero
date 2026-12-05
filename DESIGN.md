@@ -219,9 +219,17 @@ one-lime-part rule.
   Overview control flies back out.
 - **Panel:** a right-hand sidebar on `surface-soft` with a hairline left
   edge. It lists every Location in order with the current one marked by an
-  `accent` rule, and below it the current Location's title in uppercase
-  display type, its description, its Roles as hairline-outlined chips, and
-  Overview and Next buttons. The canvas takes the rest of the width.
+  `accent` rule (stages not yet reached are muted and can't be opened) and
+  a "Start again" text button. Below it come the current Location's title in
+  uppercase display type, its description, and a `surface-card` panel for
+  each Role and each of their Departments, with sources and the Verified
+  badge. Back and Next stay pinned to the foot of the sidebar; Next names the
+  stage it leads to. A "Whole paddock" / "Zoom in" button over the
+  bottom-left of the canvas flies the camera out and back. The canvas takes
+  the rest of the width; below 768px the sidebar stacks under a 50vh canvas.
+- **Series Overview stage:** the Journey's first stage stays a text page;
+  the same stage list and Next close it, and the diorama first appears when
+  the Learner reaches the first Location.
 
 ### Car Explorer
 

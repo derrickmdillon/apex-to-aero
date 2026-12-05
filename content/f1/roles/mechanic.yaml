@@ -1,0 +1,13 @@
+name: Mechanic
+department: race-operations
+locations: [garage]
+comparableTo: []
+summary: >-
+  Looks after one area of the car, such as the front end, rear end, gearbox or
+  hydraulics. Mechanics make the set-up changes the engineers ask for during
+  and between sessions, and rebuild the car overnight when needed.
+sources:
+  - title: "The insider’s guide to… #1 mechanics"
+    publisher: Formula 1
+    url: https://www.formula1.com/en/latest/article/the-insiders-guide-to-1-mechanics.3gJ0ftkDz2C8Q4I3tcGQgt
+verified: false

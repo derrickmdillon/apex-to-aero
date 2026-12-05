@@ -1,0 +1,14 @@
+name: No. 1 Mechanic
+department: race-operations
+locations: [garage]
+comparableTo: []
+summary: >-
+  Leads one car's crew of mechanics and is responsible for building that car.
+  The No. 1 decides when the car is ready, signals for the engine to start and
+  sends it out, working with the Race Engineer, the chief mechanic and the
+  team manager.
+sources:
+  - title: "The insider’s guide to… #1 mechanics"
+    publisher: Formula 1
+    url: https://www.formula1.com/en/latest/article/the-insiders-guide-to-1-mechanics.3gJ0ftkDz2C8Q4I3tcGQgt
+verified: false

@@ -59,4 +59,28 @@ describe("the real content files", () => {
       "Tyres and pit stops",
     ]);
   });
+
+  it("start the F1 Journey at the car and cockpit, then go to the garage", () => {
+    if (!result.ok) return;
+    const locations = createCatalogue(result.content).list("location", "f1");
+
+    expect(locations.slice(0, 2).map((l) => l.id)).toEqual([
+      "f1/cockpit",
+      "f1/garage",
+    ]);
+  });
+
+  it("meet the Driver and Race Engineer at the cockpit, and the mechanics in the garage", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const namesAt = (location: string) =>
+      catalogue.rolesAt(location).map((role) => role.name);
+
+    expect(namesAt("f1/cockpit")).toEqual(
+      expect.arrayContaining(["Driver", "Race Engineer"])
+    );
+    expect(namesAt("f1/garage")).toEqual(
+      expect.arrayContaining(["No. 1 Mechanic", "Mechanic"])
+    );
+  });
 });

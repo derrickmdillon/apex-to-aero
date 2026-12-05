@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { pathFor, screenFor, titleOf, type Screen } from "./screens.ts";
 import { DictionaryScreen } from "./dictionary/DictionaryScreen.tsx";
-import { SeriesOverviewStage } from "./journey/SeriesOverviewStage.tsx";
+import { JourneyScreen } from "./journey/JourneyScreen.tsx";
 import { Stage } from "./Stage.tsx";
 
 function TopNav() {
@@ -89,7 +89,7 @@ function ScreenView({ screen }: { screen: Screen }) {
     case "landing":
       return <Landing />;
     case "f1-journey":
-      return <SeriesOverviewStage series="f1" />;
+      return <JourneyScreen series="f1" />;
     case "car-explorer":
       return <ComingSoon screen={screen} />;
     case "dictionary":
