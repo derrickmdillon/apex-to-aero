@@ -1,6 +1,6 @@
 /**
  * Links that open one screen at a particular entity: the Car Explorer with an
- * Assembly selected, or a Series' Journey at a Department. Each screen reads
+ * Assembly selected, or a Series' Journey at a Department or Location. Each screen reads
  * back what its URL asks for and checks it against the Content Catalogue.
  */
 import type { SeriesId } from "./catalogue/model.ts";
@@ -8,6 +8,7 @@ import { pathFor } from "./screens.ts";
 
 const ASSEMBLY = "assembly";
 const DEPARTMENT = "department";
+const LOCATION = "location";
 
 function withQuery(path: string, key: string, id: string): string {
   return `${path}?${new URLSearchParams({ [key]: id }).toString()}`;
@@ -28,6 +29,23 @@ export function departmentHref(department: {
   readonly series: SeriesId;
 }): string {
   return withQuery(`/journey/${department.series}`, DEPARTMENT, department.id);
+}
+
+/**
+ * Where a Series' Journey opens at one of its Locations. The Journey opens
+ * it when the Learner may go there: a stage already reached, or any stage
+ * once the guided path is finished (free roam).
+ */
+export function locationHref(location: {
+  readonly id: string;
+  readonly series: SeriesId;
+}): string {
+  return withQuery(`/journey/${location.series}`, LOCATION, location.id);
+}
+
+/** The Location ID a Journey URL's query asks to open, if any. */
+export function locationAsked(search: string): string | null {
+  return asked(search, LOCATION);
 }
 
 /** The Assembly ID a Car Explorer URL's query asks to select, if any. */

@@ -1,5 +1,5 @@
 import { Canvas, useFrame } from "@react-three/fiber";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Vector3, type Mesh } from "three";
 import { scenePalette } from "../../scenePalette.ts";
 import { boardView, locationView, placeOf, type Vec3 } from "./board.ts";
@@ -104,6 +104,7 @@ export default function Diorama({
   current,
   zoomedOut,
   onFirstFrame,
+  onPick,
 }: {
   /** Location IDs in Journey order; each gets its prop on the board. */
   locations: readonly string[];
@@ -112,13 +113,21 @@ export default function Diorama({
   /** Show the whole board instead of flying in to `current`. */
   zoomedOut: boolean;
   onFirstFrame: () => void;
+  /** Called with a Location clicked on the board, or `null` when props don't open on a click. */
+  onPick: ((locationId: string) => void) | null;
 }) {
+  const [pointing, setPointing] = useState<string | null>(null);
   const index = current === null ? -1 : locations.indexOf(current);
   const place = current === null ? null : placeOf(current, index);
   const view = place === null || zoomedOut ? boardView : locationView(place);
 
   return (
-    <Canvas camera={{ position: [...boardView.position], fov: 40 }}>
+    <Canvas
+      camera={{ position: [...boardView.position], fov: 40 }}
+      style={{
+        cursor: onPick !== null && pointing !== null ? "pointer" : "auto",
+      }}
+    >
       <Lights />
       <CameraFlight
         position={view.position}
@@ -127,7 +136,20 @@ export default function Diorama({
       />
       <Paddock />
       {locations.map((id, i) => (
-        <group key={id} position={placeOf(id, i)}>
+        <group
+          key={id}
+          position={placeOf(id, i)}
+          onClick={(event) => {
+            if (onPick === null) return;
+            event.stopPropagation();
+            onPick(id);
+          }}
+          onPointerOver={(event) => {
+            event.stopPropagation();
+            setPointing(id);
+          }}
+          onPointerOut={() => setPointing((was) => (was === id ? null : was))}
+        >
           <LocationProp locationId={id} />
         </group>
       ))}

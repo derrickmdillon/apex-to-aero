@@ -135,6 +135,38 @@ describe("the real content files", () => {
     );
   });
 
+  it("end the F1 Journey in the Ecosystem, after the factory", () => {
+    if (!result.ok) return;
+    const locations = createCatalogue(result.content).list("location", "f1");
+
+    expect(locations.map((l) => l.id).slice(-2)).toEqual([
+      "f1/factory",
+      "f1/ecosystem",
+    ]);
+  });
+
+  it("show a Sanctioning Body, Manufacturers and Suppliers in the F1 Ecosystem, including timing, data and software suppliers", () => {
+    if (!result.ok) return;
+    const ecosystem = createCatalogue(result.content).list("ecosystem", "f1");
+    const typesOf = new Set(ecosystem.map((entity) => entity.type));
+    const suppliers = ecosystem
+      .filter((entity) => entity.type === "supplier")
+      .map((entity) => entity.name);
+
+    expect([...typesOf].sort()).toEqual([
+      "manufacturer",
+      "sanctioning-body",
+      "supplier",
+    ]);
+    expect(suppliers).toEqual(
+      expect.arrayContaining([
+        "Tyre supplier",
+        "Timing supplier",
+        "Data and software suppliers",
+      ])
+    );
+  });
+
   it("offer the data and performance engineering Deep Dive at the pit wall and the remote operations room", () => {
     if (!result.ok) return;
     const catalogue = createCatalogue(result.content);

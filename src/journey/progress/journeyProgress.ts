@@ -29,6 +29,11 @@ export interface JourneyProgress {
   readonly current: StageId;
   /** In Journey order; always includes the Series Overview. */
   readonly reached: readonly StageId[];
+  /**
+   * Whether the Learner has finished the guided path. A finished Journey is
+   * in free roam: every stage opens directly.
+   */
+  readonly finished: boolean;
   /** The Deep Dive open now, or `null` on the main Journey. */
   readonly deepDive: DeepDiveVisit | null;
   /** IDs of the Deep Dives finished, in the order first finished. */
@@ -39,8 +44,13 @@ export interface JourneyProgress {
 export type JourneyEvent =
   | { readonly type: "next-pressed" }
   | { readonly type: "back-pressed" }
-  /** Picked a stage from the stage list; only stages already reached open. */
+  /**
+   * Picked a stage, from the stage list, the diorama or a link. It opens only
+   * when `canOpen` allows it.
+   */
   | { readonly type: "stage-chosen"; readonly stage: StageId }
+  /** Finished the guided path; only counts at the last stage. */
+  | { readonly type: "finish-pressed" }
   | { readonly type: "reset-pressed" }
   /** Opened a Deep Dive offered at the current stage. */
   | { readonly type: "deep-dive-entered"; readonly deepDive: string }
@@ -62,6 +72,7 @@ export function startProgress(): JourneyProgress {
   return {
     current: SERIES_OVERVIEW,
     reached: [SERIES_OVERVIEW],
+    finished: false,
     deepDive: null,
     completedDeepDives: [],
   };
@@ -86,6 +97,22 @@ export function stageIndex(
     index: Math.max(0, path.stages.indexOf(progress.current)),
     count: path.stages.length,
   };
+}
+
+/**
+ * Whether the Learner can open a stage directly: one already reached, or
+ * any stage of the Journey once the guided path is finished (free roam).
+ */
+export function canOpen(
+  path: JourneyPath,
+  progress: JourneyProgress,
+  stage: StageId
+): boolean {
+  const stages: readonly StageId[] = path.stages;
+  return (
+    stages.includes(stage) &&
+    (progress.finished || progress.reached.includes(stage))
+  );
 }
 
 function moveTo(
@@ -136,8 +163,12 @@ export function journeyReducer(
       case "back-pressed":
         return moveTo(path, progress, path.stages[index - 1]);
       case "stage-chosen":
-        return progress.reached.includes(event.stage)
+        return canOpen(path, progress, event.stage)
           ? moveTo(path, progress, event.stage)
+          : progress;
+      case "finish-pressed":
+        return index === path.stages.length - 1
+          ? { ...progress, finished: true }
           : progress;
       case "reset-pressed":
         return startProgress();
