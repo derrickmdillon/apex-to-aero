@@ -78,6 +78,8 @@ sections:
       - power-unit/turbocharger
       - power-unit/mgu-k
       - power-unit/exhaust
+      - energy-store/battery
+      - energy-store/control-electronics
 
   - title: Grid penalties
     body: |
