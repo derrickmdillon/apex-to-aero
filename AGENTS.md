@@ -13,3 +13,7 @@ Default vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-
 ### Domain docs
 
 Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root, created lazily. See `docs/agents/domain.md`.
+
+## Coding standards
+
+Follow `CODING_STANDARDS.md` and `docs/TESTING_STANDARDS.md`. Run `npm run check` before finishing a change.

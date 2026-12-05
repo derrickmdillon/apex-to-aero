@@ -86,11 +86,7 @@ _Avoid_: Course, tour, tutorial
 
 **Deep Dive**:
 An optional, in-depth branch off a journey at a particular location, covering one topic in detail, such as strategy at the pit wall or simulation at the factory.
-_Avoid_: Module, side quest, chapter
-
-**Deep Dive**:
-An optional, in-depth branch off a journey at the location where its subject happens, such as strategy at the pit wall or simulation at the factory.
-_Avoid_: Advanced lesson, bonus content
+_Avoid_: Module, side quest, chapter, advanced lesson, bonus content
 
 **Term**:
 A single item of motorsport jargon with a learner-facing definition.
