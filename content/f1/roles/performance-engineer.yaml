@@ -1,0 +1,16 @@
+name: Performance Engineer
+department: vehicle-performance
+locations: [garage]
+comparableTo: []
+summary: >-
+  Works beside a car's Race Engineer, studying its telemetry, logged data and
+  simulations to find lap time, and recommends set-up changes after each run.
+  Goes through the data with the driver in every debrief.
+sources:
+  - title: "INSIGHT: The Trackside Engineers"
+    publisher: Mercedes-AMG F1 Team
+    url: https://www.mercedesamgf1.com/news/insight-the-trackside-engineers
+  - title: "How to become a Performance Engineer in F1 – Qualifications, skills & more"
+    publisher: Motorsport.com
+    url: https://www.motorsport.com/f1/news/performance-engineer-f1-qualifications-skills/6626178/
+verified: false

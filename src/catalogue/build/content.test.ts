@@ -131,6 +131,30 @@ describe("the real content files", () => {
     );
   });
 
+  it("offer the data and performance engineering Deep Dive at the pit wall and the remote operations room", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const subjectsAt = (location: string) =>
+      catalogue.deepDivesAt(location).map((deepDive) => deepDive.subject);
+
+    expect(subjectsAt("f1/pit-wall")).toContain("data-performance-engineering");
+    expect(subjectsAt("f1/remote-operations")).toContain(
+      "data-performance-engineering"
+    );
+  });
+
+  it("teach telemetry and the FIA Standard ECU in the data and performance engineering Deep Dive", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const deepDive = {
+      kind: "deep-dive",
+      id: "f1/data-performance-engineering",
+    };
+
+    expect(catalogue.whereTaught("f1/telemetry")).toContainEqual(deepDive);
+    expect(catalogue.whereTaught("f1/standard-ecu")).toContainEqual(deepDive);
+  });
+
   it("give the F1 Reference Car a floor, front wing and power unit, with Aerodynamics owning the aero parts", () => {
     if (!result.ok) return;
     const catalogue = createCatalogue(result.content);

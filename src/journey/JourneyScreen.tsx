@@ -2,7 +2,8 @@ import { catalogue, type SeriesId } from "../catalogue/index.ts";
 import { DepartmentStage } from "./DepartmentStage.tsx";
 import "./journey.css";
 import { JourneyWorld } from "./JourneyWorld.tsx";
-import { currentLocation } from "./progress/index.ts";
+import { DeepDiveStage } from "./DeepDiveStage.tsx";
+import { currentLocation, openDeepDive } from "./progress/index.ts";
 import { SeriesOverviewStage } from "./SeriesOverviewStage.tsx";
 import { StageList, StepControls } from "./StageList.tsx";
 import { useJourney } from "./useJourney.ts";
@@ -28,6 +29,15 @@ export function JourneyScreen({
 function GuidedJourney({ series }: { series: SeriesId }) {
   const journey = useJourney(series);
   const location = currentLocation(journey.progress);
+  const deepDiveId = openDeepDive(journey.progress);
+  const deepDive =
+    deepDiveId === null ? undefined : catalogue.find("deep-dive", deepDiveId);
+
+  if (deepDive !== undefined) {
+    return (
+      <DeepDiveStage key={deepDive.id} deepDive={deepDive} journey={journey} />
+    );
+  }
 
   if (location === null) {
     return (

@@ -82,7 +82,13 @@ export function JourneyWorld({
       </div>
       <aside ref={panel} className="journey-world__panel" aria-label="Journey">
         <StageList journey={journey} />
-        <LocationPanel locationId={location} />
+        <LocationPanel
+          locationId={location}
+          completedDeepDives={journey.progress.completedDeepDives}
+          onEnterDeepDive={(deepDive) =>
+            journey.dispatch({ type: "deep-dive-entered", deepDive })
+          }
+        />
         <StepControls journey={journey} />
       </aside>
     </main>
