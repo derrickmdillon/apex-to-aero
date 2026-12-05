@@ -153,6 +153,10 @@ export function highlightTerms(content: ContentSet): ContentSet {
     deepDives: content.deepDives.map((d) => ({
       ...d,
       body: mark(d.series).prose(d.body),
+      sections: d.sections.map((s) => ({
+        ...s,
+        body: mark(d.series).prose(s.body),
+      })),
     })),
     terms: content.terms.map((t) => ({
       ...t,

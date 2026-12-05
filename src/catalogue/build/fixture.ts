@@ -150,7 +150,12 @@ components:
   "f1/deep-dives/lifing.md": `---
 title: Lifing
 subject: lifing
-location: garage
+locations: [garage, cockpit]
+sections:
+  - title: Lifed parts
+    body: Some parts may only be used for a set distance.
+  - title: Penalties
+    body: Using more parts than allowed costs grid places, even for a plank.
 sources:
   - title: Sporting Regulations
     publisher: FIA

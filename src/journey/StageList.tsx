@@ -1,3 +1,4 @@
+import { catalogue } from "../catalogue/index.ts";
 import { canOpen, stageIndex } from "./progress/index.ts";
 import { stageTitle } from "./stageTitle.ts";
 import type { JourneyState } from "./useJourney.ts";
@@ -34,6 +35,7 @@ export function StageList({ journey }: { journey: JourneyState }) {
           );
         })}
       </ol>
+      <DeepDiveProgress journey={journey} />
       <button
         type="button"
         className="label text-button"
@@ -64,6 +66,49 @@ function EndOfPath({ journey }: { journey: JourneyState }) {
       Finish
       <span className="button__hint">Then roam freely</span>
     </button>
+  );
+}
+
+/**
+ * Every Deep Dive in the Series, where it is offered and whether the Learner
+ * has completed it.
+ */
+function DeepDiveProgress({ journey }: { journey: JourneyState }) {
+  const { path, progress } = journey;
+  const deepDives = catalogue.list("deep-dive", path.series);
+  if (deepDives.length === 0) return null;
+  const done = deepDives.filter((d) =>
+    progress.completedDeepDives.includes(d.id)
+  ).length;
+
+  return (
+    <section
+      className="deep-dive-progress"
+      aria-labelledby="deep-dive-progress"
+    >
+      <h2 id="deep-dive-progress" className="label stage-list__count">
+        Deep Dives · {done} of {deepDives.length} completed
+      </h2>
+      <ul className="deep-dive-progress__list">
+        {deepDives.map((deepDive) => {
+          const completed = progress.completedDeepDives.includes(deepDive.id);
+          return (
+            <li
+              key={deepDive.id}
+              className={completed ? "is-completed" : undefined}
+            >
+              <span className="deep-dive-progress__title">
+                {deepDive.title}
+              </span>{" "}
+              <span className="deep-dive-progress__status">
+                {completed ? "Completed" : "Not yet"} · at{" "}
+                {deepDive.locations.map(stageTitle).join(", ")}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }
 

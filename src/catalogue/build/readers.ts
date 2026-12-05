@@ -2,6 +2,7 @@ import type {
   Assembly,
   Component,
   DeepDive,
+  DeepDiveSection,
   DeepDiveSubject,
   Department,
   EcosystemEntity,
@@ -209,7 +210,22 @@ export function readAssembly(fields: Fields, context: FileContext): Assembly {
   };
 }
 
-/** `<series>/deep-dives/<name>.md` */
+function readDeepDiveSection(fields: Fields): DeepDiveSection {
+  return { title: fields.string("title"), body: fields.prose("body") };
+}
+
+/** Reports an empty list that must have at least one item. */
+function atLeastOne<T>(fields: Fields, name: string, items: T[]): T[] {
+  if (fields.has(name) && items.length === 0) {
+    fields.fail(`"${name}" must have at least one item`);
+  }
+  return items;
+}
+
+/**
+ * `<series>/deep-dives/<name>.md`: the Markdown body is the introduction;
+ * `sections` (each a `title` and Markdown `body`) are worked through in order.
+ */
 export function readDeepDive(fields: Fields, context: FileContext): DeepDive {
   return {
     kind: "deep-dive",
@@ -217,8 +233,17 @@ export function readDeepDive(fields: Fields, context: FileContext): DeepDive {
     series: context.series,
     title: fields.string("title"),
     subject: fields.oneOf("subject", DEEP_DIVE_SUBJECTS),
-    location: reference(fields, context, "location", "location"),
+    locations: atLeastOne(
+      fields,
+      "locations",
+      references(fields, context, "location", "locations")
+    ),
     body: fields.prose("body"),
+    sections: atLeastOne(
+      fields,
+      "sections",
+      fields.list("sections", readDeepDiveSection)
+    ),
     ...fields.sourced(),
   };
 }

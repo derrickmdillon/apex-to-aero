@@ -16,11 +16,13 @@ export {
   currentLocation,
   journeyPath,
   journeyReducer,
+  openDeepDive,
   SERIES_OVERVIEW,
   stageIndex,
   startProgress,
 } from "./journeyProgress.ts";
 export type {
+  DeepDiveVisit,
   JourneyEvent,
   JourneyPath,
   JourneyProgress,
