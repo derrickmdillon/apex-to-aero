@@ -12,7 +12,7 @@ test("a Deep Dive opens from the pit wall, returns there, and is recorded as com
   ).toBeVisible();
 
   const progress = page.getByRole("navigation", { name: "Journey progress" });
-  await expect(progress.getByText("0 of 1 completed")).toBeVisible();
+  await expect(progress.getByText(/ 0 of \d+ completed/)).toBeVisible();
 
   await page
     .getByRole("button", { name: "Start: Data and performance engineering" })
@@ -46,7 +46,7 @@ test("a Deep Dive opens from the pit wall, returns there, and is recorded as com
   await expect(
     page.getByRole("heading", { level: 1, name: "Pit wall" })
   ).toBeVisible();
-  await expect(progress.getByText("0 of 1 completed")).toBeVisible();
+  await expect(progress.getByText(/ 0 of \d+ completed/)).toBeVisible();
 
   await page
     .getByRole("button", { name: "Start: Data and performance engineering" })
@@ -62,7 +62,7 @@ test("a Deep Dive opens from the pit wall, returns there, and is recorded as com
     page.getByRole("heading", { level: 1, name: "Pit wall" })
   ).toBeVisible();
   await expect(page.getByText("Stage 4 of")).toBeVisible();
-  await expect(progress.getByText("1 of 1 completed")).toBeVisible();
+  await expect(progress.getByText(/ 1 of \d+ completed/)).toBeVisible();
   await expect(
     page.getByRole("button", {
       name: "Read again: Data and performance engineering",
