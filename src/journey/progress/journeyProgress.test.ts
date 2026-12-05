@@ -5,6 +5,7 @@ import {
   journeyReducer,
   loadProgress,
   memoryStorage,
+  openDeepDive,
   saveProgress,
   SERIES_OVERVIEW,
   startProgress,
@@ -72,6 +73,74 @@ describe("following the Journey", () => {
   });
 });
 
+describe("Deep Dives", () => {
+  const enter: JourneyEvent = {
+    type: "deep-dive-entered",
+    deepDive: "f1/data",
+  };
+  const leave: JourneyEvent = { type: "deep-dive-left" };
+  const complete: JourneyEvent = {
+    type: "deep-dive-completed",
+    deepDive: "f1/data",
+  };
+
+  it("starts with no Deep Dive open and none completed", () => {
+    const progress = startProgress();
+    expect(openDeepDive(progress)).toBeNull();
+    expect(progress.completedDeepDives).toEqual([]);
+  });
+
+  it("opens a Deep Dive at the Learner's Location without moving them on the Journey", () => {
+    const progress = play([next, next, enter]);
+    expect(openDeepDive(progress)).toBe("f1/data");
+    expect(currentLocation(progress)).toBe("f1/garage");
+  });
+
+  it("returns the Learner to the Location they left from when they leave a Deep Dive", () => {
+    const progress = play([next, next, enter, leave]);
+    expect(openDeepDive(progress)).toBeNull();
+    expect(currentLocation(progress)).toBe("f1/garage");
+    expect(progress.completedDeepDives).toEqual([]);
+  });
+
+  it("records a completed Deep Dive and returns the Learner to the same place", () => {
+    const progress = play([next, enter, complete]);
+    expect(openDeepDive(progress)).toBeNull();
+    expect(currentLocation(progress)).toBe("f1/cockpit");
+    expect(progress.completedDeepDives).toEqual(["f1/data"]);
+  });
+
+  it("records each completed Deep Dive once, however often it is finished", () => {
+    const progress = play([next, enter, complete, enter, complete]);
+    expect(progress.completedDeepDives).toEqual(["f1/data"]);
+  });
+
+  it("keeps completed Deep Dives as the Learner moves along the Journey", () => {
+    const progress = play([next, enter, complete, next, back]);
+    expect(progress.completedDeepDives).toEqual(["f1/data"]);
+  });
+
+  it("leaves an open Deep Dive when the Learner moves along the Journey", () => {
+    expect(openDeepDive(play([next, enter, next]))).toBeNull();
+    expect(currentLocation(play([next, enter, next]))).toBe("f1/garage");
+    expect(
+      currentLocation(
+        play([next, next, enter, { type: "stage-chosen", stage: "f1/cockpit" }])
+      )
+    ).toBe("f1/cockpit");
+  });
+
+  it("ignores leaving or completing a Deep Dive that isn't open", () => {
+    expect(play([next, leave])).toEqual(play([next]));
+    expect(play([next, complete])).toEqual(play([next]));
+  });
+
+  it("forgets completed Deep Dives on reset", () => {
+    const progress = play([next, enter, complete, { type: "reset-pressed" }]);
+    expect(progress).toEqual(startProgress());
+  });
+});
+
 describe("saving progress", () => {
   function saveAndLoad(progress: JourneyProgress, onPath: JourneyPath = path) {
     const storage = memoryStorage();
@@ -101,6 +170,47 @@ describe("saving progress", () => {
       storage.write("apex-to-aero:journey:f1", saved);
       expect(loadProgress(path, storage)).toEqual(startProgress());
     }
+  });
+
+  it("brings a Learner back into the Deep Dive they were reading, with what they completed", () => {
+    const progress = play([
+      next,
+      { type: "deep-dive-entered", deepDive: "f1/lifing" },
+      { type: "deep-dive-completed", deepDive: "f1/lifing" },
+      next,
+      { type: "deep-dive-entered", deepDive: "f1/data" },
+    ]);
+    const loaded = saveAndLoad(progress);
+    expect(loaded).toEqual(progress);
+    expect(openDeepDive(loaded)).toBe("f1/data");
+    expect(loaded.completedDeepDives).toEqual(["f1/lifing"]);
+  });
+
+  it("reads progress saved before Deep Dives existed", () => {
+    const storage = memoryStorage();
+    storage.write(
+      "apex-to-aero:journey:f1",
+      JSON.stringify({
+        version: 1,
+        current: "f1/cockpit",
+        reached: ["overview", "f1/cockpit"],
+      })
+    );
+    const loaded = loadProgress(path, storage);
+    expect(currentLocation(loaded)).toBe("f1/cockpit");
+    expect(openDeepDive(loaded)).toBeNull();
+    expect(loaded.completedDeepDives).toEqual([]);
+  });
+
+  it("drops an open Deep Dive whose return point the Journey no longer has", () => {
+    const storage = memoryStorage();
+    saveProgress(
+      path,
+      play([next, next, { type: "deep-dive-entered", deepDive: "f1/data" }]),
+      storage
+    );
+    const loaded = loadProgress(journeyPath("f1", ["f1/cockpit"]), storage);
+    expect(openDeepDive(loaded)).toBeNull();
   });
 
   it("drops stages the Journey no longer has, keeping the rest", () => {
