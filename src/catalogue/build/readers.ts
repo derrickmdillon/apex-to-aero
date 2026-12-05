@@ -184,6 +184,7 @@ function readComponent(
     summary: fields.prose("summary"),
     lifing: fields.optional("lifing", (lifing) => ({
       summary: lifing.prose("summary"),
+      sources: lifing.sources(),
     })),
     ...fields.sourced(),
   };

@@ -10,13 +10,19 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Color, Vector3 } from "three";
 import type { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { scenePalette } from "../../scenePalette.ts";
-import type { ExplorerEvent, ExplorerState } from "../explorer.ts";
+import {
+  openAssembly,
+  type ExplorerEvent,
+  type ExplorerState,
+} from "../explorer.ts";
 import { createMaterials } from "./materials.ts";
 import { detectQuality, type Quality } from "./quality.ts";
 import {
   buildReferenceCar,
   f1AssemblyModels,
   partIdOf,
+  setPickable,
+  type Movable,
   type ReferenceCar,
 } from "./referenceCar.ts";
 import {
@@ -49,6 +55,8 @@ export interface CarSceneProps {
 
 /** Per second: how quickly parts glide to their exploded or assembled place. */
 const EXPLODE_RATE = 4;
+/** How visible the rest of the car stays while one Assembly is open. */
+const FADED_OPACITY = 0.05;
 const HOVER_GLOW = new Color(scenePalette.keyLight);
 const SELECTED_GLOW = new Color(scenePalette.accent);
 const NO_GLOW = new Color(0, 0, 0);
@@ -76,16 +84,43 @@ function Controls() {
 
 function highlight(car: ReferenceCar, state: ExplorerState) {
   for (const part of car.parts) {
-    const selected = part.id === state.selected;
-    const hovered = part.id === state.hovered;
-    const glow = selected ? SELECTED_GLOW : hovered ? HOVER_GLOW : NO_GLOW;
-    const intensity = selected ? 0.16 : hovered ? 0.12 : 0;
-    for (const material of part.materials) {
-      material.emissive.copy(glow);
-      material.emissiveIntensity = intensity;
+    for (const component of part.components) {
+      // Picking an Assembly tints all its Components; picking one, just it.
+      const is = (id: string | null) => id === part.id || id === component.id;
+      const selected = is(state.selected);
+      const hovered = is(state.hovered);
+      const glow = selected ? SELECTED_GLOW : hovered ? HOVER_GLOW : NO_GLOW;
+      const intensity = selected ? 0.16 : hovered ? 0.12 : 0;
+      for (const material of component.materials) {
+        material.emissive.copy(glow);
+        material.emissiveIntensity = intensity;
+      }
     }
   }
   for (const mark of car.accentMarks) mark.visible = state.selected === null;
+}
+
+/** Eases a piece of the car towards an opacity, fading it out or back in. */
+function fadeTowards(piece: Movable, target: number, t: number) {
+  const current = piece.materials[0]?.opacity ?? 1;
+  const next =
+    Math.abs(target - current) < 0.005
+      ? target
+      : current + (target - current) * t;
+  const faded = next < 1;
+  for (const material of piece.materials) {
+    if (material.transparent !== faded) {
+      material.transparent = faded;
+      material.depthWrite = !faded;
+      material.needsUpdate = true;
+    }
+    material.opacity = next;
+  }
+}
+
+/** The pieces of the car that stay solid: all of them, or the open Assembly. */
+function isSolid(car: ReferenceCar, piece: Movable, open: string | null) {
+  return open === null || car.parts.find((p) => p.id === open) === piece;
 }
 
 function Car({ state, dispatch, onPointerAt, onFirstFrame }: CarSceneProps) {
@@ -97,13 +132,26 @@ function Car({ state, dispatch, onPointerAt, onFirstFrame }: CarSceneProps) {
   const drawn = useRef(false);
 
   useEffect(() => () => disposeTree(car.root), [car]);
+  const open = openAssembly(state);
   useEffect(() => highlight(car, state), [car, state]);
+  useEffect(() => {
+    for (const piece of [car.context, ...car.parts]) {
+      setPickable(piece.group, isSolid(car, piece, open));
+    }
+  }, [car, open]);
 
   useFrame((_, delta) => {
     const t = 1 - Math.exp(-EXPLODE_RATE * delta);
     for (const piece of [car.context, ...car.parts]) {
-      const target = state.exploded ? piece.exploded : ORIGIN;
+      const target = state.exploded ? piece.moved : ORIGIN;
       piece.group.position.lerp(target, t);
+      fadeTowards(piece, isSolid(car, piece, open) ? 1 : FADED_OPACITY, t);
+    }
+    for (const part of car.parts) {
+      for (const component of part.components) {
+        const target = part.id === open ? component.moved : ORIGIN;
+        component.group.position.lerp(target, t);
+      }
     }
     if (!drawn.current) {
       drawn.current = true;
@@ -113,7 +161,7 @@ function Car({ state, dispatch, onPointerAt, onFirstFrame }: CarSceneProps) {
 
   function onPointerMove(e: ThreeEvent<PointerEvent>) {
     e.stopPropagation();
-    const id = partIdOf(car, e.object);
+    const id = partIdOf(car, e.object, open);
     if (id === null) {
       if (state.hovered !== null)
         dispatch({ type: "hover-ended", id: state.hovered });
@@ -133,7 +181,7 @@ function Car({ state, dispatch, onPointerAt, onFirstFrame }: CarSceneProps) {
   function onClick(e: ThreeEvent<MouseEvent>) {
     if (e.delta > 4) return;
     e.stopPropagation();
-    const id = partIdOf(car, e.object);
+    const id = partIdOf(car, e.object, open);
     dispatch(
       id === null ? { type: "background-clicked" } : { type: "part-picked", id }
     );

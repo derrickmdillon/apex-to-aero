@@ -256,8 +256,13 @@ one-lime-part rule.
   the joins between parts.
 - **Camera:** a narrow, lens-like field of view (about 30°) with orbit, zoom
   and pan.
-- **Accent:** lime marks only the selected Assembly (or, with nothing
-  selected, one small detail such as an endplate pinstripe).
+- **Accent:** lime marks only the selected Assembly or Component (or, with
+  nothing selected, one small detail such as an endplate pinstripe).
+- **Opening an Assembly:** selecting an Assembly, or one of its
+  Components, opens it: its Components glide apart around it, and the rest
+  of the car fades to a faint ghost that the pointer passes through. Clicking
+  empty space steps back out one level (Component, then Assembly). In the
+  parts tree the open Assembly's Components are listed, indented, under it.
 - **Performance:** this is the heaviest scene in the app. Shadows, the
   reflection and ambient occlusion are the first things to drop on
   low-powered devices.
