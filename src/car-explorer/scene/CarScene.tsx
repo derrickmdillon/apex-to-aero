@@ -56,7 +56,7 @@ export interface CarSceneProps {
 /** Per second: how quickly parts glide to their exploded or assembled place. */
 const EXPLODE_RATE = 4;
 /** How visible the rest of the car stays while one Assembly is open. */
-const FADED_OPACITY = 0.12;
+const FADED_OPACITY = 0.05;
 const HOVER_GLOW = new Color(scenePalette.keyLight);
 const SELECTED_GLOW = new Color(scenePalette.accent);
 const NO_GLOW = new Color(0, 0, 0);
