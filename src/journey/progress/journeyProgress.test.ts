@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  canOpen,
   currentLocation,
   journeyPath,
   journeyReducer,
@@ -72,6 +73,54 @@ describe("following the Journey", () => {
   });
 });
 
+describe("finishing the guided path", () => {
+  const finish: JourneyEvent = { type: "finish-pressed" };
+
+  it("is not finished until the Learner finishes at the last stage", () => {
+    expect(play([next]).finished).toBe(false);
+    expect(play([next, finish]).finished).toBe(false);
+    expect(play([next, next, finish]).finished).toBe(true);
+  });
+
+  it("stays at the last stage when the Learner finishes", () => {
+    expect(currentLocation(play([next, next, finish]))).toBe("f1/garage");
+  });
+
+  it("unlocks free roam: any stage of the Journey opens, even one added since", () => {
+    const longer = journeyPath("f1", ["f1/cockpit", "f1/garage", "f1/factory"]);
+    const finished = play([next, next, finish]);
+    expect(canOpen(longer, finished, "f1/factory")).toBe(true);
+    expect(
+      currentLocation(
+        journeyReducer(longer)(finished, {
+          type: "stage-chosen",
+          stage: "f1/factory",
+        })
+      )
+    ).toBe("f1/factory");
+  });
+
+  it("keeps stages ahead closed before the Learner finishes", () => {
+    expect(canOpen(path, play([next]), "f1/garage")).toBe(false);
+    expect(canOpen(path, play([next]), "f1/cockpit")).toBe(true);
+  });
+
+  it("never opens a stage that isn't on the Journey", () => {
+    const finished = play([next, next, finish]);
+    expect(canOpen(path, finished, "f1/somewhere-else")).toBe(false);
+    expect(
+      play([{ type: "stage-chosen", stage: "f1/somewhere-else" }], finished)
+        .current
+    ).toBe("f1/garage");
+  });
+
+  it("locks free roam again when the Learner starts again", () => {
+    const progress = play([next, next, finish, { type: "reset-pressed" }]);
+    expect(progress.finished).toBe(false);
+    expect(canOpen(path, progress, "f1/garage")).toBe(false);
+  });
+});
+
 describe("saving progress", () => {
   function saveAndLoad(progress: JourneyProgress, onPath: JourneyPath = path) {
     const storage = memoryStorage();
@@ -82,6 +131,29 @@ describe("saving progress", () => {
   it("brings a Learner back to where they were", () => {
     const progress = play([next, next, back]);
     expect(saveAndLoad(progress)).toEqual(progress);
+  });
+
+  it("keeps free roam unlocked for a Learner who finished", () => {
+    const finished = play([next, next, { type: "finish-pressed" }, back]);
+    expect(saveAndLoad(finished)).toEqual(finished);
+    expect(saveAndLoad(finished).finished).toBe(true);
+  });
+
+  it("reads progress saved before finishing was recorded as not finished", () => {
+    const storage = memoryStorage();
+    storage.write(
+      "apex-to-aero:journey:f1",
+      JSON.stringify({
+        version: 1,
+        current: "f1/garage",
+        reached: [SERIES_OVERVIEW, "f1/cockpit", "f1/garage"],
+      })
+    );
+    expect(loadProgress(path, storage)).toEqual({
+      current: "f1/garage",
+      reached: [SERIES_OVERVIEW, "f1/cockpit", "f1/garage"],
+      finished: false,
+    });
   });
 
   it("starts a new Journey when nothing was saved", () => {

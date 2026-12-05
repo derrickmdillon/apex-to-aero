@@ -12,6 +12,7 @@
  * ```
  */
 export {
+  canOpen,
   currentLocation,
   journeyPath,
   journeyReducer,

@@ -20,14 +20,24 @@ export interface JourneyProgress {
   readonly current: StageId;
   /** In Journey order; always includes the Series Overview. */
   readonly reached: readonly StageId[];
+  /**
+   * Whether the Learner has finished the guided path. A finished Journey is
+   * in free roam: every stage opens directly.
+   */
+  readonly finished: boolean;
 }
 
 /** Something the Learner did on the Journey. */
 export type JourneyEvent =
   | { readonly type: "next-pressed" }
   | { readonly type: "back-pressed" }
-  /** Picked a stage from the stage list; only stages already reached open. */
+  /**
+   * Picked a stage, from the stage list, the diorama or a link. It opens only
+   * when `canOpen` allows it.
+   */
   | { readonly type: "stage-chosen"; readonly stage: StageId }
+  /** Finished the guided path; only counts at the last stage. */
+  | { readonly type: "finish-pressed" }
   | { readonly type: "reset-pressed" };
 
 /** The path for a Series, from its Locations' IDs in Journey order. */
@@ -40,7 +50,11 @@ export function journeyPath(
 
 /** A new Journey: on the Series Overview, with nothing else reached. */
 export function startProgress(): JourneyProgress {
-  return { current: SERIES_OVERVIEW, reached: [SERIES_OVERVIEW] };
+  return {
+    current: SERIES_OVERVIEW,
+    reached: [SERIES_OVERVIEW],
+    finished: false,
+  };
 }
 
 /** The Location the Learner is at, or `null` on the Series Overview. */
@@ -59,6 +73,22 @@ export function stageIndex(
   };
 }
 
+/**
+ * Whether the Learner can open a stage directly: one already reached, or
+ * any stage of the Journey once the guided path is finished (free roam).
+ */
+export function canOpen(
+  path: JourneyPath,
+  progress: JourneyProgress,
+  stage: StageId
+): boolean {
+  const stages: readonly StageId[] = path.stages;
+  return (
+    stages.includes(stage) &&
+    (progress.finished || progress.reached.includes(stage))
+  );
+}
+
 function moveTo(
   path: JourneyPath,
   progress: JourneyProgress,
@@ -67,6 +97,7 @@ function moveTo(
   if (stage === undefined) return progress;
   const reached = new Set([...progress.reached, stage]);
   return {
+    ...progress,
     current: stage,
     reached: path.stages.filter((s) => reached.has(s)),
   };
@@ -87,8 +118,12 @@ export function journeyReducer(
       case "back-pressed":
         return moveTo(path, progress, path.stages[index - 1]);
       case "stage-chosen":
-        return progress.reached.includes(event.stage)
+        return canOpen(path, progress, event.stage)
           ? moveTo(path, progress, event.stage)
+          : progress;
+      case "finish-pressed":
+        return index === path.stages.length - 1
+          ? { ...progress, finished: true }
           : progress;
       case "reset-pressed":
         return startProgress();
