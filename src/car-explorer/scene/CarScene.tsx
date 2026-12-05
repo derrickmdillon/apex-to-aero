@@ -16,7 +16,11 @@ import {
   type ExplorerState,
 } from "../explorer.ts";
 import { createMaterials } from "./materials.ts";
-import { detectQuality, type Quality } from "./quality.ts";
+import {
+  detectQuality,
+  prefersReducedMotion,
+  type Quality,
+} from "./quality.ts";
 import { f1AssemblyModels } from "./f1Car.ts";
 import {
   buildReferenceCar,
@@ -61,24 +65,62 @@ const HOVER_GLOW = new Color(scenePalette.keyLight);
 const SELECTED_GLOW = new Color(scenePalette.accent);
 const NO_GLOW = new Color(0, 0, 0);
 const ORIGIN = new Vector3();
+/** Closer than this (in metres or opacity), a moving piece snaps home. */
+const SETTLED = 1e-3;
+/**
+ * The longest step one frame animates. The scene only draws while something
+ * moves, so the first frame after a pause would otherwise jump to the end.
+ */
+const MAX_STEP_S = 1 / 30;
 
+/** Softbox reflections, prefiltered on the GPU when the scene opens. */
 function StudioEnvironment() {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
-  useEffect(() => installEnvironment(gl, scene), [gl, scene]);
+  const invalidate = useThree((s) => s.invalidate);
+  useEffect(() => {
+    const uninstall = installEnvironment(gl, scene);
+    invalidate();
+    return uninstall;
+  }, [gl, scene, invalidate]);
   return null;
 }
 
+/**
+ * Stands in for the studio reflections on a software renderer, where
+ * prefiltering them takes seconds of CPU before the first frame.
+ */
+function FlatEnvironment() {
+  return (
+    <>
+      <fog attach="fog" args={[scenePalette.background, 9, 24]} />
+      <hemisphereLight
+        args={[scenePalette.keyLight, scenePalette.background, 1.4]}
+      />
+    </>
+  );
+}
+
+/** Orbit, zoom and pan; asks for frames while the camera moves. */
 function Controls() {
   const camera = useThree((s) => s.camera);
   const gl = useThree((s) => s.gl);
+  const invalidate = useThree((s) => s.invalidate);
   const controls = useRef<OrbitControls | null>(null);
   useEffect(() => {
-    const c = createControls(camera, gl.domElement);
+    const c = createControls(camera, gl.domElement, !prefersReducedMotion());
+    const onChange = () => invalidate();
+    c.addEventListener("change", onChange);
     controls.current = c;
-    return () => c.dispose();
-  }, [camera, gl]);
-  useFrame((_, delta) => controls.current?.update(delta));
+    invalidate();
+    return () => {
+      c.removeEventListener("change", onChange);
+      c.dispose();
+    };
+  }, [camera, gl, invalidate]);
+  useFrame((_, delta) => {
+    if (controls.current?.update(Math.min(delta, MAX_STEP_S))) invalidate();
+  });
   return null;
 }
 
@@ -100,13 +142,30 @@ function highlight(car: ReferenceCar, state: ExplorerState) {
   for (const mark of car.accentMarks) mark.visible = state.selected === null;
 }
 
-/** Eases a piece of the car towards an opacity, fading it out or back in. */
-function fadeTowards(piece: KeyedPart, target: number, t: number) {
+/** Eases a position towards a target; true while it is still on its way. */
+function glide(position: Vector3, target: Vector3, t: number): boolean {
+  if (position.distanceTo(target) < SETTLED) {
+    position.copy(target);
+    return false;
+  }
+  position.lerp(target, t);
+  return true;
+}
+
+/** Eases a number towards a target, snapping once close. */
+function ease(current: number, target: number, t: number): number {
+  return Math.abs(target - current) < SETTLED
+    ? target
+    : current + (target - current) * t;
+}
+
+/**
+ * Eases a piece of the car towards an opacity, fading it out or back in;
+ * true while it is still fading.
+ */
+function fadeTowards(piece: KeyedPart, target: number, t: number): boolean {
   const current = piece.materials[0]?.opacity ?? 1;
-  const next =
-    Math.abs(target - current) < 0.005
-      ? target
-      : current + (target - current) * t;
+  const next = ease(current, target, t);
   const faded = next < 1;
   for (const material of piece.materials) {
     if (material.transparent !== faded) {
@@ -116,6 +175,7 @@ function fadeTowards(piece: KeyedPart, target: number, t: number) {
     }
     material.opacity = next;
   }
+  return next !== target;
 }
 
 /** The Assemblies that stay solid: all of them, or the open one. */
@@ -123,27 +183,37 @@ function isSolid(part: KeyedPart, open: string | null) {
   return open === null || part.id === open;
 }
 
-/** Glides the Assemblies and Components towards where they belong now. */
+/**
+ * Glides the Assemblies and Components towards where they belong now; true
+ * while anything is still moving.
+ */
 function moveParts(
   car: ReferenceCar,
   exploded: boolean,
   open: string | null,
   t: number
-) {
+): boolean {
+  let moving = false;
   for (const part of car.parts) {
-    part.group.position.lerp(exploded ? part.moved : ORIGIN, t);
-    fadeTowards(part, isSolid(part, open) ? 1 : FADED_OPACITY, t);
+    moving =
+      glide(part.group.position, exploded ? part.moved : ORIGIN, t) || moving;
+    moving =
+      fadeTowards(part, isSolid(part, open) ? 1 : FADED_OPACITY, t) || moving;
     const opened = part.id === open;
     for (const component of part.components) {
-      component.group.position.lerp(opened ? component.moved : ORIGIN, t);
+      moving =
+        glide(component.group.position, opened ? component.moved : ORIGIN, t) ||
+        moving;
       const spread =
         (exploded ? part.spread : 0) + (opened ? component.spread : 0);
       for (const { group, side } of component.sides) {
         const z = group.position.z;
-        group.position.z = z + (spread * side - z) * t;
+        group.position.z = ease(z, spread * side, t);
+        moving = group.position.z !== spread * side || moving;
       }
     }
   }
+  return moving;
 }
 
 function Car({ state, dispatch, onPointerAt, onFirstFrame }: CarSceneProps) {
@@ -153,17 +223,21 @@ function Car({ state, dispatch, onPointerAt, onFirstFrame }: CarSceneProps) {
     [materials]
   );
   const drawn = useRef(false);
+  const invalidate = useThree((s) => s.invalidate);
 
   useEffect(() => () => disposeTree(car.root), [car]);
   const open = openAssembly(state);
-  useEffect(() => highlight(car, state), [car, state]);
+  useEffect(() => {
+    highlight(car, state);
+    invalidate();
+  }, [car, state, invalidate]);
   useEffect(() => {
     for (const part of car.parts) setPickable(part.group, isSolid(part, open));
   }, [car, open]);
 
   useFrame((_, delta) => {
-    const t = 1 - Math.exp(-EXPLODE_RATE * delta);
-    moveParts(car, state.exploded, open, t);
+    const t = 1 - Math.exp(-EXPLODE_RATE * Math.min(delta, MAX_STEP_S));
+    if (moveParts(car, state.exploded, open, t)) invalidate();
     if (!drawn.current) {
       drawn.current = true;
       onFirstFrame();
@@ -296,13 +370,15 @@ export default function CarScene(props: CarSceneProps) {
     <Canvas
       shadows={quality === "high" ? "percentage" : false}
       dpr={quality === "high" ? [1, 2] : 1}
-      gl={{ antialias: true }}
+      gl={{ antialias: quality !== "software" }}
+      // Draws only while something moves (DESIGN.md: Performance).
+      frameloop="demand"
       camera={{ fov: 30, near: 0.1, far: 80, position: startView.position }}
       onCreated={({ gl }) => configureRenderer(gl)}
       onPointerMissed={() => dispatch({ type: "background-clicked" })}
     >
       <color attach="background" args={[scenePalette.background]} />
-      <StudioEnvironment />
+      {quality === "software" ? <FlatEnvironment /> : <StudioEnvironment />}
       <Lights quality={quality} />
       <Floor quality={quality} />
       <Car {...props} />

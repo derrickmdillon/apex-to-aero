@@ -1,8 +1,12 @@
 // How much of the studio the device can afford (DESIGN.md: shadows, the
 // reflection and ambient occlusion are the first things to drop).
 
-/** `high` draws shadows, the floor reflection and ambient occlusion. */
-export type Quality = "high" | "low";
+/**
+ * `high` draws shadows, the floor reflection and ambient occlusion. `low`
+ * drops them. `software` also drops multisampling, because a renderer with
+ * no GPU pays for every sample on the CPU (about 3x the frame time).
+ */
+export type Quality = "high" | "low" | "software";
 
 const SOFTWARE_RENDERER = /swiftshader|llvmpipe|software|basic render/i;
 
@@ -17,12 +21,17 @@ function rendererName(): string {
 }
 
 /**
- * Low on phones, small screens, few CPU cores or a software renderer;
- * high otherwise.
+ * `software` with a software renderer; `low` on phones, small screens or
+ * few CPU cores; `high` otherwise.
  */
 export function detectQuality(): Quality {
+  if (SOFTWARE_RENDERER.test(rendererName())) return "software";
   const small = window.matchMedia("(max-width: 768px)").matches;
   const fewCores = navigator.hardwareConcurrency <= 4;
-  const software = SOFTWARE_RENDERER.test(rendererName());
-  return small || fewCores || software ? "low" : "high";
+  return small || fewCores ? "low" : "high";
+}
+
+/** Whether the Learner asked their system for less motion. */
+export function prefersReducedMotion(): boolean {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }

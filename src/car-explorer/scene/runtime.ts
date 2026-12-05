@@ -56,10 +56,14 @@ export function installEnvironment(gl: WebGLRenderer, scene: Scene) {
   };
 }
 
-/** Orbit, zoom and pan, with damping, a floor limit and a slow idle turn until touched. */
+/**
+ * Orbit, zoom and pan, with damping and a floor limit. With `idleTurn`, the
+ * car turns slowly until the Learner first touches the controls.
+ */
 export function createControls(
   camera: Camera,
-  element: HTMLElement
+  element: HTMLElement,
+  idleTurn: boolean
 ): OrbitControls {
   camera.position.set(...startView.position);
   const controls = new OrbitControls(camera, element);
@@ -71,7 +75,7 @@ export function createControls(
   controls.minDistance = 2.2;
   controls.maxDistance = 13;
   controls.maxPolarAngle = (84 * Math.PI) / 180;
-  controls.autoRotate = true;
+  controls.autoRotate = idleTurn;
   controls.autoRotateSpeed = 0.6;
   controls.addEventListener("start", () => {
     controls.autoRotate = false;

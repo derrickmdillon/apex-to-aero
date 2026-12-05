@@ -266,6 +266,11 @@ one-lime-part rule.
 - **Performance:** this is the heaviest scene in the app. Shadows, the
   reflection and ambient occlusion are the first things to drop on
   low-powered devices.
+  On a software renderer (no GPU) it also drops multisampling and the
+  prefiltered studio reflections (a flat sky light stands in), because both
+  cost seconds of CPU. The scene draws only while something moves: the idle
+  turn stops for good at the first touch, and never starts when the Learner
+  prefers reduced motion.
 - **Known gaps** to close in the real build: no panel lines or sharp creases
   yet, flat black inlets, an empty cockpit, plain rims and plain endplates.
 

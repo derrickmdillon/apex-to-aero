@@ -3,6 +3,14 @@ import { expect, test } from "@playwright/test";
 test("a Learner sees the landing screen with the F1 Journey and Car Explorer", async ({
   page,
 }) => {
+  // Hold the 3D scene back until the loading state has been seen: on a fast
+  // machine it can draw before the check would otherwise run.
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route(/PreviewScene/, async (route) => {
+    await held;
+    await route.continue();
+  });
   await page.goto("/");
 
   await expect(
@@ -11,6 +19,7 @@ test("a Learner sees the landing screen with the F1 Journey and Car Explorer", a
   await expect(page.getByRole("link", { name: /F1 Journey/ })).toBeVisible();
   await expect(page.getByRole("link", { name: /Car Explorer/ })).toBeVisible();
   await expect(page.getByRole("status")).toHaveText("Preparing 3D…");
+  release();
   await expect(page.getByRole("status")).toBeHidden();
   await expect(page.getByRole("alert")).toBeHidden();
 });

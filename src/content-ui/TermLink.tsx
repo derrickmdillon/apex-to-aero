@@ -31,6 +31,13 @@ const HOVER_GRACE_MS = 150;
 const GAP_PX = 8;
 const EDGE_PX = 16;
 
+/**
+ * Closes the Term popover that is open now, if any. Only one shows at a time:
+ * moving the pointer from one Term to the next (or a page scrolling under a
+ * still pointer) would otherwise leave the first open for its grace period.
+ */
+let closeOpenPopover: (() => void) | null = null;
+
 /** Open by hovering (closes when the pointer leaves) or pinned by a click. */
 type Openness = "closed" | "hover" | "pinned";
 
@@ -82,6 +89,19 @@ function TermButton({ entry, children }: { entry: Term; children: ReactNode }) {
   };
 
   useEffect(() => cancelClose, []);
+
+  useLayoutEffect(() => {
+    if (!open) return undefined;
+    const closeThis = () => {
+      cancelClose();
+      setOpenness("closed");
+    };
+    closeOpenPopover?.();
+    closeOpenPopover = closeThis;
+    return () => {
+      if (closeOpenPopover === closeThis) closeOpenPopover = null;
+    };
+  }, [open]);
 
   useLayoutEffect(() => {
     if (!open) return undefined;
