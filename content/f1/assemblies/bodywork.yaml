@@ -1,0 +1,57 @@
+name: Sidepods and engine cover
+owner: aerodynamics
+summary: >-
+  The painted bodywork that wraps the radiators and the power unit behind
+  the cockpit. The rules call the sidepods and engine cover together the
+  rear bodywork, and they must join into one smooth, continuous shape (Article
+  C3.8). Their outside is shaped by Aerodynamics to guide air to the back of
+  the car and the floor's diffuser, while inside they have to make room for
+  the cooling, the power unit and the side crash structures.
+sources: &c
+  - title: "FIA 2026 F1 Regulations – Section C: Technical (Issue 17)"
+    publisher: FIA
+    url: https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf
+  - title: "2026 REGULATIONS EXPLAINED: All you need to know about F1's new aerodynamics"
+    publisher: Formula 1
+    url: https://www.formula1.com/en/latest/article/2026-regulations-explained-all-you-need-to-know-about-f1s-new-aerodynamics.7IAt0auc32UkCEFE5ypkTB
+verified: false
+components:
+  - id: engine-cover
+    name: Engine cover
+    summary: >-
+      The long panel over the power unit and gearbox, tapering down to the
+      rear crash structure. The rules keep it within a set volume and set the
+      tightest curves it may have, so teams can't add sharp aerodynamic
+      details to it (Article C3.8). Mechanics lift it off to work on the
+      power unit.
+    sources: *c
+    verified: false
+  - id: airbox
+    name: Airbox
+    summary: >-
+      The intake above the driver's head that feeds air to the engine. It is
+      built around the main roll hoop, the structure that protects the driver
+      if the car turns over, which also has an opening for a strap so a
+      stopped car can be lifted off the track quickly (Article C12.4).
+    sources: *c
+    verified: false
+  - id: fin
+    name: Fin
+    summary: >-
+      The thin vertical fin along the top of the engine cover. It is shaped
+      as part of the engine cover, which the rules allow up to two sections
+      in any horizontal slice (Article C3.8), and it tidies the airflow
+      heading to the rear wing when the car is sliding or turning.
+    sources: *c
+    verified: false
+  - id: sidepods
+    name: Sidepods
+    summary: >-
+      The bodywork on each side of the cockpit. A wide inlet at the front of
+      each sidepod takes in air for the radiators, and the sidepod's shape
+      then steers the hot air out and the outside flow towards the rear of
+      the car. The rules set the volume the sidepods must stay within and
+      their smallest curves, except close to the side crash structures
+      (Article C3.8).
+    sources: *c
+    verified: false
