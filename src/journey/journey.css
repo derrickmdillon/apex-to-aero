@@ -234,6 +234,15 @@ a.button {
   margin-top: var(--space-sm);
 }
 
+/* A link to a Location the Learner can't open yet (#9) */
+.link-notice {
+  margin: 0 0 var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-left: var(--rule-height) solid var(--color-hairline);
+  background: var(--color-surface-card);
+  color: var(--color-body);
+  font-size: var(--size-body-sm);
+}
 /* Deep Dives (#13): entry cards at a Location, progress, and the Deep Dive page */
 .deep-dive-card__entry {
   margin: var(--space-md) 0 0;

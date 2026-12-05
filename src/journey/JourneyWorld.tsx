@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { NoWebGL, RendererBoundary } from "../Stage.tsx";
 import { isWebGLAvailable } from "../webgl.ts";
 import { LocationPanel } from "./LocationPanel.tsx";
-import { StageList, StepControls } from "./StageList.tsx";
+import { LinkNotice, StageList, StepControls } from "./StageList.tsx";
 import { stageTitle } from "./stageTitle.ts";
 import type { JourneyState } from "./useJourney.ts";
 
@@ -12,10 +12,12 @@ function Scene({
   locations,
   current,
   zoomedOut,
+  onPick,
 }: {
   locations: readonly string[];
   current: string;
   zoomedOut: boolean;
+  onPick: ((locationId: string) => void) | null;
 }) {
   const [hasWebGL] = useState(isWebGLAvailable);
   const [drawn, setDrawn] = useState(false);
@@ -34,6 +36,7 @@ function Scene({
             current={current}
             zoomedOut={zoomedOut}
             onFirstFrame={() => setDrawn(true)}
+            onPick={onPick}
           />
         </Suspense>
         {drawn ? null : (
@@ -66,11 +69,23 @@ export function JourneyWorld({
   }, [location]);
 
   const locations = journey.path.stages.slice(1);
+  const { dispatch } = journey;
+  const onPick = journey.progress.finished
+    ? (stage: string) => {
+        setZoomedOutAt(null);
+        dispatch({ type: "stage-chosen", stage });
+      }
+    : null;
 
   return (
     <main className="journey-world">
       <div className="journey-world__stage">
-        <Scene locations={locations} current={location} zoomedOut={zoomedOut} />
+        <Scene
+          locations={locations}
+          current={location}
+          zoomedOut={zoomedOut}
+          onPick={onPick}
+        />
         <button
           type="button"
           className="button journey-world__zoom"
@@ -81,6 +96,7 @@ export function JourneyWorld({
         </button>
       </div>
       <aside ref={panel} className="journey-world__panel" aria-label="Journey">
+        <LinkNotice journey={journey} />
         <StageList journey={journey} />
         <LocationPanel
           locationId={location}

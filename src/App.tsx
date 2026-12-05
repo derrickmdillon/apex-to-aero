@@ -3,6 +3,7 @@ import {
   assemblyAsked,
   componentAsked,
   departmentAsked,
+  locationAsked,
 } from "./deepLinks.ts";
 import { pathFor, screenFor, titleOf, type Screen } from "./screens.ts";
 import { CarExplorer } from "./car-explorer/CarExplorer.tsx";
@@ -81,7 +82,13 @@ function ScreenView({ screen, search }: { screen: Screen; search: string }) {
     case "landing":
       return <Landing />;
     case "f1-journey":
-      return <JourneyScreen series="f1" department={departmentAsked(search)} />;
+      return (
+        <JourneyScreen
+          series="f1"
+          department={departmentAsked(search)}
+          location={locationAsked(search)}
+        />
+      );
     case "car-explorer":
       return (
         <CarExplorer

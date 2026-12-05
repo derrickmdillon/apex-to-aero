@@ -6,6 +6,8 @@ import {
   componentHref,
   departmentAsked,
   departmentHref,
+  locationAsked,
+  locationHref,
 } from "./deepLinks.ts";
 import { screenFor } from "./screens.ts";
 
@@ -39,9 +41,20 @@ describe("deep links between the Journey and the Car Explorer", () => {
     expect(departmentAsked(search)).toBe("f1/aerodynamics");
   });
 
-  it("asks for nothing when the URL names no Assembly, Component or Department", () => {
+  it("opens the Series' Journey at the linked Location", () => {
+    const { screen, search } = open(
+      locationHref({ id: "f1/pit-wall", series: "f1" })
+    );
+
+    expect(screen).toBe("f1-journey");
+    expect(locationAsked(search)).toBe("f1/pit-wall");
+    expect(departmentAsked(search)).toBeNull();
+  });
+
+  it("asks for nothing when the URL names no Assembly, Component, Department or Location", () => {
     expect(assemblyAsked("")).toBeNull();
     expect(componentAsked("?assembly=f1/floor")).toBeNull();
+    expect(locationAsked("?department=f1/aerodynamics")).toBeNull();
     expect(departmentAsked("?assembly=f1/floor")).toBeNull();
     expect(assemblyAsked("?department=f1/aerodynamics")).toBeNull();
   });
