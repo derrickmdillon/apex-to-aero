@@ -223,6 +223,43 @@ describe("the real content files", () => {
     expect(catalogue.whereTaught("f1/plank")).toContainEqual(deepDive);
   });
 
+  it("offer the simulation Deep Dive at the factory, teaching the simulator, vehicle models and correlation", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const deepDive = { kind: "deep-dive", id: "f1/simulation" };
+
+    expect(
+      catalogue.deepDivesAt("f1/factory").map((each) => each.subject)
+    ).toContain("simulation");
+    for (const term of ["f1/simulator", "f1/vehicle-model", "f1/correlation"]) {
+      expect(catalogue.whereTaught(term)).toContainEqual(deepDive);
+    }
+  });
+
+  it("offer the strategy Deep Dive at the pit wall and the remote operations room", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const subjectsAt = (location: string) =>
+      catalogue.deepDivesAt(location).map((deepDive) => deepDive.subject);
+
+    expect(subjectsAt("f1/pit-wall")).toContain("strategy");
+    expect(subjectsAt("f1/remote-operations")).toContain("strategy");
+  });
+
+  it("teach the undercut, the Safety Car and the Virtual Safety Car in the strategy Deep Dive", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const deepDive = { kind: "deep-dive", id: "f1/strategy" };
+
+    for (const term of [
+      "f1/undercut",
+      "f1/safety-car",
+      "f1/virtual-safety-car",
+    ]) {
+      expect(catalogue.whereTaught(term)).toContainEqual(deepDive);
+    }
+  });
+
   it("give the F1 Reference Car a floor, front wing and power unit, with Aerodynamics owning the aero parts", () => {
     if (!result.ok) return;
     const catalogue = createCatalogue(result.content);
