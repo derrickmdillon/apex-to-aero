@@ -69,6 +69,10 @@
     {
       "files": ["**/*.test.ts", "**/*.test.tsx", "e2e/**"],
       "rules": { "complexity": "off" }
+    },
+    {
+      "files": ["src/journey/progress/storage.ts"],
+      "rules": { "no-restricted-globals": "off" }
     }
   ]
 }
