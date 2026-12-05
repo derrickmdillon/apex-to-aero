@@ -138,6 +138,16 @@
   border-left: 1px solid var(--color-hairline-faint);
 }
 
+/* Back and Next stay in reach while the Learner reads the panel */
+.journey-world__panel .step-controls {
+  position: sticky;
+  bottom: calc(-1 * var(--space-lg));
+  margin: var(--space-lg) calc(-1 * var(--space-lg)) calc(-1 * var(--space-lg));
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-surface-soft);
+  border-top: 1px solid var(--color-hairline-faint);
+}
+
 .location-panel {
   margin-top: var(--space-md);
   padding-top: var(--space-lg);
@@ -188,6 +198,10 @@
 
   .journey-world__stage {
     height: var(--stage-height-narrow);
+  }
+
+  .journey-world__panel .step-controls {
+    bottom: 0;
   }
 
   .journey-world__panel {
