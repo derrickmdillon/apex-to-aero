@@ -1,0 +1,59 @@
+/* PROTOTYPE styles for the photoreal Reference Car. */
+.prc {
+  position: relative;
+  height: calc(100vh - var(--nav-height));
+  overflow: hidden;
+  background: var(--color-canvas);
+}
+.prc canvas {
+  display: block;
+}
+.prc-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: var(--color-muted);
+  pointer-events: none;
+}
+.prc-panel {
+  position: absolute;
+  left: var(--space-lg);
+  bottom: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.prc-tag {
+  color: var(--color-muted);
+}
+.prc-swatches {
+  display: flex;
+  gap: var(--space-xs);
+}
+.prc-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  height: var(--control-height);
+  padding: 0 var(--space-md);
+  border: 1px solid var(--color-hairline);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--size-label);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.prc-swatch[aria-pressed="true"] {
+  border-color: var(--color-ink);
+}
+.prc-chip {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--color-hairline);
+}

@@ -1,6 +1,11 @@
-import type { ReactNode } from "react";
+import { lazy, Suspense, type ReactNode } from "react";
 import { pathFor, screenFor, titleOf, type Screen } from "./screens.ts";
 import { Stage } from "./Stage.tsx";
+
+// PROTOTYPE: photoreal procedural Reference Car, dev server only.
+const ReferenceCarPrototype = import.meta.env.DEV
+  ? lazy(() => import("./prototype-reference-car/index.tsx"))
+  : null;
 
 function TopNav() {
   return (
@@ -82,8 +87,15 @@ function ScreenView({ screen }: { screen: Screen }) {
     case "landing":
       return <Landing />;
     case "f1-journey":
-    case "car-explorer":
       return <ComingSoon screen={screen} />;
+    case "car-explorer":
+      return ReferenceCarPrototype ? (
+        <Suspense fallback={null}>
+          <ReferenceCarPrototype />
+        </Suspense>
+      ) : (
+        <ComingSoon screen={screen} />
+      );
   }
 }
 
