@@ -59,10 +59,31 @@ describe("Content Catalogue queries", () => {
     expect(catalogue.get("assembly", plank.assembly).name).toBe("Floor");
   });
 
-  it("finds the Deep Dives that branch off a Location", () => {
-    expect(
-      catalogue.deepDivesAt("f1/garage").map((deepDive) => deepDive.title)
-    ).toEqual(["Lifing"]);
+  it("finds the Deep Dives that branch off a Location, at each of their anchors", () => {
+    const titles = (location: string) =>
+      catalogue.deepDivesAt(location).map((deepDive) => deepDive.title);
+
+    expect(titles("f1/garage")).toEqual(["Lifing"]);
+    expect(titles("f1/cockpit")).toEqual(["Lifing"]);
+  });
+
+  it("gives a Deep Dive's sections in reading order", () => {
+    const lifing = catalogue.get("deep-dive", "f1/lifing");
+
+    expect(lifing.sections.map((section) => section.title)).toEqual([
+      "Lifed parts",
+      "Penalties",
+    ]);
+  });
+
+  it("gives the Components a Deep Dive section points to on the car", () => {
+    const [lifedParts, penalties] = catalogue.get(
+      "deep-dive",
+      "f1/lifing"
+    ).sections;
+
+    expect(lifedParts?.components).toEqual([]);
+    expect(penalties?.components).toEqual(["f1/floor/plank"]);
   });
 
   it("gives a Series' Sanctioning Body from its Ecosystem", () => {
@@ -74,6 +95,7 @@ describe("Content Catalogue queries", () => {
   it("says where each Term is taught", () => {
     expect(catalogue.whereTaught("f1/plank")).toEqual([
       { kind: "overview-section", id: "f1/race-weekend" },
+      { kind: "deep-dive", id: "f1/lifing" },
     ]);
   });
 

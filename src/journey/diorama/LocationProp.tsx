@@ -267,6 +267,70 @@ function Factory() {
   );
 }
 
+/**
+ * The organisations around a team, as a small cluster of unmarked
+ * buildings: the Sanctioning Body's headquarters in the middle, a power unit
+ * maker's works, a tyre store, fuel tanks and a data centre with a mast.
+ */
+function Ecosystem() {
+  const { structure, structureLight, carbon } = scenePalette;
+  return (
+    <group>
+      <Box p={[0, 0.05, 0]} s={[5, 0.1, 4]} c={structureLight} />
+
+      {/* Sanctioning Body: a tall, stepped headquarters. */}
+      <Box p={[0, 0.9, -0.6]} s={[1.4, 1.6, 1]} c={structure} />
+      <Box p={[0, 1.9, -0.6]} s={[1, 0.4, 0.7]} c={structure} />
+      <Screen p={[0, 1.1, -0.08]} s={[0.9, 0.3, 0.04]} />
+
+      {/* Power unit maker: a long works hall with roof lights. */}
+      <group position={[-1.6, 0.1, -1.1]}>
+        <Box p={[0, 0.45, 0]} s={[1.5, 0.9, 1.2]} c={carbon} />
+        {[-0.45, 0, 0.45].map((x) => (
+          <Box
+            key={x}
+            p={[x, 0.98, 0]}
+            s={[0.3, 0.16, 1.1]}
+            c={structureLight}
+          />
+        ))}
+      </group>
+
+      {/* Tyre supplier: stacks of tyres by a store. */}
+      <group position={[-1.6, 0.1, 0.9]}>
+        <Box p={[-0.2, 0.35, -0.3]} s={[1, 0.7, 0.6]} c={structure} />
+        {[0.1, 0.75].map((x) => (
+          <group key={x} position={[x, 0, 0.35]}>
+            <Tyre p={[0, 0.15, 0]} />
+            <Tyre p={[0, 0.43, 0]} />
+          </group>
+        ))}
+      </group>
+
+      {/* Fuel supplier: two upright tanks. */}
+      {[1.3, 1.95].map((x) => (
+        <mesh key={x} position={[x, 0.55, -1.1]}>
+          <cylinderGeometry args={[0.3, 0.3, 0.9, 10]} />
+          <meshStandardMaterial color={structure} roughness={0.6} flatShading />
+        </mesh>
+      ))}
+
+      {/* Timing, data and software: a server hall and a mast. */}
+      <group position={[1.5, 0.1, 0.9]}>
+        <Box p={[0, 0.35, 0]} s={[1.2, 0.7, 0.9]} c={carbon} />
+        {[-0.3, 0, 0.3].map((x) => (
+          <Screen key={x} p={[x, 0.4, 0.46]} s={[0.18, 0.45, 0.02]} />
+        ))}
+        <Box p={[0.75, 1, -0.2]} s={[0.08, 2, 0.08]} c={structureLight} />
+        <Box p={[0.75, 1.9, -0.2]} s={[0.5, 0.06, 0.06]} c={structureLight} />
+      </group>
+
+      <Figure p={[0.4, 0.1, 1.2]} />
+      <Figure p={[-0.4, 0.1, 0.6]} />
+    </group>
+  );
+}
+
 /** Stands in for a Location whose prop hasn't been built yet. */
 function Placeholder() {
   return <Box p={[0, 0.5, 0]} s={[3, 1, 2]} c={scenePalette.structureLight} />;
@@ -278,6 +342,7 @@ const props: Readonly<Record<string, ComponentType>> = {
   "pit-wall": PitWall,
   "remote-operations": RemoteOperations,
   factory: Factory,
+  ecosystem: Ecosystem,
 };
 
 /** The diorama prop for a Location, by its catalogue ID. */

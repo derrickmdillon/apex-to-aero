@@ -1,5 +1,10 @@
 import { catalogue, type ContentRef } from "../catalogue/index.ts";
-import { assemblyHref, departmentHref } from "../deepLinks.ts";
+import {
+  assemblyHref,
+  componentHref,
+  departmentHref,
+  locationHref,
+} from "../deepLinks.ts";
 import { pathFor } from "../screens.ts";
 
 /** A place in the app where an entity is shown, as a Learner would name it. */
@@ -42,11 +47,17 @@ export function placeOf(ref: ContentRef): Place {
       return {
         kind: "Component",
         name: `${assembly.name}: ${component.name}`,
-        href: null,
+        href: componentHref(component.id),
       };
     }
-    case "location":
-      return named("Location", catalogue.get(ref.kind, ref.id).name);
+    case "location": {
+      const location = catalogue.get(ref.kind, ref.id);
+      return {
+        kind: "Location",
+        name: location.name,
+        href: locationHref(location),
+      };
+    }
     case "department": {
       const department = catalogue.get(ref.kind, ref.id);
       return {
@@ -65,11 +76,27 @@ export function placeOf(ref: ContentRef): Place {
       };
     case "deep-dive":
       return named("Deep Dive", catalogue.get(ref.kind, ref.id).title);
-    case "ecosystem":
-      return named("Ecosystem", catalogue.get(ref.kind, ref.id).name);
+    case "ecosystem": {
+      const entity = catalogue.get(ref.kind, ref.id);
+      const stage = catalogue.find("location", ecosystemStageOf(entity.series));
+      return {
+        kind: "Ecosystem",
+        name: entity.name,
+        href:
+          stage === undefined ? null : `${locationHref(stage)}#${entity.id}`,
+      };
+    }
     case "series":
       return named("Series", catalogue.get(ref.kind, ref.id).name);
   }
+}
+
+/**
+ * The Location where a Series' Journey shows its Ecosystem: by convention
+ * the one named `ecosystem` (the diorama's `ecosystem` slot).
+ */
+function ecosystemStageOf(series: string): string {
+  return `${series}/ecosystem`;
 }
 
 function named(kind: string, name: string): Place {

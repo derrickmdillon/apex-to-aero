@@ -73,3 +73,20 @@ test("a Department link leaves the Learner's place in the Journey unchanged", as
     page.getByRole("heading", { level: 1, name: "Car and cockpit" })
   ).toBeVisible();
 });
+
+test("a link to a Component opens the Car Explorer with it selected and its Assembly opened out", async ({
+  page,
+}) => {
+  await page.goto("/car-explorer?component=f1%2Ffloor%2Fplank");
+
+  await expect(
+    page
+      .getByRole("list", { name: "Floor Components" })
+      .getByRole("button", { name: "Plank" })
+  ).toHaveAttribute("aria-pressed", "true");
+  const panel = page.getByRole("region", { name: "Plank" });
+  await expect(panel).toContainText("Component · Floor");
+  await expect(panel.getByRole("region", { name: "Lifing" })).toContainText(
+    "8 mm"
+  );
+});

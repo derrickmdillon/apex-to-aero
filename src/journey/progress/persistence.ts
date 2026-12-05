@@ -1,12 +1,18 @@
 import {
   SERIES_OVERVIEW,
   startProgress,
+  type DeepDiveVisit,
   type JourneyPath,
   type JourneyProgress,
+  type StageId,
 } from "./journeyProgress.ts";
 import type { ProgressStorage } from "./storage.ts";
 
-/** Bump when the saved shape changes incompatibly; older saves start afresh. */
+/**
+ * Bump when the saved shape changes incompatibly; older saves start afresh.
+ * Fields added later (`deepDive`, `completedDeepDives`) read as empty when
+ * missing, so they didn't need a bump.
+ */
 const VERSION = 1;
 
 function keyFor(path: JourneyPath): string {
@@ -57,14 +63,28 @@ export function loadProgress(
 
   const stages: readonly string[] = path.stages;
   const reached = new Set([SERIES_OVERVIEW, ...stringsIn(saved["reached"])]);
-  const current = saved["current"];
+  const isOpen = (stage: unknown): stage is string =>
+    typeof stage === "string" && stages.includes(stage) && reached.has(stage);
+  const saveCurrent = saved["current"];
+  const current = isOpen(saveCurrent) ? saveCurrent : SERIES_OVERVIEW;
   return {
-    current:
-      typeof current === "string" &&
-      stages.includes(current) &&
-      reached.has(current)
-        ? current
-        : SERIES_OVERVIEW,
+    current,
     reached: stages.filter((stage) => reached.has(stage)),
+    // Older saves have no `finished`: read them as not finished.
+    finished: saved["finished"] === true,
+    deepDive: deepDiveIn(saved["deepDive"], current),
+    completedDeepDives: [...new Set(stringsIn(saved["completedDeepDives"]))],
   };
+}
+
+/**
+ * The open Deep Dive in saved progress, if it returns to the stage the
+ * Learner is restored to. Saves from before Deep Dives existed have none.
+ */
+function deepDiveIn(value: unknown, current: StageId): DeepDiveVisit | null {
+  if (!isRecord(value)) return null;
+  const { id, returnTo } = value;
+  return typeof id === "string" && returnTo === current
+    ? { id, returnTo }
+    : null;
 }

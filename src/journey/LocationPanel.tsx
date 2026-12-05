@@ -1,6 +1,9 @@
 import {
   catalogue,
+  type DeepDive,
   type Department,
+  type EcosystemEntity,
+  type EcosystemType,
   type Location,
   type Role,
 } from "../catalogue/index.ts";
@@ -60,8 +63,85 @@ function CarExplorerEntry({ location }: { location: Location }) {
   );
 }
 
-/** A Location's description, then the Roles that work there and their Departments. */
-export function LocationPanel({ locationId }: { locationId: string }) {
+function DeepDiveCard({
+  deepDive,
+  completed,
+  onEnter,
+}: {
+  deepDive: DeepDive;
+  completed: boolean;
+  onEnter: (id: string) => void;
+}) {
+  const titleId = `${deepDive.id}-title`;
+  return (
+    <article className="info-card deep-dive-card" aria-labelledby={titleId}>
+      <p className="label info-card__tag">
+        Deep Dive · {deepDive.sections.length} sections
+        {completed ? (
+          <span className="deep-dive-card__done"> · Completed</span>
+        ) : null}
+      </p>
+      <h3 id={titleId} className="info-card__title">
+        {deepDive.title}
+      </h3>
+      <Prose prose={deepDive.body} />
+      <p className="deep-dive-card__entry">
+        <button
+          type="button"
+          className="button"
+          aria-label={`${completed ? "Read again" : "Start"}: ${deepDive.title}`}
+          onClick={() => onEnter(deepDive.id)}
+        >
+          {completed ? "Read again" : "Start Deep Dive"}
+        </button>
+      </p>
+    </article>
+  );
+}
+
+/** The Deep Dives that branch off a Location, if any. */
+function DeepDivesHere({
+  locationId,
+  completed,
+  onEnter,
+}: {
+  locationId: string;
+  completed: readonly string[];
+  onEnter: (id: string) => void;
+}) {
+  const deepDives = catalogue.deepDivesAt(locationId);
+  if (deepDives.length === 0) return null;
+
+  return (
+    <section aria-labelledby="deep-dives-here">
+      <h2 id="deep-dives-here" className="label location-panel__heading">
+        Deep Dives here
+      </h2>
+      {deepDives.map((deepDive) => (
+        <DeepDiveCard
+          key={deepDive.id}
+          deepDive={deepDive}
+          completed={completed.includes(deepDive.id)}
+          onEnter={onEnter}
+        />
+      ))}
+    </section>
+  );
+}
+
+/**
+ * A Location's description, the Deep Dives offered there, then the Roles
+ * that work there and their Departments.
+ */
+export function LocationPanel({
+  locationId,
+  completedDeepDives,
+  onEnterDeepDive,
+}: {
+  locationId: string;
+  completedDeepDives: readonly string[];
+  onEnterDeepDive: (id: string) => void;
+}) {
   const location = catalogue.get("location", locationId);
   const roles = catalogue.rolesAt(locationId);
   const departments = [...new Set(roles.map((role) => role.department))]
@@ -74,24 +154,88 @@ export function LocationPanel({ locationId }: { locationId: string }) {
       <Prose prose={location.body} />
       <Sourcing item={location} label={location.name} />
       <CarExplorerEntry location={location} />
+      <DeepDivesHere
+        locationId={locationId}
+        completed={completedDeepDives}
+        onEnter={onEnterDeepDive}
+      />
 
-      <section aria-labelledby="roles-here">
-        <h2 id="roles-here" className="label location-panel__heading">
-          Roles here
-        </h2>
-        {roles.map((role) => (
-          <RoleCard key={role.id} role={role} />
-        ))}
-      </section>
+      {roles.length === 0 ? null : (
+        <>
+          <section aria-labelledby="roles-here">
+            <h2 id="roles-here" className="label location-panel__heading">
+              Roles here
+            </h2>
+            {roles.map((role) => (
+              <RoleCard key={role.id} role={role} />
+            ))}
+          </section>
 
-      <section aria-labelledby="departments-here">
-        <h2 id="departments-here" className="label location-panel__heading">
-          Their Departments
-        </h2>
-        {departments.map((department) => (
-          <DepartmentCard key={department.id} department={department} />
-        ))}
-      </section>
+          <section aria-labelledby="departments-here">
+            <h2 id="departments-here" className="label location-panel__heading">
+              Their Departments
+            </h2>
+            {departments.map((department) => (
+              <DepartmentCard key={department.id} department={department} />
+            ))}
+          </section>
+        </>
+      )}
+
+      {localName(location.id) === "ecosystem" ? (
+        <Ecosystem series={location.series} />
+      ) : null}
     </div>
+  );
+}
+
+const ECOSYSTEM_GROUPS: readonly {
+  readonly type: EcosystemType;
+  readonly heading: string;
+}[] = [
+  { type: "sanctioning-body", heading: "Sanctioning Body" },
+  { type: "manufacturer", heading: "Manufacturers" },
+  { type: "supplier", heading: "Suppliers" },
+];
+
+function EcosystemCard({ entity }: { entity: EcosystemEntity }) {
+  return (
+    <article
+      id={entity.id}
+      className="info-card"
+      aria-labelledby={`${entity.id}-title`}
+    >
+      <h3 id={`${entity.id}-title`} className="info-card__title">
+        {entity.name}
+      </h3>
+      <Prose prose={entity.summary} />
+      <Sourcing item={entity} label={entity.name} />
+    </article>
+  );
+}
+
+/** The organisations outside the team, grouped as Sanctioning Body, Manufacturers and Suppliers. */
+function Ecosystem({ series }: { series: string }) {
+  const entities = catalogue.list("ecosystem", series);
+  return (
+    <>
+      {ECOSYSTEM_GROUPS.map(({ type, heading }) => {
+        const group = entities.filter((entity) => entity.type === type);
+        if (group.length === 0) return null;
+        return (
+          <section key={type} aria-labelledby={`ecosystem-${type}`}>
+            <h2
+              id={`ecosystem-${type}`}
+              className="label location-panel__heading"
+            >
+              {heading}
+            </h2>
+            {group.map((entity) => (
+              <EcosystemCard key={entity.id} entity={entity} />
+            ))}
+          </section>
+        );
+      })}
+    </>
   );
 }

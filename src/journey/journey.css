@@ -233,3 +233,74 @@ a.button {
 .info-card .owned-assemblies {
   margin-top: var(--space-sm);
 }
+
+/* A link to a Location the Learner can't open yet (#9) */
+.link-notice {
+  margin: 0 0 var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-left: var(--rule-height) solid var(--color-hairline);
+  background: var(--color-surface-card);
+  color: var(--color-body);
+  font-size: var(--size-body-sm);
+}
+/* Deep Dives (#13): entry cards at a Location, progress, and the Deep Dive page */
+.deep-dive-card__entry {
+  margin: var(--space-md) 0 0;
+}
+
+.deep-dive-card__done,
+.deep-dive__done {
+  color: var(--color-success);
+}
+
+.deep-dive__done {
+  margin: 0;
+}
+
+.deep-dive-progress {
+  margin: 0 0 var(--space-md);
+}
+
+.deep-dive-progress__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--size-body-sm);
+}
+
+.deep-dive-progress__list li {
+  padding: var(--space-xs) var(--space-md);
+  border-left: var(--rule-height) solid var(--color-hairline);
+  color: var(--color-muted);
+}
+
+.deep-dive-progress__list li.is-completed {
+  color: var(--color-body);
+}
+
+.deep-dive-progress__status {
+  display: block;
+  color: var(--color-muted);
+  font-size: var(--size-caption);
+}
+
+.on-the-car {
+  max-width: 72ch;
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: var(--rule-height) solid var(--color-hairline);
+}
+
+.on-the-car__title {
+  margin: 0 0 var(--space-sm);
+  color: var(--color-muted);
+}
+
+.deep-dive__contents {
+  max-width: 72ch;
+  margin-bottom: var(--space-xl);
+}
+
+.deep-dive__leave {
+  margin: var(--space-md) 0 0;
+}

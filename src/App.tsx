@@ -1,5 +1,10 @@
 import type { ReactNode } from "react";
-import { assemblyAsked, departmentAsked } from "./deepLinks.ts";
+import {
+  assemblyAsked,
+  componentAsked,
+  departmentAsked,
+  locationAsked,
+} from "./deepLinks.ts";
 import { pathFor, screenFor, titleOf, type Screen } from "./screens.ts";
 import { CarExplorer } from "./car-explorer/CarExplorer.tsx";
 import { DictionaryScreen } from "./dictionary/DictionaryScreen.tsx";
@@ -77,9 +82,20 @@ function ScreenView({ screen, search }: { screen: Screen; search: string }) {
     case "landing":
       return <Landing />;
     case "f1-journey":
-      return <JourneyScreen series="f1" department={departmentAsked(search)} />;
+      return (
+        <JourneyScreen
+          series="f1"
+          department={departmentAsked(search)}
+          location={locationAsked(search)}
+        />
+      );
     case "car-explorer":
-      return <CarExplorer series="f1" assembly={assemblyAsked(search)} />;
+      return (
+        <CarExplorer
+          series="f1"
+          part={componentAsked(search) ?? assemblyAsked(search)}
+        />
+      );
     case "dictionary":
       return <DictionaryScreen />;
   }

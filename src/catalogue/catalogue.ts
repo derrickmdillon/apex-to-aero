@@ -103,8 +103,9 @@ function proseOf(entity: Entity): Prose[] {
       return [];
     case "overview-section":
     case "location":
-    case "deep-dive":
       return [entity.body];
+    case "deep-dive":
+      return [entity.body, ...entity.sections.map((s) => s.body)];
     case "department":
       return [entity.responsibility];
     case "role":
@@ -182,7 +183,7 @@ export function createCatalogue(content: ContentSet): Catalogue {
     rolesAt: groupBy(lists.role, (role) => role.locations),
     rolesIn: groupBy(lists.role, (role) => [role.department]),
     assembliesOwnedBy: groupBy(lists.assembly, (a) => [a.owner]),
-    deepDivesAt: groupBy(lists["deep-dive"], (d) => [d.location]),
+    deepDivesAt: groupBy(lists["deep-dive"], (d) => d.locations),
     whereTaught: (term) =>
       places(term).map((entity) => ({ kind: entity.kind, id: entity.id })),
   };
