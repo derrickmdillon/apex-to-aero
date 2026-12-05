@@ -28,6 +28,10 @@ scene:
   accent: "{colors.accent}"
   key-light: "#ffffff"
   rim-light: "#9fb4ff"
+  board: "#1f1f1f"
+  structure: "#3a3a3a"
+  structure-light: "#6b6b6b"
+  screen: "#9fb4ff"
 
 typography:
   family: "Inter Variable (self-hosted via @fontsource-variable/inter), system sans fallback"
@@ -167,8 +171,8 @@ Inter Variable is self-hosted, so the app needs no font CDN.
 
 ## 3D scenes
 
-These are the starting point for the prototype session in #3 and will be
-refined there.
+Settled in the #3 prototype session. The prototype that chose the Journey
+world (three variants) is kept on the `prototype/journey-world` branch.
 
 - **Background:** `canvas` black, no fog or skybox, so the scene sits inside
   the page.
@@ -177,10 +181,34 @@ refined there.
   neutral grey, aero parts `carbon`, tyres `surface-card`. `accent` is
   allowed on one small highlighted part, such as a selected Assembly.
 - **Lighting:** a white key light from front-above, a cool blue-grey rim light
-  from behind, and low ambient (about 0.25). Shape comes from the light, not
-  from colour.
+  from low behind (about 1.5 units up, intensity 0.9) so it catches edges
+  without tinting floors blue, and low ambient (about 0.25). Shape comes from
+  the light, not from colour.
 - **Camera:** about 40° field of view, slow idle rotation (0.25 rad/s). On
   wide screens the subject sits right of centre so it clears the hero copy.
+
+### Journey world
+
+- **One board.** The whole Journey is a single low-poly tabletop paddock map
+  on a dark `board` slab floating on black: the track and pit lane at the
+  front, the garages and pit wall beside them, and remote operations, the
+  factory and the Ecosystem buildings towards the back. Every Location is
+  always visible in its place, so the Learner sees how they relate.
+- **Locations are simple block props,** about 4 units across, built from
+  boxes and low-segment cylinders in `structure` and `structure-light`
+  greys. Screens use `screen` with a faint glow. Location props don't use
+  `accent`.
+- **Where you are:** a small spinning `accent` octahedron floats above the
+  current Location. Nothing else in the world is lime.
+- **Camera:** opens on a high overview of the whole board. Choosing a
+  Location (Next, or the list) flies the camera in to a three-quarter view
+  of it, eased with exponential damping (about 1.8/s), never a cut. An
+  Overview control flies back out.
+- **Panel:** a right-hand sidebar on `surface-soft` with a hairline left
+  edge. It lists every Location in order with the current one marked by an
+  `accent` rule, and below it the current Location's title in uppercase
+  display type, its description, its Roles as hairline-outlined chips, and
+  Overview and Next buttons. The canvas takes the rest of the width.
 
 ## Don't
 

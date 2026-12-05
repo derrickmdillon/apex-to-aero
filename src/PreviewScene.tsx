@@ -78,8 +78,8 @@ export default function PreviewScene({
         color={scenePalette.keyLight}
       />
       <directionalLight
-        position={[-5, 3, -6]}
-        intensity={1.2}
+        position={[-5, 1.5, -6]}
+        intensity={0.9}
         color={scenePalette.rimLight}
       />
       <Placeholder onFirstFrame={onFirstFrame} />

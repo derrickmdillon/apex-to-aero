@@ -10,4 +10,8 @@ export const scenePalette = {
   accent: "#d4ff3a",
   keyLight: "#ffffff",
   rimLight: "#9fb4ff",
+  board: "#1f1f1f",
+  structure: "#3a3a3a",
+  structureLight: "#6b6b6b",
+  screen: "#9fb4ff",
 } as const;
