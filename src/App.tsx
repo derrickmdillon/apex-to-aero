@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { assemblyAsked, departmentAsked } from "./deepLinks.ts";
 import { pathFor, screenFor, titleOf, type Screen } from "./screens.ts";
 import { CarExplorer } from "./car-explorer/CarExplorer.tsx";
 import { DictionaryScreen } from "./dictionary/DictionaryScreen.tsx";
@@ -71,25 +72,34 @@ function Landing() {
   );
 }
 
-function ScreenView({ screen }: { screen: Screen }) {
+function ScreenView({ screen, search }: { screen: Screen; search: string }) {
   switch (screen) {
     case "landing":
       return <Landing />;
     case "f1-journey":
-      return <JourneyScreen series="f1" />;
+      return <JourneyScreen series="f1" department={departmentAsked(search)} />;
     case "car-explorer":
-      return <CarExplorer series="f1" />;
+      return <CarExplorer series="f1" assembly={assemblyAsked(search)} />;
     case "dictionary":
       return <DictionaryScreen />;
   }
 }
 
-/** The app: shows the screen the URL path opens, under the top navigation. */
-export function App({ pathname }: { pathname: string }) {
+/**
+ * The app: shows the screen the URL path opens, under the top navigation.
+ * The URL's query (`search`) can ask that screen to open at an entity.
+ */
+export function App({
+  pathname,
+  search,
+}: {
+  pathname: string;
+  search: string;
+}) {
   return (
     <>
       <TopNav />
-      <ScreenView screen={screenFor(pathname)} />
+      <ScreenView screen={screenFor(pathname)} search={search} />
     </>
   );
 }

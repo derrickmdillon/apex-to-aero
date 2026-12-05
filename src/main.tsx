@@ -8,6 +8,6 @@ if (root === null) throw new Error("index.html has no #root element");
 
 createRoot(root).render(
   <StrictMode>
-    <App pathname={window.location.pathname} />
+    <App pathname={window.location.pathname} search={window.location.search} />
   </StrictMode>
 );

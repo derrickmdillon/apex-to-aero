@@ -2,6 +2,7 @@ import { lazy, Suspense, useReducer, useState } from "react";
 import { catalogue, type Assembly, type SeriesId } from "../catalogue/index.ts";
 import { Prose } from "../content-ui/Prose.tsx";
 import { Sourcing } from "../content-ui/Sourcing.tsx";
+import { departmentHref } from "../deepLinks.ts";
 import { NoWebGL, RendererBoundary } from "../Stage.tsx";
 import { isWebGLAvailable } from "../webgl.ts";
 import "./car-explorer.css";
@@ -119,7 +120,12 @@ function AssemblyPanel({
       <h2 id={headingId} className="car-explorer__title">
         {assembly.name}
       </h2>
-      <p className="label car-explorer__owner">Owned by {owner.name}</p>
+      <p className="label car-explorer__owner">
+        Owned by{" "}
+        <a className="text-link" href={departmentHref(owner)}>
+          {owner.name}
+        </a>
+      </p>
       <Prose prose={assembly.summary} />
       <Sourcing item={assembly} label={assembly.name} />
       <button
@@ -133,12 +139,30 @@ function AssemblyPanel({
   );
 }
 
+/** The Car Explorer as a link opens it: with the linked Assembly selected, if it is in the Series. */
+function openedAt(series: SeriesId, assembly: string | null): ExplorerState {
+  const linked =
+    assembly === null ? undefined : catalogue.find("assembly", assembly);
+  return linked?.series === series
+    ? { ...initialExplorer, selected: linked.id }
+    : initialExplorer;
+}
+
 /**
  * The Car Explorer: a Series' Reference Car in 3D beside its parts tree and
- * the info panel of the selected Assembly.
+ * the info panel of the selected Assembly. `assembly` is the ID a link asked
+ * to open selected, or `null`.
  */
-export function CarExplorer({ series }: { series: SeriesId }) {
-  const [state, dispatch] = useReducer(explorerReducer, initialExplorer);
+export function CarExplorer({
+  series,
+  assembly,
+}: {
+  series: SeriesId;
+  assembly: string | null;
+}) {
+  const [state, dispatch] = useReducer(explorerReducer, assembly, (linked) =>
+    openedAt(series, linked)
+  );
   const { name } = catalogue.get("series", series);
   const assemblies = catalogue.list("assembly", series);
   const selected = assemblies.find((a) => a.id === state.selected);

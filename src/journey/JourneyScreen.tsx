@@ -1,4 +1,5 @@
-import type { SeriesId } from "../catalogue/index.ts";
+import { catalogue, type SeriesId } from "../catalogue/index.ts";
+import { DepartmentStage } from "./DepartmentStage.tsx";
 import "./journey.css";
 import { JourneyWorld } from "./JourneyWorld.tsx";
 import { currentLocation } from "./progress/index.ts";
@@ -8,9 +9,23 @@ import { useJourney } from "./useJourney.ts";
 
 /**
  * A Series' Journey: the Series Overview, then each Location in the
- * diorama, resuming wherever the Learner left off.
+ * diorama, resuming wherever the Learner left off. `department` is the ID of
+ * a Department a link asked to show instead, or `null`.
  */
-export function JourneyScreen({ series }: { series: SeriesId }) {
+export function JourneyScreen({
+  series,
+  department,
+}: {
+  series: SeriesId;
+  department: string | null;
+}) {
+  const linked =
+    department === null ? undefined : catalogue.find("department", department);
+  if (linked?.series === series) return <DepartmentStage department={linked} />;
+  return <GuidedJourney series={series} />;
+}
+
+function GuidedJourney({ series }: { series: SeriesId }) {
   const journey = useJourney(series);
   const location = currentLocation(journey.progress);
 
