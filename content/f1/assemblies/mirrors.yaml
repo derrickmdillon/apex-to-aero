@@ -1,0 +1,33 @@
+name: Mirrors
+owner: aerodynamics
+summary: >-
+  The two rear-view mirrors beside the cockpit, the driver's only view of
+  cars behind. The rules fix the size and curvature of the glass and where
+  it may sit, so every driver sees about the same view, and the FIA can move
+  the allowed position if a car's mirrors turn out not to show enough
+  (Article C14.2). The housings sit in fast air, so Aerodynamics shapes them
+  within those limits.
+sources: &c
+  - title: "FIA 2026 F1 Regulations – Section C: Technical (Issue 17)"
+    publisher: FIA
+    url: https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf
+verified: false
+components:
+  - id: housings
+    name: Mirror housings
+    summary: >-
+      The bodies that hold the glass, one on each side. Each mirror's glass
+      must be a 200 by 50 mm rectangle, gently curved with no hollows, and
+      angled inwards by a set amount so it shows the track behind and beside
+      the car (Article C14.2).
+    sources: *c
+    verified: false
+  - id: stalks
+    name: Stalks
+    summary: >-
+      The slim arms that hold each housing out from the chassis, far enough
+      that the driver can see past the sidepods. Teams shape them to disturb
+      the air as little as possible, inside the volume the rules allow for
+      the mirror (Article C3.7).
+    sources: *c
+    verified: false

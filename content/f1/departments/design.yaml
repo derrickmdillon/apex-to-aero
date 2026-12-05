@@ -1,0 +1,14 @@
+name: Design
+responsibility: >-
+  Conceives, draws and develops every part of the car within the technical
+  regulations, from the chassis and suspension to the parts the
+  aerodynamicists shape, and checks each one is strong and light enough
+  before it is made.
+sources:
+  - title: "Insider’s guide: Who does what in an F1 team?"
+    publisher: Motorsport.com
+    url: https://www.motorsport.com/f1/news/insiders-guide-f1-team-who-does-what/8025042/
+  - title: "FIA 2026 F1 Regulations – Section C: Technical (Issue 17)"
+    publisher: FIA
+    url: https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf
+verified: false

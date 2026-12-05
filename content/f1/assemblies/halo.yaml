@@ -1,0 +1,34 @@
+name: Halo
+owner: design
+summary: >-
+  The curved bar over the cockpit that shields the driver's head from
+  flying wheels, debris and other cars. The rules call it the secondary roll
+  structure: with the roll hoop above the airbox it keeps the driver safe if
+  the car turns over. Teams don't design it. Every halo is built to one FIA
+  standard by an FIA-appointed maker, at a fixed position on the chassis, and
+  the rules even make sure halos from different makers weigh about the same
+  (Article C12.4). Teams may only add fairings around it.
+sources: &c
+  - title: "FIA 2026 F1 Regulations – Section C: Technical (Issue 17)"
+    publisher: FIA
+    url: https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf
+verified: false
+components:
+  - id: hoop
+    name: Hoop
+    summary: >-
+      The ring that runs around the driver's head, fixed to the top of the
+      chassis behind the cockpit on each side. It is made to FIA standard
+      8869-2018, and the driver's helmet must sit below a line from its front
+      fixing to the main roll hoop (Articles C12.4 and C12.5).
+    sources: *c
+    verified: false
+  - id: front-pillar
+    name: Front pillar
+    summary: >-
+      The single upright at the front that joins the hoop to the chassis in
+      front of the driver. The rules fix its mounting point to the millimetre
+      on every car (Article C12.4), and the steering wheel must stay below a
+      line drawn from it to the roll hoop (Article C12.5).
+    sources: *c
+    verified: false

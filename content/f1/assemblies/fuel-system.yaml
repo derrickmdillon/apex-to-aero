@@ -1,0 +1,40 @@
+name: Fuel system
+owner: power-unit
+summary: >-
+  The fuel tank behind the driver and everything that measures and moves
+  the fuel to the engine. There is no refuelling during a race, so the tank
+  holds all the fuel the car will use. The fuel must be stored between the
+  driver and the power unit, close to the middle of the car, and every fuel line to the engine
+  has a self-sealing valve that breaks away in a crash (Articles C6.1 and
+  C6.2).
+sources: &c
+  - title: "FIA 2026 F1 Regulations – Section C: Technical (Issue 17)"
+    publisher: FIA
+    url: https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf
+verified: false
+components:
+  - id: fuel-cell
+    name: Fuel cell
+    summary: >-
+      The tank itself: a single flexible rubber bladder built to FIA safety
+      standard FT5-1999. It has a pressure relief valve and a pressure sensor, and may never be
+      pressurised above 1 bar (Article C6.1).
+    lifing:
+      summary: |-
+        A fuel bladder may not be used more than 5 years after the date it
+        was made (Article C6.1), however little it has run. Teams therefore
+        track each bladder's age as well as its use, and replace it before
+        that date.
+      sources: *c
+    sources: *c
+    verified: false
+  - id: fuel-flow-meter
+    name: Fuel flow meter
+    summary: >-
+      An FIA-specified sensor inside the tank that measures the fuel flowing
+      to the engine. For 2026 the limit is on the energy in the fuel rather
+      than its mass: at most 3000 MJ per hour, less at lower engine speeds
+      (Article C5.2). Any device that changes the meter's temperature is
+      banned, so it can't be made to read low (Article C5.9).
+    sources: *c
+    verified: false

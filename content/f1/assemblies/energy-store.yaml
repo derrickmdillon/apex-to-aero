@@ -1,0 +1,68 @@
+name: Energy store
+owner: power-unit
+summary: >-
+  The hybrid system's battery and the electronics that control it, sealed
+  together in one enclosure under the fuel tank and inside the survival cell
+  (Article C12.2). The MGU-K charges it under braking and draws on it for
+  extra power. The rules limit how much it may be used: its charge may swing
+  by no more than 4 MJ while the car is on track, and recharging is capped
+  per lap (Article C5.2). The FIA seals the enclosure, so teams can't open it
+  between uses (Article B8.2).
+sources: &c
+  - title: "FIA 2026 F1 Regulations – Section C: Technical (Issue 17)"
+    publisher: FIA
+    url: https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf
+  - title: "F1 2026 regulations: Everything you need to know about the new Formula 1 rules for 2026"
+    publisher: Formula 1
+    url: https://www.formula1.com/en/latest/article/everything-you-need-to-know-about-the-new-f1-rules-for-2026.48bv0VTxhIlhrQXmxercXk
+verified: false
+components:
+  - id: battery
+    name: Battery
+    summary: >-
+      The cells that store the recovered energy, called the ES in
+      the rules. Only one cell design, approved by the FIA, may be used, and
+      the battery must have a management system that balances its cells and
+      cuts power if it detects a fault (Articles C5.19 and C5.20).
+    lifing:
+      summary: |-
+        Each driver may use 2 energy stores in a season (Article B8.2), plus
+        one extra in 2026, the first season of these rules, so 3 in all. A
+        battery counts as used once the car leaves the pit lane with it
+        fitted.
+
+        Going over the allocation costs the same grid penalties as for an
+        engine: 10 places the first time, 5 places for each further one, and
+        a start from behind the classified drivers once the total passes 15
+        places. Between events, for safety, a battery already in use may only
+        be run below 5 kW, so teams can look after it without adding real
+        running.
+      sources: &pu-lifing
+        - title: "FIA 2026 F1 Regulations – Section B: Sporting (Issue 6)"
+          publisher: FIA
+          url: https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_b_sporting_-_iss_06_-_2026-04-28.pdf
+        - title: The beginner's guide to F1 power unit penalties
+          publisher: Formula 1
+          url: https://www.formula1.com/en/latest/article/the-beginners-guide-to-f1-power-unit-penalties.2TSy7BFgEvdNLojGLWS3F1
+    sources: *c
+    verified: false
+  - id: control-electronics
+    name: Control electronics
+    summary: >-
+      The power electronics that manage the flow of energy between the
+      battery and the MGU-K, sealed inside the same enclosure as the
+      battery. The rules count them as their own power unit element, called
+      the CE (Article B8.2).
+    lifing:
+      summary: |-
+        Each driver may use 2 control electronics units in a season (Article
+        B8.2), plus one extra in 2026, so 3 in all, counted as used once the
+        car leaves the pit lane with them fitted.
+
+        Going over the allocation costs the same grid penalties as for an
+        engine: 10 places the first time, 5 places for each further one, and
+        a start from behind the classified drivers once the total passes 15
+        places.
+      sources: *pu-lifing
+    sources: *c
+    verified: false

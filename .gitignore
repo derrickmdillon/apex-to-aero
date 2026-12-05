@@ -30,3 +30,4 @@ coverage
 
 # Vercel (.env.local is covered by *.local)
 .vercel
+.playwright-mcp/

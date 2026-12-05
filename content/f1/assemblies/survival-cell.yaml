@@ -1,0 +1,70 @@
+name: Survival cell
+owner: design
+summary: >-
+  The carbon-fibre shell the driver sits in, often called the chassis or
+  monocoque, with the crash structures bolted to it. Everything else on the
+  car is fixed to it or to the power unit behind it. Before a survival cell
+  can race, it must pass the FIA's crash and load tests and be homologated
+  (Articles C12 and C13), and each one carries three FIA transponders so it
+  can be identified. The rules treat the survival cell as the car itself:
+  changing it after scrutineering means a new declaration and limits on when
+  the car may run again (Sporting Regulations, Article B3.1).
+sources: &c
+  - title: "FIA 2026 F1 Regulations – Section C: Technical (Issue 17)"
+    publisher: FIA
+    url: https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf
+  - title: "FIA 2026 F1 Regulations – Section B: Sporting (Issue 6)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_b_sporting_-_iss_06_-_2026-04-28.pdf
+verified: false
+components:
+  - id: monocoque
+    name: Monocoque
+    summary: >-
+      The one-piece carbon tub around the driver, from the front bulkhead to
+      the back of the fuel tank. It must fully enclose the energy store, and
+      its cockpit opening must be big enough for the driver to climb out in 7
+      seconds, removing only the steering wheel (Articles C12.2 and C12.5).
+      It is crash-tested head-on with its nose fitted and load-tested from
+      several directions before it may race (Articles C13.2 and C13.4).
+    sources: *c
+    verified: false
+  - id: front-impact-structure
+    name: Front impact structure
+    summary: >-
+      The nose: a crushable carbon structure bolted to the front of the
+      monocoque with at least four fixings. In a head-on crash it collapses
+      progressively to absorb the energy before it reaches the driver, and
+      the FIA tests it with push-off and dynamic crash tests before it may be
+      used (Article C13.6). The front wing hangs from it.
+    sources: *c
+    verified: false
+  - id: side-impact-structures
+    name: Side impact structures
+    summary: >-
+      Two energy-absorbing tubes on each side of the monocoque, hidden inside
+      the sidepods beside the driver's hips. Their construction is set by an
+      FIA document rather than designed freely, and their mountings are
+      strength-tested, to protect the driver if another car hits them from
+      the side (Article C13.5).
+    sources: *c
+    verified: false
+  - id: headrest
+    name: Headrest
+    summary: >-
+      Three areas of energy-absorbing padding around the back and sides of
+      the driver's helmet, lifted out as one piece without tools. The rules
+      set its thickness, its material for the day's air temperature and how
+      it is fixed, so that in a crash the helmet hits the padding and never
+      the car's structure (Article C12.6).
+    sources: *c
+    verified: false
+  - id: seat
+    name: Seat
+    summary: >-
+      A carbon shell moulded to each driver's body. It must come out with no
+      more than two fastenings, without cutting the safety harness, and have
+      fittings for belts and a head support, so an injured driver can be
+      lifted out still sitting in it (Article C12.8).
+    sources: *c
+    verified: false

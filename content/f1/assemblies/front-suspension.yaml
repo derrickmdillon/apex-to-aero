@@ -1,0 +1,56 @@
+name: Front suspension
+owner: vehicle-dynamics
+summary: >-
+  The arms, springs and dampers that hold the front wheels to the chassis and
+  let them move over bumps and kerbs. On an F1 car the springs and dampers sit
+  inside the chassis and are worked by a pushrod and rocker, so only slim
+  carbon arms are out in the airflow. The rules forbid powered or
+  self-levelling suspension and anything that reacts to how the car is
+  accelerating: the suspension may only respond to the loads on its wheels,
+  and nothing may be adjusted while the car is moving (Article C10.2).
+sources: &c
+  - title: "FIA 2026 F1 Regulations – Section C: Technical (Issue 17)"
+    publisher: FIA
+    url: https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf
+verified: false
+components:
+  - id: wishbones
+    name: Wishbones
+    summary: >-
+      The upper and lower A-shaped arms that locate each front wheel. Each
+      upright is joined to the chassis by exactly six members, two pairs of
+      them forming these wishbones (Article C10.3). Arms in the airflow must
+      be covered by symmetrical aerodynamic fairings no deeper than 100 mm
+      (Article C3.17). Inside them run tethers that stop a wheel flying off
+      if the arms break: three per wheel, together absorbing at least 15 kJ
+      (Article C14.4).
+    sources: *c
+    verified: false
+  - id: pushrods
+    name: Pushrods
+    summary: >-
+      The diagonal rods from the bottom of each wheel up into the chassis.
+      As the wheel rises, the pushrod pushes on a rocker, which compresses
+      the spring and damper. The rules allow only one rocker per wheel, with
+      a single link out to the wheel (Article C10.4).
+    sources: *c
+    verified: false
+  - id: uprights
+    name: Uprights
+    summary: >-
+      The part each front wheel turns on. It carries the wheel bearings and
+      the brake calliper, and every suspension arm's load must pass into it.
+      There may be only one upright per wheel (Article C10.6).
+    sources: *c
+    verified: false
+  - id: rockers-and-dampers
+    name: Rockers and dampers
+    summary: >-
+      The springs, dampers and rockers inside the front of the chassis. The
+      rules allow only springs and dampers, connected so each works in
+      parallel and reacts only to its own movement. Inerters, mass dampers
+      and springs filled with fluid are all banned (Articles C10.2 and
+      C10.4). Changing spring and damper settings is a key part of a car's
+      set-up.
+    sources: *c
+    verified: false

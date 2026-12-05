@@ -89,7 +89,7 @@ The guided path a learner follows through one series: the series overview, then 
 _Avoid_: Course, tour, tutorial
 
 **Deep Dive**:
-An optional, in-depth branch off a journey at a particular location, covering one topic in detail, such as strategy at the pit wall or simulation at the factory.
+An optional, in-depth branch off a journey at the location (or locations) where its topic happens, covering one topic in detail, such as strategy at the pit wall or simulation at the factory. The learner returns to the same place in the journey afterwards.
 _Avoid_: Module, side quest, chapter, advanced lesson, bonus content
 
 **Term**:

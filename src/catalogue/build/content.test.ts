@@ -1,0 +1,340 @@
+import { describe, expect, it } from "vitest";
+import { f1AssemblyModels } from "../../car-explorer/scene/f1Car.ts";
+import { componentId } from "../../car-explorer/scene/referenceCar.ts";
+import { createCatalogue } from "../catalogue.ts";
+import { CONTENT_DIR, readContentFiles } from "./files.ts";
+import { parseContent } from "./parse.ts";
+import { formatProblems } from "./vitePlugin.ts";
+
+const result = parseContent(readContentFiles(CONTENT_DIR));
+
+describe("the real content files", () => {
+  it("pass every content check", () => {
+    expect(result.ok ? "" : formatProblems(result.problems)).toBe("");
+  });
+
+  it("describe Formula 1 as of the 2026 Regulation Era, with the FIA as its Sanctioning Body", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const f1 = catalogue.get("series", "f1");
+
+    expect(f1.name).toBe("Formula 1");
+    expect(f1.regulationEra).toBe(2026);
+    expect(catalogue.get("ecosystem", f1.sanctioningBody).type).toBe(
+      "sanctioning-body"
+    );
+  });
+
+  it("use every Term in the Dictionary somewhere outside its own entry", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const unused = catalogue
+      .list("term", "f1")
+      .filter((term) => catalogue.whereTaught(term.id).length === 0)
+      .map((term) => term.name);
+
+    expect(unused).toEqual([]);
+  });
+
+  it("highlight Terms in the F1 Series Overview where they are taught", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+
+    expect(catalogue.whereTaught("f1/sprint-qualifying")).toContainEqual({
+      kind: "overview-section",
+      id: "f1/race-weekend",
+    });
+    expect(catalogue.whereTaught("f1/unsafe-release")).toContainEqual({
+      kind: "overview-section",
+      id: "f1/tyres-and-pit-stops",
+    });
+  });
+
+  it("give the F1 Series Overview the rules, weekend, points and tyre sections, in order", () => {
+    if (!result.ok) return;
+    const sections = createCatalogue(result.content).overview("f1").sections;
+
+    expect(sections.map((s) => s.title)).toEqual([
+      "Who sets the rules",
+      "The race weekend",
+      "Points and the two championships",
+      "Tyres and pit stops",
+    ]);
+  });
+
+  it("start the F1 Journey at the car and cockpit, then go to the garage", () => {
+    if (!result.ok) return;
+    const locations = createCatalogue(result.content).list("location", "f1");
+
+    expect(locations.slice(0, 2).map((l) => l.id)).toEqual([
+      "f1/cockpit",
+      "f1/garage",
+    ]);
+  });
+
+  it("meet the Driver and Race Engineer at the cockpit, and the mechanics in the garage", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const namesAt = (location: string) =>
+      catalogue.rolesAt(location).map((role) => role.name);
+
+    expect(namesAt("f1/cockpit")).toEqual(
+      expect.arrayContaining(["Driver", "Race Engineer"])
+    );
+    expect(namesAt("f1/garage")).toEqual(
+      expect.arrayContaining(["No. 1 Mechanic", "Mechanic"])
+    );
+  });
+
+  it("continue the F1 Journey from the garage to the pit wall, the remote operations room and the factory", () => {
+    if (!result.ok) return;
+    const locations = createCatalogue(result.content).list("location", "f1");
+
+    expect(locations.slice(1, 5).map((l) => l.id)).toEqual([
+      "f1/garage",
+      "f1/pit-wall",
+      "f1/remote-operations",
+      "f1/factory",
+    ]);
+  });
+
+  it("meet the race leadership on the pit wall, strategists at remote operations, and the car's makers at the factory", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const namesAt = (location: string) =>
+      catalogue.rolesAt(location).map((role) => role.name);
+    const departmentsAt = (location: string) =>
+      catalogue.rolesAt(location).map((role) => role.department);
+
+    expect(namesAt("f1/pit-wall")).toEqual(
+      expect.arrayContaining([
+        "Race Engineer",
+        "Team Principal",
+        "Sporting Director",
+        "Head of Strategy",
+      ])
+    );
+    expect(namesAt("f1/remote-operations")).toEqual(
+      expect.arrayContaining(["Strategy Engineer"])
+    );
+    expect(namesAt("f1/factory")).toEqual(
+      expect.arrayContaining([
+        "Aerodynamicist",
+        "Design Engineer",
+        "Simulator Driver",
+      ])
+    );
+    expect(departmentsAt("f1/factory")).toEqual(
+      expect.arrayContaining([
+        "f1/aerodynamics",
+        "f1/design",
+        "f1/manufacturing",
+      ])
+    );
+  });
+
+  it("end the F1 Journey in the Ecosystem, after the factory", () => {
+    if (!result.ok) return;
+    const locations = createCatalogue(result.content).list("location", "f1");
+
+    expect(locations.map((l) => l.id).slice(-2)).toEqual([
+      "f1/factory",
+      "f1/ecosystem",
+    ]);
+  });
+
+  it("show a Sanctioning Body, Manufacturers and Suppliers in the F1 Ecosystem, including timing, data and software suppliers", () => {
+    if (!result.ok) return;
+    const ecosystem = createCatalogue(result.content).list("ecosystem", "f1");
+    const typesOf = new Set(ecosystem.map((entity) => entity.type));
+    const suppliers = ecosystem
+      .filter((entity) => entity.type === "supplier")
+      .map((entity) => entity.name);
+
+    expect([...typesOf].sort()).toEqual([
+      "manufacturer",
+      "sanctioning-body",
+      "supplier",
+    ]);
+    expect(suppliers).toEqual(
+      expect.arrayContaining([
+        "Tyre supplier",
+        "Timing supplier",
+        "Data and software suppliers",
+      ])
+    );
+  });
+
+  it("offer the data and performance engineering Deep Dive at the pit wall and the remote operations room", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const subjectsAt = (location: string) =>
+      catalogue.deepDivesAt(location).map((deepDive) => deepDive.subject);
+
+    expect(subjectsAt("f1/pit-wall")).toContain("data-performance-engineering");
+    expect(subjectsAt("f1/remote-operations")).toContain(
+      "data-performance-engineering"
+    );
+  });
+
+  it("teach telemetry and the FIA Standard ECU in the data and performance engineering Deep Dive", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const deepDive = {
+      kind: "deep-dive",
+      id: "f1/data-performance-engineering",
+    };
+
+    expect(catalogue.whereTaught("f1/telemetry")).toContainEqual(deepDive);
+    expect(catalogue.whereTaught("f1/standard-ecu")).toContainEqual(deepDive);
+  });
+
+  it("offer the lifing Deep Dive at the garage, pointing to the lifed Components on the car", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const lifing = catalogue
+      .deepDivesAt("f1/garage")
+      .find((deepDive) => deepDive.subject === "lifing");
+    const shown = lifing?.sections.flatMap((section) => section.components);
+
+    expect(shown).toEqual(
+      expect.arrayContaining([
+        "f1/power-unit/ice",
+        "f1/power-unit/turbocharger",
+        "f1/power-unit/mgu-k",
+        "f1/power-unit/exhaust",
+        "f1/floor/plank",
+      ])
+    );
+    for (const id of shown ?? []) {
+      expect(catalogue.get("component", id).lifing).not.toBeNull();
+    }
+  });
+
+  it("teach lifing and grid penalties in the lifing Deep Dive", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const deepDive = { kind: "deep-dive", id: "f1/lifing" };
+
+    expect(catalogue.whereTaught("f1/lifing")).toContainEqual(deepDive);
+    expect(catalogue.whereTaught("f1/grid-penalty")).toContainEqual(deepDive);
+    expect(catalogue.whereTaught("f1/plank")).toContainEqual(deepDive);
+  });
+
+  it("offer the simulation Deep Dive at the factory, teaching the simulator, vehicle models and correlation", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const deepDive = { kind: "deep-dive", id: "f1/simulation" };
+
+    expect(
+      catalogue.deepDivesAt("f1/factory").map((each) => each.subject)
+    ).toContain("simulation");
+    for (const term of ["f1/simulator", "f1/vehicle-model", "f1/correlation"]) {
+      expect(catalogue.whereTaught(term)).toContainEqual(deepDive);
+    }
+  });
+
+  it("offer the strategy Deep Dive at the pit wall and the remote operations room", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const subjectsAt = (location: string) =>
+      catalogue.deepDivesAt(location).map((deepDive) => deepDive.subject);
+
+    expect(subjectsAt("f1/pit-wall")).toContain("strategy");
+    expect(subjectsAt("f1/remote-operations")).toContain("strategy");
+  });
+
+  it("teach the undercut, the Safety Car and the Virtual Safety Car in the strategy Deep Dive", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const deepDive = { kind: "deep-dive", id: "f1/strategy" };
+
+    for (const term of [
+      "f1/undercut",
+      "f1/safety-car",
+      "f1/virtual-safety-car",
+    ]) {
+      expect(catalogue.whereTaught(term)).toContainEqual(deepDive);
+    }
+  });
+
+  it("give the F1 Reference Car a floor, front wing and power unit, with Aerodynamics owning the aero parts", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const names = (assemblies: readonly { name: string }[]) =>
+      assemblies.map((a) => a.name);
+
+    expect(names(catalogue.list("assembly", "f1"))).toEqual(
+      expect.arrayContaining(["Floor", "Front wing", "Power unit"])
+    );
+    expect(names(catalogue.assembliesOwnedBy("f1/aerodynamics"))).toEqual(
+      expect.arrayContaining(["Floor", "Front wing"])
+    );
+    expect(catalogue.get("assembly", "f1/power-unit").owner).toBe(
+      "f1/power-unit"
+    );
+  });
+
+  it("build the F1 Reference Car from 15 to 25 Assemblies, the running gear owned by Vehicle Dynamics", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const assemblies = catalogue.list("assembly", "f1");
+
+    expect(assemblies.length).toBeGreaterThanOrEqual(15);
+    expect(assemblies.length).toBeLessThanOrEqual(25);
+    expect(
+      catalogue.assembliesOwnedBy("f1/vehicle-dynamics").map((a) => a.name)
+    ).toEqual(
+      expect.arrayContaining([
+        "Front suspension",
+        "Rear suspension",
+        "Steering",
+        "Brakes",
+        "Wheels and tyres",
+      ])
+    );
+  });
+
+  it("break every F1 Assembly into Components", () => {
+    if (!result.ok) return;
+    const empty = createCatalogue(result.content)
+      .list("assembly", "f1")
+      .filter((assembly) => assembly.components.length === 0)
+      .map((assembly) => assembly.name);
+
+    expect(empty).toEqual([]);
+  });
+
+  it("give the lifed power unit elements, plank, tyres, fuel cell and gears their Lifing, cited to the regulations", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const lifed = [
+      "f1/power-unit/ice",
+      "f1/power-unit/turbocharger",
+      "f1/power-unit/mgu-k",
+      "f1/power-unit/exhaust",
+      "f1/energy-store/battery",
+      "f1/energy-store/control-electronics",
+      "f1/floor/plank",
+      "f1/wheels-and-tyres/tyres",
+      "f1/fuel-system/fuel-cell",
+      "f1/gearbox/gears",
+    ].map((id) => catalogue.get("component", id).lifing);
+
+    for (const lifing of lifed) {
+      expect(lifing?.sources.map((s) => s.publisher)).toContain("FIA");
+    }
+  });
+
+  it("draw every F1 Component on the Reference Car in 3D, and nothing that isn't one", () => {
+    if (!result.ok) return;
+    const inContent = createCatalogue(result.content)
+      .list("assembly", "f1")
+      .flatMap((assembly) => assembly.components.map((c) => c.id));
+    const modelled = f1AssemblyModels.flatMap((model) =>
+      model.components.map((component) => componentId(model, component))
+    );
+
+    expect([...modelled].sort()).toEqual([...inContent].sort());
+  });
+});

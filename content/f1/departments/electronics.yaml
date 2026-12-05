@@ -1,0 +1,16 @@
+name: Electronics
+responsibility: >-
+  Wires the car together. It fits the FIA standard control unit that every
+  team must use, the hundreds of sensors that measure the car, the wiring
+  looms that connect them, and the radio and telemetry links that send the
+  car's data back to the garage and the factory. The rules control much of
+  this hardware, so the work is in installing it well and getting the most
+  from the data.
+sources:
+  - title: "Feature: Data and Electronics in F1, Explained!"
+    publisher: Mercedes-AMG F1 Team
+    url: https://www.mercedesamgf1.com/news/feature-data-and-electronics-in-f1-explained
+  - title: "FIA 2026 F1 Regulations – Section C: Technical (Issue 17)"
+    publisher: FIA
+    url: https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf
+verified: false

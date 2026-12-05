@@ -1,0 +1,16 @@
+name: Vehicle Dynamics
+responsibility: >-
+  Works out how the car rides, rolls, brakes and steers, and how its tyres
+  grip the track. Its engineers design the suspension, steering and braking
+  around the tyres, build computer models of how the tyres and car behave,
+  and use them to choose the set-up for each circuit. Where Aerodynamics
+  shapes the air around the car, Vehicle Dynamics looks after everything that
+  connects the car to the road.
+sources:
+  - title: "How vehicle dynamics teams use tyre science to add performance"
+    publisher: Williams Racing
+    url: https://careers.williamsf1.com/blog/2026-7/how-vehicle-dynamics-use-tyre-science
+  - title: "FIA 2026 F1 Regulations – Section C: Technical (Issue 17)"
+    publisher: FIA
+    url: https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf
+verified: false

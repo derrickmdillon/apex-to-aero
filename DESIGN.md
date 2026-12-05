@@ -46,6 +46,7 @@ typography:
   display-lg:
     {
       size: "clamp(40px, 5vw, 56px)",
+      phone: 32px,
       weight: 700,
       lineHeight: 1.05,
       tracking: -0.5px,
@@ -83,6 +84,7 @@ sizes:
   focus-width: 2px
   stage-height: "max(70vh, 420px)"
   stage-height-narrow: 50vh
+  stage-height-pinned: 40vh
   measure-lead: 40ch
   content-max: 1440px
 ---
@@ -135,6 +137,9 @@ Inter Variable is self-hosted, so the app needs no font CDN.
 - `display-xl` / `display-lg` are UPPERCASE with -0.5px tracking: page and
   hero headings. Set the case in CSS (`text-transform`), not in the content,
   so screen readers and tests see normal words.
+- On phones (below 480px) `display-lg` drops to 32px, so a long word such as
+  "Aerodynamics" fits a 320px screen. Headings break a word rather than
+  widen the page.
 - `title-*` for card titles and lead copy, sentence case.
 - `label` is the "machined" voice: tags, text links, buttons, tabs. Uppercase,
   1.5px tracking, never less.
@@ -177,15 +182,26 @@ one that chose the Car Explorer look is on `prototype/reference-car`.
 
 Scenes come in two styles:
 
-- **Stylised** (the landing hero and the Journey world): low-poly and
-  flat-shaded, as described below. These scenes show how places and people
-  relate, so simple shapes read best.
-- **Studio** (the Car Explorer only): physically lit and close to
-  photoreal, because close inspection of parts is the whole point. See
-  [Car Explorer](#car-explorer).
+- **Stylised** (the Journey world): low-poly and flat-shaded, as described
+  below. These scenes show how places and people relate, so simple shapes read
+  best.
+- **Studio** (the Car Explorer and landing hero): physically lit and close to
+  photoreal, because the Reference Car should make the parts worth exploring.
+  See [Car Explorer](#car-explorer) and [Landing hero](#landing-hero).
 
 Both styles share the black background, unbranded neutral paint and the
 one-lime-part rule.
+
+### Landing hero
+
+- **Studio-lite Reference Car.** The landing hero uses the same procedural,
+  unbranded F1 Reference Car materials as the Car Explorer, but only its
+  exterior, recognisable Assemblies. It is a static three-quarter view, not an
+  interactive explorer.
+- **Budget:** render at 1x pixel density and on demand. Use direct studio
+  lighting and a painted contact shadow; omit shadow maps, reflections,
+  post-processing and the hidden power-unit/electronic Assemblies. The Car
+  Explorer keeps those higher-cost details for deliberate inspection.
 
 - **Background:** `canvas` black, no fog or skybox, so the scene sits inside
   the page.
@@ -219,9 +235,26 @@ one-lime-part rule.
   Overview control flies back out.
 - **Panel:** a right-hand sidebar on `surface-soft` with a hairline left
   edge. It lists every Location in order with the current one marked by an
-  `accent` rule, and below it the current Location's title in uppercase
-  display type, its description, its Roles as hairline-outlined chips, and
-  Overview and Next buttons. The canvas takes the rest of the width.
+  `accent` rule (stages not yet reached are muted and can't be opened) and
+  a "Start again" text button. Below it come the current Location's title in
+  uppercase display type, its description, and a `surface-card` panel for
+  each Role and each of their Departments, with sources and the Verified
+  badge. Back and Next stay pinned to the foot of the sidebar; Next names the
+  stage it leads to. A "Whole paddock" / "Zoom in" button over the
+  bottom-left of the canvas flies the camera out and back. The canvas takes
+  the rest of the width; below 768px the sidebar stacks under a 50vh canvas.
+- **Series Overview stage:** the Journey's first stage stays a text page;
+  the same stage list and Next close it, and the diorama first appears when
+  the Learner reaches the first Location.
+- **Ecosystem stage and free roam:** the last stage, the Ecosystem, shows its
+  organisations as `surface-card` panels grouped under "Sanctioning Body",
+  "Manufacturers" and "Suppliers" instead of Roles. Its prop is a cluster of
+  unmarked buildings (headquarters, works hall, tyre store, fuel tanks, a
+  server hall with a mast). In place of Next, a primary "Finish" button ends
+  the guided path; after that the stage count reads "Free roam", every stage
+  in the list opens, and clicking a Location's prop on the board flies there.
+  A link to a Location the Learner can't open yet shows a short note above
+  the stage list instead of jumping ahead.
 
 ### Car Explorer
 
@@ -239,11 +272,25 @@ one-lime-part rule.
   the joins between parts.
 - **Camera:** a narrow, lens-like field of view (about 30°) with orbit, zoom
   and pan.
-- **Accent:** lime marks only the selected Assembly (or, with nothing
-  selected, one small detail such as an endplate pinstripe).
+- **Accent:** lime marks only the selected Assembly or Component (or, with
+  nothing selected, one small detail such as an endplate pinstripe).
+- **Opening an Assembly:** selecting an Assembly, or one of its
+  Components, opens it: its Components glide apart around it, and the rest
+  of the car fades to a faint ghost that the pointer passes through. Clicking
+  empty space steps back out one level (Component, then Assembly). In the
+  parts tree the open Assembly's Components are listed, indented, under it.
 - **Performance:** this is the heaviest scene in the app. Shadows, the
   reflection and ambient occlusion are the first things to drop on
   low-powered devices.
+  On a software renderer (no GPU) it also drops multisampling and the
+  prefiltered studio reflections (a flat sky light stands in), because both
+  cost seconds of CPU. The scene draws only while something moves: the idle
+  turn stops for good at the first touch, and never starts when the Learner
+  prefers reduced motion.
+- **Phones:** below 768px the stage is pinned to the top of the screen at
+  `stage-height-pinned` while the sidebar scrolls under it, and the selected
+  part's panel sits above the parts tree. Choosing a part scrolls its panel
+  into view. Drag turns the car, pinch zooms and two fingers pan.
 - **Known gaps** to close in the real build: no panel lines or sharp creases
   yet, flat black inlets, an empty cockpit, plain rims and plain endplates.
 

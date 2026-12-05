@@ -1,0 +1,35 @@
+name: Cooling
+owner: power-unit
+summary: >-
+  The radiators and coolers in the sidepods that carry heat away from the
+  power unit's water, oil and charge air. Air comes in through the sidepod
+  inlets, passes through the cores and leaves through the bodywork. The rules
+  keep the oil tanks between the survival cell and the gearbox, no wider
+  than the survival cell, and no line
+  carrying coolant or oil may pass through the cockpit (Articles C7.1 to
+  C7.3).
+sources: &c
+  - title: "FIA 2026 F1 Regulations – Section C: Technical (Issue 17)"
+    publisher: FIA
+    url: https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf
+verified: false
+components:
+  - id: radiators
+    name: Radiators
+    summary: >-
+      A radiator core in each sidepod, behind its inlet. The main radiators'
+      cores and tanks must be aluminium alloy, may not be
+      3D printed, and have minimum wall and fin thicknesses (Article C7.4).
+      Their size and angle are agreed with Aerodynamics, because the inlets
+      and sidepods have to be shaped around them.
+    sources: *c
+    verified: false
+  - id: charge-air-cooler
+    name: Charge air cooler
+    summary: >-
+      A heat exchanger that cools the air the turbocharger has compressed
+      before it goes into the engine, since squeezing the air heats it. It is
+      one of the power unit's cooling systems the rules group
+      with oil and water cooling (Article C7).
+    sources: *c
+    verified: false

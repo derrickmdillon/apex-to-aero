@@ -1,0 +1,13 @@
+name: Composite Technician
+department: manufacturing
+locations: [factory]
+comparableTo: []
+summary: >-
+  Builds the car's carbon-fibre parts by laying up layers of carbon cloth in
+  moulds, which are then cured under heat and pressure, so each part comes
+  out light, stiff and to the designers' drawings.
+sources:
+  - title: "Insider’s guide: Who does what in an F1 team?"
+    publisher: Motorsport.com
+    url: https://www.motorsport.com/f1/news/insiders-guide-f1-team-who-does-what/8025042/
+verified: false

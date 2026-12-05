@@ -1,0 +1,16 @@
+name: Race Engineer
+department: trackside-engineering
+locations: [cockpit, garage, pit-wall]
+comparableTo: []
+summary: >-
+  The Driver's main link to the team. On the radio during sessions they pass
+  messages between the Driver and the engineers, and after each session they
+  review the Driver's comments alongside the data to decide the car's set-up.
+sources:
+  - title: "F1 race engineers: Who works with each driver and what is their role?"
+    publisher: Autosport
+    url: https://www.autosport.com/f1/news/f1-race-engineers-who-works-with-each-driver-and-what-is-their-role/10580876/
+  - title: "Inside the F1 driver’s bubble: What does a Formula 1 race engineer actually do?"
+    publisher: Formula 1
+    url: https://www.formula1.com/en/latest/article/inside-the-f1-drivers-bubble-what-does-a-race-engineer-actually-do.QyLxjYSE3cy4ZEoZVSd7W
+verified: false

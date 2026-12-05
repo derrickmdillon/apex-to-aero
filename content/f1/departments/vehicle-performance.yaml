@@ -1,0 +1,13 @@
+name: Vehicle Performance
+responsibility: >-
+  Turns data into understanding of the car. Its engineers analyse what the
+  car and the simulator record, compare it with what they predicted, and look
+  for set-up and development changes that would make the car faster.
+sources:
+  - title: "Insider’s guide: Who does what in an F1 team?"
+    publisher: Motorsport.com
+    url: https://www.motorsport.com/f1/news/insiders-guide-f1-team-who-does-what/8025042/
+  - title: "How McLaren uses high-tech to make race-deciding strategy calls"
+    publisher: Autosport
+    url: https://www.autosport.com/f1/news/how-mclaren-uses-high-tech-to-make-race-deciding-strategy-calls/10387019/
+verified: false

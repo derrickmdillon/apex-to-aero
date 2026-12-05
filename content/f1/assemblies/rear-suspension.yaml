@@ -1,0 +1,52 @@
+name: Rear suspension
+owner: vehicle-dynamics
+summary: >-
+  The arms, springs and dampers that hold the rear wheels and carry the
+  driving force from them into the car. The rear arms are mounted on the
+  gearbox case, because no rear suspension member may be attached to the
+  power unit (Article C10.3). As at the front, the springs and dampers sit
+  inboard, here worked by pullrods, and the same bans on active or linked
+  suspension apply (Article C10.2).
+sources: &c
+  - title: "FIA 2026 F1 Regulations – Section C: Technical (Issue 17)"
+    publisher: FIA
+    url: https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf
+verified: false
+components:
+  - id: wishbones
+    name: Wishbones
+    summary: >-
+      The upper and lower arms that locate each rear wheel, running from the
+      gearbox and floor out to the upright. Three tethers per wheel run along
+      the arms to the gearbox case or survival cell, so a wheel stays with
+      the car in a crash (Article C14.4).
+    sources: *c
+    verified: false
+  - id: pullrods
+    name: Pullrods
+    summary: >-
+      Rods from the top of each rear upright down to a rocker low on the
+      gearbox. As the wheel rises, the pullrod pulls the rocker round and
+      compresses the spring and damper. Whether a corner uses a pushrod or a
+      pullrod is the designer's choice: the rules only require a single
+      rocker per wheel, worked by a single link (Article C10.4).
+    sources: *c
+    verified: false
+  - id: toe-links
+    name: Toe links
+    summary: >-
+      The sixth arm at each rear corner. It stops the rear wheel steering
+      itself as the suspension moves and sets its toe angle, how far it
+      points in or out, which engineers adjust as part of the set-up. One of
+      the six rear members per side is exempt from some of the shape rules
+      for suspension arms (Article C10.3).
+    sources: *c
+    verified: false
+  - id: uprights
+    name: Uprights
+    summary: >-
+      The part each rear wheel turns on, carrying the bearings, the brake
+      calliper and the end of the driveshaft. One upright per wheel, taking
+      all the loads from the arms and bearings (Article C10.6).
+    sources: *c
+    verified: false

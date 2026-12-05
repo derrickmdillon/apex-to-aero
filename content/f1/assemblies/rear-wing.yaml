@@ -1,0 +1,56 @@
+name: Rear wing
+owner: aerodynamics
+summary: >-
+  The wing at the back of the car, which makes downforce on the rear tyres
+  and, with it, drag. For 2026 it works with the front
+  wing as active aerodynamics: its flap closes for grip in the corners and
+  opens on the straights to cut drag, and every car may use it, not only one
+  chasing another as with the old DRS. The beam wings that sat below it in
+  the previous rules are gone; the whole wing is now at most three profiles
+  between two endplates, carried on a pylon (Article C3.11).
+sources: &aero
+  - title: "2026 REGULATIONS EXPLAINED: All you need to know about F1's new aerodynamics"
+    publisher: Formula 1
+    url: https://www.formula1.com/en/latest/article/2026-regulations-explained-all-you-need-to-know-about-f1s-new-aerodynamics.7IAt0auc32UkCEFE5ypkTB
+  - title: "FIA 2026 F1 Regulations – Section C: Technical (Issue 17)"
+    publisher: FIA
+    url: https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf
+verified: false
+components:
+  - id: main-plane
+    name: Main plane
+    summary: >-
+      The fixed, forward profile of the wing, spanning the gap between the
+      endplates. Between it and the flap the rules keep a slot of 8 to 12 mm
+      along the whole span (Article C3.11).
+    sources: *aero
+    verified: false
+  - id: flap
+    name: Flap
+    summary: >-
+      The rear profile, which pivots about a fixed axis. Only the FIA standard
+      control unit may move it, between two set positions: Corner Mode for
+      grip and Straight Mode, which flattens it to cut drag. Straight Mode is
+      only allowed when the car is fully inside an activation zone or
+      stopped, and if the system fails the flap must fall back to Corner Mode
+      (Article C3.11). Physical stops keep it from turning any further.
+    sources: *aero
+    verified: false
+  - id: endplates
+    name: Endplates
+    summary: >-
+      The upright plates at each end of the wing, which hold the profiles and
+      tidy the swirling air that spills off the wing tips. The rules give each
+      endplate a fixed volume and a minimum curvature (Article C3.11), and
+      each one carries a rear safety light (Article C14.3).
+    sources: *aero
+    verified: false
+  - id: pylons
+    name: Pylon
+    summary: >-
+      The support that holds the wing up from the back of the gearbox and
+      crash structure, here a twin-blade design. The rules limit how thick
+      and how large in section it may be, so it can't double as a wing of its
+      own, and let it wrap around the exhaust tailpipe (Article C3.11).
+    sources: *aero
+    verified: false

@@ -1,0 +1,17 @@
+name: Team Principal
+department: team-management
+locations: [pit-wall, factory]
+comparableTo: []
+summary: >-
+  Runs the team and carries overall responsibility for its results. At the
+  factory they lead the organisation; at the track they often sit on the pit
+  wall, where they are usually the least hands-on and step in for the hardest
+  decisions.
+sources:
+  - title: "The insider’s guide to… The Pit Wall"
+    publisher: Formula 1
+    url: https://www.formula1.com/en/latest/article/the-insiders-guide-to-the-pit-wall.CFwHwjTcLNO5Gf4B3Dy4o
+  - title: "Insider’s guide: Who does what in an F1 team?"
+    publisher: Motorsport.com
+    url: https://www.motorsport.com/f1/news/insiders-guide-f1-team-who-does-what/8025042/
+verified: false

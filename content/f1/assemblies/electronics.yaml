@@ -1,0 +1,56 @@
+name: Electronics
+owner: electronics
+summary: >-
+  The car's control units, sensors, wiring and lights. Much of it is
+  standard: the FIA specifies the control unit, the telemetry, the accident
+  recorder and the lights, and every part of the control system is sealed,
+  uniquely identified and tracked through its life (Article C8.3). Hundreds of
+  sensors around the car feed these units, and the data they collect is how
+  engineers at the track and the factory understand the car.
+sources: &c
+  - title: "FIA 2026 F1 Regulations – Section C: Technical (Issue 17)"
+    publisher: FIA
+    url: https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf
+  - title: "Feature: Data and Electronics in F1, Explained!"
+    publisher: Mercedes-AMG F1 Team
+    url: https://www.mercedesamgf1.com/news/feature-data-and-electronics-in-f1-explained
+verified: false
+components:
+  - id: standard-ecu
+    name: Standard ECU
+    summary: >-
+      The FIA standard electronic control unit, the same hardware on every
+      car. It must control the power unit, fuel system, gearbox, brakes,
+      tyre sensors and moving wing flaps, and it runs only FIA-approved
+      software (Article C8.2). Each driver control, from pedals to steering
+      wheel buttons, is wired straight into it (Article C8.6).
+    sources: *c
+    verified: false
+  - id: telemetry-unit
+    name: Telemetry unit
+    summary: >-
+      The radio system that streams live data from the car to the team, made
+      by an FIA-appointed supplier. It only works one way: apart from the
+      FIA's marshalling messages, teams may not send data back to the car
+      (Article C8.5).
+    sources: *c
+    verified: false
+  - id: accident-data-recorder
+    name: Accident data recorder
+    summary: >-
+      The FIA's crash recorder, fitted low on the car's centre line close to
+      the cockpit. With an external accelerometer, a high-speed camera
+      and accelerometers in the driver's earpieces, it
+      records what happens in a crash so the FIA can study it and improve
+      safety (Article C8.9).
+    sources: *c
+    verified: false
+  - id: rear-lights
+    name: Rear lights
+    summary: >-
+      Three lights made by FIA-appointed suppliers: one on the back of the
+      rear crash structure and one in each rear wing endplate. They must be
+      clearly visible from behind and the driver must be able to switch them
+      on from the seat (Article C14.3).
+    sources: *c
+    verified: false

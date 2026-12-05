@@ -1,0 +1,221 @@
+/* Car Explorer: the studio stage on the left, a sidebar on the right. */
+.car-explorer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  height: calc(100vh - var(--nav-height));
+  min-height: 560px;
+  background: var(--color-canvas);
+}
+
+.car-explorer__stage {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--color-canvas);
+}
+
+.car-explorer__scene {
+  position: absolute;
+  inset: 0;
+}
+
+.car-explorer__stage canvas {
+  display: block;
+}
+
+.car-explorer__stage[data-hovering="true"] canvas {
+  cursor: pointer;
+}
+
+.car-explorer__hover-label {
+  position: absolute;
+  margin: 0;
+  padding: var(--space-xxs) var(--space-xs);
+  transform: translate(var(--space-md), calc(-100% - var(--space-xs)));
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-hairline);
+  color: var(--color-ink);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.car-explorer__sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  overflow-y: auto;
+  padding: var(--space-lg);
+  background: var(--color-surface-soft);
+  border-left: 1px solid var(--color-hairline);
+}
+
+.car-explorer__header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.car-explorer__tag,
+.car-explorer__heading {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.car-explorer__h1 {
+  margin: 0;
+  font-size: var(--size-display-sm);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+}
+
+.car-explorer__note,
+.car-explorer__hint {
+  margin: 0;
+  font-size: var(--size-body-sm);
+  color: var(--color-body);
+}
+
+.car-explorer__button {
+  height: var(--control-height);
+  padding: 0 var(--space-xl);
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-none);
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--size-label);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.car-explorer__button[aria-pressed="true"],
+.car-explorer__button:active {
+  background: var(--color-ink);
+  color: var(--color-canvas);
+}
+
+.car-explorer__parts ul {
+  margin: var(--space-sm) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-hairline-faint);
+}
+
+.car-explorer__part {
+  display: block;
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border: 0;
+  border-bottom: 1px solid var(--color-hairline-faint);
+  border-left: var(--rule-height) solid transparent;
+  background: transparent;
+  color: var(--color-body);
+  font: inherit;
+  font-weight: var(--weight-light);
+  text-align: left;
+  cursor: pointer;
+}
+
+.car-explorer__part[data-hovered="true"] {
+  color: var(--color-ink);
+  background: var(--color-surface-card);
+}
+
+.car-explorer__part[aria-pressed="true"] {
+  border-left-color: var(--color-accent);
+  color: var(--color-ink);
+}
+
+.car-explorer__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-hairline);
+}
+
+.car-explorer__marker {
+  width: var(--space-xl);
+}
+
+.car-explorer__title {
+  margin: 0;
+  font-size: var(--size-title-lg);
+  line-height: var(--leading-snug);
+}
+
+.car-explorer__owner {
+  margin: 0;
+  color: var(--color-body-strong);
+}
+
+.car-explorer__panel .sourcing {
+  align-self: stretch;
+}
+
+/* An open Assembly's Components, nested under it in the parts tree. */
+.car-explorer__parts .car-explorer__components {
+  margin: 0;
+  border-top: 0;
+}
+
+.car-explorer__components .car-explorer__part {
+  padding-left: var(--space-lg);
+  font-size: var(--size-body-sm);
+}
+
+/* A Component's Lifing: its own block, citing the rules that set it. */
+.car-explorer__lifing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  align-self: stretch;
+  padding: var(--space-md);
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-hairline);
+}
+
+.car-explorer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/*
+ * Phones: the car stays pinned at the top while the Learner scrolls the
+ * sidebar under it, and the selected part's panel comes before the parts tree.
+ */
+@media (max-width: 767px) {
+  .car-explorer {
+    grid-template-columns: 1fr;
+    grid-template-rows: var(--stage-height-pinned) auto;
+    height: auto;
+    min-height: 0;
+  }
+
+  .car-explorer__stage {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .car-explorer__sidebar {
+    overflow: visible;
+    border-left: 0;
+  }
+
+  .car-explorer__selected {
+    order: 1;
+    scroll-margin-top: calc(var(--stage-height-pinned) + var(--space-md));
+  }
+
+  .car-explorer__parts {
+    order: 2;
+  }
+}

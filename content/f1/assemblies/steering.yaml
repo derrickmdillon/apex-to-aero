@@ -1,0 +1,53 @@
+name: Steering
+owner: vehicle-dynamics
+summary: >-
+  Everything between the driver's hands and the front wheels. Turning the
+  wheel turns a column, which drives a rack across the front of the
+  chassis, which pushes the track rods that steer the front wheels. Power
+  steering is allowed, but it may not be electronically controlled or
+  electrically powered, and it may only make steering lighter (Article
+  C10.5). The whole steering wheel, column and rack must pass an impact test
+  (Article C13.8).
+sources: &c
+  - title: "FIA 2026 F1 Regulations – Section C: Technical (Issue 17)"
+    publisher: FIA
+    url: https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf
+verified: false
+components:
+  - id: steering-wheel
+    name: Steering wheel
+    summary: >-
+      Part steering wheel, part control panel: buttons, rotary switches, a
+      display, gearshift paddles and up to two clutch paddles (Article C9.2).
+      It comes off with a quick-release flange, and the driver must be able
+      to remove it, climb out in 7 seconds and refit it within 12 (Article
+      C12.5). Every button feeds the FIA standard control unit.
+    sources: *c
+    verified: false
+  - id: steering-column
+    name: Steering column
+    summary: >-
+      The shaft from the steering wheel forward to the rack. It is built so
+      nothing on it can be closer to the driver than the wheel's rim, to
+      lessen injuries if the driver's head hits it (Article C10.5).
+    sources: *c
+    verified: false
+  - id: steering-rack
+    name: Steering rack
+    summary: >-
+      The mechanism across the front of the chassis that turns the column's
+      rotation into sideways movement. The rules say the inner ends of the
+      track rods may only slide side to side, a fixed distance apart, and
+      that the front wheels' angle must follow the steering wheel's rotation
+      exactly (Article C10.5).
+    sources: *c
+    verified: false
+  - id: track-rods
+    name: Track rods
+    summary: >-
+      The arms from the rack out to each front upright, which steer the
+      wheels. Each is one of the six members that hold a front wheel, and
+      each front wheel must be able to turn at least 23 degrees inwards and
+      21 degrees outwards (Article C10.3).
+    sources: *c
+    verified: false

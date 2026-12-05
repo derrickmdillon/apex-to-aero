@@ -1,0 +1,72 @@
+name: Floor
+owner: aerodynamics
+summary: >-
+  The large, flat panel under the car, ending in the diffuser at the back. Air
+  speeding up beneath it lowers the pressure under the car, which pulls the
+  car down onto the track. For 2026 the floor is flatter and narrower, without
+  the deep tunnels of the previous rules, and the diffuser is larger, so the
+  floor makes less of the car's downforce than before.
+sources: &aero
+  - title: "2026 REGULATIONS EXPLAINED: All you need to know about F1's new aerodynamics"
+    publisher: Formula 1
+    url: https://www.formula1.com/en/latest/article/2026-regulations-explained-all-you-need-to-know-about-f1s-new-aerodynamics.7IAt0auc32UkCEFE5ypkTB
+  - title: "FIA 2026 F1 Regulations – Section C: Technical (Issue 17)"
+    publisher: FIA
+    url: https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf
+verified: false
+components:
+  - id: floor-body
+    name: Floor body
+    summary: >-
+      The broad, flat panel that makes up most of the floor, from just behind
+      the front wheels to the rear wheels. Air speeding up in the gap beneath
+      it lowers the pressure under the car and pulls the car onto the track.
+      The 2026 floor is flatter than before, without the deep tunnels of the
+      previous rules.
+    sources: *aero
+    verified: false
+  - id: fences
+    name: Floor fences
+    summary: >-
+      Short upright fins on the floor that split and guide the air flowing
+      underneath it. The rules confine them to a set volume (Floor Fence,
+      Article C3.5), so their exact shape is one of the places teams look for
+      performance.
+    sources: *aero
+    verified: false
+  - id: diffuser
+    name: Diffuser
+    summary: >-
+      The upswept tail of the floor. Its roof rises towards the back, so the
+      fast air from under the car slows and expands smoothly into the wake,
+      which helps the whole floor make downforce. The 2026 diffuser is larger
+      than before.
+    sources: *aero
+    verified: false
+  - id: plank
+    name: Plank
+    summary: >-
+      A strip of hard-wearing material along the middle of the car's
+      underside, with metal skids around its three holes (Article C3.6). It
+      stops teams running the car lower than the rules intend: the plank
+      touches the track before the floor does, and wears away when it does.
+    lifing:
+      summary: |-
+        The plank must be 10 mm thick (±0.2 mm) when new, and may wear down
+        to no less than 8 mm, checked at the edges of its three holes
+        (Article C3.6). Every scrape along the track wears it, so engineers
+        choose the ride height and set-up knowing how much plank the car will
+        lose in a session.
+
+        A car found below the limit after the race breaks the technical rules.
+        Two cars were disqualified from the 2023 United States Grand Prix for
+        too much plank wear, when the limit was 9 mm.
+      sources:
+        - title: "FIA 2026 F1 Regulations – Section C: Technical (Issue 17)"
+          publisher: FIA
+          url: https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf
+        - title: "EXPLAINED: Why Hamilton and Leclerc were disqualified from the United States GP"
+          publisher: Formula 1
+          url: https://www.formula1.com/en/latest/article/explained-why-hamilton-and-leclerc-were-disqualified-from-the-2023-united-states.35mNgpUwUVjJiePtPjEWWQ
+    sources: *aero
+    verified: false

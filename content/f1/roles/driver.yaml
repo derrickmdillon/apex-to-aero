@@ -1,0 +1,16 @@
+name: Driver
+department: drivers
+locations: [cockpit]
+comparableTo: []
+summary: >-
+  Races the car. Between and after sessions, the Driver describes how the car
+  feels to their Race Engineer, which together with the car's data guides the
+  set-up changes for the next run.
+sources:
+  - title: "F1 race engineers: Who works with each driver and what is their role?"
+    publisher: Autosport
+    url: https://www.autosport.com/f1/news/f1-race-engineers-who-works-with-each-driver-and-what-is-their-role/10580876/
+  - title: "FIA 2026 F1 Regulations – Section B: Sporting (Issue 6)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_b_sporting_-_iss_06_-_2026-04-28.pdf
+verified: false

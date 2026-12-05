@@ -1,5 +1,14 @@
 import type { ReactNode } from "react";
+import {
+  assemblyAsked,
+  componentAsked,
+  departmentAsked,
+  locationAsked,
+} from "./deepLinks.ts";
 import { pathFor, screenFor, titleOf, type Screen } from "./screens.ts";
+import { CarExplorer } from "./car-explorer/CarExplorer.tsx";
+import { DictionaryScreen } from "./dictionary/DictionaryScreen.tsx";
+import { JourneyScreen } from "./journey/JourneyScreen.tsx";
 import { Stage } from "./Stage.tsx";
 
 function TopNav() {
@@ -10,6 +19,11 @@ function TopNav() {
           {titleOf("landing")}
           <span className="accent-rule" aria-hidden="true" />
         </a>
+        <nav className="top-nav__links" aria-label="Main">
+          <a className="label text-link" href={pathFor("dictionary")}>
+            {titleOf("dictionary")}
+          </a>
+        </nav>
       </div>
     </header>
   );
@@ -63,36 +77,45 @@ function Landing() {
   );
 }
 
-function ComingSoon({ screen }: { screen: Screen }) {
-  return (
-    <main className="page">
-      <h1 className="display-lg">{titleOf(screen)}</h1>
-      <p className="lead">Coming soon.</p>
-      <p>
-        <a className="label text-link" href={pathFor("landing")}>
-          Back to {titleOf("landing")}
-        </a>
-      </p>
-    </main>
-  );
-}
-
-function ScreenView({ screen }: { screen: Screen }) {
+function ScreenView({ screen, search }: { screen: Screen; search: string }) {
   switch (screen) {
     case "landing":
       return <Landing />;
     case "f1-journey":
+      return (
+        <JourneyScreen
+          series="f1"
+          department={departmentAsked(search)}
+          location={locationAsked(search)}
+        />
+      );
     case "car-explorer":
-      return <ComingSoon screen={screen} />;
+      return (
+        <CarExplorer
+          series="f1"
+          part={componentAsked(search) ?? assemblyAsked(search)}
+        />
+      );
+    case "dictionary":
+      return <DictionaryScreen />;
   }
 }
 
-/** The app: shows the screen the URL path opens, under the top navigation. */
-export function App({ pathname }: { pathname: string }) {
+/**
+ * The app: shows the screen the URL path opens, under the top navigation.
+ * The URL's query (`search`) can ask that screen to open at an entity.
+ */
+export function App({
+  pathname,
+  search,
+}: {
+  pathname: string;
+  search: string;
+}) {
   return (
     <>
       <TopNav />
-      <ScreenView screen={screenFor(pathname)} />
+      <ScreenView screen={screenFor(pathname)} search={search} />
     </>
   );
 }
