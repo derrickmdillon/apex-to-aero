@@ -1,9 +1,16 @@
+import type { ReactNode } from "react";
 import { catalogue, type SeriesId } from "../catalogue/index.ts";
 import { Prose } from "../content-ui/Prose.tsx";
 import { Sourcing } from "../content-ui/Sourcing.tsx";
 
-/** The first stage of a Series' Journey: its Series Overview. */
-export function SeriesOverviewStage({ series }: { series: SeriesId }) {
+/** The first stage of a Series' Journey: its Series Overview, then `children` (the Journey controls). */
+export function SeriesOverviewStage({
+  series,
+  children,
+}: {
+  series: SeriesId;
+  children: ReactNode;
+}) {
   const { name, regulationEra } = catalogue.get("series", series);
   const overview = catalogue.overview(series);
 
@@ -34,6 +41,7 @@ export function SeriesOverviewStage({ series }: { series: SeriesId }) {
           <Sourcing item={section} label={section.title} />
         </section>
       ))}
+      {children}
     </main>
   );
 }

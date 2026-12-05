@@ -3,7 +3,8 @@ import { isWebGLAvailable } from "./webgl.ts";
 
 const PreviewScene = lazy(() => import("./PreviewScene.tsx"));
 
-function NoWebGL() {
+/** The message a browser without WebGL sees in place of a 3D view. */
+export function NoWebGL() {
   return (
     <div className="stage stage--message" role="alert">
       <p>
@@ -17,7 +18,7 @@ function NoWebGL() {
 }
 
 /** Shows the no-WebGL message if the renderer fails after the WebGL check. */
-class RendererBoundary extends Component<
+export class RendererBoundary extends Component<
   { children: ReactNode },
   { failed: boolean }
 > {
