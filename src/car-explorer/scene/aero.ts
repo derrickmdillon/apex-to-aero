@@ -6,7 +6,6 @@ import {
   Shape,
   TubeGeometry,
   Vector3,
-  type Group,
   type Mesh,
 } from "three";
 import {
@@ -20,7 +19,7 @@ import {
   type WingStation,
 } from "./geometry.ts";
 import type { CarMaterials } from "./materials.ts";
-import { assembly, part, sideName, sides } from "./parts.ts";
+import { part, sideName, sides } from "./parts.ts";
 
 const frontProfile = airfoil(56, 0.09, 0.06);
 const rearProfile = airfoil(56, 0.11, 0.08);
@@ -150,40 +149,42 @@ function pylonShape(): Shape {
   ]);
 }
 
-/** Rear wing: main plane, DRS-style flap, beam wing, endplates, pylons. */
-export function buildRearWing(m: CarMaterials): Group {
-  const main = part(
-    "rear-wing-main-plane",
-    wingLoft(
-      rearProfile,
-      -0.5,
-      0.5,
-      60,
-      rearElement({ x: -2.32, y: 0.79, chord: 0.3, angle: 9 }, 0.04)
-    ),
-    m.carbon
-  );
-  const flap = part(
-    "drs-flap",
-    wingLoft(
-      rearProfile,
-      -0.5,
-      0.5,
-      60,
-      rearElement({ x: -2.585, y: 0.865, chord: 0.2, angle: 30 }, 0.03)
-    ),
-    m.carbon
-  );
-  const beams = [
-    { x: -2.24, y: 0.3, chord: 0.13, angle: 6 },
-    { x: -2.37, y: 0.345, chord: 0.11, angle: 22 },
-  ].map((base, i) =>
+/** The rear wing's fixed, forward profile. */
+export function buildRearWingMainPlane(m: CarMaterials): Mesh[] {
+  return [
     part(
-      `beam-wing-${i + 1}`,
-      wingLoft(frontProfile, -0.5, 0.5, 30, () => base),
+      "rear-wing-main-plane",
+      wingLoft(
+        rearProfile,
+        -0.5,
+        0.5,
+        60,
+        rearElement({ x: -2.32, y: 0.79, chord: 0.3, angle: 9 }, 0.04)
+      ),
       m.carbon
-    )
-  );
+    ),
+  ];
+}
+
+/** The rear wing's moving flap, which opens on the straights. */
+export function buildRearWingFlap(m: CarMaterials): Mesh[] {
+  return [
+    part(
+      "rear-wing-flap",
+      wingLoft(
+        rearProfile,
+        -0.5,
+        0.5,
+        60,
+        rearElement({ x: -2.585, y: 0.865, chord: 0.2, angle: 30 }, 0.03)
+      ),
+      m.carbon
+    ),
+  ];
+}
+
+/** The rear wing's endplates, with their louvres and the accent pinstripe. */
+export function buildRearWingEndplates(m: CarMaterials): Mesh[] {
   const plates = sides.map((side) =>
     endplate(
       `rear-wing-endplate-${sideName(side)}`,
@@ -199,15 +200,6 @@ export function buildRearWing(m: CarMaterials): Group {
       m
     )
   );
-  const pylons = [-0.06, 0.06].map((z, i) => {
-    const mesh = part(
-      `rear-wing-pylon-${i + 1}`,
-      plate(pylonShape(), 0.012, 0.003),
-      m.carbon
-    );
-    mesh.position.z = z;
-    return mesh;
-  });
   const stripes = sides.map((side) => accentStripe(side, m));
   const louvres = sides.flatMap((side) =>
     [0.62, 0.66, 0.7, 0.74].map((y, i) => {
@@ -217,16 +209,20 @@ export function buildRearWing(m: CarMaterials): Group {
       return part(`rear-wing-louvre-${sideName(side)}-${i + 1}`, slot, m.seam);
     })
   );
-  return assembly(
-    "rear-wing",
-    main,
-    flap,
-    ...beams,
-    ...plates,
-    ...pylons,
-    ...stripes,
-    ...louvres
-  );
+  return [...plates, ...stripes, ...louvres];
+}
+
+/** The twin pylons that hold the rear wing above the gearbox. */
+export function buildRearWingPylons(m: CarMaterials): Mesh[] {
+  return [-0.06, 0.06].map((z, i) => {
+    const mesh = part(
+      `rear-wing-pylon-${i + 1}`,
+      plate(pylonShape(), 0.012, 0.003),
+      m.carbon
+    );
+    mesh.position.z = z;
+    return mesh;
+  });
 }
 
 /** Floor plate with its edge lips. */

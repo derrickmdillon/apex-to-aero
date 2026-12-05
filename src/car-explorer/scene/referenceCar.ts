@@ -1,6 +1,7 @@
-// The F1 Reference Car (ADR-0002): procedural Assemblies made of Components,
-// keyed by Content Catalogue IDs, plus the bodywork not yet an Assembly.
+// A Reference Car (ADR-0002) built from procedural Assemblies made of
+// Components, keyed by Content Catalogue IDs.
 import {
+  Box3,
   Group,
   Mesh,
   MeshStandardMaterial,
@@ -8,35 +9,11 @@ import {
   type Material,
   type Object3D,
 } from "three";
-import {
-  buildDiffuser,
-  buildFloorBody,
-  buildFloorFences,
-  buildFrontWingEndplates,
-  buildFrontWingFlaps,
-  buildFrontWingMainPlane,
-  buildPlank,
-  buildRearWing,
-} from "./aero.ts";
-import {
-  buildChassis,
-  buildEngineCover,
-  buildMirrors,
-  buildNose,
-  buildSidepods,
-} from "./body.ts";
 import type { CarMaterials } from "./materials.ts";
 import { assembly } from "./parts.ts";
-import {
-  buildEngine,
-  buildExhaust,
-  buildMguK,
-  buildTurbocharger,
-} from "./powerUnit.ts";
-import { buildSuspension, buildWheels } from "./running.ts";
 
 /** Car-space offset in metres: x forward, y up, z right. */
-type Offset = readonly [number, number, number];
+export type Offset = readonly [number, number, number];
 
 /**
  * How one Component is drawn: the builder for its meshes, in car space, and
@@ -48,6 +25,11 @@ export interface ComponentModel {
   build(materials: CarMaterials): readonly (Mesh | Group)[];
   /** Where the Component moves when its Assembly is opened. */
   readonly open: Offset;
+  /**
+   * How far, in metres, its left and right halves move apart sideways when
+   * its Assembly is opened, on top of `open`. Leave it out for none.
+   */
+  readonly spread?: number;
 }
 
 /**
@@ -60,67 +42,17 @@ export interface AssemblyModel {
   readonly components: readonly ComponentModel[];
   /** Where the Assembly moves to when the car is exploded. */
   readonly explode: Offset;
+  /**
+   * How far, in metres, its left and right halves move apart sideways when
+   * the car is exploded, on top of `explode`, so wheels and suspension
+   * corners fan out. Leave it out for none.
+   */
+  readonly spread?: number;
 }
-
-/** Where the bodywork that isn't an Assembly yet moves when exploded. */
-const CONTEXT_EXPLODE: Offset = [0, 0.45, 0];
-
-/**
- * The F1 Reference Car's Assemblies. To add one (#12), add its content file
- * with its Components, move its builders out of `buildContext`, split them
- * into one builder per Component and list it here. `content.test.ts`
- * checks these match the content.
- */
-export const f1AssemblyModels: readonly AssemblyModel[] = [
-  {
-    id: "f1/front-wing",
-    explode: [0.8, 0.45, 0],
-    components: [
-      { id: "main-plane", build: buildFrontWingMainPlane, open: [0, 0, 0] },
-      { id: "flaps", build: buildFrontWingFlaps, open: [-0.2, 0.32, 0] },
-      { id: "endplates", build: buildFrontWingEndplates, open: [0.3, 0.6, 0] },
-    ],
-  },
-  {
-    id: "f1/floor",
-    explode: [0, 0, 0],
-    components: [
-      { id: "floor-body", build: buildFloorBody, open: [0, 0, 0] },
-      { id: "fences", build: buildFloorFences, open: [0.25, 0.35, 0] },
-      { id: "diffuser", build: buildDiffuser, open: [-0.5, 0.1, 0] },
-      { id: "plank", build: buildPlank, open: [0, 0.02, 1.35] },
-    ],
-  },
-  {
-    id: "f1/power-unit",
-    explode: [0, 0.45, 1.35],
-    components: [
-      { id: "ice", build: buildEngine, open: [0, 0, 0] },
-      { id: "turbocharger", build: buildTurbocharger, open: [-0.35, 0.3, 0] },
-      { id: "mgu-k", build: buildMguK, open: [0.15, -0.05, -0.4] },
-      { id: "exhaust", build: buildExhaust, open: [-0.1, 0.45, 0] },
-    ],
-  },
-];
 
 /** The Content Catalogue ID of one of an Assembly model's Components. */
 export function componentId(model: AssemblyModel, component: ComponentModel) {
   return `${model.id}/${component.id}`;
-}
-
-/** Bodywork and running gear not yet split into Assemblies. */
-function buildContext(m: CarMaterials): Group {
-  return assembly(
-    "context",
-    buildChassis(m),
-    buildNose(m),
-    buildSidepods(m),
-    buildEngineCover(m),
-    buildRearWing(m),
-    buildSuspension(m),
-    buildWheels(m),
-    buildMirrors(m)
-  );
 }
 
 /** A piece of the car that moves, with its own materials so it can be tinted. */
@@ -131,16 +63,29 @@ export interface Movable {
   readonly materials: readonly MeshStandardMaterial[];
 }
 
+/** The meshes of one side of a Component, which spread sideways together. */
+export interface SideGroup {
+  readonly group: Group;
+  /** +1 for the right (+z), -1 for the left. */
+  readonly side: 1 | -1;
+}
+
 /** A Component on the car. */
 export interface KeyedComponent extends Movable {
   /** The Content Catalogue ID; also the group's name. */
   readonly id: string;
+  /** Sideways spread when its Assembly is opened, in metres. */
+  readonly spread: number;
+  /** Its left and right halves, when it or its Assembly spreads. */
+  readonly sides: readonly SideGroup[];
 }
 
 /** An Assembly on the car, made of its Components. */
 export interface KeyedPart extends Movable {
   /** The Content Catalogue ID; also the group's name. */
   readonly id: string;
+  /** Sideways spread when the car is exploded, in metres. */
+  readonly spread: number;
   readonly components: readonly KeyedComponent[];
 }
 
@@ -148,7 +93,6 @@ export interface KeyedPart extends Movable {
 export interface ReferenceCar {
   readonly root: Group;
   readonly parts: readonly KeyedPart[];
-  readonly context: Movable;
   /** The lime detail shown while nothing is selected (DESIGN.md). */
   readonly accentMarks: readonly Object3D[];
 }
@@ -183,20 +127,61 @@ function usesMaterial(object: Object3D, material: Material): boolean {
   return Array.isArray(used) ? used.includes(material) : used === material;
 }
 
+/** Which side of the car an object's centre lies on, or 0 on the centre line. */
+function sideOf(object: Object3D): 1 | -1 | 0 {
+  object.updateMatrixWorld(true);
+  const z = new Box3().setFromObject(object).getCenter(new Vector3()).z;
+  if (z > 0.03) return 1;
+  if (z < -0.03) return -1;
+  return 0;
+}
+
+/**
+ * Groups a Component's meshes into a group per side, so the sides can move
+ * apart; meshes on the centre line stay directly in the Component's group.
+ */
+function splitSides(
+  id: string,
+  pieces: readonly (Mesh | Group)[]
+): { group: Group; sides: SideGroup[] } {
+  const centre = pieces.filter((p) => sideOf(p) === 0);
+  const sides = ([1, -1] as const)
+    .map((side): SideGroup => {
+      const onSide = pieces.filter((p) => sideOf(p) === side);
+      return {
+        group: assembly(side > 0 ? "right" : "left", ...onSide),
+        side,
+      };
+    })
+    .filter((s) => s.group.children.length > 0);
+  return {
+    group: assembly(id, ...centre, ...sides.map((s) => s.group)),
+    sides,
+  };
+}
+
 /** Builds an Assembly; `owned` gives each Component its own materials. */
 function buildPart(
   model: AssemblyModel,
   m: CarMaterials,
   owned: (group: Group) => MeshStandardMaterial[]
 ): KeyedPart {
+  const partSpread = model.spread ?? 0;
   const components = model.components.map((component): KeyedComponent => {
     const id = componentId(model, component);
-    const group = assembly(id, ...component.build(m));
+    const spread = component.spread ?? 0;
+    const pieces = component.build(m);
+    const { group, sides } =
+      spread > 0 || partSpread > 0
+        ? splitSides(id, pieces)
+        : { group: assembly(id, ...pieces), sides: [] };
     return {
       id,
       group,
       moved: new Vector3(...component.open),
       materials: owned(group),
+      spread,
+      sides,
     };
   });
   return {
@@ -204,6 +189,7 @@ function buildPart(
     group: assembly(model.id, ...components.map((c) => c.group)),
     moved: new Vector3(...model.explode),
     materials: components.flatMap((c) => c.materials),
+    spread: partSpread,
     components,
   };
 }
@@ -226,22 +212,12 @@ export function buildReferenceCar(
     return ownMaterials(group);
   };
   const parts = models.map((model) => buildPart(model, m, owned));
-  const contextGroup = buildContext(m);
-  const context: Movable = {
-    group: contextGroup,
-    moved: new Vector3(...CONTEXT_EXPLODE),
-    materials: owned(contextGroup),
-  };
-  const root = assembly(
-    "reference-car",
-    context.group,
-    ...parts.map((p) => p.group)
-  );
-  return { root, parts, context, accentMarks };
+  const root = assembly("reference-car", ...parts.map((p) => p.group));
+  return { root, parts, accentMarks };
 }
 
 /**
- * The ID of the part an object belongs to, or null for other bodywork: the
+ * The ID of the part an object belongs to, or null for anything else: the
  * Component if its Assembly is open, otherwise the Assembly.
  */
 export function partIdOf(

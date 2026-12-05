@@ -1,8 +1,6 @@
 import { describe, expect, it } from "vitest";
-import {
-  componentId,
-  f1AssemblyModels,
-} from "../../car-explorer/scene/referenceCar.ts";
+import { f1AssemblyModels } from "../../car-explorer/scene/f1Car.ts";
+import { componentId } from "../../car-explorer/scene/referenceCar.ts";
 import { createCatalogue } from "../catalogue.ts";
 import { CONTENT_DIR, readContentFiles } from "./files.ts";
 import { parseContent } from "./parse.ts";

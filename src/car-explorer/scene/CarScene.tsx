@@ -17,12 +17,12 @@ import {
 } from "../explorer.ts";
 import { createMaterials } from "./materials.ts";
 import { detectQuality, type Quality } from "./quality.ts";
+import { f1AssemblyModels } from "./f1Car.ts";
 import {
   buildReferenceCar,
-  f1AssemblyModels,
   partIdOf,
   setPickable,
-  type Movable,
+  type KeyedPart,
   type ReferenceCar,
 } from "./referenceCar.ts";
 import {
@@ -101,7 +101,7 @@ function highlight(car: ReferenceCar, state: ExplorerState) {
 }
 
 /** Eases a piece of the car towards an opacity, fading it out or back in. */
-function fadeTowards(piece: Movable, target: number, t: number) {
+function fadeTowards(piece: KeyedPart, target: number, t: number) {
   const current = piece.materials[0]?.opacity ?? 1;
   const next =
     Math.abs(target - current) < 0.005
@@ -118,9 +118,32 @@ function fadeTowards(piece: Movable, target: number, t: number) {
   }
 }
 
-/** The pieces of the car that stay solid: all of them, or the open Assembly. */
-function isSolid(car: ReferenceCar, piece: Movable, open: string | null) {
-  return open === null || car.parts.find((p) => p.id === open) === piece;
+/** The Assemblies that stay solid: all of them, or the open one. */
+function isSolid(part: KeyedPart, open: string | null) {
+  return open === null || part.id === open;
+}
+
+/** Glides the Assemblies and Components towards where they belong now. */
+function moveParts(
+  car: ReferenceCar,
+  exploded: boolean,
+  open: string | null,
+  t: number
+) {
+  for (const part of car.parts) {
+    part.group.position.lerp(exploded ? part.moved : ORIGIN, t);
+    fadeTowards(part, isSolid(part, open) ? 1 : FADED_OPACITY, t);
+    const opened = part.id === open;
+    for (const component of part.components) {
+      component.group.position.lerp(opened ? component.moved : ORIGIN, t);
+      const spread =
+        (exploded ? part.spread : 0) + (opened ? component.spread : 0);
+      for (const { group, side } of component.sides) {
+        const z = group.position.z;
+        group.position.z = z + (spread * side - z) * t;
+      }
+    }
+  }
 }
 
 function Car({ state, dispatch, onPointerAt, onFirstFrame }: CarSceneProps) {
@@ -135,24 +158,12 @@ function Car({ state, dispatch, onPointerAt, onFirstFrame }: CarSceneProps) {
   const open = openAssembly(state);
   useEffect(() => highlight(car, state), [car, state]);
   useEffect(() => {
-    for (const piece of [car.context, ...car.parts]) {
-      setPickable(piece.group, isSolid(car, piece, open));
-    }
+    for (const part of car.parts) setPickable(part.group, isSolid(part, open));
   }, [car, open]);
 
   useFrame((_, delta) => {
     const t = 1 - Math.exp(-EXPLODE_RATE * delta);
-    for (const piece of [car.context, ...car.parts]) {
-      const target = state.exploded ? piece.moved : ORIGIN;
-      piece.group.position.lerp(target, t);
-      fadeTowards(piece, isSolid(car, piece, open) ? 1 : FADED_OPACITY, t);
-    }
-    for (const part of car.parts) {
-      for (const component of part.components) {
-        const target = part.id === open ? component.moved : ORIGIN;
-        component.group.position.lerp(target, t);
-      }
-    }
+    moveParts(car, state.exploded, open, t);
     if (!drawn.current) {
       drawn.current = true;
       onFirstFrame();

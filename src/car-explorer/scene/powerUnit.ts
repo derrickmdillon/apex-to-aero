@@ -1,5 +1,6 @@
-// The power unit: a 90-degree V6 with its turbocharger, exhaust and MGU-K,
-// sized to sit inside the engine cover behind the cockpit.
+// The power unit (a 90-degree V6 with its turbocharger, exhaust and MGU-K),
+// its energy store, fuel cell and cooling, all sized to sit inside the
+// bodywork behind the cockpit.
 import {
   CatmullRomCurve3,
   CylinderGeometry,
@@ -115,4 +116,50 @@ export function buildMguK(m: CarMaterials): Mesh[] {
   mguk.rotateZ(Math.PI / 2);
   mguk.translate(-0.3, 0.17, -0.19);
   return [part("mgu-k", mguk, m.carbonMatte)];
+}
+
+/** The energy store: the battery under the fuel tank, inside the chassis. */
+export function buildEnergyStore(m: CarMaterials): Mesh[] {
+  const battery = new RoundedBoxGeometry(0.36, 0.065, 0.44, 3, 0.012);
+  battery.translate(0.06, 0.118, 0);
+  return [part("energy-store", battery, m.carbonMatte)];
+}
+
+/** The power unit's control electronics, sealed in with the energy store. */
+export function buildControlElectronics(m: CarMaterials): Mesh[] {
+  const box = new RoundedBoxGeometry(0.1, 0.04, 0.3, 2, 0.008);
+  box.translate(-0.06, 0.172, 0);
+  return [part("control-electronics", box, m.rim)];
+}
+
+/** The fuel cell: one rubber bladder behind the driver's seat. */
+export function buildFuelCell(m: CarMaterials): Mesh[] {
+  const cell = new RoundedBoxGeometry(0.22, 0.42, 0.5, 4, 0.05);
+  cell.translate(-0.015, 0.415, 0);
+  return [part("fuel-cell", cell, m.duct)];
+}
+
+/** The FIA fuel flow meter, which sits inside the fuel cell. */
+export function buildFuelFlowMeter(m: CarMaterials): Mesh[] {
+  const meter = new CylinderGeometry(0.025, 0.025, 0.09, 20);
+  meter.translate(-0.05, 0.26, 0.12);
+  return [part("fuel-flow-meter", meter, m.metal)];
+}
+
+/** A radiator core inside each sidepod, leaning back behind the inlet. */
+export function buildRadiators(m: CarMaterials): Mesh[] {
+  return sides.map((side) => {
+    const core = new RoundedBoxGeometry(0.045, 0.32, 0.22, 2, 0.006);
+    core.rotateZ(0.45);
+    core.translate(0.38, 0.37, 0.52 * side);
+    return part(`radiator-${sideName(side)}`, core, m.metal);
+  });
+}
+
+/** The charge air cooler, which cools the air from the turbocharger. */
+export function buildChargeAirCooler(m: CarMaterials): Mesh[] {
+  const core = new RoundedBoxGeometry(0.05, 0.24, 0.17, 2, 0.006);
+  core.rotateZ(0.45);
+  core.translate(0.02, 0.33, 0.48);
+  return [part("charge-air-cooler", core, m.rim)];
 }

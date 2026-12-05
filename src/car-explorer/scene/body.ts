@@ -1,13 +1,13 @@
-// Monocoque, nose, engine cover, sidepods, halo and mirrors.
+// Survival cell, halo, sidepods and engine cover, and mirrors.
 // Car axes: x forward, y up, z to the right. Units are metres.
 import {
   BoxGeometry,
   CatmullRomCurve3,
+  CylinderGeometry,
   Shape,
-  TorusGeometry,
   TubeGeometry,
   Vector3,
-  type Group,
+  type Mesh,
 } from "three";
 import {
   plate,
@@ -19,7 +19,7 @@ import {
   type Station,
 } from "./geometry.ts";
 import type { CarMaterials } from "./materials.ts";
-import { assembly, part, sideName, sides } from "./parts.ts";
+import { part, sideName, sides } from "./parts.ts";
 
 const SEGS = 144;
 
@@ -36,40 +36,6 @@ function seam(name: string, x: number, m: CarMaterials) {
     new TubeGeometry(new CatmullRomCurve3(points, true), 192, 0.0018, 5, true),
     m.seam
   );
-}
-
-/** The steering wheel and seat inside the cockpit opening. */
-function cockpit(m: CarMaterials) {
-  const rim = new TorusGeometry(0.13, 0.014, 10, 48);
-  rim.scale(1, 0.62, 1);
-  rim.rotateY(Math.PI / 2);
-  rim.rotateZ(-0.35);
-  rim.translate(0.5, 0.5, 0);
-  const display = new BoxGeometry(0.03, 0.07, 0.14);
-  display.rotateZ(-0.35);
-  display.translate(0.505, 0.5, 0);
-  const column = strut(
-    new Vector3(0.5, 0.5, 0),
-    new Vector3(0.72, 0.43, 0),
-    0.03,
-    0.03
-  );
-  const seatShell = stationLoft(
-    [
-      station(0.45, 0.15, 0.22, 0.27, { nTop: 2, nBottom: 3 }),
-      station(0.25, 0.19, 0.2, 0.3, { nTop: 2, nBottom: 3 }),
-      station(0.08, 0.2, 0.2, 0.5, { nTop: 2.5, nBottom: 3 }),
-    ],
-    0.45,
-    0.08,
-    { steps: 12, segs: 40, capStart: true, capEnd: true }
-  );
-  return [
-    part("steering-wheel", rim, m.carbonMatte),
-    part("steering-wheel-display", display, m.void),
-    part("steering-column", column, m.metal),
-    part("seat", seatShell, m.carbonMatte),
-  ];
 }
 
 /** One continuous section table from nose tip to gearbox. */
@@ -141,63 +107,110 @@ const loft = (from: number, to: number, capStart: boolean, capEnd: boolean) =>
     capEnd,
   });
 
-/** Monocoque with the cockpit opening and the halo. */
-export function buildChassis(m: CarMaterials): Group {
-  const tub = part("monocoque", loft(1.3, -0.1, false, false), m.paintShaded);
-  const haloCurve = new CatmullRomCurve3(
-    [
-      new Vector3(-0.03, 0.63, -0.3),
-      new Vector3(0.1, 0.79, -0.31),
-      new Vector3(0.36, 0.865, -0.27),
-      new Vector3(0.6, 0.875, -0.14),
-      new Vector3(0.69, 0.875, 0),
-      new Vector3(0.6, 0.875, 0.14),
-      new Vector3(0.36, 0.865, 0.27),
-      new Vector3(0.1, 0.79, 0.31),
-      new Vector3(-0.03, 0.63, 0.3),
-    ],
-    false,
-    "centripetal"
-  );
-  const halo = part(
-    "halo",
-    new TubeGeometry(haloCurve, 120, 0.027, 16, false),
-    m.carbon
-  );
-  const pillar = part(
-    "halo-pillar",
-    strut(
-      new Vector3(0.665, 0.875, 0),
-      new Vector3(0.93, 0.6, 0),
-      0.045,
-      0.075
-    ),
-    m.carbon
-  );
-  const seat = part(
-    "headrest",
-    stationLoft(
-      [
-        station(0.12, 0.2, 0.36, 0.56, { nTop: 3 }),
-        station(0.02, 0.23, 0.36, 0.6, { nTop: 3 }),
-        station(-0.08, 0.23, 0.36, 0.62, { nTop: 3 }),
-      ],
-      0.12,
-      -0.08,
-      { steps: 8, segs: 40, capStart: true, capEnd: true }
-    ),
-    m.carbonMatte
-  );
-  return assembly("chassis", tub, halo, pillar, seat, ...cockpit(m));
+/** The survival cell itself: the carbon monocoque around the driver. */
+export function buildMonocoque(m: CarMaterials): Mesh[] {
+  return [part("monocoque", loft(1.3, -0.1, false, false), m.paintShaded)];
 }
 
-/** The nose, from its tip back to the front bulkhead. */
-export function buildNose(m: CarMaterials): Group {
-  return assembly(
-    "nose",
+/** The nose: the front impact structure, from its tip to the front bulkhead. */
+export function buildFrontImpactStructure(m: CarMaterials): Mesh[] {
+  return [
     part("nose-cone", loft(2.775, 1.3, true, false), [m.paint, m.paint]),
-    seam("nose-shut-line", 1.302, m)
+    seam("nose-shut-line", 1.302, m),
+  ];
+}
+
+/** Two impact-absorbing tubes on each side of the cockpit (Article C13.5). */
+export function buildSideImpactStructures(m: CarMaterials): Mesh[] {
+  return sides.flatMap((side) =>
+    [
+      { x: 0.45, y: 0.5 },
+      { x: 0.5, y: 0.22 },
+    ].map(({ x, y }, i) => {
+      const tube = new CylinderGeometry(0.045, 0.05, 0.36, 20);
+      tube.rotateX(Math.PI / 2);
+      tube.translate(x, y, 0.46 * side);
+      return part(
+        `side-impact-structure-${sideName(side)}-${i + 1}`,
+        tube,
+        m.carbonMatte
+      );
+    })
   );
+}
+
+/** The removable headrest padding around the back of the driver's helmet. */
+export function buildHeadrest(m: CarMaterials): Mesh[] {
+  return [
+    part(
+      "headrest",
+      stationLoft(
+        [
+          station(0.12, 0.2, 0.36, 0.56, { nTop: 3 }),
+          station(0.02, 0.23, 0.36, 0.6, { nTop: 3 }),
+          station(-0.08, 0.23, 0.36, 0.62, { nTop: 3 }),
+        ],
+        0.12,
+        -0.08,
+        { steps: 8, segs: 40, capStart: true, capEnd: true }
+      ),
+      m.carbonMatte
+    ),
+  ];
+}
+
+/** The driver's seat, moulded to them and lifted out with them in a crash. */
+export function buildSeat(m: CarMaterials): Mesh[] {
+  const shell = stationLoft(
+    [
+      station(0.45, 0.15, 0.22, 0.27, { nTop: 2, nBottom: 3 }),
+      station(0.25, 0.19, 0.2, 0.3, { nTop: 2, nBottom: 3 }),
+      station(0.08, 0.2, 0.2, 0.5, { nTop: 2.5, nBottom: 3 }),
+    ],
+    0.45,
+    0.08,
+    { steps: 12, segs: 40, capStart: true, capEnd: true }
+  );
+  return [part("seat", shell, m.carbonMatte)];
+}
+
+const haloCurve = new CatmullRomCurve3(
+  [
+    new Vector3(-0.03, 0.63, -0.3),
+    new Vector3(0.1, 0.79, -0.31),
+    new Vector3(0.36, 0.865, -0.27),
+    new Vector3(0.6, 0.875, -0.14),
+    new Vector3(0.69, 0.875, 0),
+    new Vector3(0.6, 0.875, 0.14),
+    new Vector3(0.36, 0.865, 0.27),
+    new Vector3(0.1, 0.79, 0.31),
+    new Vector3(-0.03, 0.63, 0.3),
+  ],
+  false,
+  "centripetal"
+);
+
+/** The halo's titanium hoop over the cockpit. */
+export function buildHaloHoop(m: CarMaterials): Mesh[] {
+  return [
+    part("halo", new TubeGeometry(haloCurve, 120, 0.027, 16, false), m.carbon),
+  ];
+}
+
+/** The halo's single front pillar, fixed to the top of the chassis. */
+export function buildHaloPillar(m: CarMaterials): Mesh[] {
+  return [
+    part(
+      "halo-pillar",
+      strut(
+        new Vector3(0.665, 0.875, 0),
+        new Vector3(0.93, 0.6, 0),
+        0.045,
+        0.075
+      ),
+      m.carbon
+    ),
+  ];
 }
 
 function finShape(): Shape {
@@ -214,45 +227,44 @@ function finShape(): Shape {
   return s;
 }
 
-/** Engine cover with the airbox, shark fin and rear impact structure. */
-export function buildEngineCover(m: CarMaterials): Group {
-  const cover = part("engine-cover", loft(-0.1, -2.12, false, true), [
-    m.paint,
-    m.paint,
-    m.carbonMatte,
-  ]);
-  const intake = part(
-    "airbox",
-    stationLoft(airbox, -0.02, -1.45, {
-      steps: 50,
-      segs: 48,
-      capStart: true,
-      capEnd: false,
-    }),
-    [m.paint, m.duct]
-  );
-  const fin = part("fin", plate(finShape(), 0.008, 0.002), m.paint);
-  const crash = part(
-    "rear-impact-structure",
-    stationLoft(
-      [station(-2.0, 0.075, 0.19, 0.33), station(-2.5, 0.05, 0.215, 0.305)],
-      -2.0,
-      -2.5,
-      { steps: 10, segs: 32, capStart: false, capEnd: true }
+/** The engine cover over the power unit, tapering to the gearbox. */
+export function buildEngineCover(m: CarMaterials): Mesh[] {
+  return [
+    part("engine-cover", loft(-0.1, -2.12, false, true), [
+      m.paint,
+      m.paint,
+      m.carbonMatte,
+    ]),
+    seam("engine-cover-shut-line", -0.102, m),
+  ];
+}
+
+/** The airbox: the intake above the driver's head, around the roll hoop. */
+export function buildAirbox(m: CarMaterials): Mesh[] {
+  return [
+    part(
+      "airbox",
+      stationLoft(airbox, -0.02, -1.45, {
+        steps: 50,
+        segs: 48,
+        capStart: true,
+        capEnd: false,
+      }),
+      [m.paint, m.duct]
     ),
-    [m.carbon, m.carbon, m.void]
-  );
-  return assembly(
-    "engine-cover",
-    cover,
-    intake,
-    fin,
-    crash,
-    seam("engine-cover-shut-line", -0.102, m)
-  );
+  ];
+}
+
+/** The fin along the top of the engine cover. */
+export function buildFin(m: CarMaterials): Mesh[] {
+  return [part("fin", plate(finShape(), 0.008, 0.002), m.paint)];
 }
 
 /** Radiator vanes across a sidepod inlet, so it reads as an opening. */
+export function buildInletVanes(m: CarMaterials): Mesh[] {
+  return sides.flatMap((side) => inletVanes(side, m));
+}
+
 function inletVanes(side: 1 | -1, m: CarMaterials) {
   return [0.4, 0.44, 0.48, 0.52].map((y, i) => {
     const vane = new BoxGeometry(0.006, 0.006, 0.2);
@@ -262,10 +274,9 @@ function inletVanes(side: 1 | -1, m: CarMaterials) {
   });
 }
 
-/** Both sidepods with radiator inlets. */
-export function buildSidepods(m: CarMaterials): Group {
-  const vanes = sides.flatMap((side) => inletVanes(side, m));
-  const pods = sides.map((side) =>
+/** Both sidepods, with their radiator inlets. */
+export function buildSidepods(m: CarMaterials): Mesh[] {
+  return sides.map((side) =>
     part(
       `sidepod-${sideName(side)}`,
       stationLoft(sidepodStations(side), 0.62, -1.35, {
@@ -277,14 +288,13 @@ export function buildSidepods(m: CarMaterials): Group {
       [m.paint, m.duct, m.paint]
     )
   );
-  return assembly("sidepods", ...pods, ...vanes);
 }
 
-/** Two mirrors on stalks beside the cockpit. */
-export function buildMirrors(m: CarMaterials): Group {
-  const mirrors = sides.map((side) => {
+/** The mirror bodies and their glass, one each side (Article C14.2). */
+export function buildMirrorHousings(m: CarMaterials): Mesh[] {
+  return sides.map((side) => {
     const cz = 0.55 * side;
-    const housing = part(
+    return part(
       `mirror-housing-${sideName(side)}`,
       stationLoft(
         [
@@ -298,7 +308,13 @@ export function buildMirrors(m: CarMaterials): Group {
       ),
       [m.carbon, m.carbon, m.mirror]
     );
-    const stalk = part(
+  });
+}
+
+/** The stalks that hold the mirrors out beside the cockpit. */
+export function buildMirrorStalks(m: CarMaterials): Mesh[] {
+  return sides.map((side) =>
+    part(
       `mirror-stalk-${sideName(side)}`,
       strut(
         new Vector3(0.74, 0.6, 0.3 * side),
@@ -307,8 +323,6 @@ export function buildMirrors(m: CarMaterials): Group {
         0.012
       ),
       m.carbon
-    );
-    return assembly(`mirror-${sideName(side)}`, housing, stalk);
-  });
-  return assembly("mirrors", ...mirrors);
+    )
+  );
 }
