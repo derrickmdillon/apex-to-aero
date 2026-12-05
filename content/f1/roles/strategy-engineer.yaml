@@ -1,0 +1,16 @@
+name: Strategy Engineer
+department: strategy
+locations: [remote-operations]
+comparableTo: []
+summary: >-
+  Simulates the race again and again as it unfolds, using the timing and the
+  cars' data, to find the best moment to stop and the right tyres, and passes
+  the options to the Head of Strategy on the pit wall.
+sources:
+  - title: "How McLaren uses high-tech to make race-deciding strategy calls"
+    publisher: Autosport
+    url: https://www.autosport.com/f1/news/how-mclaren-uses-high-tech-to-make-race-deciding-strategy-calls/10387019/
+  - title: "F1 strategy explained: What’s an undercut, overcut, a DRS train and more"
+    publisher: Autosport
+    url: https://www.autosport.com/f1/news/f1-strategy-explained-whats-an-undercut-overcut-a-drs-train-and-more/10488979/
+verified: false

@@ -1,0 +1,14 @@
+name: Strategy
+responsibility: >-
+  Plans how each car will run the race: when to make pit stops and which tyre
+  compounds to use. Strategists model the race before it starts and keep
+  re-running those models as it unfolds, partly from the track and partly
+  from the factory.
+sources:
+  - title: "The insider’s guide to… The Pit Wall"
+    publisher: Formula 1
+    url: https://www.formula1.com/en/latest/article/the-insiders-guide-to-the-pit-wall.CFwHwjTcLNO5Gf4B3Dy4o
+  - title: "F1 strategy explained: What’s an undercut, overcut, a DRS train and more"
+    publisher: Autosport
+    url: https://www.autosport.com/f1/news/f1-strategy-explained-whats-an-undercut-overcut-a-drs-train-and-more/10488979/
+verified: false

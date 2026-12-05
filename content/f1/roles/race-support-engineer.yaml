@@ -1,0 +1,16 @@
+name: Race Support Engineer
+department: vehicle-performance
+locations: [remote-operations]
+comparableTo: []
+summary: >-
+  Watches the car's telemetry from the factory during every session, looking
+  at performance, tyres and reliability, and passes findings to the engineers
+  at the track so they can act on them quickly.
+sources:
+  - title: "How McLaren uses high-tech to make race-deciding strategy calls"
+    publisher: Autosport
+    url: https://www.autosport.com/f1/news/how-mclaren-uses-high-tech-to-make-race-deciding-strategy-calls/10387019/
+  - title: "Insider’s guide: Who does what in an F1 team?"
+    publisher: Motorsport.com
+    url: https://www.motorsport.com/f1/news/insiders-guide-f1-team-who-does-what/8025042/
+verified: false
