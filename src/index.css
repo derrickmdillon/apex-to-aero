@@ -6,7 +6,7 @@
   font-family: var(--font-sans);
   font-size: var(--size-body-md);
   font-weight: var(--weight-light);
-  line-height: 1.5;
+  line-height: var(--leading-body);
   color: var(--color-body);
   background: var(--color-canvas);
 }
@@ -24,8 +24,8 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-width);
 }
 
 h1,
@@ -45,21 +45,21 @@ h3 {
 
 .display-xl {
   font-size: var(--size-display-xl);
-  line-height: 1;
+  line-height: var(--leading-tight);
 }
 
 .display-lg {
   font-size: var(--size-display-lg);
-  line-height: 1.05;
+  line-height: var(--leading-display);
 }
 
 .lead {
   margin: var(--space-md) 0 0;
-  max-width: 40ch;
+  max-width: var(--measure-lead);
   color: var(--color-body-strong);
   font-size: var(--size-title-md);
   font-weight: var(--weight-light);
-  line-height: 1.4;
+  line-height: var(--leading-title);
 }
 
 /* Uppercase, letterspaced labels: tags, text links, buttons */
@@ -67,7 +67,7 @@ h3 {
   color: var(--color-ink);
   font-size: var(--size-label);
   font-weight: var(--weight-bold);
-  line-height: 1.3;
+  line-height: var(--leading-snug);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
@@ -80,22 +80,18 @@ h3 {
   content: " →";
 }
 
-/* Signature accent: three equal timing-colour segments */
-.sector-stripe {
-  height: var(--stripe-height);
-  background: linear-gradient(
-    to right,
-    var(--color-sector-purple) 0 33.333%,
-    var(--color-sector-green) 33.333% 66.666%,
-    var(--color-sector-yellow) 66.666% 100%
-  );
+/* Signature accent: a thin solid rule in the accent colour */
+.accent-rule {
+  display: block;
+  height: var(--rule-height);
+  background: var(--color-accent);
 }
 
 /* Top navigation */
 .top-nav {
   height: var(--nav-height);
   background: var(--color-canvas);
-  border-bottom: 1px solid var(--color-hairline-strong);
+  border-bottom: 1px solid var(--color-hairline-faint);
 }
 
 .top-nav__inner {
@@ -112,10 +108,6 @@ h3 {
   text-decoration: none;
   flex-direction: column;
   gap: var(--space-xxs);
-}
-
-.wordmark .sector-stripe {
-  height: 2px;
 }
 
 /* Page container */
@@ -144,7 +136,7 @@ h3 {
 
 .stage {
   position: relative;
-  height: max(70vh, 420px);
+  height: var(--stage-height);
   background: var(--color-canvas);
 }
 
@@ -164,7 +156,7 @@ h3 {
 
 @media (max-width: 767px) {
   .stage {
-    height: 50vh;
+    height: var(--stage-height-narrow);
   }
 
   .hero__copy {
@@ -187,6 +179,7 @@ h3 {
   gap: var(--space-sm);
   padding: var(--space-lg);
   background: var(--color-surface-card);
+  /* Same colour as the card, so hover can recolour it without shifting layout */
   border: 1px solid var(--color-surface-card);
   border-radius: var(--radius-none);
   text-decoration: none;
@@ -204,7 +197,7 @@ h3 {
   color: var(--color-ink);
   font-size: var(--size-title-lg);
   font-weight: var(--weight-bold);
-  line-height: 1.3;
+  line-height: var(--leading-snug);
 }
 
 .entry__body {

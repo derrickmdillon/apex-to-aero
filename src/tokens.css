@@ -19,13 +19,11 @@
 
   /* Lines */
   --color-hairline: #3c3c3c;
-  --color-hairline-strong: #262626;
+  --color-hairline-faint: #262626;
 
-  /* Sector stripe: the timing-screen colours, used as a signature accent */
-  --color-sector-purple: #b36bff;
-  --color-sector-green: #2fd158;
-  --color-sector-yellow: #ffd60a;
-  --color-focus: var(--color-sector-purple);
+  /* Accent: one colour, used sparingly (accent rule, focus, a highlighted part) */
+  --color-accent: #d4ff3a;
+  --color-focus: var(--color-accent);
 
   /* Semantic */
   --color-warning: #f4b400;
@@ -41,6 +39,12 @@
   --tracking-display: -0.5px;
   --tracking-label: 1.5px;
   --tracking-caption: 0.5px;
+  --leading-tight: 1;
+  --leading-display: 1.05;
+  --leading-snug: 1.3;
+  --leading-title: 1.4;
+  --leading-body: 1.5;
+  --measure-lead: 40ch;
 
   --size-display-xl: clamp(48px, 7vw, 80px);
   --size-display-lg: clamp(40px, 5vw, 56px);
@@ -67,7 +71,10 @@
   /* Shape */
   --radius-none: 0;
   --radius-full: 9999px;
-  --stripe-height: 4px;
+  --rule-height: 2px;
+  --focus-width: 2px;
+  --stage-height: max(70vh, 420px);
+  --stage-height-narrow: 50vh;
   --nav-height: 64px;
   --control-height: 48px;
   --content-max: 1440px;

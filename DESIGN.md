@@ -1,7 +1,7 @@
 ---
 version: 0.1
 name: apex-to-aero
-description: A dark, engineered interface. Black canvas, white uppercase display type over light body type, sharp rectangles, and the 3D scene doing the visual work. The only decoration is the sector stripe, three timing-screen colours used sparingly.
+description: A dark, engineered interface. Black canvas, white uppercase display type over light body type, sharp rectangles, and the 3D scene doing the visual work. The only decoration is a thin rule in a single accent colour, used sparingly.
 
 colors:
   canvas: "#000000"
@@ -14,13 +14,20 @@ colors:
   body: "#bbbbbb"
   muted: "#8c8c8c"
   hairline: "#3c3c3c"
-  hairline-strong: "#262626"
-  sector-purple: "#b36bff"
-  sector-green: "#2fd158"
-  sector-yellow: "#ffd60a"
-  focus: "{colors.sector-purple}"
+  hairline-faint: "#262626"
+  accent: "#d4ff3a"
+  focus: "{colors.accent}"
   warning: "#f4b400"
   success: "#0fa336"
+
+scene:
+  background: "{colors.canvas}"
+  bodywork: "#d9d9d9"
+  carbon: "{colors.carbon}"
+  tyre: "{colors.surface-card}"
+  accent: "{colors.accent}"
+  key-light: "#ffffff"
+  rim-light: "#9fb4ff"
 
 typography:
   family: "Inter Variable (self-hosted via @fontsource-variable/inter), system sans fallback"
@@ -68,15 +75,19 @@ spacing:
 sizes:
   nav-height: 64px
   control-height: 48px
-  stripe-height: 4px
+  rule-height: 2px
+  focus-width: 2px
+  stage-height: "max(70vh, 420px)"
+  stage-height-narrow: 50vh
+  measure-lead: 40ch
   content-max: 1440px
 ---
 
 # Apex to Aero design system
 
 The tokens above are the source of truth. `src/tokens.css` mirrors them as CSS
-custom properties and `src/scenePalette.ts` mirrors the colours the 3D scenes
-use. Change a value here first, then in the mirror.
+custom properties (line heights 1, 1.05, 1.3, 1.4 and 1.5 become
+`--leading-*` tokens) and `src/scenePalette.ts` mirrors the `scene` colours. Change a value here first, then in the mirror.
 
 ## Principles
 
@@ -88,8 +99,9 @@ use. Change a value here first, then in the mirror.
 - **Sharp rectangles.** Radius is 0 for buttons, cards, inputs and panels.
   `rounded.full` is only for circular icon buttons.
 - **Brand-neutral.** No team, manufacturer, series or sponsor colours, logos
-  or typefaces anywhere in the interface or the scenes. Series and teams are
-  subjects the app teaches, not brands it wears.
+  or typefaces anywhere in the interface or the scenes, and no colour schemes
+  that belong to a series' broadcast graphics. Series and teams are subjects
+  the app teaches, not brands it wears.
 
 ## Colour
 
@@ -98,17 +110,18 @@ use. Change a value here first, then in the mirror.
   over it, never from shadows or gradients.
 - **Text:** `ink` for headings and primary text, `body` for running text,
   `body-strong` for lead paragraphs, `muted` for tags, captions and secondary
-  metadata. `muted` is the lightest grey that still passes WCAG AA on
-  `surface-card`.
-- **Hairlines** (1px `hairline`) separate sections and outline cards when a
+  metadata. Keep text at WCAG AA (4.5:1) or better: `muted` on `surface-card`
+  is about 5.2:1, so don't use a darker grey for text.
+- **Hairlines** (1px `hairline`, or `hairline-faint` where a line should
+  barely show) separate sections and outline cards when a
   surface change isn't enough.
-- **Sector stripe:** purple, green and yellow in three equal hard-edged
-  segments, borrowed from the colours of a live-timing screen. It is the only
-  decorative element. Use it to mark identity and significance: under the
-  wordmark, at the top of a major panel, on a Journey stage marker. Never as
+- **Accent** is a single electric lime, picked to avoid any team or series
+  primary colour. It is one token, so it is cheap to change. It appears as a 2px accent rule (under the
+  wordmark, at the top of a major panel, on a Journey stage marker), as the
+  focus outline, and on at most one highlighted part in a 3D scene. Never as
   a button fill, a background or a text colour.
-- **Focus** uses `sector-purple` as a 2px outline, so keyboard focus is always
-  visible against black and white.
+- **Focus** uses `accent` as a 2px outline, so keyboard focus is always
+  visible against the canvas and cards.
 - **Warning** and **success** are for state only and are rare.
 
 ## Typography
@@ -137,8 +150,8 @@ Inter Variable is self-hosted, so the app needs no font CDN.
 
 ## Components
 
-- **Top nav:** 64px black bar with a 1px `hairline-strong` bottom edge. The
-  wordmark is "Apex to Aero" in `label` with a 2px sector stripe under it.
+- **Top nav:** 64px black bar with a 1px `hairline-faint` bottom edge. The
+  wordmark is "Apex to Aero" in `label` with an accent rule under it.
 - **Hero band:** full-width 3D stage (70vh, minimum 420px) with the h1 in
   `display-xl` and a `title-md` lead overlaid bottom-left. Overlaid copy
   doesn't take pointer events, so the scene stays interactive.
@@ -161,7 +174,7 @@ refined there.
   the page.
 - **Materials:** matte `meshStandardMaterial` (roughness 0.4 to 0.9) with
   `flatShading` on curved parts for the low-poly look. Bodywork is a light
-  neutral grey, aero parts `carbon`, tyres `surface-card`. `sector-purple` is
+  neutral grey, aero parts `carbon`, tyres `surface-card`. `accent` is
   allowed on one small highlighted part, such as a selected Assembly.
 - **Lighting:** a white key light from front-above, a cool blue-grey rim light
   from behind, and low ambient (about 0.25). Shape comes from the light, not
@@ -174,7 +187,8 @@ refined there.
 - Don't use team, manufacturer, series or sponsor colours or marks.
 - Don't round buttons or cards, add drop shadows, or put gradients behind
   type.
-- Don't use the sector stripe as a fill, a button or a text colour.
+- Don't use the accent as a fill, a button or a text colour, and don't add a
+  second accent colour.
 - Don't inline hex values in components; use the tokens.
 - Don't put two text-only bands in a row on a long page; alternate with a 3D
   stage or a card grid.

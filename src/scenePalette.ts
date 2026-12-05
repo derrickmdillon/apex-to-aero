@@ -4,10 +4,10 @@
  */
 export const scenePalette = {
   background: "#000000",
-  bodywork: "#e6e6e6",
+  bodywork: "#d9d9d9",
   carbon: "#2b2b2b",
   tyre: "#1a1a1a",
-  accent: "#b36bff",
+  accent: "#d4ff3a",
   keyLight: "#ffffff",
   rimLight: "#9fb4ff",
 } as const;

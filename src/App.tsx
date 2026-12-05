@@ -8,7 +8,7 @@ function TopNav() {
       <div className="top-nav__inner">
         <a className="wordmark label" href={pathFor("landing")}>
           {titleOf("landing")}
-          <span className="sector-stripe" aria-hidden="true" />
+          <span className="accent-rule" aria-hidden="true" />
         </a>
       </div>
     </header>
