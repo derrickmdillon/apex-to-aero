@@ -1,0 +1,18 @@
+name: Power unit
+owner: power-unit
+summary: >-
+  The car's engine and hybrid system together: a 1.6-litre turbocharged V6
+  combustion engine, plus an electric motor-generator on the drivetrain that
+  recovers energy under braking and gives it back as extra power. For 2026
+  the electric motor's output roughly triples and the heat-recovery generator
+  on the turbocharger (the MGU-H) is removed, so power is split about evenly
+  between fuel and electricity. The engine runs on advanced sustainable fuel.
+sources:
+  - title: "F1 2026 regulations: Everything you need to know about the new Formula 1 rules for 2026"
+    publisher: Formula 1
+    url: https://www.formula1.com/en/latest/article/everything-you-need-to-know-about-the-new-f1-rules-for-2026.48bv0VTxhIlhrQXmxercXk
+  - title: "FIA 2026 F1 Regulations – Section C: Technical (Issue 17)"
+    publisher: FIA
+    url: https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf
+verified: false
+components: []

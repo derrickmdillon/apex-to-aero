@@ -1,0 +1,14 @@
+name: Aerodynamics
+responsibility: >-
+  Designs the shape of every surface the air touches, such as the wings, floor
+  and bodywork, to make downforce for cornering grip while keeping drag low.
+  Aerodynamicists develop those shapes in computer simulations and in the wind
+  tunnel, within the limits the technical regulations set.
+sources:
+  - title: "FIA 2026 F1 Regulations – Section C: Technical (Issue 17)"
+    publisher: FIA
+    url: https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf
+  - title: "2026 REGULATIONS EXPLAINED: All you need to know about F1's new aerodynamics"
+    publisher: Formula 1
+    url: https://www.formula1.com/en/latest/article/2026-regulations-explained-all-you-need-to-know-about-f1s-new-aerodynamics.7IAt0auc32UkCEFE5ypkTB
+verified: false

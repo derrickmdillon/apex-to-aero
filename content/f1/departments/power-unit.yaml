@@ -1,0 +1,14 @@
+name: Power Unit
+responsibility: >-
+  Looks after the power unit: the combustion engine, its turbocharger and the
+  hybrid system that recovers and stores energy. A team that builds its own
+  power unit designs and develops it here; a team that buys one from a
+  Manufacturer fits it into the car, keeps it cool and runs it at the track.
+sources:
+  - title: "FIA 2026 F1 Regulations – Section C: Technical (Issue 17)"
+    publisher: FIA
+    url: https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf
+  - title: "F1 2026 regulations: Everything you need to know about the new Formula 1 rules for 2026"
+    publisher: Formula 1
+    url: https://www.formula1.com/en/latest/article/everything-you-need-to-know-about-the-new-f1-rules-for-2026.48bv0VTxhIlhrQXmxercXk
+verified: false
