@@ -58,9 +58,10 @@ function EndOfPath({ journey }: { journey: JourneyState }) {
     <button
       type="button"
       className="button button--primary"
+      aria-label="Finish the Journey"
       onClick={() => journey.dispatch({ type: "finish-pressed" })}
     >
-      Finish the Journey
+      Finish
       <span className="button__hint">Then roam freely</span>
     </button>
   );

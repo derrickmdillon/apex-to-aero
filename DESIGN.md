@@ -230,6 +230,15 @@ one-lime-part rule.
 - **Series Overview stage:** the Journey's first stage stays a text page;
   the same stage list and Next close it, and the diorama first appears when
   the Learner reaches the first Location.
+- **Ecosystem stage and free roam:** the last stage, the Ecosystem, shows its
+  organisations as `surface-card` panels grouped under "Sanctioning Body",
+  "Manufacturers" and "Suppliers" instead of Roles. Its prop is a cluster of
+  unmarked buildings (headquarters, works hall, tyre store, fuel tanks, a
+  server hall with a mast). In place of Next, a primary "Finish" button ends
+  the guided path; after that the stage count reads "Free roam", every stage
+  in the list opens, and clicking a Location's prop on the board flies there.
+  A link to a Location the Learner can't open yet shows a short note above
+  the stage list instead of jumping ahead.
 
 ### Car Explorer
 
