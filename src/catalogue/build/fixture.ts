@@ -137,6 +137,10 @@ components:
     summary: A wooden strip under the floor.
     lifing:
       summary: Checked for wear after every session.
+      sources:
+        - title: Technical Regulations
+          publisher: FIA
+          url: https://www.fia.com/regulation/category/110
     sources:
       - title: Technical Regulations
         publisher: FIA
