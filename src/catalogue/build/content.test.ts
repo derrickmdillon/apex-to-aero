@@ -1,0 +1,37 @@
+import { describe, expect, it } from "vitest";
+import { createCatalogue } from "../catalogue.ts";
+import { CONTENT_DIR, readContentFiles } from "./files.ts";
+import { parseContent } from "./parse.ts";
+import { formatProblems } from "./vitePlugin.ts";
+
+const result = parseContent(readContentFiles(CONTENT_DIR));
+
+describe("the real content files", () => {
+  it("pass every content check", () => {
+    expect(result.ok ? "" : formatProblems(result.problems)).toBe("");
+  });
+
+  it("describe Formula 1 as of the 2026 Regulation Era, with the FIA as its Sanctioning Body", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const f1 = catalogue.get("series", "f1");
+
+    expect(f1.name).toBe("Formula 1");
+    expect(f1.regulationEra).toBe(2026);
+    expect(catalogue.get("ecosystem", f1.sanctioningBody).type).toBe(
+      "sanctioning-body"
+    );
+  });
+
+  it("give the F1 Series Overview the rules, weekend, points and tyre sections, in order", () => {
+    if (!result.ok) return;
+    const sections = createCatalogue(result.content).overview("f1").sections;
+
+    expect(sections.map((s) => s.title)).toEqual([
+      "Who sets the rules",
+      "The race weekend",
+      "Points and the two championships",
+      "Tyres and pit stops",
+    ]);
+  });
+});

@@ -14,3 +14,28 @@ test("a Learner sees the landing screen with the F1 Journey and Car Explorer", a
   await expect(page.getByRole("status")).toBeHidden();
   await expect(page.getByRole("alert")).toBeHidden();
 });
+
+test("the F1 Journey opens on the Series Overview, with its era, sources and badges", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: /F1 Journey/ }).click();
+
+  await expect(
+    page.getByRole("heading", { level: 1, name: "How Formula 1 works" })
+  ).toBeVisible();
+  await expect(page.getByText("2026 Regulation Era")).toBeVisible();
+
+  const points = page.getByRole("region", {
+    name: "Points and the two championships",
+  });
+  await expect(points).toContainText("Constructors' Championship");
+  const sources = points.getByRole("complementary", {
+    name: "Sources for Points and the two championships",
+  });
+  await expect(sources.getByText("Unconfirmed")).toBeVisible();
+  await expect(sources.getByRole("link").first()).toHaveAttribute(
+    "href",
+    /^https:\/\//
+  );
+});

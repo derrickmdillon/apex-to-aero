@@ -4,12 +4,6 @@ import { parseProse } from "./prose.ts";
 /** Reports one problem with the file being read. */
 export type Report = (message: string) => void;
 
-/** A Term reference found in prose, before it is resolved. */
-export interface TermMention {
-  readonly file: string;
-  readonly ref: string;
-}
-
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
