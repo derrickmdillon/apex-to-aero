@@ -121,3 +121,57 @@ test("the simulation Deep Dive opens from the factory and is recorded as complet
     page.getByRole("button", { name: "Read again: Simulation" })
   ).toBeVisible();
 });
+
+test("the lifing Deep Dive links to a Component's Lifing in the Car Explorer, and Back returns to the same section", async ({
+  page,
+}) => {
+  await page.goto("/journey/f1");
+  for (const stage of ["Car and cockpit", "Garage"]) {
+    await page.getByRole("button", { name: `Next: ${stage}` }).click();
+  }
+  await page.getByRole("button", { name: "Start: Lifing" }).click();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Lifing" })
+  ).toBeVisible();
+
+  await page
+    .getByRole("navigation", { name: "Deep Dive sections" })
+    .getByRole("button", { name: /Power unit allocations/ })
+    .click();
+  await page
+    .getByRole("region", { name: "See it on the Reference Car" })
+    .getByRole("link", { name: /Internal combustion engine/ })
+    .click();
+
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Car Explorer" })
+  ).toBeVisible();
+  await expect(
+    page
+      .getByRole("list", { name: "Power unit Components" })
+      .getByRole("button", { name: "Internal combustion engine" })
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    page
+      .getByRole("region", { name: "Internal combustion engine" })
+      .getByRole("region", { name: "Lifing" })
+  ).toContainText("grid penalty");
+
+  await page.goBack();
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Power unit allocations" })
+  ).toBeVisible();
+
+  while (
+    await page.getByRole("button", { name: /^Next section/ }).isVisible()
+  ) {
+    await page.getByRole("button", { name: /^Next section/ }).click();
+  }
+  await page.getByRole("button", { name: /Finish Deep Dive/ }).click();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Garage" })
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Read again: Lifing" })
+  ).toBeVisible();
+});

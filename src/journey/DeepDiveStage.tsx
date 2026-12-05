@@ -35,32 +35,27 @@ function OnTheCar({ components }: { components: readonly string[] }) {
  * following a link out (such as to the Car Explorer) Back returns to the same
  * section rather than to section 1.
  */
-const SECTION_KEY = "deepDiveSection";
-
 function sectionInHistory(deepDive: string): number {
   const state: unknown = window.history.state;
-  if (typeof state !== "object" || state === null) return 0;
-  const saved: unknown = (state as Record<string, unknown>)[SECTION_KEY];
-  if (typeof saved !== "object" || saved === null) return 0;
-  const { id, index } = saved as Record<string, unknown>;
-  return id === deepDive && typeof index === "number" ? index : 0;
+  if (
+    typeof state === "object" &&
+    state !== null &&
+    "deepDive" in state &&
+    "section" in state &&
+    state.deepDive === deepDive &&
+    typeof state.section === "number"
+  ) {
+    return state.section;
+  }
+  return 0;
 }
 
-function withSection(section: { id: string; index: number } | undefined) {
-  const state: unknown = window.history.state;
-  const base =
-    typeof state === "object" && state !== null
-      ? (state as Record<string, unknown>)
-      : {};
-  window.history.replaceState({ ...base, [SECTION_KEY]: section }, "");
-}
-
-function rememberSection(deepDive: string, index: number) {
-  withSection({ id: deepDive, index });
+function rememberSection(deepDive: string, section: number) {
+  window.history.replaceState({ deepDive, section }, "");
 }
 
 function forgetSection() {
-  withSection(undefined);
+  window.history.replaceState(null, "");
 }
 
 /**
