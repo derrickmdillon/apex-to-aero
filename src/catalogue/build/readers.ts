@@ -210,8 +210,17 @@ export function readAssembly(fields: Fields, context: FileContext): Assembly {
   };
 }
 
-function readDeepDiveSection(fields: Fields): DeepDiveSection {
-  return { title: fields.string("title"), body: fields.prose("body") };
+function readDeepDiveSection(
+  fields: Fields,
+  context: FileContext
+): DeepDiveSection {
+  return {
+    title: fields.string("title"),
+    body: fields.prose("body"),
+    components: fields.has("components")
+      ? references(fields, context, "component", "components")
+      : [],
+  };
 }
 
 /** Reports an empty list that must have at least one item. */
@@ -224,7 +233,8 @@ function atLeastOne<T>(fields: Fields, name: string, items: T[]): T[] {
 
 /**
  * `<series>/deep-dives/<name>.md`: the Markdown body is the introduction;
- * `sections` (each a `title` and Markdown `body`) are worked through in order.
+ * `sections` (each a `title` and Markdown `body`, and optionally the
+ * `components` it discusses) are worked through in order.
  */
 export function readDeepDive(fields: Fields, context: FileContext): DeepDive {
   return {
@@ -242,7 +252,9 @@ export function readDeepDive(fields: Fields, context: FileContext): DeepDive {
     sections: atLeastOne(
       fields,
       "sections",
-      fields.list("sections", readDeepDiveSection)
+      fields.list("sections", (section) =>
+        readDeepDiveSection(section, context)
+      )
     ),
     ...fields.sourced(),
   };

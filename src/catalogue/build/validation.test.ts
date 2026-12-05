@@ -212,6 +212,17 @@ verified: false
     );
   });
 
+  it("rejects a Deep Dive section pointing to a Component that doesn't exist", () => {
+    expectProblems(
+      edited(
+        "f1/deep-dives/lifing.md",
+        "components: [floor/plank]",
+        "components: [floor/skid]"
+      ),
+      [["f1/deep-dives/lifing.md", /f1\/floor\/skid/]]
+    );
+  });
+
   it("rejects a Deep Dive section without a title", () => {
     expectProblems(
       edited("f1/deep-dives/lifing.md", "  - title: Penalties\n", "  - \n"),

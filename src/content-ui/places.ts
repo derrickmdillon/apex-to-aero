@@ -1,5 +1,9 @@
 import { catalogue, type ContentRef } from "../catalogue/index.ts";
-import { assemblyHref, departmentHref } from "../deepLinks.ts";
+import {
+  assemblyHref,
+  componentHref,
+  departmentHref,
+} from "../deepLinks.ts";
 import { pathFor } from "../screens.ts";
 
 /** A place in the app where an entity is shown, as a Learner would name it. */
@@ -42,7 +46,7 @@ export function placeOf(ref: ContentRef): Place {
       return {
         kind: "Component",
         name: `${assembly.name}: ${component.name}`,
-        href: null,
+        href: componentHref(component.id),
       };
     }
     case "location":

@@ -76,6 +76,16 @@ describe("Content Catalogue queries", () => {
     ]);
   });
 
+  it("gives the Components a Deep Dive section points to on the car", () => {
+    const [lifedParts, penalties] = catalogue.get(
+      "deep-dive",
+      "f1/lifing"
+    ).sections;
+
+    expect(lifedParts?.components).toEqual([]);
+    expect(penalties?.components).toEqual(["f1/floor/plank"]);
+  });
+
   it("gives a Series' Sanctioning Body from its Ecosystem", () => {
     const series = catalogue.get("series", "f1");
 

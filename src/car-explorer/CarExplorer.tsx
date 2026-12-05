@@ -270,10 +270,15 @@ function SelectedPanel({
   );
 }
 
-/** The Car Explorer as a link opens it: with the linked Assembly selected, if it is in the Series. */
-function openedAt(series: SeriesId, assembly: string | null): ExplorerState {
+/**
+ * The Car Explorer as a link opens it: with the linked Assembly or Component
+ * selected (a Component's Assembly opened out), if it is in the Series.
+ */
+function openedAt(series: SeriesId, part: string | null): ExplorerState {
   const linked =
-    assembly === null ? undefined : catalogue.find("assembly", assembly);
+    part === null
+      ? undefined
+      : (catalogue.find("assembly", part) ?? catalogue.find("component", part));
   return linked?.series === series
     ? { ...initialExplorer, selected: linked.id }
     : initialExplorer;
@@ -281,17 +286,17 @@ function openedAt(series: SeriesId, assembly: string | null): ExplorerState {
 
 /**
  * The Car Explorer: a Series' Reference Car in 3D beside its parts tree and
- * the info panel of the selected Assembly or Component. `assembly` is the ID
- * a link asked to open selected, or `null`.
+ * the info panel of the selected Assembly or Component. `part` is the ID of
+ * the Assembly or Component a link asked to open selected, or `null`.
  */
 export function CarExplorer({
   series,
-  assembly,
+  part,
 }: {
   series: SeriesId;
-  assembly: string | null;
+  part: string | null;
 }) {
-  const [state, dispatch] = useReducer(explorerReducer, assembly, (linked) =>
+  const [state, dispatch] = useReducer(explorerReducer, part, (linked) =>
     openedAt(series, linked)
   );
   const { name } = catalogue.get("series", series);

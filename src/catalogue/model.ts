@@ -167,6 +167,8 @@ export type DeepDiveSubject =
 export interface DeepDiveSection {
   readonly title: string;
   readonly body: Prose;
+  /** IDs of the Components the section discusses, to see on the Reference Car (may be empty). */
+  readonly components: readonly string[];
 }
 
 /**

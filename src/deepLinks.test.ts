@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   assemblyAsked,
   assemblyHref,
+  componentAsked,
+  componentHref,
   departmentAsked,
   departmentHref,
 } from "./deepLinks.ts";
@@ -20,6 +22,14 @@ describe("deep links between the Journey and the Car Explorer", () => {
     expect(assemblyAsked(search)).toBe("f1/floor");
   });
 
+  it("opens the Car Explorer with the linked Component selected", () => {
+    const { screen, search } = open(componentHref("f1/power-unit/ice"));
+
+    expect(screen).toBe("car-explorer");
+    expect(componentAsked(search)).toBe("f1/power-unit/ice");
+    expect(assemblyAsked(search)).toBeNull();
+  });
+
   it("opens the Series' Journey at the linked Department", () => {
     const { screen, search } = open(
       departmentHref({ id: "f1/aerodynamics", series: "f1" })
@@ -29,8 +39,9 @@ describe("deep links between the Journey and the Car Explorer", () => {
     expect(departmentAsked(search)).toBe("f1/aerodynamics");
   });
 
-  it("asks for nothing when the URL names no Assembly or Department", () => {
+  it("asks for nothing when the URL names no Assembly, Component or Department", () => {
     expect(assemblyAsked("")).toBeNull();
+    expect(componentAsked("?assembly=f1/floor")).toBeNull();
     expect(departmentAsked("?assembly=f1/floor")).toBeNull();
     expect(assemblyAsked("?department=f1/aerodynamics")).toBeNull();
   });

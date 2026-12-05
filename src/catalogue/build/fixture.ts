@@ -156,6 +156,7 @@ sections:
     body: Some parts may only be used for a set distance.
   - title: Penalties
     body: Using more parts than allowed costs grid places, even for a plank.
+    components: [floor/plank]
 sources:
   - title: Sporting Regulations
     publisher: FIA
