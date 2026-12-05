@@ -1,37 +1,78 @@
+import type { ReactNode } from "react";
 import { pathFor, screenFor, titleOf, type Screen } from "./screens.ts";
 import { Stage } from "./Stage.tsx";
 
+function TopNav() {
+  return (
+    <header className="top-nav">
+      <div className="top-nav__inner">
+        <a className="wordmark label" href={pathFor("landing")}>
+          {titleOf("landing")}
+          <span className="accent-rule" aria-hidden="true" />
+        </a>
+      </div>
+    </header>
+  );
+}
+
+function EntryCard({
+  screen,
+  tag,
+  children,
+}: {
+  screen: Screen;
+  tag: string;
+  children: ReactNode;
+}) {
+  return (
+    <a className="entry" href={pathFor(screen)}>
+      <span className="entry__tag label">{tag}</span>
+      <strong className="entry__title">{titleOf(screen)}</strong>
+      <span className="entry__body">{children}</span>
+      <span className="label text-link" aria-hidden="true">
+        Start
+      </span>
+    </a>
+  );
+}
+
 function Landing() {
   return (
-    <main className="landing">
-      <header>
-        <h1>{titleOf("landing")}</h1>
-        <p>
-          Learn how a racing series works, how a team is organised, and what
-          goes into the car.
-        </p>
-      </header>
-      <Stage />
-      <nav className="entries" aria-label="Start">
-        <a className="entry" href={pathFor("f1-journey")}>
-          <strong>{titleOf("f1-journey")}</strong>
-          <span>From the cockpit outwards, through the whole team.</span>
-        </a>
-        <a className="entry" href={pathFor("car-explorer")}>
-          <strong>{titleOf("car-explorer")}</strong>
-          <span>Take the Reference Car apart, Assembly by Assembly.</span>
-        </a>
-      </nav>
+    <main>
+      <section className="hero">
+        <Stage />
+        <div className="hero__copy">
+          <h1 className="display-xl">{titleOf("landing")}</h1>
+          <p className="lead">
+            Learn how a racing series works, how a team is organised, and what
+            goes into the car.
+          </p>
+        </div>
+      </section>
+      <div className="page">
+        <nav className="entries" aria-label="Start">
+          <EntryCard screen="f1-journey" tag="Guided journey">
+            From the cockpit outwards, through the whole team.
+          </EntryCard>
+          <EntryCard screen="car-explorer" tag="Explore">
+            Take the Reference Car apart, Assembly by Assembly.
+          </EntryCard>
+        </nav>
+      </div>
     </main>
   );
 }
 
 function ComingSoon({ screen }: { screen: Screen }) {
   return (
-    <main className="coming-soon">
-      <h1>{titleOf(screen)}</h1>
-      <p>Coming soon.</p>
-      <a href={pathFor("landing")}>Back to {titleOf("landing")}</a>
+    <main className="page">
+      <h1 className="display-lg">{titleOf(screen)}</h1>
+      <p className="lead">Coming soon.</p>
+      <p>
+        <a className="label text-link" href={pathFor("landing")}>
+          Back to {titleOf("landing")}
+        </a>
+      </p>
     </main>
   );
 }
@@ -46,7 +87,12 @@ function ScreenView({ screen }: { screen: Screen }) {
   }
 }
 
-/** The app: shows the screen the URL path opens. */
+/** The app: shows the screen the URL path opens, under the top navigation. */
 export function App({ pathname }: { pathname: string }) {
-  return <ScreenView screen={screenFor(pathname)} />;
+  return (
+    <>
+      <TopNav />
+      <ScreenView screen={screenFor(pathname)} />
+    </>
+  );
 }

@@ -27,7 +27,8 @@ The first `test:e2e` run needs a browser: `npx playwright install chromium`.
 
 A pre-commit hook (Husky + lint-staged) formats and lints staged files and
 typechecks. Coding and testing rules: [`CODING_STANDARDS.md`](./CODING_STANDARDS.md)
-and [`docs/TESTING_STANDARDS.md`](./docs/TESTING_STANDARDS.md).
+and [`docs/TESTING_STANDARDS.md`](./docs/TESTING_STANDARDS.md). Visual style:
+[`DESIGN.md`](./DESIGN.md).
 
 ## Deploy
 

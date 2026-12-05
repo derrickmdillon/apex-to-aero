@@ -16,4 +16,4 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root, created lazi
 
 ## Coding standards
 
-Follow `CODING_STANDARDS.md` and `docs/TESTING_STANDARDS.md`. Run `npm run check` before finishing a change.
+Follow `CODING_STANDARDS.md` and `docs/TESTING_STANDARDS.md`. UI and 3D scenes follow `DESIGN.md`. Run `npm run check` before finishing a change.
