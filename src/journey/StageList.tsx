@@ -1,10 +1,11 @@
-import { stageIndex } from "./progress/index.ts";
+import { canOpen, stageIndex } from "./progress/index.ts";
 import { stageTitle } from "./stageTitle.ts";
 import type { JourneyState } from "./useJourney.ts";
 
 /**
  * The progress indicator: every stage in Journey order, the current one
- * marked, and stages already reached open on a click.
+ * marked, and stages the Learner may open (reached ones, or every one in
+ * free roam) open on a click.
  */
 export function StageList({ journey }: { journey: JourneyState }) {
   const { path, progress, dispatch } = journey;
@@ -13,18 +14,18 @@ export function StageList({ journey }: { journey: JourneyState }) {
   return (
     <nav className="stage-list" aria-label="Journey progress">
       <p className="label stage-list__count">
-        Stage {index + 1} of {count}
+        {progress.finished ? "Free roam · " : null}Stage {index + 1} of {count}
       </p>
       <ol className="stage-list__stages">
         {path.stages.map((stage, i) => {
-          const reached = progress.reached.includes(stage);
+          const open = canOpen(path, progress, stage);
           return (
             <li key={stage}>
               <button
                 type="button"
-                className={reached ? "is-reached" : undefined}
+                className={open ? "is-reached" : undefined}
                 aria-current={stage === progress.current ? "step" : undefined}
-                disabled={!reached}
+                disabled={!open}
                 onClick={() => dispatch({ type: "stage-chosen", stage })}
               >
                 {i + 1}. {stageTitle(stage)}
@@ -44,7 +45,28 @@ export function StageList({ journey }: { journey: JourneyState }) {
   );
 }
 
-/** Back and Next, naming the stage each one leads to. */
+function EndOfPath({ journey }: { journey: JourneyState }) {
+  if (journey.progress.finished) {
+    return (
+      <p className="step-controls__end">
+        You've finished the Journey. Open any stage from the list, or pick a
+        Location on the board.
+      </p>
+    );
+  }
+  return (
+    <button
+      type="button"
+      className="button button--primary"
+      onClick={() => journey.dispatch({ type: "finish-pressed" })}
+    >
+      Finish the Journey
+      <span className="button__hint">Then roam freely</span>
+    </button>
+  );
+}
+
+/** Back and Next, naming the stage each one leads to; Finish at the end. */
 export function StepControls({ journey }: { journey: JourneyState }) {
   const { path, progress, dispatch } = journey;
   const { index } = stageIndex(path, progress);
@@ -63,7 +85,7 @@ export function StepControls({ journey }: { journey: JourneyState }) {
         </button>
       )}
       {next === undefined ? (
-        <p className="step-controls__end">More of the Journey is on its way.</p>
+        <EndOfPath journey={journey} />
       ) : (
         <button
           type="button"
@@ -76,5 +98,19 @@ export function StepControls({ journey }: { journey: JourneyState }) {
         </button>
       )}
     </div>
+  );
+}
+
+/**
+ * Says why a link to a Location didn't open it: the Learner hasn't reached
+ * it yet and hasn't finished the Journey.
+ */
+export function LinkNotice({ journey }: { journey: JourneyState }) {
+  if (journey.refusedLink === null) return null;
+  return (
+    <p className="link-notice" role="note">
+      The link was to “{stageTitle(journey.refusedLink)}”, which opens once you
+      reach it on the Journey. Finish the Journey to go anywhere directly.
+    </p>
   );
 }
