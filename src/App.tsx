@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { pathFor, screenFor, titleOf, type Screen } from "./screens.ts";
 import { CarExplorer } from "./car-explorer/CarExplorer.tsx";
+import { DictionaryScreen } from "./dictionary/DictionaryScreen.tsx";
 import { SeriesOverviewStage } from "./journey/SeriesOverviewStage.tsx";
 import { Stage } from "./Stage.tsx";
 
@@ -12,6 +13,11 @@ function TopNav() {
           {titleOf("landing")}
           <span className="accent-rule" aria-hidden="true" />
         </a>
+        <nav className="top-nav__links" aria-label="Main">
+          <a className="label text-link" href={pathFor("dictionary")}>
+            {titleOf("dictionary")}
+          </a>
+        </nav>
       </div>
     </header>
   );
@@ -73,6 +79,8 @@ function ScreenView({ screen }: { screen: Screen }) {
       return <SeriesOverviewStage series="f1" />;
     case "car-explorer":
       return <CarExplorer series="f1" />;
+    case "dictionary":
+      return <DictionaryScreen />;
   }
 }
 

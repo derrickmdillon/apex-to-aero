@@ -2,6 +2,7 @@ const screens = {
   landing: { path: "/", title: "Apex to Aero" },
   "f1-journey": { path: "/journey/f1", title: "F1 Journey" },
   "car-explorer": { path: "/car-explorer", title: "Car Explorer" },
+  dictionary: { path: "/dictionary", title: "Dictionary" },
 } as const satisfies Record<string, { path: string; title: string }>;
 
 /** A top-level screen of the app. */

@@ -145,6 +145,23 @@ describe("content validation", () => {
     );
   });
 
+  it("rejects two Terms that share a name, since highlighting couldn't tell them apart", () => {
+    expectProblems(
+      fixtureWith({
+        "f1/terms/skid-block.yaml": `
+name: Skid Block
+definition: Another word for the plank.
+sources:
+  - title: Technical Regulations
+    publisher: FIA
+    url: https://www.fia.com/regulation/category/110
+verified: false
+`,
+      }),
+      [["f1/terms/skid-block.yaml", /"Skid Block".*f1\/plank/]]
+    );
+  });
+
   it("rejects a Deep Dive anchored at a Location that doesn't exist", () => {
     expectProblems(
       edited(

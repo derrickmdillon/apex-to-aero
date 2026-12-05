@@ -29,6 +29,7 @@ import {
   type FileContext,
   type Ordered,
 } from "./readers.ts";
+import { highlightTerms, namesOf, normaliseName } from "./terms.ts";
 
 /** One thing wrong with the content, and the file it is in. */
 export interface ContentProblem {
@@ -409,6 +410,24 @@ function checkRoles(parser: Parser, idx: Index, file: (e: Entity) => string) {
   }
 }
 
+/** Reports a Term name (or alternative name) already used in its Series. */
+function checkTermNames(parser: Parser, file: (e: Entity) => string) {
+  const seen = new Map<string, string>();
+  for (const term of parser.drafts.terms) {
+    for (const name of namesOf(term)) {
+      const key = `${term.series}:${normaliseName(name)}`;
+      const first = seen.get(key);
+      if (first === undefined) seen.set(key, term.id);
+      else if (first !== term.id) {
+        parser.report(
+          file(term),
+          `names itself "${name}", which the Term ${first} already uses; a name must point to one Term so it can be highlighted`
+        );
+      }
+    }
+  }
+}
+
 /** Fills in each Assembly's Class, which may be left out in a one-Class Series. */
 function assemblyClasses(parser: Parser, file: (e: Entity) => string) {
   return parser.drafts.assemblies.map((assembly) => {
@@ -444,6 +463,7 @@ function build(parser: Parser) {
   for (const check of parser.checks) check(idx);
   checkSeries(parser, idx);
   checkRoles(parser, idx, fileOf);
+  checkTermNames(parser, fileOf);
   checkOrder(parser, d.locations, "Journey");
   checkOrder(parser, d.sections, "Series Overview");
   const assemblies = assemblyClasses(parser, fileOf);
@@ -462,7 +482,7 @@ function build(parser: Parser) {
     terms: d.terms,
     ecosystem: d.ecosystem,
   };
-  return content;
+  return highlightTerms(content);
 }
 
 /**

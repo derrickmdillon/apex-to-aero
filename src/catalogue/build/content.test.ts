@@ -23,6 +23,31 @@ describe("the real content files", () => {
     );
   });
 
+  it("use every Term in the Dictionary somewhere outside its own entry", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const unused = catalogue
+      .list("term", "f1")
+      .filter((term) => catalogue.whereTaught(term.id).length === 0)
+      .map((term) => term.name);
+
+    expect(unused).toEqual([]);
+  });
+
+  it("highlight Terms in the F1 Series Overview where they are taught", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+
+    expect(catalogue.whereTaught("f1/sprint-qualifying")).toContainEqual({
+      kind: "overview-section",
+      id: "f1/race-weekend",
+    });
+    expect(catalogue.whereTaught("f1/unsafe-release")).toContainEqual({
+      kind: "overview-section",
+      id: "f1/tyres-and-pit-stops",
+    });
+  });
+
   it("give the F1 Series Overview the rules, weekend, points and tyre sections, in order", () => {
     if (!result.ok) return;
     const sections = createCatalogue(result.content).overview("f1").sections;
