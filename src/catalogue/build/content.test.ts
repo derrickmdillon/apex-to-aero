@@ -83,4 +83,21 @@ describe("the real content files", () => {
       expect.arrayContaining(["No. 1 Mechanic", "Mechanic"])
     );
   });
+
+  it("give the F1 Reference Car a floor, front wing and power unit, with Aerodynamics owning the aero parts", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const names = (assemblies: readonly { name: string }[]) =>
+      assemblies.map((a) => a.name);
+
+    expect(names(catalogue.list("assembly", "f1"))).toEqual(
+      expect.arrayContaining(["Floor", "Front wing", "Power unit"])
+    );
+    expect(names(catalogue.assembliesOwnedBy("f1/aerodynamics"))).toEqual(
+      expect.arrayContaining(["Floor", "Front wing"])
+    );
+    expect(catalogue.get("assembly", "f1/power-unit").owner).toBe(
+      "f1/power-unit"
+    );
+  });
 });

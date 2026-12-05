@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { pathFor, screenFor, titleOf, type Screen } from "./screens.ts";
+import { CarExplorer } from "./car-explorer/CarExplorer.tsx";
 import { DictionaryScreen } from "./dictionary/DictionaryScreen.tsx";
 import { JourneyScreen } from "./journey/JourneyScreen.tsx";
 import { Stage } from "./Stage.tsx";
@@ -70,20 +71,6 @@ function Landing() {
   );
 }
 
-function ComingSoon({ screen }: { screen: Screen }) {
-  return (
-    <main className="page">
-      <h1 className="display-lg">{titleOf(screen)}</h1>
-      <p className="lead">Coming soon.</p>
-      <p>
-        <a className="label text-link" href={pathFor("landing")}>
-          Back to {titleOf("landing")}
-        </a>
-      </p>
-    </main>
-  );
-}
-
 function ScreenView({ screen }: { screen: Screen }) {
   switch (screen) {
     case "landing":
@@ -91,7 +78,7 @@ function ScreenView({ screen }: { screen: Screen }) {
     case "f1-journey":
       return <JourneyScreen series="f1" />;
     case "car-explorer":
-      return <ComingSoon screen={screen} />;
+      return <CarExplorer series="f1" />;
     case "dictionary":
       return <DictionaryScreen />;
   }

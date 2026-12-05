@@ -1,0 +1,115 @@
+// The power unit: a 90-degree V6 with its turbocharger, exhaust and MGU-K,
+// sized to sit inside the engine cover behind the cockpit.
+import {
+  CatmullRomCurve3,
+  CylinderGeometry,
+  TorusGeometry,
+  TubeGeometry,
+  Vector3,
+  type Group,
+} from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import type { CarMaterials } from "./materials.ts";
+import { assembly, part, sideName, sides } from "./parts.ts";
+
+/** Engine block length along the car, front face to rear face. */
+const BLOCK = { front: -0.14, rear: -0.86 } as const;
+const BLOCK_LENGTH = BLOCK.front - BLOCK.rear;
+const BLOCK_X = (BLOCK.front + BLOCK.rear) / 2;
+const BANK_ANGLE = Math.PI / 4;
+
+function bank(side: 1 | -1, m: CarMaterials) {
+  const name = sideName(side);
+  const head = new RoundedBoxGeometry(BLOCK_LENGTH, 0.2, 0.13, 3, 0.02);
+  head.rotateX(-BANK_ANGLE * side);
+  head.translate(BLOCK_X, 0.34, 0.085 * side);
+  const camCover = new RoundedBoxGeometry(
+    BLOCK_LENGTH - 0.06,
+    0.05,
+    0.11,
+    3,
+    0.02
+  );
+  camCover.translate(0, 0.11, 0);
+  camCover.rotateX(-BANK_ANGLE * side);
+  camCover.translate(BLOCK_X, 0.34, 0.085 * side);
+  return [
+    part(`cylinder-bank-${name}`, head, m.rim),
+    part(`cam-cover-${name}`, camCover, m.carbonMatte),
+  ];
+}
+
+function turbocharger(m: CarMaterials) {
+  const compressor = new TorusGeometry(0.065, 0.03, 16, 48);
+  compressor.rotateY(Math.PI / 2);
+  compressor.translate(-0.94, 0.38, 0);
+  const shaft = new CylinderGeometry(0.035, 0.035, 0.16, 24);
+  shaft.rotateZ(Math.PI / 2);
+  shaft.translate(-1.0, 0.38, 0);
+  const turbine = new TorusGeometry(0.06, 0.028, 16, 48);
+  turbine.rotateY(Math.PI / 2);
+  turbine.translate(-1.07, 0.38, 0);
+  return [
+    part("compressor", compressor, m.metal),
+    part("turbo-shaft", shaft, m.rim),
+    part("turbine", turbine, m.metal),
+  ];
+}
+
+function exhausts(m: CarMaterials) {
+  const primaries = sides.map((side) =>
+    part(
+      `exhaust-manifold-${sideName(side)}`,
+      new TubeGeometry(
+        new CatmullRomCurve3([
+          new Vector3(-0.2, 0.3, 0.2 * side),
+          new Vector3(-0.55, 0.28, 0.23 * side),
+          new Vector3(-0.9, 0.3, 0.14 * side),
+          new Vector3(-1.07, 0.36, 0.05 * side),
+        ]),
+        48,
+        0.022,
+        12,
+        false
+      ),
+      m.metal
+    )
+  );
+  const tailpipe = part(
+    "tailpipe",
+    new TubeGeometry(
+      new CatmullRomCurve3([
+        new Vector3(-1.1, 0.38, 0),
+        new Vector3(-1.4, 0.4, 0),
+        new Vector3(-1.9, 0.42, 0),
+      ]),
+      32,
+      0.04,
+      16,
+      false
+    ),
+    m.metal
+  );
+  return [...primaries, tailpipe];
+}
+
+/** Engine, turbocharger, exhaust and MGU-K, as one group. */
+export function buildPowerUnit(m: CarMaterials): Group {
+  const crankcase = new RoundedBoxGeometry(BLOCK_LENGTH, 0.16, 0.26, 3, 0.025);
+  crankcase.translate(BLOCK_X, 0.2, 0);
+  const plenum = new CylinderGeometry(0.05, 0.05, BLOCK_LENGTH - 0.1, 24);
+  plenum.rotateZ(Math.PI / 2);
+  plenum.translate(BLOCK_X, 0.47, 0);
+  const mguk = new CylinderGeometry(0.06, 0.06, 0.2, 32);
+  mguk.rotateZ(Math.PI / 2);
+  mguk.translate(-0.3, 0.17, -0.19);
+  return assembly(
+    "power-unit",
+    part("crankcase", crankcase, m.rim),
+    ...sides.flatMap((side) => bank(side, m)),
+    part("plenum", plenum, m.carbon),
+    ...turbocharger(m),
+    ...exhausts(m),
+    part("mgu-k", mguk, m.carbonMatte)
+  );
+}
