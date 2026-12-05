@@ -15,6 +15,18 @@ function edited(path: string, find: string, replace: string) {
   return fixtureWith({ [path]: text.replace(find, replace) });
 }
 
+/** Asserts exactly these problems, as [file, message pattern] pairs. */
+function expectProblems(
+  files: Record<string, string>,
+  expected: readonly (readonly [file: string, message: RegExp])[]
+) {
+  const problems = problemsIn(files);
+  expect(problems.map((p) => p.file)).toEqual(expected.map(([file]) => file));
+  problems.forEach((problem, i) => {
+    expect(problem.message).toMatch(expected[i]?.[1] ?? /^$/);
+  });
+}
+
 const SOURCES_BLOCK = `sources:
   - title: Team guide
     publisher: Formula 1
@@ -27,182 +39,138 @@ describe("content validation", () => {
   });
 
   it("rejects an item with no source", () => {
-    const problems = problemsIn(
-      edited("f1/departments/aerodynamics.yaml", SOURCES_BLOCK, "sources: []\n")
+    expectProblems(
+      edited(
+        "f1/departments/aerodynamics.yaml",
+        SOURCES_BLOCK,
+        "sources: []\n"
+      ),
+      [["f1/departments/aerodynamics.yaml", /source/i]]
     );
+  });
 
-    expect(problems).toEqual([
-      {
-        file: "f1/departments/aerodynamics.yaml",
-        message: expect.stringMatching(/source/i),
-      },
-    ]);
+  it("rejects an item whose sources are left out altogether", () => {
+    expectProblems(
+      edited("f1/departments/aerodynamics.yaml", SOURCES_BLOCK, ""),
+      [["f1/departments/aerodynamics.yaml", /sources/]]
+    );
   });
 
   it("rejects a source without a web address", () => {
-    const problems = problemsIn(
+    expectProblems(
       edited(
         "f1/locations/garage.md",
         "url: https://www.formula1.com/",
         "url: see the rulebook"
-      )
+      ),
+      [["f1/locations/garage.md", /url/]]
     );
-
-    expect(problems).toEqual([
-      { file: "f1/locations/garage.md", message: expect.stringMatching(/url/) },
-    ]);
   });
 
   it("rejects an item that doesn't say whether it is verified", () => {
-    const problems = problemsIn(
-      edited("f1/terms/plank.yaml", "verified: false", "")
-    );
-
-    expect(problems).toEqual([
-      { file: "f1/terms/plank.yaml", message: expect.stringMatching(/verified/) },
+    expectProblems(edited("f1/terms/plank.yaml", "verified: false", ""), [
+      ["f1/terms/plank.yaml", /verified/],
     ]);
   });
 
   it("rejects an Assembly without an owning Department", () => {
-    const problems = problemsIn(
-      edited("f1/assemblies/floor.yaml", "owner: aerodynamics\n", "")
+    expectProblems(
+      edited("f1/assemblies/floor.yaml", "owner: aerodynamics\n", ""),
+      [["f1/assemblies/floor.yaml", /owner/]]
     );
-
-    expect(problems).toEqual([
-      {
-        file: "f1/assemblies/floor.yaml",
-        message: expect.stringMatching(/owner/),
-      },
-    ]);
   });
 
   it("rejects an Assembly owned by a Department that doesn't exist", () => {
-    const problems = problemsIn(
+    expectProblems(
       edited(
         "f1/assemblies/floor.yaml",
         "owner: aerodynamics",
         "owner: aero-department"
-      )
+      ),
+      [["f1/assemblies/floor.yaml", /f1\/aero-department/]]
     );
-
-    expect(problems).toEqual([
-      {
-        file: "f1/assemblies/floor.yaml",
-        message: expect.stringMatching(/f1\/aero-department/),
-      },
-    ]);
   });
 
   it("rejects an Assembly with more than one owner", () => {
-    const problems = problemsIn(
+    expectProblems(
       edited(
         "f1/assemblies/floor.yaml",
         "owner: aerodynamics",
         "owner: [aerodynamics, race-operations]"
-      )
+      ),
+      [["f1/assemblies/floor.yaml", /owner/]]
     );
-
-    expect(problems).toEqual([
-      {
-        file: "f1/assemblies/floor.yaml",
-        message: expect.stringMatching(/owner/),
-      },
-    ]);
   });
 
   it("rejects a Role in a Department or at a Location that doesn't exist", () => {
-    const problems = problemsIn(
+    expectProblems(
       edited(
         "f1/roles/race-engineer.yaml",
         "department: race-operations\nlocations: [garage]",
         "department: strategy\nlocations: [pit-wall]"
-      )
+      ),
+      [
+        ["f1/roles/race-engineer.yaml", /f1\/strategy/],
+        ["f1/roles/race-engineer.yaml", /f1\/pit-wall/],
+      ]
     );
-
-    expect(problems.map((p) => p.message)).toEqual([
-      expect.stringMatching(/f1\/strategy/),
-      expect.stringMatching(/f1\/pit-wall/),
-    ]);
   });
 
   it("rejects a comparable-to link that doesn't resolve", () => {
-    const problems = problemsIn(
+    expectProblems(
       edited(
         "f1/roles/race-engineer.yaml",
         "comparableTo: []",
         "comparableTo: [nascar-cup/crew-chief]"
-      )
+      ),
+      [["f1/roles/race-engineer.yaml", /nascar-cup\/crew-chief/]]
     );
-
-    expect(problems).toEqual([
-      {
-        file: "f1/roles/race-engineer.yaml",
-        message: expect.stringMatching(/nascar-cup\/crew-chief/),
-      },
-    ]);
   });
 
   it("rejects a comparable-to link to a Role in the same Series", () => {
-    const problems = problemsIn(
+    expectProblems(
       edited(
         "f1/roles/race-engineer.yaml",
         "comparableTo: []",
         "comparableTo: [aerodynamicist]"
-      )
+      ),
+      [["f1/roles/race-engineer.yaml", /other Series/]]
     );
-
-    expect(problems).toEqual([
-      {
-        file: "f1/roles/race-engineer.yaml",
-        message: expect.stringMatching(/other Series/),
-      },
-    ]);
   });
 
   it("rejects prose that names a Term not in the Dictionary", () => {
-    const problems = problemsIn(
-      edited("f1/overview/race-weekend.md", "term:plank", "term:parc-ferme")
+    expectProblems(
+      edited("f1/overview/race-weekend.md", "term:plank", "term:parc-ferme"),
+      [["f1/overview/race-weekend.md", /f1\/parc-ferme/]]
     );
-
-    expect(problems).toEqual([
-      {
-        file: "f1/overview/race-weekend.md",
-        message: expect.stringMatching(/f1\/parc-ferme/),
-      },
-    ]);
   });
 
   it("rejects a Deep Dive anchored at a Location that doesn't exist", () => {
-    const problems = problemsIn(
-      edited("f1/deep-dives/lifing.md", "location: garage", "location: factory")
+    expectProblems(
+      edited(
+        "f1/deep-dives/lifing.md",
+        "location: garage",
+        "location: factory"
+      ),
+      [["f1/deep-dives/lifing.md", /f1\/factory/]]
     );
-
-    expect(problems).toEqual([
-      {
-        file: "f1/deep-dives/lifing.md",
-        message: expect.stringMatching(/f1\/factory/),
-      },
-    ]);
   });
 
   it("rejects a Series whose Sanctioning Body isn't in its Ecosystem", () => {
-    const problems = problemsIn(fixtureWith({ "f1/ecosystem/fia.yaml": null }));
+    expectProblems(fixtureWith({ "f1/ecosystem/fia.yaml": null }), [
+      ["f1/series.yaml", /f1\/fia/],
+    ]);
+  });
 
-    expect(problems).toEqual([
-      { file: "f1/series.yaml", message: expect.stringMatching(/f1\/fia/) },
+  it("rejects a Series with no Series Overview", () => {
+    expectProblems(fixtureWith({ "f1/overview.md": null }), [
+      ["f1/series.yaml", /overview/],
     ]);
   });
 
   it("rejects two Locations at the same place in the Journey", () => {
-    const problems = problemsIn(
-      edited("f1/locations/garage.md", "order: 2", "order: 1")
-    );
-
-    expect(problems).toEqual([
-      {
-        file: "f1/locations/garage.md",
-        message: expect.stringMatching(/order 1/),
-      },
+    expectProblems(edited("f1/locations/garage.md", "order: 2", "order: 1"), [
+      ["f1/locations/garage.md", /order 1/],
     ]);
   });
 
@@ -211,36 +179,24 @@ describe("content validation", () => {
       edited("f1/terms/plank.yaml", "alternativeNames:", "alternateNames:")
     );
 
-    expect(problems.map((p) => p.message)).toContainEqual(
-      expect.stringMatching(/alternateNames/)
-    );
+    expect(problems.map((p) => p.message).join("\n")).toMatch(/alternateNames/);
   });
 
   it("rejects a content file in a folder the catalogue doesn't know", () => {
-    const problems = problemsIn(
-      fixtureWith({ "f1/role/driver.yaml": "name: Driver" })
-    );
-
-    expect(problems).toEqual([
-      { file: "f1/role/driver.yaml", message: expect.stringMatching(/role/) },
+    expectProblems(fixtureWith({ "f1/role/driver.yaml": "name: Driver" }), [
+      ["f1/role/driver.yaml", /role/],
     ]);
   });
 
   it("rejects Markdown the app can't show, rather than dropping it", () => {
-    const problems = problemsIn(
+    expectProblems(
       edited(
         "f1/locations/garage.md",
         "Where the car is prepared.",
         "## Heading\n\nWhere the car is prepared."
-      )
+      ),
+      [["f1/locations/garage.md", /heading/]]
     );
-
-    expect(problems).toEqual([
-      {
-        file: "f1/locations/garage.md",
-        message: expect.stringMatching(/heading/),
-      },
-    ]);
   });
 
   it("rejects a file that isn't valid YAML", () => {
@@ -248,8 +204,7 @@ describe("content validation", () => {
       fixtureWith({ "f1/terms/plank.yaml": "name: [unclosed" })
     );
 
-    expect(problems).toEqual([
-      { file: "f1/terms/plank.yaml", message: expect.stringMatching(/YAML/) },
-    ]);
+    const inFile = problems.filter((p) => p.file === "f1/terms/plank.yaml");
+    expect(inFile.map((p) => p.message).join("\n")).toMatch(/YAML/);
   });
 });

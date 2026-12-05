@@ -157,10 +157,7 @@ export interface Assembly extends Sourced {
 
 /** The subjects Deep Dives cover. */
 export type DeepDiveSubject =
-  | "data-performance-engineering"
-  | "strategy"
-  | "simulation"
-  | "lifing";
+  "data-performance-engineering" | "strategy" | "simulation" | "lifing";
 
 /** An optional, in-depth branch off the Journey at one Location. */
 export interface DeepDive extends Sourced {
