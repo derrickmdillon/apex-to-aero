@@ -66,6 +66,9 @@ export function JourneyWorld({
   const panel = useRef<HTMLElement>(null);
   useEffect(() => {
     panel.current?.scrollTo({ top: 0 });
+    // On a phone the page scrolls instead of the panel: Next sits at the
+    // foot, so start the new stage at the diorama's flight.
+    window.scrollTo({ top: 0 });
   }, [location]);
 
   const locations = journey.path.stages.slice(1);

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useReducer, useState } from "react";
+import { lazy, Suspense, useEffect, useReducer, useRef, useState } from "react";
 import {
   catalogue,
   type Assembly,
@@ -18,6 +18,7 @@ import {
   type ExplorerEvent,
   type ExplorerState,
 } from "./explorer.ts";
+import { prefersReducedMotion } from "./scene/quality.ts";
 import type { PointerAt } from "./scene/CarScene.tsx";
 
 const CarScene = lazy(() => import("./scene/CarScene.tsx"));
@@ -50,14 +51,20 @@ function CarStage({
         className="car-explorer__stage"
         data-hovering={state.hovered !== null}
       >
-        <Suspense fallback={null}>
-          <CarScene
-            state={state}
-            dispatch={dispatch}
-            onPointerAt={setPointer}
-            onFirstFrame={() => setDrawn(true)}
-          />
-        </Suspense>
+        <div
+          className="car-explorer__scene"
+          role="img"
+          aria-label="The Reference Car in 3D"
+        >
+          <Suspense fallback={null}>
+            <CarScene
+              state={state}
+              dispatch={dispatch}
+              onPointerAt={setPointer}
+              onFirstFrame={() => setDrawn(true)}
+            />
+          </Suspense>
+        </div>
         {drawn ? null : (
           <p className="stage--message stage__overlay" role="status">
             Preparing 3D…
@@ -270,6 +277,28 @@ function SelectedPanel({
   );
 }
 
+/** Where the panel sits above the parts tree, under the pinned car. */
+const PHONE = "(max-width: 767px)";
+
+/**
+ * On a phone, brings the selected part's panel into view whenever the
+ * Learner picks another part (in the tree below it, or on the car above).
+ */
+function useRevealOnPhone(selected: string | null) {
+  const panel = useRef<HTMLDivElement>(null);
+  const shown = useRef(selected);
+  useEffect(() => {
+    if (selected === shown.current) return;
+    shown.current = selected;
+    if (selected === null || !window.matchMedia(PHONE).matches) return;
+    panel.current?.scrollIntoView({
+      block: "start",
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    });
+  }, [selected]);
+  return panel;
+}
+
 /**
  * The Car Explorer as a link opens it: with the linked Assembly or Component
  * selected (a Component's Assembly opened out), if it is in the Series.
@@ -301,6 +330,7 @@ export function CarExplorer({
   );
   const { name } = catalogue.get("series", series);
   const assemblies = catalogue.list("assembly", series);
+  const panel = useRevealOnPhone(state.selected);
 
   return (
     <main className="car-explorer">
@@ -323,7 +353,9 @@ export function CarExplorer({
           </button>
         </header>
         <PartsTree state={state} dispatch={dispatch} assemblies={assemblies} />
-        <SelectedPanel selected={state.selected} dispatch={dispatch} />
+        <div className="car-explorer__selected" ref={panel}>
+          <SelectedPanel selected={state.selected} dispatch={dispatch} />
+        </div>
       </aside>
     </main>
   );

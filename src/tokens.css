@@ -75,7 +75,15 @@
   --focus-width: 2px;
   --stage-height: max(70vh, 420px);
   --stage-height-narrow: 50vh;
+  --stage-height-pinned: 40vh;
   --nav-height: 64px;
   --control-height: 48px;
   --content-max: 1440px;
+}
+
+/* Phones: a long word in a display heading must fit a 320px screen */
+@media (max-width: 479px) {
+  :root {
+    --size-display-lg: 32px;
+  }
 }

@@ -32,6 +32,8 @@ h1,
 h2,
 h3 {
   margin: 0;
+  /* Never push the page wider than the screen */
+  overflow-wrap: break-word;
   color: var(--color-ink);
   font-weight: var(--weight-bold);
 }
@@ -169,7 +171,7 @@ h3 {
 /* Entry cards */
 .entries {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: var(--space-lg);
 }
 

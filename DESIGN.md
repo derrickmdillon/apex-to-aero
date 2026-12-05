@@ -46,6 +46,7 @@ typography:
   display-lg:
     {
       size: "clamp(40px, 5vw, 56px)",
+      phone: 32px,
       weight: 700,
       lineHeight: 1.05,
       tracking: -0.5px,
@@ -83,6 +84,7 @@ sizes:
   focus-width: 2px
   stage-height: "max(70vh, 420px)"
   stage-height-narrow: 50vh
+  stage-height-pinned: 40vh
   measure-lead: 40ch
   content-max: 1440px
 ---
@@ -135,6 +137,9 @@ Inter Variable is self-hosted, so the app needs no font CDN.
 - `display-xl` / `display-lg` are UPPERCASE with -0.5px tracking: page and
   hero headings. Set the case in CSS (`text-transform`), not in the content,
   so screen readers and tests see normal words.
+- On phones (below 480px) `display-lg` drops to 32px, so a long word such as
+  "Aerodynamics" fits a 320px screen. Headings break a word rather than
+  widen the page.
 - `title-*` for card titles and lead copy, sentence case.
 - `label` is the "machined" voice: tags, text links, buttons, tabs. Uppercase,
   1.5px tracking, never less.
@@ -271,6 +276,10 @@ one-lime-part rule.
   cost seconds of CPU. The scene draws only while something moves: the idle
   turn stops for good at the first touch, and never starts when the Learner
   prefers reduced motion.
+- **Phones:** below 768px the stage is pinned to the top of the screen at
+  `stage-height-pinned` while the sidebar scrolls under it, and the selected
+  part's panel sits above the parts tree. Choosing a part scrolls its panel
+  into view. Drag turns the car, pinch zooms and two fingers pan.
 - **Known gaps** to close in the real build: no panel lines or sharp creases
   yet, flat black inlets, an empty cockpit, plain rims and plain endplates.
 

@@ -191,6 +191,24 @@
 }
 
 @media (max-width: 767px) {
+  /* Narrow buttons, so Back and Next share one row */
+  .button {
+    padding: 0 var(--space-md);
+  }
+
+  .step-controls {
+    flex-wrap: nowrap;
+    gap: var(--space-xs);
+  }
+
+  .step-controls .button--primary {
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: var(--space-xs);
+    padding-block: var(--space-xs);
+  }
+
   .journey-world {
     display: block;
     height: auto;
