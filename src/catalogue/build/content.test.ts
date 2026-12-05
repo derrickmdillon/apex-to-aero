@@ -191,6 +191,38 @@ describe("the real content files", () => {
     expect(catalogue.whereTaught("f1/standard-ecu")).toContainEqual(deepDive);
   });
 
+  it("offer the lifing Deep Dive at the garage, pointing to the lifed Components on the car", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const lifing = catalogue
+      .deepDivesAt("f1/garage")
+      .find((deepDive) => deepDive.subject === "lifing");
+    const shown = lifing?.sections.flatMap((section) => section.components);
+
+    expect(shown).toEqual(
+      expect.arrayContaining([
+        "f1/power-unit/ice",
+        "f1/power-unit/turbocharger",
+        "f1/power-unit/mgu-k",
+        "f1/power-unit/exhaust",
+        "f1/floor/plank",
+      ])
+    );
+    for (const id of shown ?? []) {
+      expect(catalogue.get("component", id).lifing).not.toBeNull();
+    }
+  });
+
+  it("teach lifing and grid penalties in the lifing Deep Dive", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const deepDive = { kind: "deep-dive", id: "f1/lifing" };
+
+    expect(catalogue.whereTaught("f1/lifing")).toContainEqual(deepDive);
+    expect(catalogue.whereTaught("f1/grid-penalty")).toContainEqual(deepDive);
+    expect(catalogue.whereTaught("f1/plank")).toContainEqual(deepDive);
+  });
+
   it("give the F1 Reference Car a floor, front wing and power unit, with Aerodynamics owning the aero parts", () => {
     if (!result.ok) return;
     const catalogue = createCatalogue(result.content);
