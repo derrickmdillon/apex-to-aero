@@ -1,0 +1,71 @@
+name: Gearbox
+owner: design
+summary: >-
+  The transmission bolted to the back of the power unit, which drives the two
+  rear wheels. It is a structural part of the car: the rear suspension and
+  the rear crash structure hang off its case. Gear changes are made by the
+  driver with paddles, take at most 200 ms going up and 300 ms going down,
+  and may never be automatic (Article C9.8). Traction control and any device
+  that sends torque from a slower to a faster wheel are banned (Articles C9.1
+  and C9.9). A team may design its own gearbox or buy one from another team,
+  and each supplier's design is homologated and then largely frozen (Articles
+  C9.4 and C9.5).
+sources: &c
+  - title: "FIA 2026 F1 Regulations – Section C: Technical (Issue 17)"
+    publisher: FIA
+    url: https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf
+verified: false
+components:
+  - id: case
+    name: Gearbox case
+    summary: >-
+      The housing around the gears, which also carries the rear suspension.
+      Unlike the homologated parts inside it, the case may still be modified,
+      as long as those parts keep their layout (Article C9.4). The tethers on the rear wheels and the
+      rear crash structure are anchored to it (Article C14.4).
+    sources: *c
+    verified: false
+  - id: gears
+    name: Gears
+    summary: >-
+      Eight forward gear pairs and a reverse, on two parallel shafts with the
+      input shaft in line with the engine's crankshaft. Each gear pair must be
+      steel, at least 12 mm wide and weigh at least 600 g, and continuously
+      variable transmissions are banned (Articles C9.5 to C9.7).
+    lifing:
+      summary: |-
+        Each team must declare its eight forward gear ratios to the FIA by
+        the first event of the season and race them all year. In 2026, the
+        first season of these rules, the set may be changed once (Article
+        C9.6).
+
+        The Sporting Regulations set no season allocation for the gearbox,
+        unlike the power unit elements (Article B8.2), so how far each gear
+        set and case may run before it is inspected or replaced is lifing the
+        team does itself.
+      sources:
+        - title: "FIA 2026 F1 Regulations – Section C: Technical (Issue 17)"
+          publisher: FIA
+          url: https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf
+        - title: "FIA 2026 F1 Regulations – Section B: Sporting (Issue 6)"
+          publisher: FIA
+          url: https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_b_sporting_-_iss_06_-_2026-04-28.pdf
+    sources: *c
+    verified: false
+  - id: driveshafts
+    name: Driveshafts
+    summary: >-
+      The two shafts that carry the drive from the gearbox out to the rear
+      wheels. They must be steel, with a bore of constant diameter along most
+      of their length (Article C9.10).
+    sources: *c
+    verified: false
+  - id: rear-impact-structure
+    name: Rear impact structure
+    summary: >-
+      The crushable carbon box behind the gearbox that absorbs the energy of
+      a crash from behind. Its outside shape is fixed by the rules, and it
+      must pass a crash test and be tied to the gearbox case with a tether
+      (Articles C13.7 and C14.4). The central rear light sits on its back.
+    sources: *c
+    verified: false

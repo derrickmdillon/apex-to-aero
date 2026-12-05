@@ -150,6 +150,26 @@ describe("the real content files", () => {
     );
   });
 
+  it("build the F1 Reference Car from 15 to 25 Assemblies, the running gear owned by Vehicle Dynamics", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const assemblies = catalogue.list("assembly", "f1");
+
+    expect(assemblies.length).toBeGreaterThanOrEqual(15);
+    expect(assemblies.length).toBeLessThanOrEqual(25);
+    expect(
+      catalogue.assembliesOwnedBy("f1/vehicle-dynamics").map((a) => a.name)
+    ).toEqual(
+      expect.arrayContaining([
+        "Front suspension",
+        "Rear suspension",
+        "Steering",
+        "Brakes",
+        "Wheels and tyres",
+      ])
+    );
+  });
+
   it("break every F1 Assembly into Components", () => {
     if (!result.ok) return;
     const empty = createCatalogue(result.content)
@@ -160,7 +180,7 @@ describe("the real content files", () => {
     expect(empty).toEqual([]);
   });
 
-  it("give the lifed power unit elements and the plank their Lifing, cited to the regulations", () => {
+  it("give the lifed power unit elements, plank, tyres, fuel cell and gears their Lifing, cited to the regulations", () => {
     if (!result.ok) return;
     const catalogue = createCatalogue(result.content);
     const lifed = [
@@ -168,7 +188,12 @@ describe("the real content files", () => {
       "f1/power-unit/turbocharger",
       "f1/power-unit/mgu-k",
       "f1/power-unit/exhaust",
+      "f1/energy-store/battery",
+      "f1/energy-store/control-electronics",
       "f1/floor/plank",
+      "f1/wheels-and-tyres/tyres",
+      "f1/fuel-system/fuel-cell",
+      "f1/gearbox/gears",
     ].map((id) => catalogue.get("component", id).lifing);
 
     for (const lifing of lifed) {
