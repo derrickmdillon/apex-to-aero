@@ -171,20 +171,33 @@ Inter Variable is self-hosted, so the app needs no font CDN.
 
 ## 3D scenes
 
-Settled in the #3 prototype session. The prototype that chose the Journey
-world (three variants) is kept on the `prototype/journey-world` branch.
+Settled in the #3 prototype sessions. The prototype that chose the Journey
+world (three variants) is kept on the `prototype/journey-world` branch; the
+one that chose the Car Explorer look is on `prototype/reference-car`.
+
+Scenes come in two styles:
+
+- **Stylised** (the landing hero and the Journey world): low-poly and
+  flat-shaded, as described below. These scenes show how places and people
+  relate, so simple shapes read best.
+- **Studio** (the Car Explorer only): physically lit and close to
+  photoreal, because close inspection of parts is the whole point. See
+  [Car Explorer](#car-explorer).
+
+Both styles share the black background, unbranded neutral paint and the
+one-lime-part rule.
 
 - **Background:** `canvas` black, no fog or skybox, so the scene sits inside
   the page.
-- **Materials:** matte `meshStandardMaterial` (roughness 0.4 to 0.9) with
+- **Materials (stylised):** matte `meshStandardMaterial` (roughness 0.4 to 0.9) with
   `flatShading` on curved parts for the low-poly look. Bodywork is a light
   neutral grey, aero parts `carbon`, tyres `surface-card`. `accent` is
   allowed on one small highlighted part, such as a selected Assembly.
-- **Lighting:** a white key light from front-above, a cool blue-grey rim light
+- **Lighting (stylised):** a white key light from front-above, a cool blue-grey rim light
   from low behind (about 1.5 units up, intensity 0.9) so it catches edges
   without tinting floors blue, and low ambient (about 0.25). Shape comes from
   the light, not from colour.
-- **Camera:** about 40° field of view, slow idle rotation (0.25 rad/s). On
+- **Camera (stylised):** about 40° field of view, slow idle rotation (0.25 rad/s). On
   wide screens the subject sits right of centre so it clears the hero copy.
 
 ### Journey world
@@ -209,6 +222,30 @@ world (three variants) is kept on the `prototype/journey-world` branch.
   `accent` rule, and below it the current Location's title in uppercase
   display type, its description, its Roles as hairline-outlined chips, and
   Overview and Next buttons. The canvas takes the rest of the width.
+
+### Car Explorer
+
+- **Studio style.** The Reference Car is still built in code (ADR-0002), but
+  with smooth, physically based materials instead of flat shading: clearcoat
+  paint, a carbon-weave texture on aero parts, rubber tyres and metal
+  suspension. Paint is a neutral off-white, silver or graphite, never a
+  team colour.
+- **Lighting:** ACES Filmic tone mapping, an image-based studio environment
+  generated in code (soft panels on a dim dome, no downloaded HDR), plus a
+  shadow-casting key light and a cool rim light.
+- **Ground:** the background stays `canvas` black, but the car sits on a
+  near-black floor with a soft contact shadow and a faint reflection, so it
+  reads as standing on something. Screen-space ambient occlusion darkens
+  the joins between parts.
+- **Camera:** a narrow, lens-like field of view (about 30°) with orbit, zoom
+  and pan.
+- **Accent:** lime marks only the selected Assembly (or, with nothing
+  selected, one small detail such as an endplate pinstripe).
+- **Performance:** this is the heaviest scene in the app. Shadows, the
+  reflection and ambient occlusion are the first things to drop on
+  low-powered devices.
+- **Known gaps** to close in the real build: no panel lines or sharp creases
+  yet, flat black inlets, an empty cockpit, plain rims and plain endplates.
 
 ## Don't
 
