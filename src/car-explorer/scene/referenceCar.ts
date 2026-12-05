@@ -1,5 +1,5 @@
-// The F1 Reference Car (ADR-0002): procedural Assemblies keyed by Content
-// Catalogue IDs, plus the bodywork not yet modelled as an Assembly.
+// The F1 Reference Car (ADR-0002): procedural Assemblies made of Components,
+// keyed by Content Catalogue IDs, plus the bodywork not yet an Assembly.
 import {
   Group,
   Mesh,
@@ -10,8 +10,12 @@ import {
 } from "three";
 import {
   buildDiffuser,
-  buildFloor,
-  buildFrontWing,
+  buildFloorBody,
+  buildFloorFences,
+  buildFrontWingEndplates,
+  buildFrontWingFlaps,
+  buildFrontWingMainPlane,
+  buildPlank,
   buildRearWing,
 } from "./aero.ts";
 import {
@@ -23,19 +27,37 @@ import {
 } from "./body.ts";
 import type { CarMaterials } from "./materials.ts";
 import { assembly } from "./parts.ts";
-import { buildPowerUnit } from "./powerUnit.ts";
+import {
+  buildEngine,
+  buildExhaust,
+  buildMguK,
+  buildTurbocharger,
+} from "./powerUnit.ts";
 import { buildSuspension, buildWheels } from "./running.ts";
 
 /** Car-space offset in metres: x forward, y up, z right. */
 type Offset = readonly [number, number, number];
 
 /**
- * How one Assembly is drawn: the builder for its meshes and where it moves
- * in the exploded view. `id` is the Assembly's Content Catalogue ID.
+ * How one Component is drawn: the builder for its meshes, in car space, and
+ * where it moves, relative to its Assembly, when the Assembly is opened.
+ */
+export interface ComponentModel {
+  /** The Component's `id` in its Assembly's content file, such as `plank`. */
+  readonly id: string;
+  build(materials: CarMaterials): readonly (Mesh | Group)[];
+  /** Where the Component moves when its Assembly is opened. */
+  readonly open: Offset;
+}
+
+/**
+ * How one Assembly is drawn: its Components, and where it moves in the
+ * exploded view. `id` is the Assembly's Content Catalogue ID. Every mesh of
+ * an Assembly belongs to one of its Components.
  */
 export interface AssemblyModel {
   readonly id: string;
-  build(materials: CarMaterials): Group;
+  readonly components: readonly ComponentModel[];
   /** Where the Assembly moves to when the car is exploded. */
   readonly explode: Offset;
 }
@@ -44,26 +66,47 @@ export interface AssemblyModel {
 const CONTEXT_EXPLODE: Offset = [0, 0.45, 0];
 
 /**
- * The F1 Reference Car's Assemblies. To add one (#12), add its content file,
- * move its builder out of `buildContext` and list it here.
+ * The F1 Reference Car's Assemblies. To add one (#12), add its content file
+ * with its Components, move its builders out of `buildContext`, split them
+ * into one builder per Component and list it here. `content.test.ts`
+ * checks these match the content.
  */
 export const f1AssemblyModels: readonly AssemblyModel[] = [
   {
     id: "f1/front-wing",
-    build: buildFrontWing,
     explode: [0.8, 0.45, 0],
+    components: [
+      { id: "main-plane", build: buildFrontWingMainPlane, open: [0, 0, 0] },
+      { id: "flaps", build: buildFrontWingFlaps, open: [-0.2, 0.32, 0] },
+      { id: "endplates", build: buildFrontWingEndplates, open: [0.3, 0.6, 0] },
+    ],
   },
   {
     id: "f1/floor",
-    build: (m) => assembly("floor", buildFloor(m), buildDiffuser(m)),
     explode: [0, 0, 0],
+    components: [
+      { id: "floor-body", build: buildFloorBody, open: [0, 0, 0] },
+      { id: "fences", build: buildFloorFences, open: [0.25, 0.35, 0] },
+      { id: "diffuser", build: buildDiffuser, open: [-0.5, 0.1, 0] },
+      { id: "plank", build: buildPlank, open: [0, 0.02, 1.35] },
+    ],
   },
   {
     id: "f1/power-unit",
-    build: buildPowerUnit,
     explode: [0, 0.45, 1.35],
+    components: [
+      { id: "ice", build: buildEngine, open: [0, 0, 0] },
+      { id: "turbocharger", build: buildTurbocharger, open: [-0.35, 0.3, 0] },
+      { id: "mgu-k", build: buildMguK, open: [0.15, -0.05, -0.4] },
+      { id: "exhaust", build: buildExhaust, open: [-0.1, 0.45, 0] },
+    ],
   },
 ];
+
+/** The Content Catalogue ID of one of an Assembly model's Components. */
+export function componentId(model: AssemblyModel, component: ComponentModel) {
+  return `${model.id}/${component.id}`;
+}
 
 /** Bodywork and running gear not yet split into Assemblies. */
 function buildContext(m: CarMaterials): Group {
@@ -80,17 +123,25 @@ function buildContext(m: CarMaterials): Group {
   );
 }
 
-/** A piece of the car that moves when it explodes. */
+/** A piece of the car that moves, with its own materials so it can be tinted. */
 export interface Movable {
   readonly group: Group;
-  readonly exploded: Vector3;
+  /** Where it moves to: exploded for an Assembly, opened for a Component. */
+  readonly moved: Vector3;
+  readonly materials: readonly MeshStandardMaterial[];
 }
 
-/** An Assembly on the car, with its own materials so it can be highlighted. */
+/** A Component on the car. */
+export interface KeyedComponent extends Movable {
+  /** The Content Catalogue ID; also the group's name. */
+  readonly id: string;
+}
+
+/** An Assembly on the car, made of its Components. */
 export interface KeyedPart extends Movable {
   /** The Content Catalogue ID; also the group's name. */
   readonly id: string;
-  readonly materials: readonly MeshStandardMaterial[];
+  readonly components: readonly KeyedComponent[];
 }
 
 /** The built car. */
@@ -132,48 +183,94 @@ function usesMaterial(object: Object3D, material: Material): boolean {
   return Array.isArray(used) ? used.includes(material) : used === material;
 }
 
+/** Builds an Assembly; `owned` gives each Component its own materials. */
+function buildPart(
+  model: AssemblyModel,
+  m: CarMaterials,
+  owned: (group: Group) => MeshStandardMaterial[]
+): KeyedPart {
+  const components = model.components.map((component): KeyedComponent => {
+    const id = componentId(model, component);
+    const group = assembly(id, ...component.build(m));
+    return {
+      id,
+      group,
+      moved: new Vector3(...component.open),
+      materials: owned(group),
+    };
+  });
+  return {
+    id: model.id,
+    group: assembly(model.id, ...components.map((c) => c.group)),
+    moved: new Vector3(...model.explode),
+    materials: components.flatMap((c) => c.materials),
+    components,
+  };
+}
+
 /**
  * Builds a Reference Car from its Assembly models: x forward, y up, z right,
- * metres, sitting on y = 0. Each Assembly is a group named by its ID.
+ * metres, sitting on y = 0. Each Assembly is a group named by its ID, holding
+ * a group per Component named by the Component's ID.
  */
 export function buildReferenceCar(
   models: readonly AssemblyModel[],
   m: CarMaterials
 ): ReferenceCar {
-  const parts = models.map((model): KeyedPart => {
-    const group = model.build(m);
-    group.name = model.id;
-    return {
-      id: model.id,
-      group,
-      exploded: new Vector3(...model.explode),
-      materials: ownMaterials(group),
-    };
-  });
+  // Find the accent marks before each piece gets its own copy of the materials.
+  const accentMarks: Object3D[] = [];
+  const owned = (group: Group) => {
+    group.traverse((o) => {
+      if (usesMaterial(o, m.accent)) accentMarks.push(o);
+    });
+    return ownMaterials(group);
+  };
+  const parts = models.map((model) => buildPart(model, m, owned));
+  const contextGroup = buildContext(m);
   const context: Movable = {
-    group: buildContext(m),
-    exploded: new Vector3(...CONTEXT_EXPLODE),
+    group: contextGroup,
+    moved: new Vector3(...CONTEXT_EXPLODE),
+    materials: owned(contextGroup),
   };
   const root = assembly(
     "reference-car",
     context.group,
     ...parts.map((p) => p.group)
   );
-  const accentMarks: Object3D[] = [];
-  root.traverse((o) => {
-    if (usesMaterial(o, m.accent)) accentMarks.push(o);
-  });
   return { root, parts, context, accentMarks };
 }
 
-/** The ID of the Assembly an object belongs to, or null for other bodywork. */
+/**
+ * The ID of the part an object belongs to, or null for other bodywork: the
+ * Component if its Assembly is open, otherwise the Assembly.
+ */
 export function partIdOf(
   car: ReferenceCar,
-  object: Object3D | null
+  object: Object3D | null,
+  openAssembly: string | null
 ): string | null {
-  const ids = new Set(car.parts.map((p) => p.id));
+  const open = car.parts.find((p) => p.id === openAssembly);
+  const ids = new Set([
+    ...car.parts.map((p) => p.id),
+    ...(open?.components.map((c) => c.id) ?? []),
+  ]);
   for (let o = object; o !== null; o = o.parent) {
     if (ids.has(o.name)) return o.name;
   }
   return null;
+}
+
+const noRaycast = () => {};
+
+/**
+ * Makes a piece of the car pickable or not. A faded piece lets the pointer
+ * through to the open Assembly behind it.
+ */
+export function setPickable(group: Group, pickable: boolean) {
+  group.traverse((o) => {
+    if (!(o instanceof Mesh)) return;
+    // Removing the override restores the Mesh's own raycast.
+    if (pickable) Reflect.deleteProperty(o, "raycast");
+    else o.raycast = noRaycast;
+  });
 }

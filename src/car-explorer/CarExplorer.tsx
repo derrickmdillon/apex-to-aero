@@ -1,5 +1,10 @@
 import { lazy, Suspense, useReducer, useState } from "react";
-import { catalogue, type Assembly, type SeriesId } from "../catalogue/index.ts";
+import {
+  catalogue,
+  type Assembly,
+  type Component,
+  type SeriesId,
+} from "../catalogue/index.ts";
 import { Prose } from "../content-ui/Prose.tsx";
 import { Sourcing } from "../content-ui/Sourcing.tsx";
 import { NoWebGL, RendererBoundary } from "../Stage.tsx";
@@ -8,6 +13,7 @@ import "./car-explorer.css";
 import {
   explorerReducer,
   initialExplorer,
+  openAssembly,
   type ExplorerEvent,
   type ExplorerState,
 } from "./explorer.ts";
@@ -17,19 +23,23 @@ const CarScene = lazy(() => import("./scene/CarScene.tsx"));
 
 type Dispatch = (event: ExplorerEvent) => void;
 
+/** The name of an Assembly or Component, by its ID. */
+function partName(id: string): string | undefined {
+  return (catalogue.find("assembly", id) ?? catalogue.find("component", id))
+    ?.name;
+}
+
 function CarStage({
   state,
   dispatch,
-  assemblies,
 }: {
   state: ExplorerState;
   dispatch: Dispatch;
-  assemblies: readonly Assembly[];
 }) {
   const [hasWebGL] = useState(isWebGLAvailable);
   const [drawn, setDrawn] = useState(false);
   const [pointer, setPointer] = useState<PointerAt | null>(null);
-  const hovered = assemblies.find((a) => a.id === state.hovered);
+  const hovered = state.hovered === null ? undefined : partName(state.hovered);
 
   if (!hasWebGL) return <NoWebGL />;
 
@@ -58,11 +68,38 @@ function CarStage({
             style={{ left: pointer.x, top: pointer.y }}
             aria-hidden="true"
           >
-            {hovered.name}
+            {hovered}
           </p>
         ) : null}
       </div>
     </RendererBoundary>
+  );
+}
+
+/** One part in the parts tree, shared with the 3D view's hover and selection. */
+function PartButton({
+  id,
+  name,
+  state,
+  dispatch,
+}: {
+  id: string;
+  name: string;
+  state: ExplorerState;
+  dispatch: Dispatch;
+}) {
+  return (
+    <button
+      type="button"
+      className="car-explorer__part"
+      aria-pressed={id === state.selected}
+      data-hovered={id === state.hovered}
+      onClick={() => dispatch({ type: "part-picked", id })}
+      onPointerEnter={() => dispatch({ type: "part-hovered", id })}
+      onPointerLeave={() => dispatch({ type: "hover-ended", id })}
+    >
+      {name}
+    </button>
   );
 }
 
@@ -81,21 +118,29 @@ function PartsTree({
       <ul>
         {assemblies.map((assembly) => (
           <li key={assembly.id}>
-            <button
-              type="button"
-              className="car-explorer__part"
-              aria-pressed={assembly.id === state.selected}
-              data-hovered={assembly.id === state.hovered}
-              onClick={() => dispatch({ type: "part-picked", id: assembly.id })}
-              onPointerEnter={() =>
-                dispatch({ type: "part-hovered", id: assembly.id })
-              }
-              onPointerLeave={() =>
-                dispatch({ type: "hover-ended", id: assembly.id })
-              }
-            >
-              {assembly.name}
-            </button>
+            <PartButton
+              id={assembly.id}
+              name={assembly.name}
+              state={state}
+              dispatch={dispatch}
+            />
+            {assembly.id === openAssembly(state) ? (
+              <ul
+                className="car-explorer__components"
+                aria-label={`${assembly.name} Components`}
+              >
+                {assembly.components.map((component) => (
+                  <li key={component.id}>
+                    <PartButton
+                      id={component.id}
+                      name={component.name}
+                      state={state}
+                      dispatch={dispatch}
+                    />
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </li>
         ))}
       </ul>
@@ -121,6 +166,10 @@ function AssemblyPanel({
       </h2>
       <p className="label car-explorer__owner">Owned by {owner.name}</p>
       <Prose prose={assembly.summary} />
+      <p className="car-explorer__hint">
+        Its {assembly.components.length} Components are opened out on the car.
+        Choose one in the list or on the car to learn what it does.
+      </p>
       <Sourcing item={assembly} label={assembly.name} />
       <button
         type="button"
@@ -133,19 +182,100 @@ function AssemblyPanel({
   );
 }
 
+function ComponentPanel({
+  component,
+  dispatch,
+}: {
+  component: Component;
+  dispatch: Dispatch;
+}) {
+  const assembly = catalogue.get("assembly", component.assembly);
+  const headingId = `panel-${component.id}`;
+  return (
+    <section className="car-explorer__panel" aria-labelledby={headingId}>
+      <span className="accent-rule car-explorer__marker" aria-hidden="true" />
+      <p className="label car-explorer__tag">Component · {assembly.name}</p>
+      <h2 id={headingId} className="car-explorer__title">
+        {component.name}
+      </h2>
+      <Prose prose={component.summary} />
+      {component.lifing === null ? null : (
+        <section
+          className="car-explorer__lifing"
+          aria-labelledby={`${headingId}-lifing`}
+        >
+          <h3
+            id={`${headingId}-lifing`}
+            className="label car-explorer__heading"
+          >
+            Lifing
+          </h3>
+          <Prose prose={component.lifing.summary} />
+          <Sourcing
+            item={{
+              sources: component.lifing.sources,
+              verified: component.verified,
+            }}
+            label={`${component.name} Lifing`}
+          />
+        </section>
+      )}
+      <Sourcing item={component} label={component.name} />
+      <div className="car-explorer__actions">
+        <button
+          type="button"
+          className="car-explorer__button"
+          onClick={() => dispatch({ type: "part-picked", id: assembly.id })}
+        >
+          Back to {assembly.name}
+        </button>
+        <button
+          type="button"
+          className="car-explorer__button"
+          onClick={() => dispatch({ type: "panel-closed" })}
+        >
+          Close
+        </button>
+      </div>
+    </section>
+  );
+}
+
+/** The info panel for the selected Assembly or Component, or a hint. */
+function SelectedPanel({
+  selected,
+  dispatch,
+}: {
+  selected: string | null;
+  dispatch: Dispatch;
+}) {
+  const assembly =
+    selected === null ? undefined : catalogue.find("assembly", selected);
+  if (assembly !== undefined)
+    return <AssemblyPanel assembly={assembly} dispatch={dispatch} />;
+  const component =
+    selected === null ? undefined : catalogue.find("component", selected);
+  if (component !== undefined)
+    return <ComponentPanel component={component} dispatch={dispatch} />;
+  return (
+    <p className="car-explorer__hint">
+      Choose an Assembly in the list or on the car to learn what it does.
+    </p>
+  );
+}
+
 /**
  * The Car Explorer: a Series' Reference Car in 3D beside its parts tree and
- * the info panel of the selected Assembly.
+ * the info panel of the selected Assembly or Component.
  */
 export function CarExplorer({ series }: { series: SeriesId }) {
   const [state, dispatch] = useReducer(explorerReducer, initialExplorer);
   const { name } = catalogue.get("series", series);
   const assemblies = catalogue.list("assembly", series);
-  const selected = assemblies.find((a) => a.id === state.selected);
 
   return (
     <main className="car-explorer">
-      <CarStage state={state} dispatch={dispatch} assemblies={assemblies} />
+      <CarStage state={state} dispatch={dispatch} />
       <aside className="car-explorer__sidebar" aria-label="Car Explorer">
         <header className="car-explorer__header">
           <p className="label car-explorer__tag">{name} · Reference Car</p>
@@ -164,13 +294,7 @@ export function CarExplorer({ series }: { series: SeriesId }) {
           </button>
         </header>
         <PartsTree state={state} dispatch={dispatch} assemblies={assemblies} />
-        {selected === undefined ? (
-          <p className="car-explorer__hint">
-            Choose an Assembly in the list or on the car to learn what it does.
-          </p>
-        ) : (
-          <AssemblyPanel assembly={selected} dispatch={dispatch} />
-        )}
+        <SelectedPanel selected={state.selected} dispatch={dispatch} />
       </aside>
     </main>
   );

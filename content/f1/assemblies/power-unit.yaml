@@ -15,4 +15,105 @@ sources:
     publisher: FIA
     url: https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf
 verified: false
-components: []
+# Every element below is lifed the same way: a per-season allocation per
+# driver (Section B, Article B8.2) and grid penalties for going over it.
+components:
+  - id: ice
+    name: Internal combustion engine
+    summary: >-
+      The petrol engine at the heart of the power unit: a 1.6-litre V6 with
+      its six cylinders in a 90-degree V, running on advanced sustainable fuel
+      (Article C5.1). The rules call it the ICE and count it as one element of
+      the power unit, separate from the turbocharger, MGU-K and exhaust.
+    lifing:
+      summary: |-
+        Each driver may use 3 engines in a season (Article B8.2), plus one
+        extra in 2026, the first season of these rules, so 4 in all. An
+        engine counts as used once the car leaves the pit lane with it
+        fitted, and the FIA seals every engine so it can't be rebuilt.
+
+        The first time a driver fits one engine more than allowed, they take
+        a 10-place grid penalty for that race; every further extra engine
+        costs 5 places. Penalties add up, and a driver with more than 15
+        places starts behind every other classified driver. Teams therefore
+        plan, across the season, when each engine is fitted and how far it
+        runs.
+      sources: &pu-lifing
+        - title: "FIA 2026 F1 Regulations – Section B: Sporting (Issue 6)"
+          publisher: FIA
+          url: https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_b_sporting_-_iss_06_-_2026-04-28.pdf
+        - title: The beginner's guide to F1 power unit penalties
+          publisher: Formula 1
+          url: https://www.formula1.com/en/latest/article/the-beginners-guide-to-f1-power-unit-penalties.2TSy7BFgEvdNLojGLWS3F1
+    sources: &pu-technical
+      - title: "F1 2026 regulations: Everything you need to know about the new Formula 1 rules for 2026"
+        publisher: Formula 1
+        url: https://www.formula1.com/en/latest/article/everything-you-need-to-know-about-the-new-f1-rules-for-2026.48bv0VTxhIlhrQXmxercXk
+      - title: "FIA 2026 F1 Regulations – Section C: Technical (Issue 17)"
+        publisher: FIA
+        url: https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf
+    verified: false
+  - id: turbocharger
+    name: Turbocharger
+    summary: >-
+      A turbine spun by the exhaust gas, joined by one shaft to a compressor
+      that forces extra air into the engine. The rules allow exactly one
+      single-stage turbine and compressor on a common shaft (Article C5.3).
+      Before 2026 a motor-generator on this shaft (the MGU-H) also recovered
+      energy; it has been removed.
+    lifing:
+      summary: |-
+        Each driver may use 3 turbochargers in a season (Article B8.2), plus
+        one extra in 2026, so 4 in all. A turbocharger counts as used once
+        the car leaves the pit lane with it fitted.
+
+        Going over the allocation costs the same grid penalties as for an
+        engine: 10 places the first time, 5 places for each further one, and
+        a start from behind the classified drivers once the total passes 15
+        places.
+      sources: *pu-lifing
+    sources: *pu-technical
+    verified: false
+  - id: mgu-k
+    name: MGU-K
+    summary: >-
+      The motor generator unit, kinetic: an electric machine geared to the
+      engine's crankshaft. Under braking it works as a generator and charges
+      the energy store; on the throttle it drives the car with up to 350 kW
+      of electrical power, roughly three times as much as before 2026
+      (Section C, Articles C5.2 and C5.18).
+    lifing:
+      summary: |-
+        Each driver may use 2 MGU-Ks in a season (Article B8.2), plus one
+        extra in 2026, so 3 in all, fewer than for the engine or
+        turbocharger.
+
+        Going over the allocation costs the same grid penalties as for an
+        engine: 10 places the first time, 5 places for each further one, and
+        a start from behind the classified drivers once the total passes 15
+        places.
+      sources: *pu-lifing
+    sources: *pu-technical
+    verified: false
+  - id: exhaust
+    name: Exhaust
+    summary: >-
+      The pipes that carry hot gas from each bank of cylinders to the
+      turbocharger's turbine and then out through a single tailpipe at the
+      back of the car. The rules count the left and right primaries and the
+      left and right secondaries as an exhaust set.
+    lifing:
+      summary: |-
+        Each driver may use 3 exhaust sets in a season (Article B8.2), plus
+        one extra in 2026, so 4 in all. The four pieces of a set (left and
+        right primaries, left and right secondaries) are counted separately,
+        so replacing a single cracked pipe uses up one of that piece's
+        allocation.
+
+        Going over the allocation costs the same grid penalties as for an
+        engine: 10 places the first time, 5 places for each further one, and
+        a start from behind the classified drivers once the total passes 15
+        places.
+      sources: *pu-lifing
+    sources: *pu-technical
+    verified: false

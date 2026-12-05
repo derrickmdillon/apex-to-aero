@@ -6,11 +6,11 @@ import {
   TorusGeometry,
   TubeGeometry,
   Vector3,
-  type Group,
+  type Mesh,
 } from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import type { CarMaterials } from "./materials.ts";
-import { assembly, part, sideName, sides } from "./parts.ts";
+import { part, sideName, sides } from "./parts.ts";
 
 /** Engine block length along the car, front face to rear face. */
 const BLOCK = { front: -0.14, rear: -0.86 } as const;
@@ -39,7 +39,8 @@ function bank(side: 1 | -1, m: CarMaterials) {
   ];
 }
 
-function turbocharger(m: CarMaterials) {
+/** Turbine, shaft and compressor on one axis behind the engine. */
+export function buildTurbocharger(m: CarMaterials): Mesh[] {
   const compressor = new TorusGeometry(0.065, 0.03, 16, 48);
   compressor.rotateY(Math.PI / 2);
   compressor.translate(-0.94, 0.38, 0);
@@ -56,7 +57,8 @@ function turbocharger(m: CarMaterials) {
   ];
 }
 
-function exhausts(m: CarMaterials) {
+/** Exhaust primaries from each bank to the turbine, and the tailpipe. */
+export function buildExhaust(m: CarMaterials): Mesh[] {
   const primaries = sides.map((side) =>
     part(
       `exhaust-manifold-${sideName(side)}`,
@@ -93,23 +95,24 @@ function exhausts(m: CarMaterials) {
   return [...primaries, tailpipe];
 }
 
-/** Engine, turbocharger, exhaust and MGU-K, as one group. */
-export function buildPowerUnit(m: CarMaterials): Group {
+/** The V6 engine: crankcase, both cylinder banks and the intake plenum. */
+export function buildEngine(m: CarMaterials): Mesh[] {
   const crankcase = new RoundedBoxGeometry(BLOCK_LENGTH, 0.16, 0.26, 3, 0.025);
   crankcase.translate(BLOCK_X, 0.2, 0);
   const plenum = new CylinderGeometry(0.05, 0.05, BLOCK_LENGTH - 0.1, 24);
   plenum.rotateZ(Math.PI / 2);
   plenum.translate(BLOCK_X, 0.47, 0);
-  const mguk = new CylinderGeometry(0.06, 0.06, 0.2, 32);
-  mguk.rotateZ(Math.PI / 2);
-  mguk.translate(-0.3, 0.17, -0.19);
-  return assembly(
-    "power-unit",
+  return [
     part("crankcase", crankcase, m.rim),
     ...sides.flatMap((side) => bank(side, m)),
     part("plenum", plenum, m.carbon),
-    ...turbocharger(m),
-    ...exhausts(m),
-    part("mgu-k", mguk, m.carbonMatte)
-  );
+  ];
+}
+
+/** The MGU-K, alongside the engine. */
+export function buildMguK(m: CarMaterials): Mesh[] {
+  const mguk = new CylinderGeometry(0.06, 0.06, 0.2, 32);
+  mguk.rotateZ(Math.PI / 2);
+  mguk.translate(-0.3, 0.17, -0.19);
+  return [part("mgu-k", mguk, m.carbonMatte)];
 }
