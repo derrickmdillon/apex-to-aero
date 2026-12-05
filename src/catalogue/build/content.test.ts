@@ -1,4 +1,8 @@
 import { describe, expect, it } from "vitest";
+import {
+  componentId,
+  f1AssemblyModels,
+} from "../../car-explorer/scene/referenceCar.ts";
 import { createCatalogue } from "../catalogue.ts";
 import { CONTENT_DIR, readContentFiles } from "./files.ts";
 import { parseContent } from "./parse.ts";
@@ -170,5 +174,43 @@ describe("the real content files", () => {
     expect(catalogue.get("assembly", "f1/power-unit").owner).toBe(
       "f1/power-unit"
     );
+  });
+
+  it("break every F1 Assembly into Components", () => {
+    if (!result.ok) return;
+    const empty = createCatalogue(result.content)
+      .list("assembly", "f1")
+      .filter((assembly) => assembly.components.length === 0)
+      .map((assembly) => assembly.name);
+
+    expect(empty).toEqual([]);
+  });
+
+  it("give the lifed power unit elements and the plank their Lifing, cited to the regulations", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const lifed = [
+      "f1/power-unit/ice",
+      "f1/power-unit/turbocharger",
+      "f1/power-unit/mgu-k",
+      "f1/power-unit/exhaust",
+      "f1/floor/plank",
+    ].map((id) => catalogue.get("component", id).lifing);
+
+    for (const lifing of lifed) {
+      expect(lifing?.sources.map((s) => s.publisher)).toContain("FIA");
+    }
+  });
+
+  it("draw every F1 Component on the Reference Car in 3D, and nothing that isn't one", () => {
+    if (!result.ok) return;
+    const inContent = createCatalogue(result.content)
+      .list("assembly", "f1")
+      .flatMap((assembly) => assembly.components.map((c) => c.id));
+    const modelled = f1AssemblyModels.flatMap((model) =>
+      model.components.map((component) => componentId(model, component))
+    );
+
+    expect([...modelled].sort()).toEqual([...inContent].sort());
   });
 });

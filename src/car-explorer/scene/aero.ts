@@ -2,10 +2,12 @@
 import {
   BoxGeometry,
   CatmullRomCurve3,
+  CylinderGeometry,
   Shape,
   TubeGeometry,
   Vector3,
   type Group,
+  type Mesh,
 } from "three";
 import {
   airfoil,
@@ -23,12 +25,14 @@ import { assembly, part, sideName, sides } from "./parts.ts";
 const frontProfile = airfoil(56, 0.09, 0.06);
 const rearProfile = airfoil(56, 0.11, 0.08);
 
-/** Front wing elements, main plane first; each slots under the next. */
-const frontElements: WingStation[] = [
-  { x: 2.86, y: 0.07, chord: 0.3, angle: -2 },
-  { x: 2.595, y: 0.08, chord: 0.17, angle: 12 },
-  { x: 2.462, y: 0.13, chord: 0.14, angle: 24 },
-  { x: 2.366, y: 0.2, chord: 0.11, angle: 36 },
+/**
+ * Front wing elements, main plane first; each slots under the next. The 2026
+ * rules allow three: the fixed main plane and two moving flaps.
+ */
+const mainPlane: WingStation = { x: 2.86, y: 0.07, chord: 0.3, angle: -2 };
+const flaps: WingStation[] = [
+  { x: 2.585, y: 0.085, chord: 0.19, angle: 13 },
+  { x: 2.42, y: 0.15, chord: 0.16, angle: 28 },
 ];
 
 function frontElementAt(base: WingStation, index: number) {
@@ -38,7 +42,7 @@ function frontElementAt(base: WingStation, index: number) {
     const flap = index > 0 ? 1 : 0;
     return {
       x: base.x - 0.06 * outboard - 0.03 * inboard * flap,
-      y: base.y + 0.02 * outboard + 0.045 * inboard * flap * (index / 3),
+      y: base.y + 0.02 * outboard + 0.045 * inboard * flap * (index / 2),
       chord: base.chord * (1 - 0.12 * outboard),
       angle: base.angle - 7 * outboard * flap + 5 * inboard * flap,
     };
@@ -60,15 +64,29 @@ function endplate(
   return mesh;
 }
 
-/** Multi-element front wing with endplates. */
-export function buildFrontWing(m: CarMaterials): Group {
-  const elements = frontElements.map((base, i) =>
+function frontElement(name: string, base: WingStation, index: number) {
+  return (m: CarMaterials) =>
     part(
-      `front-wing-element-${i + 1}`,
-      wingLoft(frontProfile, -0.95, 0.95, 90, frontElementAt(base, i)),
+      name,
+      wingLoft(frontProfile, -0.95, 0.95, 90, frontElementAt(base, index)),
       m.carbon
-    )
+    );
+}
+
+/** The front wing's fixed, lowest element. */
+export function buildFrontWingMainPlane(m: CarMaterials): Mesh[] {
+  return [frontElement("front-wing-main-plane", mainPlane, 0)(m)];
+}
+
+/** The front wing's two moving flaps. */
+export function buildFrontWingFlaps(m: CarMaterials): Mesh[] {
+  return flaps.map((base, i) =>
+    frontElement(`front-wing-flap-${i + 1}`, base, i + 1)(m)
   );
+}
+
+/** The front wing's endplates and their strakes, both sides. */
+export function buildFrontWingEndplates(m: CarMaterials): Mesh[] {
   const plates = sides.map((side) =>
     endplate(
       `front-wing-endplate-${sideName(side)}`,
@@ -98,7 +116,7 @@ export function buildFrontWing(m: CarMaterials): Group {
     strake.translate(0, 0, 0.966 * side);
     return part(`front-wing-strake-${sideName(side)}`, strake, m.carbon);
   });
-  return assembly("front-wing", ...elements, ...plates, ...strakes);
+  return [...plates, ...strakes];
 }
 
 function rearElement(base: WingStation, droop: number) {
@@ -211,8 +229,8 @@ export function buildRearWing(m: CarMaterials): Group {
   );
 }
 
-/** Floor plate with edge lips and leading-edge fences. */
-export function buildFloor(m: CarMaterials): Group {
+/** Floor plate with its edge lips. */
+export function buildFloorBody(m: CarMaterials): Mesh[] {
   const outline = roundedOutline([
     [1.15, 0.17, 0.05],
     [0.62, 0.8, 0.25],
@@ -242,7 +260,12 @@ export function buildFloor(m: CarMaterials): Group {
       m.carbon
     );
   });
-  const fences = [-0.42, -0.3, 0.3, 0.42].map((z, i) => {
+  return [part("floor-plate", deck, m.carbonMatte), ...lips];
+}
+
+/** The fences along the floor's leading edge. */
+export function buildFloorFences(m: CarMaterials): Mesh[] {
+  return [-0.42, -0.3, 0.3, 0.42].map((z, i) => {
     const mesh = part(
       `floor-fence-${i + 1}`,
       plate(
@@ -260,18 +283,29 @@ export function buildFloor(m: CarMaterials): Group {
     mesh.position.z = z;
     return mesh;
   });
-  return assembly(
-    "floor",
-    part("floor-plate", deck, m.carbonMatte),
-    ...lips,
-    ...fences
-  );
+}
+
+/** Plank: X of each skid along the car; the plank runs between them. */
+const PLANK = { front: 0.85, rear: -1.2, width: 0.24, y: 0.036 } as const;
+const SKIDS = [0.62, -0.3, -0.95] as const;
+
+/** The plank under the middle of the floor, with a metal skid at each hole. */
+export function buildPlank(m: CarMaterials): Mesh[] {
+  const length = PLANK.front - PLANK.rear;
+  const strip = new BoxGeometry(length, 0.012, PLANK.width);
+  strip.translate((PLANK.front + PLANK.rear) / 2, PLANK.y, 0);
+  const skids = SKIDS.map((x, i) => {
+    const skid = new CylinderGeometry(0.035, 0.035, 0.014, 32);
+    skid.translate(x, PLANK.y, 0);
+    return part(`plank-skid-${i + 1}`, skid, m.metal);
+  });
+  return [part("plank", strip, m.carbonMatte), ...skids];
 }
 
 const roofHeight = (x: number) => 0.045 + 0.27 * smoothstep(-1.5, -2.32, x);
 
 /** Diffuser roof and strakes behind the floor. */
-export function buildDiffuser(m: CarMaterials): Group {
+export function buildDiffuser(m: CarMaterials): Mesh[] {
   const xs = [-1.5, -1.7, -1.9, -2.1, -2.32];
   const roof = part(
     "diffuser-roof",
@@ -306,5 +340,5 @@ export function buildDiffuser(m: CarMaterials): Group {
     mesh.position.z = z;
     return mesh;
   });
-  return assembly("diffuser", roof, ...strakes);
+  return [roof, ...strakes];
 }

@@ -123,9 +123,13 @@ export interface Role extends Sourced {
   readonly summary: Prose;
 }
 
-/** How much use a Component may see, and any per-season cap. */
+/**
+ * How much use a Component may see, and any per-season cap. It cites the
+ * regulations that set it, which may differ from the Component's own sources.
+ */
 export interface Lifing {
   readonly summary: Prose;
+  readonly sources: readonly Citation[];
 }
 
 /** A part within an Assembly. */

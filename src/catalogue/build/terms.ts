@@ -119,7 +119,7 @@ export function highlightTerms(content: ContentSet): ContentSet {
     lifing:
       c.lifing === null
         ? null
-        : { summary: mark(c.series).prose(c.lifing.summary) },
+        : { ...c.lifing, summary: mark(c.series).prose(c.lifing.summary) },
   });
   const assembly = (a: Assembly): Assembly => ({
     ...a,

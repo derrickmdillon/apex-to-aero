@@ -144,13 +144,18 @@ export class Fields {
     });
   }
 
-  /** The `sources` and `verified` fields every entity has. */
-  sourced(): { sources: Citation[]; verified: boolean } {
+  /** Required `sources`: at least one public source. */
+  sources(): Citation[] {
     const sources = this.list("sources", readCitation);
     if (this.has("sources") && sources.length === 0) {
       this.fail(`"sources" must cite at least one public source`);
     }
-    return { sources, verified: this.boolean("verified") };
+    return sources;
+  }
+
+  /** The `sources` and `verified` fields every entity has. */
+  sourced(): { sources: Citation[]; verified: boolean } {
+    return { sources: this.sources(), verified: this.boolean("verified") };
   }
 
   /** Reports any field that no reader asked for, such as a misspelt one. */

@@ -91,6 +91,22 @@ describe("content validation", () => {
     );
   });
 
+  it("rejects a Component's Lifing that cites no regulation of its own", () => {
+    expectProblems(
+      edited(
+        "f1/assemblies/floor.yaml",
+        `      summary: Checked for wear after every session.
+      sources:
+        - title: Technical Regulations
+          publisher: FIA
+          url: https://www.fia.com/regulation/category/110
+`,
+        "      summary: Checked for wear after every session.\n"
+      ),
+      [["f1/assemblies/floor.yaml", /components\[0\]\.lifing.*sources/]]
+    );
+  });
+
   it("rejects an Assembly with more than one owner", () => {
     expectProblems(
       edited(
