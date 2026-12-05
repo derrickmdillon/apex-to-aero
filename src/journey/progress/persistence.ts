@@ -70,6 +70,8 @@ export function loadProgress(
   return {
     current,
     reached: stages.filter((stage) => reached.has(stage)),
+    // Older saves have no `finished`: read them as not finished.
+    finished: saved["finished"] === true,
     deepDive: deepDiveIn(saved["deepDive"], current),
     completedDeepDives: [...new Set(stringsIn(saved["completedDeepDives"]))],
   };

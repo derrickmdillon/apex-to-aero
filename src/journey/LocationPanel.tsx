@@ -2,6 +2,8 @@ import {
   catalogue,
   type DeepDive,
   type Department,
+  type EcosystemEntity,
+  type EcosystemType,
   type Location,
   type Role,
 } from "../catalogue/index.ts";
@@ -158,23 +160,82 @@ export function LocationPanel({
         onEnter={onEnterDeepDive}
       />
 
-      <section aria-labelledby="roles-here">
-        <h2 id="roles-here" className="label location-panel__heading">
-          Roles here
-        </h2>
-        {roles.map((role) => (
-          <RoleCard key={role.id} role={role} />
-        ))}
-      </section>
+      {roles.length === 0 ? null : (
+        <>
+          <section aria-labelledby="roles-here">
+            <h2 id="roles-here" className="label location-panel__heading">
+              Roles here
+            </h2>
+            {roles.map((role) => (
+              <RoleCard key={role.id} role={role} />
+            ))}
+          </section>
 
-      <section aria-labelledby="departments-here">
-        <h2 id="departments-here" className="label location-panel__heading">
-          Their Departments
-        </h2>
-        {departments.map((department) => (
-          <DepartmentCard key={department.id} department={department} />
-        ))}
-      </section>
+          <section aria-labelledby="departments-here">
+            <h2 id="departments-here" className="label location-panel__heading">
+              Their Departments
+            </h2>
+            {departments.map((department) => (
+              <DepartmentCard key={department.id} department={department} />
+            ))}
+          </section>
+        </>
+      )}
+
+      {localName(location.id) === "ecosystem" ? (
+        <Ecosystem series={location.series} />
+      ) : null}
     </div>
+  );
+}
+
+const ECOSYSTEM_GROUPS: readonly {
+  readonly type: EcosystemType;
+  readonly heading: string;
+}[] = [
+  { type: "sanctioning-body", heading: "Sanctioning Body" },
+  { type: "manufacturer", heading: "Manufacturers" },
+  { type: "supplier", heading: "Suppliers" },
+];
+
+function EcosystemCard({ entity }: { entity: EcosystemEntity }) {
+  return (
+    <article
+      id={entity.id}
+      className="info-card"
+      aria-labelledby={`${entity.id}-title`}
+    >
+      <h3 id={`${entity.id}-title`} className="info-card__title">
+        {entity.name}
+      </h3>
+      <Prose prose={entity.summary} />
+      <Sourcing item={entity} label={entity.name} />
+    </article>
+  );
+}
+
+/** The organisations outside the team, grouped as Sanctioning Body, Manufacturers and Suppliers. */
+function Ecosystem({ series }: { series: string }) {
+  const entities = catalogue.list("ecosystem", series);
+  return (
+    <>
+      {ECOSYSTEM_GROUPS.map(({ type, heading }) => {
+        const group = entities.filter((entity) => entity.type === type);
+        if (group.length === 0) return null;
+        return (
+          <section key={type} aria-labelledby={`ecosystem-${type}`}>
+            <h2
+              id={`ecosystem-${type}`}
+              className="label location-panel__heading"
+            >
+              {heading}
+            </h2>
+            {group.map((entity) => (
+              <EcosystemCard key={entity.id} entity={entity} />
+            ))}
+          </section>
+        );
+      })}
+    </>
   );
 }
