@@ -1,0 +1,65 @@
+name: Wheels and tyres
+owner: vehicle-dynamics
+summary: >-
+  The four wheels: magnesium rims, the tyres on them, and the single nut
+  that holds each one on so it can be changed in a pit stop. The tyres are
+  the car's only contact with the track, so understanding them is a large
+  part of vehicle dynamics. Every team uses tyres from one supplier chosen
+  by the FIA, which brings three dry-weather specifications, an intermediate
+  and a wet tyre to each event (Article B6.1).
+sources: &cb
+  - title: "FIA 2026 F1 Regulations – Section C: Technical (Issue 17)"
+    publisher: FIA
+    url: https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf
+  - title: "FIA 2026 F1 Regulations – Section B: Sporting (Issue 6)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_b_sporting_-_iss_06_-_2026-04-28.pdf
+verified: false
+components:
+  - id: tyres
+    name: Tyres
+    summary: >-
+      Slick tyres for the dry, in a hard, medium and soft compound, plus
+      intermediate and wet tyres for rain. They must be used exactly
+      as supplied, with no cutting or treatment, filled only with air or
+      nitrogen, and warmed only by approved electric blankets (Article C10.8).
+      Each tyre carries a unique identification on its sidewall (Article
+      B6.2).
+    lifing:
+      summary: |-
+        Tyres are lifed per event, not per season. At a standard weekend each
+        driver is allocated 13 sets of dry tyres (2 hard, 3 medium and 8
+        soft), 5 sets of intermediates and 2 sets of wets; at a Sprint
+        weekend it is 12 dry sets (2, 4 and 6) and 6 sets of intermediates
+        (Article B6.2). A set counts as used as soon as the car leaves the
+        pit lane on it.
+
+        Sets must be handed back at fixed times: two after each practice
+        session, while some must be kept for Q3 and the race (Article B6.3).
+        So engineers plan from the start of the weekend which sets to use in
+        each session, and how many laps each set can still give.
+      sources:
+        - title: "FIA 2026 F1 Regulations – Section B: Sporting (Issue 6)"
+          publisher: FIA
+          url: https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_b_sporting_-_iss_06_-_2026-04-28.pdf
+    sources: *cb
+    verified: false
+  - id: rims
+    name: Rims
+    summary: >-
+      Wheel rims must be made of AZ70 or AZ80 magnesium alloy to dimensions
+      set in the rules, the same design on the left and right, and pass an
+      impact test (Articles C10.7 and C13.10). Each carries an FIA-specified
+      sensor that reports the tyre's pressure and temperature, and an
+      outboard disc covering its face.
+    sources: *cb
+    verified: false
+  - id: wheel-nuts
+    name: Wheel nuts
+    summary: >-
+      Each wheel is held on by one fastener, at most 105 mm across, which the
+      pit crew spins off and on with an air or electric wheel gun. A
+      two-stage catch must hold the nut on even if it comes loose, and show
+      the crew when a nut isn't fitted properly (Article C10.9).
+    sources: *cb
+    verified: false

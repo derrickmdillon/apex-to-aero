@@ -1,0 +1,45 @@
+name: Brakes
+owner: vehicle-dynamics
+summary: >-
+  Carbon discs and pads at each wheel, squeezed by callipers. The driver has
+  one pedal driving two separate hydraulic circuits, one for the front
+  wheels and one for the rear, so a failure in one leaves the other working
+  (Article C11.1). At the rear the MGU-K also slows the car as it recovers
+  energy, so a powered rear brake control system, often called
+  brake-by-wire, balances the friction brakes against it. It may add no more
+  than 1.2 times the pressure the driver is applying (Article C11.6).
+  Anti-lock braking is banned (Article C11.4).
+sources: &c
+  - title: "FIA 2026 F1 Regulations – Section C: Technical (Issue 17)"
+    publisher: FIA
+    url: https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf
+verified: false
+components:
+  - id: discs
+    name: Discs
+    summary: >-
+      One carbon disc per wheel, turning with it. Front discs must be 325 to
+      345 mm across and rear discs 260 to 280 mm, at most 34 mm thick, with
+      cooling holes at least 2.5 mm wide (Article C11.3). Discs, pads and
+      callipers are open-source components: their designs are shared with
+      every team (Articles C11.7 and C17.5).
+    sources: *c
+    verified: false
+  - id: callipers
+    name: Callipers
+    summary: >-
+      The clamp at each disc that presses the pads onto it. Each wheel has
+      one aluminium calliper with between one and four pairs of opposing
+      round pistons, held on with no more than three fixings (Article C11.2).
+    sources: *c
+    verified: false
+  - id: ducts
+    name: Brake ducts
+    summary: >-
+      The drums inside each wheel that scoop air through the brakes to cool
+      them. Cooling the brakes with liquid is banned (Article C11.5), and so
+      is heating them with anything but blankets on the tyres or driving the
+      car (Article C10.8). For 2026 the drum's shape is fixed by the rules
+      rather than designed by the teams (Article C3.14).
+    sources: *c
+    verified: false
