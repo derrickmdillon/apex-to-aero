@@ -110,7 +110,7 @@ export const f1AssemblyModels: readonly AssemblyModel[] = [
   },
   {
     id: "f1/halo",
-    explode: [0.1, 1.3, 0],
+    explode: [0.1, 1.15, 0],
     components: [
       { id: "hoop", build: buildHaloHoop, open: [0, 0, 0] },
       { id: "front-pillar", build: buildHaloPillar, open: [0.25, -0.1, 0] },
@@ -118,7 +118,7 @@ export const f1AssemblyModels: readonly AssemblyModel[] = [
   },
   {
     id: "f1/front-wing",
-    explode: [1.1, 0.35, 0],
+    explode: [0.75, 0.3, 0],
     components: [
       { id: "main-plane", build: buildFrontWingMainPlane, open: [0, 0, 0] },
       { id: "flaps", build: buildFrontWingFlaps, open: [-0.2, 0.32, 0] },
@@ -279,7 +279,7 @@ export const f1AssemblyModels: readonly AssemblyModel[] = [
   },
   {
     id: "f1/steering",
-    explode: [0.9, 0.95, 0],
+    explode: [0.6, 0.95, 0],
     components: [
       {
         id: "steering-wheel",
@@ -305,7 +305,7 @@ export const f1AssemblyModels: readonly AssemblyModel[] = [
       {
         id: "callipers",
         build: buildCallipers,
-        open: [0, 0.2, 0],
+        open: [0, 0.1, 0],
         spread: 0.3,
       },
       { id: "ducts", build: buildBrakeDucts, open: [0, 0, 0], spread: 0.08 },
@@ -328,7 +328,7 @@ export const f1AssemblyModels: readonly AssemblyModel[] = [
   },
   {
     id: "f1/electronics",
-    explode: [0, 1.75, 0],
+    explode: [0.2, 1.2, 0],
     components: [
       { id: "standard-ecu", build: buildStandardEcu, open: [0, 0.3, -0.2] },
       { id: "telemetry-unit", build: buildTelemetryUnit, open: [0, 0.3, 0.2] },
