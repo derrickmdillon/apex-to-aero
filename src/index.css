@@ -1,0 +1,84 @@
+:root {
+  color-scheme: dark;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  line-height: 1.5;
+  color: #eee;
+  background: #111;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+.landing,
+.coming-soon {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+h1 {
+  margin: 0 0 0.25rem;
+  font-size: 2.5rem;
+}
+
+.stage {
+  position: relative;
+  height: 50vh;
+  min-height: 300px;
+  margin: 1.5rem 0;
+  border-radius: 12px;
+  background: #1b1b1b;
+}
+
+.stage--message {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  margin: 0;
+  padding: 2rem;
+  text-align: center;
+}
+
+.stage__overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.entries {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.entry {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.25rem;
+  border: 1px solid #333;
+  border-radius: 12px;
+  text-decoration: none;
+}
+
+.entry:hover,
+.entry:focus-visible {
+  border-color: #e10600;
+}
+
+.entry span {
+  color: #aaa;
+}

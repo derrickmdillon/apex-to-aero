@@ -66,6 +66,10 @@ _Avoid_: Model, replica
 A major, top-level part of a reference car, such as the floor, power unit or front suspension. Each assembly is owned by exactly one department.
 _Avoid_: System, module, part
 
+**Car Explorer**:
+The exploded 3D view of a reference car, where a learner opens each assembly and its components.
+_Avoid_: Car viewer, BOM viewer
+
 **Component**:
 A part within an assembly, such as a wishbone within the front suspension.
 _Avoid_: Part, piece, sub-assembly
@@ -86,11 +90,7 @@ _Avoid_: Course, tour, tutorial
 
 **Deep Dive**:
 An optional, in-depth branch off a journey at a particular location, covering one topic in detail, such as strategy at the pit wall or simulation at the factory.
-_Avoid_: Module, side quest, chapter
-
-**Deep Dive**:
-An optional, in-depth branch off a journey at the location where its subject happens, such as strategy at the pit wall or simulation at the factory.
-_Avoid_: Advanced lesson, bonus content
+_Avoid_: Module, side quest, chapter, advanced lesson, bonus content
 
 **Term**:
 A single item of motorsport jargon with a learner-facing definition.
