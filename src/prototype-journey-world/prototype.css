@@ -1,0 +1,188 @@
+/* PROTOTYPE styles for the Journey world variants. */
+.pjw {
+  position: relative;
+  height: calc(100vh - var(--nav-height));
+  overflow: hidden;
+}
+.pjw canvas {
+  display: block;
+}
+.pjw-button {
+  height: var(--control-height);
+  padding: 0 var(--space-lg);
+  border: 1px solid var(--color-ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--size-label);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.pjw-button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.pjw-button--solid {
+  background: var(--color-ink);
+  color: var(--color-canvas);
+}
+.pjw-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: var(--space-md) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pjw-roles li {
+  padding: var(--space-xxs) var(--space-xs);
+  border: 1px solid var(--color-hairline);
+  color: var(--color-body-strong);
+  font-size: var(--size-body-sm);
+}
+.pjw-title {
+  margin-top: var(--space-xs);
+  font-size: var(--size-display-sm);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-display);
+}
+
+/* A: bottom-left panel */
+.pjw-a-panel {
+  position: absolute;
+  left: var(--space-lg);
+  bottom: var(--space-xxl);
+  width: min(420px, calc(100% - 2 * var(--space-lg)));
+  padding: var(--space-lg);
+  background: var(--color-surface-card);
+}
+.pjw-a-progress {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-xxs);
+  margin-bottom: var(--space-md);
+}
+.pjw-a-progress span {
+  height: var(--rule-height);
+  background: var(--color-hairline);
+}
+.pjw-a-progress .done {
+  background: var(--color-ink);
+}
+.pjw-a-progress .current {
+  background: var(--color-accent);
+}
+.pjw-actions {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+/* B: right sidebar timeline */
+.pjw-b-side {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 340px;
+  overflow-y: auto;
+  padding: var(--space-lg);
+  background: var(--color-surface-soft);
+  border-left: 1px solid var(--color-hairline-faint);
+}
+.pjw-b-list {
+  margin: var(--space-md) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pjw-b-list button {
+  display: block;
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border: 0;
+  border-left: var(--rule-height) solid var(--color-hairline);
+  background: none;
+  color: var(--color-body);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pjw-b-list button[aria-current="step"] {
+  border-left-color: var(--color-accent);
+  color: var(--color-ink);
+  font-weight: var(--weight-bold);
+}
+.pjw-b-detail {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-hairline);
+}
+
+/* C: breadcrumb top, caption bottom */
+.pjw-c-crumbs {
+  position: absolute;
+  top: var(--space-lg);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: var(--space-md);
+  white-space: nowrap;
+}
+.pjw-c-crumbs span {
+  color: var(--color-muted);
+}
+.pjw-c-crumbs .done {
+  color: var(--color-body);
+}
+.pjw-c-crumbs .current {
+  color: var(--color-ink);
+  border-bottom: var(--rule-height) solid var(--color-accent);
+}
+.pjw-c-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--space-xxl);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+.pjw-c-caption .pjw-title {
+  font-size: var(--size-display-lg);
+}
+
+/* Switcher: deliberately not in the house style */
+.pjw-switcher {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  z-index: 10;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #fff;
+  color: #000;
+  font:
+    600 13px/1 system-ui,
+    sans-serif;
+  box-shadow: 0 4px 20px rgb(0 0 0 / 50%);
+}
+.pjw-switcher button {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: #eee;
+  cursor: pointer;
+}

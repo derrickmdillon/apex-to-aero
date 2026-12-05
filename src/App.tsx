@@ -1,6 +1,11 @@
-import type { ReactNode } from "react";
+import { lazy, Suspense, type ReactNode } from "react";
 import { pathFor, screenFor, titleOf, type Screen } from "./screens.ts";
 import { Stage } from "./Stage.tsx";
+
+// PROTOTYPE (#3): Journey world variants, dev server only.
+const JourneyWorldPrototype = import.meta.env.DEV
+  ? lazy(() => import("./prototype-journey-world/index.tsx"))
+  : null;
 
 function TopNav() {
   return (
@@ -82,6 +87,13 @@ function ScreenView({ screen }: { screen: Screen }) {
     case "landing":
       return <Landing />;
     case "f1-journey":
+      return JourneyWorldPrototype ? (
+        <Suspense fallback={null}>
+          <JourneyWorldPrototype />
+        </Suspense>
+      ) : (
+        <ComingSoon screen={screen} />
+      );
     case "car-explorer":
       return <ComingSoon screen={screen} />;
   }
