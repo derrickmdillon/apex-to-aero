@@ -79,7 +79,7 @@ function highlight(car: ReferenceCar, state: ExplorerState) {
     const selected = part.id === state.selected;
     const hovered = part.id === state.hovered;
     const glow = selected ? SELECTED_GLOW : hovered ? HOVER_GLOW : NO_GLOW;
-    const intensity = selected ? 0.3 : hovered ? 0.14 : 0;
+    const intensity = selected ? 0.16 : hovered ? 0.12 : 0;
     for (const material of part.materials) {
       material.emissive.copy(glow);
       material.emissiveIntensity = intensity;

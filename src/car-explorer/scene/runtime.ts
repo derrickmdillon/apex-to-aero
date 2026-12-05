@@ -28,8 +28,8 @@ const GRID_CELL = 0.5;
 
 /** Where the camera starts, and the point it orbits. */
 export const startView = {
-  position: [5.6, 2.1, 5.4],
-  target: [0, 0.5, 0],
+  position: [7.4, 2.7, 7.1],
+  target: [0, 0.55, 0.2],
 } as const;
 
 /** ACES Filmic tone mapping and sRGB output. */
