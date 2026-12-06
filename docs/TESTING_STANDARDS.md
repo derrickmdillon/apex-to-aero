@@ -69,6 +69,10 @@ rather than what.
 - Assert what a Learner sees, never class names or internal state.
 - A test that needs different browser launch options gets its own file
   (`test.use({ launchOptions })` must be top-level).
+- A **flaky** test is a bug, found the first time it flakes. Open an issue
+  for it straight away and fix the cause before merging anything else. A flaky
+  run fails the suite (`failOnFlakyTests`), so re-running until it passes is
+  not a way through.
 
 ## TDD: vertical slices
 

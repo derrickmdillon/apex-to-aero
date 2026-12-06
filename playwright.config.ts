@@ -11,7 +11,11 @@ const softwareWebGL = {
 export default defineConfig({
   testDir: "e2e",
   forbidOnly: true,
-  retries: 0,
+  // One retry, so a test that fails then passes is reported as flaky rather
+  // than as a plain failure. failOnFlakyTests keeps a flaky run red: a flake
+  // blocks the merge until it is fixed (docs/TESTING_STANDARDS.md).
+  retries: 1,
+  failOnFlakyTests: true,
   reporter: "list",
   use: { baseURL: `http://localhost:${port}` },
   projects: [
