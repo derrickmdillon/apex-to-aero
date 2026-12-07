@@ -1,0 +1,18 @@
+# The NASCAR Cup Series, described as of the 2026 Regulation Era.
+name: NASCAR Cup Series
+# The name the UI uses where space is short; always the full series name,
+# because "NASCAR" alone means the Sanctioning Body.
+shortName: NASCAR Cup Series
+regulationEra: 2026
+sanctioningBody: nascar
+classes:
+  - id: next-gen
+    name: Next Gen
+sources:
+  - title: "2026 NASCAR Rules"
+    publisher: Jayski (NASCAR Digital Media)
+    url: https://www.jayski.com/nascar-rules/
+  - title: "NASCAR issues technical updates, specifying rules for 750-horsepower tracks, A-post flaps"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2025/11/14/nascar-2026-rule-book-technical-updates/
+verified: false

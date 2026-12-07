@@ -28,13 +28,59 @@ describe("the real content files", () => {
     );
   });
 
-  it("use every Term in the Dictionary somewhere outside its own entry", () => {
+  it("describe the NASCAR Cup Series, by its full name, as of the 2026 Regulation Era, with NASCAR as its Sanctioning Body and the Next Gen car as its one Class", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const cup = catalogue.get("series", "nascar-cup");
+    const body = catalogue.get("ecosystem", cup.sanctioningBody);
+
+    expect(cup.name).toBe("NASCAR Cup Series");
+    expect(cup.regulationEra).toBe(2026);
+    expect(cup.classes.map((c) => c.name)).toEqual(["Next Gen"]);
+    expect(body.name).toBe("NASCAR");
+    expect(body.type).toBe("sanctioning-body");
+  });
+
+  it("give the NASCAR Cup Series Overview its rules, weekend, stages, points, charters, cautions, pit stop, tyre and rules package sections, in order", () => {
+    if (!result.ok) return;
+    const sections = createCatalogue(result.content).overview(
+      "nascar-cup"
+    ).sections;
+
+    expect(sections.map((s) => s.title)).toEqual([
+      "Who sets the rules",
+      "The race weekend",
+      "Stages and stage points",
+      "Points and The Chase",
+      "Charters and Open Teams",
+      "Cautions and restarts",
+      "Pit stops",
+      "Tyres",
+      "Rules packages by track type",
+    ]);
+  });
+
+  it("highlight Terms in the NASCAR Cup Series Overview where they are taught", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const section = (id: string) => ({ kind: "overview-section", id });
+
+    expect(catalogue.whereTaught("nascar-cup/stage-points")).toContainEqual(
+      section("nascar-cup/stages")
+    );
+    expect(catalogue.whereTaught("nascar-cup/free-pass")).toContainEqual(
+      section("nascar-cup/cautions")
+    );
+  });
+
+  it("use every Term in the Dictionary somewhere outside its own entry, in every Series", () => {
     if (!result.ok) return;
     const catalogue = createCatalogue(result.content);
     const unused = catalogue
-      .list("term", "f1")
+      .allSeries()
+      .flatMap((series) => catalogue.list("term", series.id))
       .filter((term) => catalogue.whereTaught(term.id).length === 0)
-      .map((term) => term.name);
+      .map((term) => term.id);
 
     expect(unused).toEqual([]);
   });
