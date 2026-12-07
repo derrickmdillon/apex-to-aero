@@ -9,12 +9,12 @@ import {
   locationAsked,
   locationHref,
 } from "./deepLinks.ts";
-import { screenFor } from "./screens.ts";
+import { routeFor } from "./screens.ts";
 
 function open(href: string) {
   const url = new URL(href, "https://apex-to-aero.test");
   return {
-    route: screenFor(url.pathname, ["f1", "nascar-cup"]),
+    route: routeFor(url.pathname, ["f1", "nascar-cup"]),
     search: url.search,
   };
 }

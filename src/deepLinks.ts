@@ -12,8 +12,14 @@ const COMPONENT = "component";
 const DEPARTMENT = "department";
 const LOCATION = "location";
 
-function withQuery(path: string, key: string, id: string): string {
-  return `${path}?${new URLSearchParams({ [key]: id }).toString()}`;
+/** The path that opens `screen` for an entity's Series, asking for the entity under `key`. */
+function hrefTo(
+  screen: "journey" | "car-explorer",
+  key: string,
+  entity: InSeries
+): string {
+  const path = pathFor({ screen, series: entity.series });
+  return `${path}?${new URLSearchParams({ [key]: entity.id }).toString()}`;
 }
 
 function asked(search: string, key: string): string | null {
@@ -28,8 +34,7 @@ interface InSeries {
 
 /** Where a Series' Car Explorer opens with one of its Assemblies selected. */
 export function assemblyHref(assembly: InSeries): string {
-  const path = pathFor({ screen: "car-explorer", series: assembly.series });
-  return withQuery(path, ASSEMBLY, assembly.id);
+  return hrefTo("car-explorer", ASSEMBLY, assembly);
 }
 
 /**
@@ -37,14 +42,12 @@ export function assemblyHref(assembly: InSeries): string {
  * its Assembly opened out.
  */
 export function componentHref(component: InSeries): string {
-  const path = pathFor({ screen: "car-explorer", series: component.series });
-  return withQuery(path, COMPONENT, component.id);
+  return hrefTo("car-explorer", COMPONENT, component);
 }
 
 /** Where a Series' Journey shows one of its Departments. */
 export function departmentHref(department: InSeries): string {
-  const path = pathFor({ screen: "journey", series: department.series });
-  return withQuery(path, DEPARTMENT, department.id);
+  return hrefTo("journey", DEPARTMENT, department);
 }
 
 /**
@@ -53,8 +56,7 @@ export function departmentHref(department: InSeries): string {
  * once the guided path is finished (free roam).
  */
 export function locationHref(location: InSeries): string {
-  const path = pathFor({ screen: "journey", series: location.series });
-  return withQuery(path, LOCATION, location.id);
+  return hrefTo("journey", LOCATION, location);
 }
 
 /** The Location ID a Journey URL's query asks to open, if any. */

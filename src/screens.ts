@@ -11,11 +11,8 @@ export type Route =
   | { readonly screen: "journey"; readonly series: SeriesId }
   | { readonly screen: "car-explorer"; readonly series: SeriesId };
 
-/** A top-level screen of the app. */
-export type Screen = Route["screen"];
-
 /** The Series a v1 `/car-explorer` link opens. */
-export const V1_SERIES: SeriesId = "f1";
+const V1_SERIES: SeriesId = "f1";
 
 const LANDING: Route = { screen: "landing" };
 
@@ -33,11 +30,23 @@ export function pathFor(route: Route): string {
   }
 }
 
+/** The Series a screen shows, or `null` for a screen with no Series. */
+export function seriesOf(route: Route): SeriesId | null {
+  switch (route.screen) {
+    case "journey":
+    case "car-explorer":
+      return route.series;
+    case "landing":
+    case "dictionary":
+      return null;
+  }
+}
+
 /**
  * The screen a path opens, given the Series in the catalogue. An unknown
  * path, or a Series the catalogue doesn't hold, opens the landing screen.
  */
-export function screenFor(
+export function routeFor(
   pathname: string,
   knownSeries: readonly SeriesId[]
 ): Route {
@@ -58,12 +67,20 @@ export function screenFor(
 
 /**
  * Where the series chooser takes the Learner: the same kind of screen for
- * the chosen Series, or its Journey from a screen that has no Series.
+ * the chosen Series, or its Journey from a screen that has no Series. The
+ * Car Explorer stays open only if the chosen Series is in `withCars` (it has
+ * a Reference Car); otherwise the Learner goes to that Series' Journey.
  */
-export function switchSeries(route: Route, series: SeriesId): Route {
+export function switchSeries(
+  route: Route,
+  series: SeriesId,
+  withCars: readonly SeriesId[]
+): Route {
   switch (route.screen) {
     case "car-explorer":
-      return { screen: "car-explorer", series };
+      return withCars.includes(series)
+        ? { screen: "car-explorer", series }
+        : { screen: "journey", series };
     case "journey":
     case "landing":
     case "dictionary":

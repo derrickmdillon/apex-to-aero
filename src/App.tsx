@@ -6,7 +6,13 @@ import {
   departmentAsked,
   locationAsked,
 } from "./deepLinks.ts";
-import { pathFor, screenFor, switchSeries, type Route } from "./screens.ts";
+import {
+  pathFor,
+  routeFor,
+  seriesOf,
+  switchSeries,
+  type Route,
+} from "./screens.ts";
 import { CarExplorer } from "./car-explorer/CarExplorer.tsx";
 import { DictionaryScreen } from "./dictionary/DictionaryScreen.tsx";
 import { JourneyScreen } from "./journey/JourneyScreen.tsx";
@@ -14,21 +20,24 @@ import { Stage } from "./Stage.tsx";
 
 const APP_NAME = "Apex to Aero";
 
-/** The Series a screen shows, if it shows one. */
-function seriesOf(route: Route): string | null {
-  switch (route.screen) {
-    case "journey":
-    case "car-explorer":
-      return route.series;
-    case "landing":
-    case "dictionary":
-      return null;
-  }
+/**
+ * Whether a Series has a Reference Car to explore. The content check keeps
+ * a Series' Assemblies and its registered Reference Car in step, so this
+ * reads the catalogue rather than loading the 3D models.
+ */
+function hasReferenceCar(series: Series): boolean {
+  return catalogue.list("assembly", series.id).length > 0;
 }
+
+/** The Series whose Car Explorer the Learner can open. */
+const seriesWithCars = catalogue
+  .allSeries()
+  .filter(hasReferenceCar)
+  .map((series) => series.id);
 
 /**
  * Lists every Series; choosing one keeps the Learner on the same kind of
- * screen (the Journey or the Car Explorer) for that Series.
+ * screen (the Journey or the Car Explorer) for that Series, where it has one.
  */
 function SeriesChooser({ route }: { route: Route }) {
   const current = seriesOf(route);
@@ -39,7 +48,7 @@ function SeriesChooser({ route }: { route: Route }) {
           <li key={series.id}>
             <a
               className="label text-link"
-              href={pathFor(switchSeries(route, series.id))}
+              href={pathFor(switchSeries(route, series.id, seriesWithCars))}
               aria-current={series.id === current ? "true" : undefined}
               title={series.name}
             >
@@ -101,7 +110,6 @@ function EntryCard({
 
 /** A Series' entry cards: its Journey, and its Car Explorer once it has a Reference Car. */
 function SeriesEntries({ series }: { series: Series }) {
-  const hasCar = catalogue.list("assembly", series.id).length > 0;
   return (
     <>
       <EntryCard
@@ -111,7 +119,7 @@ function SeriesEntries({ series }: { series: Series }) {
       >
         From the cockpit outwards, through the whole team.
       </EntryCard>
-      {hasCar ? (
+      {hasReferenceCar(series) ? (
         <EntryCard
           route={{ screen: "car-explorer", series: series.id }}
           tag={`${series.name} · Explore`}
@@ -185,7 +193,7 @@ export function App({
   pathname: string;
   search: string;
 }) {
-  const route = screenFor(
+  const route = routeFor(
     pathname,
     catalogue.allSeries().map((series) => series.id)
   );

@@ -8,13 +8,12 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function pointOf(value: unknown): BoardPoint | null {
-  if (!Array.isArray(value) || value.length !== 3) return null;
-  const numbers = value.filter((n: unknown) => typeof n === "number");
-  const [x, y, z] = numbers;
-  return x !== undefined && y !== undefined && z !== undefined
-    ? [x, y, z]
-    : null;
+function isPoint(value: unknown): value is BoardPoint {
+  return (
+    Array.isArray(value) &&
+    value.length === 3 &&
+    value.every((n: unknown) => typeof n === "number")
+  );
 }
 
 /**
@@ -122,10 +121,8 @@ export class Fields {
       return points;
     }
     for (const [key, raw] of Object.entries(value)) {
-      const point = pointOf(raw);
-      if (point === null)
-        this.fail(`"${name}.${key}" must be a point [x, y, z]`);
-      else points.set(key, point);
+      if (isPoint(raw)) points.set(key, raw);
+      else this.fail(`"${name}.${key}" must be a point [x, y, z]`);
     }
     return points;
   }
