@@ -53,7 +53,7 @@ A group of roles that share one engineering or operational responsibility, such 
 _Avoid_: Team (when meaning a sub-group), group, function
 
 **Location**:
-A place where a team's work happens, such as the cockpit, garage, pit wall, remote operations room or factory.
+A place where a team's work happens, such as the cockpit, garage, pit wall, spotter stand, remote operations room, factory or race shop. Each series has its own locations, because the places differ (an F1 team works from a pit wall, a NASCAR Cup Series team from a pit box and a spotter stand).
 _Avoid_: Area, scene, room
 
 ## The car
@@ -85,7 +85,7 @@ The person using the app to learn.
 _Avoid_: User, student, fan
 
 **Journey**:
-The guided path a learner follows through one series: the series overview, then outward through its locations (car, garage, pit wall, remote operations, factory) to the ecosystem, meeting roles and departments along the way. Each series has its own journey with the same shape.
+The guided path a learner follows through one series: the series overview, then outward through that series' locations, from the car to the track, then the team's home base, then the ecosystem, meeting roles and departments along the way. Each series has its own journey. The locations differ, but every journey moves outward in the same order.
 _Avoid_: Course, tour, tutorial
 
 **Deep Dive**:
