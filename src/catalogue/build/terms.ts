@@ -141,6 +141,7 @@ export function highlightTerms(content: ContentSet): ContentSet {
       ...l,
       body: mark(l.series).prose(l.body),
     })),
+    boards: content.boards,
     departments: content.departments.map((d) => ({
       ...d,
       responsibility: mark(d.series).prose(d.responsibility),

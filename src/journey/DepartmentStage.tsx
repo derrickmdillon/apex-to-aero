@@ -31,7 +31,7 @@ export function OwnedAssemblies({
       <ul className="owned-assemblies__list">
         {assemblies.map((assembly) => (
           <li key={assembly.id}>
-            <a className="label text-link" href={assemblyHref(assembly.id)}>
+            <a className="label text-link" href={assemblyHref(assembly)}>
               {assembly.name}
             </a>
           </li>

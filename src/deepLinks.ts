@@ -20,22 +20,31 @@ function asked(search: string, key: string): string | null {
   return new URLSearchParams(search).get(key);
 }
 
-/** Where the Car Explorer opens with an Assembly selected. */
-export function assemblyHref(assembly: string): string {
-  return withQuery(pathFor("car-explorer"), ASSEMBLY, assembly);
+/** An entity a link points at, with the Series whose screen shows it. */
+interface InSeries {
+  readonly id: string;
+  readonly series: SeriesId;
 }
 
-/** Where the Car Explorer opens with a Component selected, its Assembly opened out. */
-export function componentHref(component: string): string {
-  return withQuery(pathFor("car-explorer"), COMPONENT, component);
+/** Where a Series' Car Explorer opens with one of its Assemblies selected. */
+export function assemblyHref(assembly: InSeries): string {
+  const path = pathFor({ screen: "car-explorer", series: assembly.series });
+  return withQuery(path, ASSEMBLY, assembly.id);
+}
+
+/**
+ * Where a Series' Car Explorer opens with one of its Components selected,
+ * its Assembly opened out.
+ */
+export function componentHref(component: InSeries): string {
+  const path = pathFor({ screen: "car-explorer", series: component.series });
+  return withQuery(path, COMPONENT, component.id);
 }
 
 /** Where a Series' Journey shows one of its Departments. */
-export function departmentHref(department: {
-  readonly id: string;
-  readonly series: SeriesId;
-}): string {
-  return withQuery(`/journey/${department.series}`, DEPARTMENT, department.id);
+export function departmentHref(department: InSeries): string {
+  const path = pathFor({ screen: "journey", series: department.series });
+  return withQuery(path, DEPARTMENT, department.id);
 }
 
 /**
@@ -43,11 +52,9 @@ export function departmentHref(department: {
  * it when the Learner may go there: a stage already reached, or any stage
  * once the guided path is finished (free roam).
  */
-export function locationHref(location: {
-  readonly id: string;
-  readonly series: SeriesId;
-}): string {
-  return withQuery(`/journey/${location.series}`, LOCATION, location.id);
+export function locationHref(location: InSeries): string {
+  const path = pathFor({ screen: "journey", series: location.series });
+  return withQuery(path, LOCATION, location.id);
 }
 
 /** The Location ID a Journey URL's query asks to open, if any. */

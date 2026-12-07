@@ -1,6 +1,7 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useRef, useState } from "react";
 import { Vector3, type Mesh } from "three";
+import type { BoardLayout, BoardShape } from "../../catalogue/index.ts";
 import { scenePalette } from "../../scenePalette.ts";
 import { boardView, locationView, placeOf, type Vec3 } from "./board.ts";
 import { LocationProp } from "./LocationProp.tsx";
@@ -12,13 +13,16 @@ const CAMERA_DAMPING = 1.8;
 function CameraFlight({
   position,
   target,
+  start,
   onFirstFrame,
 }: {
   position: Vec3;
   target: Vec3;
+  /** Where the camera looks before its first flight. */
+  start: Vec3;
   onFirstFrame: () => void;
 }) {
-  const look = useRef(new Vector3(...boardView.target));
+  const look = useRef(new Vector3(...start));
   const drawn = useRef(false);
   useFrame(({ camera }, delta) => {
     const t = 1 - Math.exp(-CAMERA_DAMPING * delta);
@@ -52,7 +56,7 @@ function Lights() {
   );
 }
 
-/** The board slab, the track, the pit lane and the row of garages. */
+/** The paddock board: the slab, the track, the pit lane and the row of garages. */
 function Paddock() {
   const { board, carbon, structure, structureLight } = scenePalette;
   const slab = (p: Vec3, s: Vec3, c: string) => (
@@ -76,6 +80,14 @@ function Paddock() {
   );
 }
 
+/** The ground a board of this shape is built on. */
+function Ground({ shape }: { shape: BoardShape }) {
+  switch (shape) {
+    case "paddock":
+      return <Paddock />;
+  }
+}
+
 /** The spinning accent marker over the Learner's current Location. */
 function YouAreHere({ place }: { place: Vec3 }) {
   const marker = useRef<Mesh>(null);
@@ -96,16 +108,19 @@ function YouAreHere({ place }: { place: Vec3 }) {
 }
 
 /**
- * The Journey world: every Location on one tabletop board, with the camera
- * flying in to the current Location, or out to the whole board.
+ * The Journey world: every Location on its Series' tabletop board, with the
+ * camera flying in to the current Location, or out to the whole board.
  */
 export default function Diorama({
+  board,
   locations,
   current,
   zoomedOut,
   onFirstFrame,
   onPick,
 }: {
+  /** The Series' board: its shape and where each Location stands. */
+  board: BoardLayout;
   /** Location IDs in Journey order; each gets its prop on the board. */
   locations: readonly string[];
   /** The Location the Learner is at, or `null` before the first one. */
@@ -117,13 +132,13 @@ export default function Diorama({
   onPick: ((locationId: string) => void) | null;
 }) {
   const [pointing, setPointing] = useState<string | null>(null);
-  const index = current === null ? -1 : locations.indexOf(current);
-  const place = current === null ? null : placeOf(current, index);
-  const view = place === null || zoomedOut ? boardView : locationView(place);
+  const whole = boardView(board.shape);
+  const place = current === null ? null : placeOf(board, current);
+  const view = place === null || zoomedOut ? whole : locationView(place);
 
   return (
     <Canvas
-      camera={{ position: [...boardView.position], fov: 40 }}
+      camera={{ position: [...whole.position], fov: 40 }}
       style={{
         cursor: onPick !== null && pointing !== null ? "pointer" : "auto",
       }}
@@ -132,13 +147,14 @@ export default function Diorama({
       <CameraFlight
         position={view.position}
         target={view.target}
+        start={whole.target}
         onFirstFrame={onFirstFrame}
       />
-      <Paddock />
-      {locations.map((id, i) => (
+      <Ground shape={board.shape} />
+      {locations.map((id) => (
         <group
           key={id}
-          position={placeOf(id, i)}
+          position={placeOf(board, id)}
           onClick={(event) => {
             if (onPick === null) return;
             event.stopPropagation();

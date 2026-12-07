@@ -1,41 +1,14 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import { createMaterials } from "./car-explorer/scene/materials.ts";
-import { f1AssemblyModels } from "./car-explorer/scene/f1Car.ts";
-import {
-  buildReferenceCar,
-  type AssemblyModel,
-} from "./car-explorer/scene/referenceCar.ts";
+import { buildReferenceCar } from "./car-explorer/scene/referenceCar.ts";
+import { landingModelsOf } from "./car-explorer/scene/referenceCars.ts";
 import {
   contactShadow,
   FLOOR_COLOR,
   SHADOW_SIZE,
 } from "./car-explorer/scene/studio.ts";
 import { scenePalette } from "./scenePalette.ts";
-
-/**
- * The exterior assemblies that make the landing car read as an F1 car. The
- * detailed systems remain in the Car Explorer, where a Learner can inspect
- * them, rather than spending homepage GPU and setup time on hidden geometry.
- */
-const HOME_ASSEMBLY_IDS = new Set([
-  "f1/survival-cell",
-  "f1/halo",
-  "f1/front-wing",
-  "f1/floor",
-  "f1/bodywork",
-  "f1/mirrors",
-  "f1/rear-wing",
-  "f1/front-suspension",
-  "f1/rear-suspension",
-  "f1/steering",
-  "f1/brakes",
-  "f1/wheels-and-tyres",
-]);
-
-const homeModels: readonly AssemblyModel[] = f1AssemblyModels.filter((model) =>
-  HOME_ASSEMBLY_IDS.has(model.id)
-);
 
 /** Calls `onFirstFrame` once, when the demand-rendered landing view is drawn. */
 function FirstFrame({ onFirstFrame }: { onFirstFrame: () => void }) {
@@ -48,11 +21,11 @@ function FirstFrame({ onFirstFrame }: { onFirstFrame: () => void }) {
   return null;
 }
 
-/** The light, static studio Reference Car used only on the landing page. */
+/** The light, static studio F1 Reference Car used only on the landing page. */
 function HomeCar() {
   const materials = useMemo(() => createMaterials(), []);
   const car = useMemo(
-    () => buildReferenceCar(homeModels, materials),
+    () => buildReferenceCar(landingModelsOf("f1"), materials),
     [materials]
   );
 

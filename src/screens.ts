@@ -1,30 +1,72 @@
-const screens = {
-  landing: { path: "/", title: "Apex to Aero" },
-  "f1-journey": { path: "/journey/f1", title: "F1 Journey" },
-  "car-explorer": { path: "/car-explorer", title: "Car Explorer" },
-  dictionary: { path: "/dictionary", title: "Dictionary" },
-} as const satisfies Record<string, { path: string; title: string }>;
+/**
+ * The app's screens and the paths that open them. The Journey and the Car
+ * Explorer take a Series: `/journey/<series>` and `/car-explorer/<series>`.
+ */
+import type { SeriesId } from "./catalogue/model.ts";
+
+/** A screen of the app, with the Series it shows where it has one. */
+export type Route =
+  | { readonly screen: "landing" }
+  | { readonly screen: "dictionary" }
+  | { readonly screen: "journey"; readonly series: SeriesId }
+  | { readonly screen: "car-explorer"; readonly series: SeriesId };
 
 /** A top-level screen of the app. */
-export type Screen = keyof typeof screens;
+export type Screen = Route["screen"];
+
+/** The Series a v1 `/car-explorer` link opens. */
+export const V1_SERIES: SeriesId = "f1";
+
+const LANDING: Route = { screen: "landing" };
 
 /** The path that opens a screen. */
-export function pathFor(screen: Screen): string {
-  return screens[screen].path;
+export function pathFor(route: Route): string {
+  switch (route.screen) {
+    case "landing":
+      return "/";
+    case "dictionary":
+      return "/dictionary";
+    case "journey":
+      return `/journey/${route.series}`;
+    case "car-explorer":
+      return `/car-explorer/${route.series}`;
+  }
 }
 
-/** The title a Learner sees for a screen. */
-export function titleOf(screen: Screen): string {
-  return screens[screen].title;
+/**
+ * The screen a path opens, given the Series in the catalogue. An unknown
+ * path, or a Series the catalogue doesn't hold, opens the landing screen.
+ */
+export function screenFor(
+  pathname: string,
+  knownSeries: readonly SeriesId[]
+): Route {
+  const [first, series, ...extra] = pathname.split("/").filter(Boolean);
+  if (extra.length > 0) return LANDING;
+  if (first === undefined) return LANDING;
+  if (first === "dictionary" && series === undefined) {
+    return { screen: "dictionary" };
+  }
+  if (first === "car-explorer" && series === undefined) {
+    return { screen: "car-explorer", series: V1_SERIES };
+  }
+  if (series === undefined || !knownSeries.includes(series)) return LANDING;
+  if (first === "journey") return { screen: "journey", series };
+  if (first === "car-explorer") return { screen: "car-explorer", series };
+  return LANDING;
 }
 
-function isScreen(key: string): key is Screen {
-  return key in screens;
-}
-
-/** The screen a path opens; an unknown path opens the landing screen. */
-export function screenFor(pathname: string): Screen {
-  const path = pathname.replace(/\/+$/, "") || "/";
-  const match = Object.entries(screens).find(([, s]) => s.path === path);
-  return match && isScreen(match[0]) ? match[0] : "landing";
+/**
+ * Where the series chooser takes the Learner: the same kind of screen for
+ * the chosen Series, or its Journey from a screen that has no Series.
+ */
+export function switchSeries(route: Route, series: SeriesId): Route {
+  switch (route.screen) {
+    case "car-explorer":
+      return { screen: "car-explorer", series };
+    case "journey":
+    case "landing":
+    case "dictionary":
+      return { screen: "journey", series };
+  }
 }

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { catalogue } from "../catalogue/index.ts";
 import { NoWebGL, RendererBoundary } from "../Stage.tsx";
 import { isWebGLAvailable } from "../webgl.ts";
 import { LocationPanel } from "./LocationPanel.tsx";
@@ -22,6 +23,7 @@ function Scene({
   const [hasWebGL] = useState(isWebGLAvailable);
   const [drawn, setDrawn] = useState(false);
   if (!hasWebGL) return <NoWebGL />;
+  const board = catalogue.board(catalogue.get("location", current).series);
 
   return (
     <RendererBoundary>
@@ -32,6 +34,7 @@ function Scene({
       >
         <Suspense fallback={null}>
           <Diorama
+            board={board}
             locations={locations}
             current={current}
             zoomedOut={zoomedOut}

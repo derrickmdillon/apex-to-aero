@@ -317,8 +317,37 @@ h3 {
   justify-content: space-between;
 }
 
-.top-nav__links .text-link::after {
+.top-nav__links .text-link::after,
+.top-nav__series .text-link::after {
   content: none;
+}
+
+.top-nav__end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+
+/* Series chooser: the current Series in ink, the others muted */
+.top-nav__series ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-xxs) var(--space-md);
+  margin: 0;
+  padding: 0 var(--space-lg) 0 0;
+  border-right: 1px solid var(--color-hairline);
+  list-style: none;
+}
+
+.top-nav__series a {
+  color: var(--color-muted);
+}
+
+.top-nav__series a[aria-current="true"],
+.top-nav__series a:hover {
+  color: var(--color-ink);
 }
 
 /* Terms: highlighted in prose, with a definition popover */

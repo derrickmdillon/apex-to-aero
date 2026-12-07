@@ -1,5 +1,8 @@
 import type {
   Assembly,
+  BoardLayout,
+  BoardPoint,
+  BoardShape,
   Component,
   DeepDive,
   DeepDiveSection,
@@ -34,6 +37,8 @@ export interface Ordered<T> {
   readonly order: number;
   readonly entity: T;
 }
+
+const BOARD_SHAPES: readonly BoardShape[] = ["paddock"];
 
 const DEEP_DIVE_SUBJECTS: readonly DeepDiveSubject[] = [
   "data-performance-engineering",
@@ -84,11 +89,24 @@ export function readSeries(fields: Fields, context: FileContext): Series {
     kind: "series",
     id: context.series,
     name: fields.string("name"),
+    shortName: fields.string("shortName"),
     regulationEra: fields.integer("regulationEra"),
     sanctioningBody: reference(fields, context, "ecosystem", "sanctioningBody"),
     classes: fields.list("classes", readClass),
     ...fields.sourced(),
   };
+}
+
+/** `<series>/board.yaml`: where the Journey diorama draws each Location. */
+export function readBoard(fields: Fields, context: FileContext): BoardLayout {
+  const shape = fields.oneOf("shape", BOARD_SHAPES);
+  const places: Record<string, BoardPoint> = {};
+  for (const [ref, point] of fields.points("locations")) {
+    const id = context.resolve(ref);
+    context.requires("location", id, "locations");
+    places[id] = point;
+  }
+  return { series: context.series, shape, places };
 }
 
 /** `<series>/overview.md`; its sections are added once all are read. */

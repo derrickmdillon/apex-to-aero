@@ -114,6 +114,7 @@ describe("Content Catalogue queries", () => {
         ).replace("comparableTo: []", "comparableTo: [nascar-cup/crew-chief]"),
         "nascar-cup/series.yaml": `
 name: NASCAR Cup Series
+shortName: NASCAR Cup Series
 regulationEra: 2026
 sanctioningBody: nascar
 classes: [{ id: cup, name: Cup }]

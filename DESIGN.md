@@ -161,6 +161,9 @@ Inter Variable is self-hosted, so the app needs no font CDN.
 
 - **Top nav:** 64px black bar with a 1px `hairline-faint` bottom edge. The
   wordmark is "Apex to Aero" in `label` with an accent rule under it.
+  On the right, the series chooser lists every Series by its short name
+  in `label` (the current one in `ink`, the others `muted`), then a
+  `hairline` divider and the Dictionary link.
 - **Hero band:** full-width 3D stage (70vh, minimum 420px) with the h1 in
   `display-xl` and a `title-md` lead overlaid bottom-left. Overlaid copy
   doesn't take pointer events, so the scene stays interactive.
@@ -218,11 +221,14 @@ one-lime-part rule.
 
 ### Journey world
 
-- **One board.** The whole Journey is a single low-poly tabletop paddock map
-  on a dark `board` slab floating on black: the track and pit lane at the
-  front, the garages and pit wall beside them, and remote operations, the
-  factory and the Ecosystem buildings towards the back. Every Location is
-  always visible in its place, so the Learner sees how they relate.
+- **One board per Series.** A Series' whole Journey is a single low-poly
+  tabletop map on a dark `board` slab floating on black. Each Series names
+  its board's shape and places every Location on it in
+  `content/<series>/board.yaml` (ADR-0003). The F1 board is a paddock: the
+  track and pit lane at the front, the garages and pit wall beside them, and
+  remote operations, the factory and the Ecosystem buildings towards the
+  back. Every Location is always visible in its place, so the Learner sees
+  how they relate.
 - **Locations are simple block props,** about 4 units across, built from
   boxes and low-segment cylinders in `structure` and `structure-light`
   greys. Screens use `screen` with a faint glow. Location props don't use
