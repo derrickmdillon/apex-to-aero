@@ -1,0 +1,18 @@
+name: NASCAR
+type: sanctioning-body
+summary: >-
+  The sanctioning body for the NASCAR Cup Series and NASCAR's other national
+  series. It writes the NASCAR Rule Book, sets the rules package the car runs
+  at each track, and its officials run every race weekend and hand out
+  penalties.
+sources:
+  - title: "2026 NASCAR Rules"
+    publisher: Jayski (NASCAR Digital Media)
+    url: https://www.jayski.com/nascar-rules/
+  - title: "NASCAR issues technical updates, specifying rules for 750-horsepower tracks, A-post flaps"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2025/11/14/nascar-2026-rule-book-technical-updates/
+  - title: "NASCAR Pit-Road Penalties – Rule 8.8.6"
+    publisher: Jayski (NASCAR Digital Media)
+    url: https://www.jayski.com/jayski-nascar-penalties/nascar-pit-road-penalties/
+verified: false
