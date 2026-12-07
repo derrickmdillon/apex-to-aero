@@ -10,4 +10,4 @@ sources:
 verified: false
 ---
 
-Points for the top ten at the end of Stage 1 and Stage 2 of a race: 10 for first, 9 for second, and so on down to 1 for tenth. They count towards the championship as well as race points.
+Points for the top ten at the end of Stage 1 and Stage 2 of a race, more for higher places. They count towards the championship on top of race points. The Series Overview gives the current values.

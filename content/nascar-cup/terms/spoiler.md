@@ -14,4 +14,4 @@ sources:
 verified: false
 ---
 
-The blade at the back of the car that makes downforce and drag. Its height is part of the rules package: in 2026, 3 inches at short tracks and road courses and 4 inches at intermediates.
+The blade at the back of the car that makes downforce and drag. Its height is part of the rules package, so it changes from one type of track to another.

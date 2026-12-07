@@ -1,6 +1,6 @@
 ---
-name: "Uncontrolled tire"
-alternativeNames: ["uncontrolled tyre"]
+name: "Uncontrolled tyre"
+alternativeNames: ["uncontrolled tire"]
 sources:
   - title: "NASCAR Rules Rev. Jan. 2026: National Series Pit Road Penalties"
     publisher: "NASCAR (via Jayski)"

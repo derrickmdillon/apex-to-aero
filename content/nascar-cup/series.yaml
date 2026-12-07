@@ -1,5 +1,8 @@
 # The NASCAR Cup Series, described as of the 2026 Regulation Era.
 name: NASCAR Cup Series
+# The name the UI uses where space is short; always the full series name,
+# because "NASCAR" alone means the Sanctioning Body.
+shortName: NASCAR Cup Series
 regulationEra: 2026
 sanctioningBody: nascar
 classes:

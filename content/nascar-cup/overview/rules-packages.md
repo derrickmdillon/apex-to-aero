@@ -36,8 +36,8 @@ In 2026 there were three packages:
   tracks moved to this package, including Bristol and Darlington.
 - **Intermediates** (ovals of 1.5 miles and longer, other than the
   superspeedways): a 4-inch spoiler and about 670 horsepower.
-- **Superspeedways** (Daytona, Talladega and the 1.5-mile EchoPark Speedway
-  near Atlanta, where the cars race in a pack): a 7-inch spoiler and about 510
+- **Superspeedways** (Daytona, Talladega and a 1.5-mile track near
+  Atlanta, where the cars race in a pack): a 7-inch spoiler and about 510
   horsepower at the start of 2026. To give drivers more chance to pass, NASCAR
   cut that to a 4-inch spoiler and 465 horsepower at Daytona in August, then
   to a 3.5-inch spoiler at Talladega in October.

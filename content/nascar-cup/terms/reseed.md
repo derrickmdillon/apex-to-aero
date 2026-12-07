@@ -7,4 +7,4 @@ sources:
 verified: false
 ---
 
-The one-time reset of the 16 Chase drivers' points by where they finished the regular season: 2,100 for first, 2,075 for second, 2,065 for third, then 5 points less for each place down to 2,000 for sixteenth.
+The one-time reset of the Chase drivers' points at the start of The Chase, by where they finished the regular season, so the higher a driver finished, the bigger their head start. The Series Overview gives the current values.

@@ -1,0 +1,4 @@
+# The NASCAR Cup Series Journey diorama (ADR-0003). A placeholder paddock
+# board until the oval board arrives with the first NASCAR Locations (#27).
+shape: paddock
+locations: {}

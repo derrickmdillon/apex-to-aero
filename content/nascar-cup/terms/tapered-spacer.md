@@ -7,4 +7,4 @@ sources:
 verified: false
 ---
 
-A part on top of the engine's intake manifold that limits the air flowing into the engine. NASCAR sets engine power by its size: a larger spacer gave 750 horsepower at short tracks and road courses in 2026.
+A part on top of the engine's intake manifold that limits the air flowing into the engine. NASCAR sets engine power by its size for each rules package: a larger spacer lets in more air and makes more power.

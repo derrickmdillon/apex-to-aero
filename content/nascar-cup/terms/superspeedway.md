@@ -10,4 +10,4 @@ sources:
 verified: false
 ---
 
-One of the biggest, fastest ovals, Daytona and Talladega, where the cars race in a pack; EchoPark Speedway near Atlanta races with the same rules. Superspeedways run with less engine power than any other track.
+One of the biggest, fastest ovals, Daytona and Talladega, where the cars race in a pack; a 1.5-mile track near Atlanta races with the same rules. Superspeedways run with less engine power than any other track.

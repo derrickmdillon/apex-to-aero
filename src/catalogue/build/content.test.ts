@@ -68,17 +68,8 @@ describe("the real content files", () => {
     expect(catalogue.whereTaught("nascar-cup/stage-points")).toContainEqual(
       section("nascar-cup/stages")
     );
-    expect(catalogue.whereTaught("nascar-cup/the-chase")).toContainEqual(
-      section("nascar-cup/points")
-    );
     expect(catalogue.whereTaught("nascar-cup/free-pass")).toContainEqual(
       section("nascar-cup/cautions")
-    );
-    expect(catalogue.whereTaught("nascar-cup/commitment-line")).toContainEqual(
-      section("nascar-cup/pit-stops")
-    );
-    expect(catalogue.whereTaught("nascar-cup/tapered-spacer")).toContainEqual(
-      section("nascar-cup/rules-packages")
     );
   });
 

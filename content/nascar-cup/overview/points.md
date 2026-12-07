@@ -5,6 +5,8 @@ sources:
   - title: "The Chase 101: How NASCAR's new championship format works"
     publisher: NASCAR
     url: https://www.nascar.com/news-media/2026/08/31/the-chase-101-how-nascars-new-championship-format-works/
+  # "Xfinity Fastest Lap" is the sponsored name of the NASCAR Cup Series'
+  # fastest-lap bonus point; the article's rule change applies to the Cup Series.
   - title: "Hauler Talk: NASCAR alters Xfinity Fastest Lap eligibility, age restrictions and more for 2026"
     publisher: NASCAR
     url: https://www.nascar.com/news-media/2026/01/16/hauler-talk-nascar-adjusts-fastest-lap-age-restrictions-rules-for-2026-season/

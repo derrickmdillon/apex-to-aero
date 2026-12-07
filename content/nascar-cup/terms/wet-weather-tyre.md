@@ -1,6 +1,6 @@
 ---
-name: "Wet-weather tire"
-alternativeNames: ["wet-weather tyre"]
+name: "Wet-weather tyre"
+alternativeNames: ["wet-weather tire"]
 sources:
   - title: "NASCAR alters wet-weather tire protocol, putting more in teams' discretion"
     publisher: "NASCAR"

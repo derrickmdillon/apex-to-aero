@@ -13,4 +13,4 @@ sources:
 verified: false
 ---
 
-The set of rules for the car at one type of track: how tall the rear spoiler is, how many strakes the diffuser has and how much power the engine makes. In 2026 there were separate packages for short tracks and road courses, intermediates and superspeedways.
+The set of rules for the car at one type of track: how tall the rear spoiler is, how many strakes the diffuser has and how much power the engine makes. The NASCAR Cup Series has separate packages for short tracks and road courses, intermediates and superspeedways, and changes them during a season as well as between seasons.
