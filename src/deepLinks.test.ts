@@ -9,44 +9,60 @@ import {
   locationAsked,
   locationHref,
 } from "./deepLinks.ts";
-import { screenFor } from "./screens.ts";
+import { routeFor } from "./screens.ts";
 
 function open(href: string) {
   const url = new URL(href, "https://apex-to-aero.test");
-  return { screen: screenFor(url.pathname), search: url.search };
+  return {
+    route: routeFor(url.pathname, ["f1", "nascar-cup"]),
+    search: url.search,
+  };
 }
 
 describe("deep links between the Journey and the Car Explorer", () => {
   it("opens the Car Explorer with the linked Assembly selected", () => {
-    const { screen, search } = open(assemblyHref("f1/floor"));
+    const { route, search } = open(
+      assemblyHref({ id: "f1/floor", series: "f1" })
+    );
 
-    expect(screen).toBe("car-explorer");
+    expect(route).toEqual({ screen: "car-explorer", series: "f1" });
     expect(assemblyAsked(search)).toBe("f1/floor");
   });
 
   it("opens the Car Explorer with the linked Component selected", () => {
-    const { screen, search } = open(componentHref("f1/power-unit/ice"));
+    const { route, search } = open(
+      componentHref({ id: "f1/power-unit/ice", series: "f1" })
+    );
 
-    expect(screen).toBe("car-explorer");
+    expect(route).toEqual({ screen: "car-explorer", series: "f1" });
     expect(componentAsked(search)).toBe("f1/power-unit/ice");
     expect(assemblyAsked(search)).toBeNull();
   });
 
-  it("opens the Series' Journey at the linked Department", () => {
-    const { screen, search } = open(
-      departmentHref({ id: "f1/aerodynamics", series: "f1" })
+  it("opens the NASCAR Car Explorer from a NASCAR Assembly link", () => {
+    const { route, search } = open(
+      assemblyHref({ id: "nascar-cup/chassis", series: "nascar-cup" })
     );
 
-    expect(screen).toBe("f1-journey");
-    expect(departmentAsked(search)).toBe("f1/aerodynamics");
+    expect(route).toEqual({ screen: "car-explorer", series: "nascar-cup" });
+    expect(assemblyAsked(search)).toBe("nascar-cup/chassis");
+  });
+
+  it("opens the Series' Journey at the linked Department", () => {
+    const { route, search } = open(
+      departmentHref({ id: "nascar-cup/pit-crew", series: "nascar-cup" })
+    );
+
+    expect(route).toEqual({ screen: "journey", series: "nascar-cup" });
+    expect(departmentAsked(search)).toBe("nascar-cup/pit-crew");
   });
 
   it("opens the Series' Journey at the linked Location", () => {
-    const { screen, search } = open(
+    const { route, search } = open(
       locationHref({ id: "f1/pit-wall", series: "f1" })
     );
 
-    expect(screen).toBe("f1-journey");
+    expect(route).toEqual({ screen: "journey", series: "f1" });
     expect(locationAsked(search)).toBe("f1/pit-wall");
     expect(departmentAsked(search)).toBeNull();
   });

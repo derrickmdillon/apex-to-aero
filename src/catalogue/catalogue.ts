@@ -1,5 +1,6 @@
 import type {
   Assembly,
+  BoardLayout,
   ContentRef,
   ContentSet,
   DeepDive,
@@ -27,6 +28,12 @@ export interface Catalogue {
   allSeries(): readonly Series[];
   /** A Series' Overview, the first stage of its Journey. */
   overview(series: SeriesId): SeriesOverview;
+  /**
+   * How a Series' Journey diorama lays out its Locations. Every Location
+   * has a place (the build checks it); throws `UnknownContentError` for a
+   * Series with no board.
+   */
+  board(series: SeriesId): BoardLayout;
   /**
    * Every entity of one kind in a Series. Locations come in Journey order;
    * everything else is sorted by name.
@@ -172,6 +179,11 @@ export function createCatalogue(content: ContentSet): Catalogue {
       if (overview === undefined)
         throw new UnknownContentError("series", series);
       return overview;
+    },
+    board(series) {
+      const board = content.boards.find((b) => b.series === series);
+      if (board === undefined) throw new UnknownContentError("series", series);
+      return board;
     },
     list: (kind, series) => lists[kind].filter((e) => e.series === series),
     get(kind, id) {

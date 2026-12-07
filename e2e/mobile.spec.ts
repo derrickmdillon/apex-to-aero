@@ -22,7 +22,9 @@ test("on a phone, a Learner walks the Journey into a Deep Dive and reads a Term 
   }
   // Next sits at the foot of the page; the new stage starts at the top.
   await expect(
-    page.getByRole("img", { name: /Map of the paddock, at the Pit wall/ })
+    page.getByRole("img", {
+      name: /Map of the Formula 1 race weekend, at the Pit wall/,
+    })
   ).toBeInViewport();
   await expect(page.getByRole("status")).toBeHidden();
   await expectNoSideScroll(page);
