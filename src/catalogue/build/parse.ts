@@ -1,5 +1,6 @@
 import type {
   Assembly,
+  BoardLayout,
   ContentSet,
   DeepDive,
   Department,
@@ -17,6 +18,7 @@ import { DocumentError, readDocument } from "./documents.ts";
 import { Fields } from "./fields.ts";
 import {
   readAssembly,
+  readBoard,
   readDeepDive,
   readDepartment,
   readEcosystemEntity,
@@ -58,8 +60,12 @@ const FOLDERS = {
 type FolderKind = (typeof FOLDERS)[keyof typeof FOLDERS];
 
 /** For a `.md` file, the field its Markdown body fills. */
-const BODY_FIELD: Record<FolderKind | "series" | "overview", string | null> = {
+const BODY_FIELD: Record<
+  FolderKind | "series" | "overview" | "board",
+  string | null
+> = {
   series: null,
+  board: null,
   overview: "body",
   "overview-section": "body",
   location: "body",
@@ -86,7 +92,7 @@ const KIND_NAMES: Record<EntityKind, string> = {
 
 /** Where a content file sits, worked out from its path. */
 interface Placement {
-  readonly kind: FolderKind | "series" | "overview";
+  readonly kind: FolderKind | "series" | "overview" | "board";
   readonly series: string;
   /** The file name, which is the entity's ID within its Series. */
   readonly name: string;
@@ -106,6 +112,7 @@ function place(path: string): Placement | string {
   const [, series = "", rest = ""] = match;
   if (rest === "series") return { kind: "series", series, name: "" };
   if (rest === "overview") return { kind: "overview", series, name: "" };
+  if (rest === "board") return { kind: "board", series, name: "" };
   const [folder = "", name = "", ...extra] = rest.split("/");
   if (!isFolder(folder) || extra.length > 0) {
     return `is in a folder the catalogue doesn't know ("${folder}"); expected one of: ${Object.keys(FOLDERS).join(", ")}`;
@@ -122,6 +129,7 @@ interface Drafts {
   overviews: SeriesOverview[];
   sections: (Ordered<OverviewSection> & { file: string })[];
   locations: (Ordered<Location> & { file: string })[];
+  boards: BoardLayout[];
   departments: Department[];
   roles: Role[];
   assemblies: Assembly[];
@@ -160,6 +168,7 @@ class Parser {
     overviews: [],
     sections: [],
     locations: [],
+    boards: [],
     departments: [],
     roles: [],
     assemblies: [],
@@ -271,6 +280,9 @@ class Parser {
         return;
       case "overview":
         d.overviews.push(readOverview(fields, context));
+        return;
+      case "board":
+        d.boards.push(readBoard(fields, context));
         return;
       case "overview-section":
         d.sections.push(
@@ -396,6 +408,28 @@ function checkSeries(parser: Parser, idx: Index) {
   }
 }
 
+/** Checks that a Series with Locations has a Journey board with a place for each. */
+function checkBoards(parser: Parser) {
+  const d = parser.drafts;
+  const missing = new Set<string>();
+  for (const { entity: location } of d.locations) {
+    const board = d.boards.find((b) => b.series === location.series);
+    if (board === undefined) missing.add(location.series);
+    else if (board.places[location.id] === undefined) {
+      parser.report(
+        `${location.series}/board.yaml`,
+        `has no place for the Location ${location.id}, so the Journey diorama couldn't draw it`
+      );
+    }
+  }
+  for (const series of missing) {
+    parser.report(
+      `${series}/board.yaml`,
+      "is missing: the Journey diorama needs a board with a place for each Location"
+    );
+  }
+}
+
 function checkRoles(parser: Parser, idx: Index, file: (e: Entity) => string) {
   for (const role of parser.drafts.roles) {
     for (const other of role.comparableTo) {
@@ -462,6 +496,7 @@ function build(parser: Parser) {
   const idx = index(parser, fileOf);
   for (const check of parser.checks) check(idx);
   checkSeries(parser, idx);
+  checkBoards(parser);
   checkRoles(parser, idx, fileOf);
   checkTermNames(parser, fileOf);
   checkOrder(parser, d.locations, "Journey");
@@ -475,6 +510,7 @@ function build(parser: Parser) {
       sections: sections.filter((s) => s.series === overview.series),
     })),
     locations: byOrder(d.locations).map((l) => l.entity),
+    boards: d.boards,
     departments: d.departments,
     roles: d.roles,
     assemblies,

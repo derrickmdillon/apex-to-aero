@@ -65,6 +65,12 @@ export interface Series extends Sourced {
   readonly id: SeriesId;
   /** The full name the UI shows, such as "Formula 1". */
   readonly name: string;
+  /**
+   * The name the UI uses where space is short, such as "F1". A Series with no
+   * accepted short form repeats its full name ("NASCAR Cup Series", never
+   * "NASCAR", which is the Sanctioning Body).
+   */
+  readonly shortName: string;
   /** The year of the Regulation Era the content describes, such as 2026. */
   readonly regulationEra: number;
   /** The ID of the Ecosystem entity that is this Series' Sanctioning Body. */
@@ -97,6 +103,26 @@ export interface Location extends Sourced {
   readonly series: SeriesId;
   readonly name: string;
   readonly body: Prose;
+}
+
+/**
+ * The ground and track a Journey diorama board is built on. Each shape is
+ * drawn in code; a Series names the one its board uses.
+ */
+export type BoardShape = "paddock";
+
+/** A point on a diorama board, in scene units: x right, y up, z towards the viewer. */
+export type BoardPoint = readonly [number, number, number];
+
+/**
+ * How a Series' Journey diorama lays out its Locations (ADR-0003): the
+ * board's shape, and where each of the Series' Locations stands on it.
+ */
+export interface BoardLayout {
+  readonly series: SeriesId;
+  readonly shape: BoardShape;
+  /** Every Location of the Series, by Location ID. */
+  readonly places: Readonly<Record<string, BoardPoint>>;
 }
 
 /** A group of Roles sharing one engineering or operational responsibility. */
@@ -247,6 +273,7 @@ export interface ContentSet {
   readonly series: readonly Series[];
   readonly overviews: readonly SeriesOverview[];
   readonly locations: readonly Location[];
+  readonly boards: readonly BoardLayout[];
   readonly departments: readonly Department[];
   readonly roles: readonly Role[];
   readonly assemblies: readonly Assembly[];

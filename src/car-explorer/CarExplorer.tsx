@@ -32,9 +32,11 @@ function partName(id: string): string | undefined {
 }
 
 function CarStage({
+  series,
   state,
   dispatch,
 }: {
+  series: SeriesId;
   state: ExplorerState;
   dispatch: Dispatch;
 }) {
@@ -58,6 +60,7 @@ function CarStage({
         >
           <Suspense fallback={null}>
             <CarScene
+              series={series}
               state={state}
               dispatch={dispatch}
               onPointerAt={setPointer}
@@ -334,7 +337,7 @@ export function CarExplorer({
 
   return (
     <main className="car-explorer">
-      <CarStage state={state} dispatch={dispatch} />
+      <CarStage series={series} state={state} dispatch={dispatch} />
       <aside className="car-explorer__sidebar" aria-label="Car Explorer">
         <header className="car-explorer__header">
           <p className="label car-explorer__tag">{name} · Reference Car</p>

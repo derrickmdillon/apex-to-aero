@@ -1,5 +1,7 @@
 # The Formula 1 Series, described as of the 2026 Regulation Era.
 name: Formula 1
+# The name the UI uses where space is short, such as the series chooser.
+shortName: F1
 regulationEra: 2026
 sanctioningBody: fia
 classes:

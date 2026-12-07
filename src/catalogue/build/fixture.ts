@@ -5,6 +5,7 @@
 export const validFixture: Readonly<Record<string, string>> = {
   "f1/series.yaml": `
 name: Formula 1
+shortName: F1
 regulationEra: 2026
 sanctioningBody: fia
 classes:
@@ -57,6 +58,12 @@ sources:
     publisher: FIA
     url: https://www.fia.com/
 verified: false
+`,
+  "f1/board.yaml": `
+shape: paddock
+locations:
+  cockpit: [-7, 0.35, 7]
+  garage: [-7, 0.3, -0.5]
 `,
   "f1/locations/garage.md": `---
 name: Garage

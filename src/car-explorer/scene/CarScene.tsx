@@ -9,6 +9,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Color, Vector3 } from "three";
 import type { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import type { SeriesId } from "../../catalogue/model.ts";
 import { scenePalette } from "../../scenePalette.ts";
 import {
   openAssembly,
@@ -21,7 +22,7 @@ import {
   prefersReducedMotion,
   type Quality,
 } from "./quality.ts";
-import { f1AssemblyModels } from "./f1Car.ts";
+import { assemblyModelsOf } from "./referenceCars.ts";
 import {
   buildReferenceCar,
   partIdOf,
@@ -50,6 +51,8 @@ export interface PointerAt {
 
 /** What the scene needs from the Car Explorer screen. */
 export interface CarSceneProps {
+  /** The Series whose Reference Car to show. */
+  readonly series: SeriesId;
   readonly state: ExplorerState;
   readonly dispatch: (event: ExplorerEvent) => void;
   /** Called as the pointer moves over a part, and with null when it leaves. */
@@ -216,11 +219,17 @@ function moveParts(
   return moving;
 }
 
-function Car({ state, dispatch, onPointerAt, onFirstFrame }: CarSceneProps) {
+function Car({
+  series,
+  state,
+  dispatch,
+  onPointerAt,
+  onFirstFrame,
+}: CarSceneProps) {
   const materials = useMemo(() => createMaterials(), []);
   const car = useMemo(
-    () => buildReferenceCar(f1AssemblyModels, materials),
-    [materials]
+    () => buildReferenceCar(assemblyModelsOf(series), materials),
+    [series, materials]
   );
   const drawn = useRef(false);
   const invalidate = useThree((s) => s.invalidate);

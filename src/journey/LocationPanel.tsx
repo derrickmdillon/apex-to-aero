@@ -56,7 +56,10 @@ function CarExplorerEntry({ location }: { location: Location }) {
 
   return (
     <p className="location-panel__entry">
-      <a className="button" href={pathFor("car-explorer")}>
+      <a
+        className="button"
+        href={pathFor({ screen: "car-explorer", series: location.series })}
+      >
         Open the Car Explorer
       </a>
     </p>
