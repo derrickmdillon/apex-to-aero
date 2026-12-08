@@ -1,0 +1,67 @@
+name: Engine
+owner: race-operations
+summary: |-
+  The engine at the front of the car. Engines come from engine builders
+  that work with the manufacturers, not from the teams, so a NASCAR Cup
+  Series team has no engine department of its own.
+  At the track, the Engine Tuner in Race Operations looks after it.
+
+  NASCAR sets how much power the engine makes at each type of track with a
+  tapered spacer, as part of the rules package (see "Rules packages by track
+  type" in the Series Overview). **Shown here: the short track and road
+  course setup.**
+
+  **Built by the manufacturer's engine builder, not by the team.** Engines
+  are lifed: NASCAR requires sealed engines at many races.
+sources: &engine
+  - title: "NASCAR officials to boost Cup Series horsepower on select tracks in 2026"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2025/10/08/nascar-officials-to-boost-cup-series-horsepower-on-select-tracks-in-2026/
+  - title: "NASCAR to roll out horsepower increase, sporting rules updates for 2027"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2026/11/20/nascar-to-roll-out-horsepower-increase-sporting-rules-updates-for-2027/
+  - title: "Powering first NASCAR race with next-generation electronics platform"
+    publisher: Motion Applied
+    url: https://motionapplied.com/news/powering-first-nascar-race-with-next-generation-electronics-platform/
+verified: false
+components:
+  - id: block
+    name: Engine block
+    summary: >-
+      The engine itself. Its power is capped by the rules package rather than
+      by its design: NASCAR chose 750 horsepower for the 2026 short track and
+      road course package because engine builders could reach it without
+      redesigning the engine's internal parts, and more power would shorten
+      how far each engine can run.
+    lifing:
+      summary: |-
+        In 2026 every full-time NASCAR Cup Series team had to run a sealed
+        engine in 17 points races. Seal credits could carry over from one
+        season to the next, up to five engines' worth.
+
+        For 2027 NASCAR raised the number to 20 races and removed the cap on
+        credits carried over.
+      sources:
+        - title: "NASCAR to roll out horsepower increase, sporting rules updates for 2027"
+          publisher: NASCAR
+          url: https://www.nascar.com/news-media/2026/11/20/nascar-to-roll-out-horsepower-increase-sporting-rules-updates-for-2027/
+    sources:
+      - title: "NASCAR officials to boost Cup Series horsepower on select tracks in 2026"
+        publisher: NASCAR
+        url: https://www.nascar.com/news-media/2025/10/08/nascar-officials-to-boost-cup-series-horsepower-on-select-tracks-in-2026/
+    verified: false
+  - id: tapered-spacer
+    name: Intake and tapered spacer
+    summary: >-
+      The intake manifold on top of the engine, and the tapered spacer
+      NASCAR fits on top of it to limit the air going in. A larger spacer
+      lets in more air and makes more power, so changing the spacer is how
+      NASCAR raises or lowers power from one rules package to another.
+    sources:
+      - title: "NASCAR officials to boost Cup Series horsepower on select tracks in 2026"
+        publisher: NASCAR
+        url: https://www.nascar.com/news-media/2025/10/08/nascar-officials-to-boost-cup-series-horsepower-on-select-tracks-in-2026/
+      - title: "NASCAR to roll out horsepower increase, sporting rules updates for 2027"
+        publisher: NASCAR
+        url: https://www.nascar.com/news-media/2026/11/20/nascar-to-roll-out-horsepower-increase-sporting-rules-updates-for-2027/
+    verified: false
