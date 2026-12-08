@@ -2,8 +2,11 @@ import { scenePalette } from "../../scenePalette.ts";
 import type { Vec3 } from "./board.ts";
 import {
   Box,
+  DataHall,
   Desk,
   Figure,
+  FuelTank,
+  Headquarters,
   Room,
   Screen,
   Simulator,
@@ -297,6 +300,62 @@ export function NascarRaceShop() {
       {/* Simulator (front right), with an engineer's desk beside it. */}
       <Simulator p={[1.35, 0.1, 1.05]} />
       <Desk p={[2.25, 0.1, 1.25]} />
+    </group>
+  );
+}
+
+/**
+ * The organisations around a Cup team, as a cluster of unmarked buildings:
+ * NASCAR's headquarters in the middle; a row of engine shops for the
+ * Manufacturers' engine builders; and the suppliers' buildings: a parts
+ * warehouse with crates, a tyre stack, fuel tanks and an electronics hall
+ * with a mast.
+ */
+export function NascarEcosystem() {
+  const { structure, structureLight, carbon } = scenePalette;
+  return (
+    <group>
+      <Box p={[0, 0.05, 0]} s={[4.2, 0.1, 3.4]} c={structureLight} />
+      <Headquarters p={[0, 0.1, -0.7]} />
+
+      {/* Engine builders: a row of engine shops. */}
+      {[-1.2, -0.55, 0.1].map((z) => (
+        <group key={z} position={[-1.55, 0.1, z]}>
+          <Box p={[0, 0.3, 0]} s={[0.8, 0.6, 0.5]} c={carbon} />
+          <Box p={[0, 0.65, 0]} s={[0.7, 0.1, 0.35]} c={structureLight} />
+        </group>
+      ))}
+
+      {/* Single-source parts suppliers: a warehouse with crates outside. */}
+      <group position={[-1.45, 0.1, 1.05]}>
+        <Box p={[-0.1, 0.3, -0.05]} s={[0.9, 0.6, 0.5]} c={structure} />
+        {[-0.35, 0.05, 0.45].map((x) => (
+          <Box
+            key={x}
+            p={[x, 0.13, 0.42]}
+            s={[0.3, 0.26, 0.3]}
+            c={structureLight}
+          />
+        ))}
+      </group>
+
+      {/* Tyre supplier: stacks of tyres. */}
+      {[-0.4, 0.2].map((x) => (
+        <group key={x} position={[x, 0.1, 1.2]}>
+          <Tyre p={[0, 0.15, 0]} />
+          <Tyre p={[0, 0.43, 0]} />
+        </group>
+      ))}
+
+      {/* Fuel supplier: two upright tanks. */}
+      {[1.2, 1.8].map((x) => (
+        <FuelTank key={x} p={[x, 0.1, -1.15]} />
+      ))}
+
+      {/* Electronics supplier: a hall with screens and a mast. */}
+      <DataHall p={[1.2, 0.1, 0.75]} />
+
+      <Figure p={[0.2, 0.1, 0.25]} />
     </group>
   );
 }
