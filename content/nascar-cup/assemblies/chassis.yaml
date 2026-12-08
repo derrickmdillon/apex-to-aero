@@ -1,0 +1,49 @@
+name: Chassis
+owner: car-build
+summary: |-
+  The car's steel tube frame, with the driver's roll cage built into it. It
+  is modular: a centre section around the driver, with a front clip and a
+  rear clip at either end, so a car is quicker to build and a damaged end
+  quicker to repair.
+
+  **Single source.** Teams no longer design and weld their own frames: like
+  most of the Next Gen car, the chassis comes from a supplier that makes the
+  same part for every team, and the team builds its car around it. The
+  Reference Car is shown in its short track and road course setup.
+sources: &chassis
+  - title: "All about NASCAR's Next Gen car"
+    publisher: RACER
+    url: https://racer.com/racerpedia/series-guides/nascar/all-about-nascar-s-next-gen-car
+  - title: "Next Gen receives significant safety updates set to debut at Atlanta"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2023/06/08/next-gen-receives-significant-safety-updates-set-to-debut-at-atlanta/
+  - title: "Hendrick Motorsports unveils Hexagon Metrology Lab"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2025/02/08/hendrick-motorsports-unveils-hexagon-metrology-lab/
+verified: false
+components:
+  - id: front-clip
+    name: Front clip
+    summary: >-
+      The front section of the frame, ahead of the driver. It is built to
+      crush in a head-on hit with the wall, absorbing energy so less of it
+      reaches the driver; NASCAR has softened it since the car's debut to make
+      that crush zone larger.
+    sources: *chassis
+    verified: false
+  - id: centre-section
+    name: Centre section
+    summary: >-
+      The middle of the frame, around the driver: the roll cage, and the door
+      bars along each side that stop another car pushing into the cockpit in
+      a side impact.
+    sources: *chassis
+    verified: false
+  - id: rear-clip
+    name: Rear clip
+    summary: >-
+      The rear section of the frame, behind the driver. Like the front clip,
+      it is one of the frame's modules, which makes the car quicker to build
+      and repair.
+    sources: *chassis
+    verified: false

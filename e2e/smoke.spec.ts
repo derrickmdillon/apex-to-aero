@@ -17,7 +17,9 @@ test("a Learner sees the landing screen with the F1 Journey and Car Explorer", a
     page.getByRole("heading", { level: 1, name: "Apex to Aero" })
   ).toBeVisible();
   await expect(page.getByRole("link", { name: /F1 Journey/ })).toBeVisible();
-  await expect(page.getByRole("link", { name: /Car Explorer/ })).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /F1 Car Explorer/ })
+  ).toBeVisible();
   await expect(page.getByRole("status")).toHaveText("Preparing 3D…");
   release();
   await expect(page.getByRole("status")).toBeHidden();

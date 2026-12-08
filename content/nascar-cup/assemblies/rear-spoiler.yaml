@@ -1,0 +1,38 @@
+name: Rear spoiler
+owner: vehicle-performance
+summary: |-
+  The blade across the back of the car, which makes downforce and drag. Its
+  height is part of the rules package NASCAR sets for each type of track.
+
+  **Shown here: the short track and road course setup**, with a 3-inch
+  spoiler, used with about 750 horsepower at ovals shorter than 1.5 miles and
+  at road courses in 2026. Intermediate ovals use a 4-inch spoiler. The
+  superspeedways began 2026 with a 7-inch spoiler; NASCAR cut it to 4 inches
+  at Daytona in August and 3.5 inches at Talladega in October, to make
+  passing easier.
+
+  **Single source.** Teams don't design the spoiler: like most of the Next
+  Gen car, it comes from a supplier that makes the same part for every team.
+sources: &spoiler
+  - title: "NASCAR issues technical updates, specifying rules for 750-horsepower tracks, A-post flaps"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2025/11/14/nascar-2026-rule-book-technical-updates/
+  - title: "NASCAR announces rule changes for summer Cup race at Daytona"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2026/07/15/nascar-announces-rule-changes-for-summer-cup-race-at-daytona/
+  - title: "NASCAR announces changes to Talladega rules package"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2026/10/01/nascar-announces-changes-to-talladega-rules-package/
+  - title: "All about NASCAR's Next Gen car"
+    publisher: RACER
+    url: https://racer.com/racerpedia/series-guides/nascar/all-about-nascar-s-next-gen-car
+verified: false
+components:
+  - id: blade
+    name: Spoiler blade
+    summary: >-
+      The upright blade itself. A taller blade makes more downforce and more
+      drag, a shorter one less of both, which is why NASCAR trimmed it at the
+      superspeedways in 2026 to give drivers more chances to pass.
+    sources: *spoiler
+    verified: false
