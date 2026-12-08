@@ -127,7 +127,7 @@ export const nascarCupAssemblyModels: readonly AssemblyModel[] = [
   },
   {
     id: "nascar-cup/cooling",
-    explode: [1.1, 0.45, 0],
+    explode: [0.85, 0.5, 0],
     components: [
       { id: "radiator", build: buildRadiator, open: [0.2, 0, 0] },
       { id: "hood-louvres", build: buildHoodLouvres, open: [0, 0.3, 0] },
@@ -213,7 +213,7 @@ export const nascarCupAssemblyModels: readonly AssemblyModel[] = [
   },
   {
     id: "nascar-cup/electronics",
-    explode: [0, 0.4, 1.5],
+    explode: [0, 0.4, 1.2],
     components: [
       { id: "ecu", build: buildEcu, open: [0, 0, 0.15] },
       {
