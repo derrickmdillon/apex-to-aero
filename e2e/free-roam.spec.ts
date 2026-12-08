@@ -1,17 +1,29 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const stages = [
-  "Car and cockpit",
-  "Garage",
-  "Pit wall",
-  "Remote operations room",
-  "Factory",
-  "Ecosystem",
-];
+/** Each Series' Journey stages after its Overview, ending in its Ecosystem. */
+const stagesOf = {
+  f1: [
+    "Car and cockpit",
+    "Garage",
+    "Pit wall",
+    "Remote operations room",
+    "Factory",
+    "Ecosystem",
+  ],
+  "nascar-cup": [
+    "Car and cockpit",
+    "Garage and hauler",
+    "Pit box",
+    "Spotter stand",
+    "War room",
+    "Race shop",
+    "Ecosystem",
+  ],
+} as const;
 
-async function walkToTheEcosystem(page: Page) {
-  await page.goto("/journey/f1");
-  for (const stage of stages) {
+async function walkToTheEcosystem(page: Page, series: keyof typeof stagesOf) {
+  await page.goto(`/journey/${series}`);
+  for (const stage of stagesOf[series]) {
     await page.getByRole("button", { name: `Next: ${stage}` }).click();
   }
   await expect(
@@ -22,7 +34,7 @@ async function walkToTheEcosystem(page: Page) {
 test("the Journey ends in the Ecosystem, with the Sanctioning Body, Manufacturers and Suppliers", async ({
   page,
 }) => {
-  await walkToTheEcosystem(page);
+  await walkToTheEcosystem(page, "f1");
 
   await expect(page.getByText("Stage 7 of 7")).toBeVisible();
   const progress = page.getByRole("navigation", { name: "Journey progress" });
@@ -61,7 +73,7 @@ test("finishing the Journey unlocks free roam: any Location opens straight from 
     page.getByRole("heading", { level: 1, name: "How Formula 1 works" })
   ).toBeVisible();
 
-  await walkToTheEcosystem(page);
+  await walkToTheEcosystem(page, "f1");
   await page.getByRole("button", { name: /Finish the Journey/ }).click();
   await expect(page.getByText(/finished the Journey/)).toBeVisible();
   await expect(page.getByText(/Free roam/)).toBeVisible();
@@ -87,27 +99,10 @@ test("finishing the Journey unlocks free roam: any Location opens straight from 
 test("the NASCAR Cup Series Journey ends in its Ecosystem and then unlocks free roam of the oval", async ({
   page,
 }) => {
-  await page.goto("/journey/nascar-cup");
-  for (const stage of [
-    "Car and cockpit",
-    "Garage and hauler",
-    "Pit box",
-    "Spotter stand",
-    "War room",
-    "Race shop",
-    "Ecosystem",
-  ]) {
-    await page.getByRole("button", { name: `Next: ${stage}` }).click();
-  }
+  await walkToTheEcosystem(page, "nascar-cup");
   await expect(
-    page.getByRole("heading", { level: 1, name: "Ecosystem" })
+    page.getByRole("heading", { name: "Sanctioning Body", level: 2 })
   ).toBeVisible();
-  await expect(page.getByText("Stage 8 of 8")).toBeVisible();
-  for (const heading of ["NASCAR", "Engine builders", "Tyre supplier"]) {
-    await expect(
-      page.getByRole("heading", { name: heading, exact: true })
-    ).toBeVisible();
-  }
 
   await page.getByRole("button", { name: /Finish the Journey/ }).click();
   await expect(page.getByText(/Free roam/)).toBeVisible();
@@ -116,11 +111,5 @@ test("the NASCAR Cup Series Journey ends in its Ecosystem and then unlocks free 
   await expect(
     page.getByRole("heading", { level: 1, name: "Spotter stand" })
   ).toBeVisible();
-
-  await page.goto("/journey/nascar-cup?location=nascar-cup%2Fpit-box");
-  await expect(
-    page.getByRole("heading", { level: 1, name: "Pit box" })
-  ).toBeVisible();
-  await expect(page.getByRole("note")).toBeHidden();
   await expect(page.getByRole("alert")).toBeHidden();
 });

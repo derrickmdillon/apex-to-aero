@@ -14,9 +14,9 @@ sources:
 verified: false
 ---
 
-The car makers whose cars race in the series. In 2026 there are three:
-Chevrolet, Ford and Toyota. Every team races for one of them, with that
-Manufacturer's body style and an engine built for it. NASCAR works with the
-Manufacturers and their engine builders on changes to the car, such as the
+The car makers whose cars race in the series; the Series Overview names the
+2026 ones. Every team races for one Manufacturer, with its body style and an
+engine built for it, and the Manufacturer backs its teams. NASCAR works with
+the Manufacturers and their engine builders on changes to the car, such as the
 2026 power increase at short tracks and road courses. As a cited side note,
-NASCAR has added Dodge to the rule book as a fourth Manufacturer from 2027.
+NASCAR has added Dodge to the rule book as a Manufacturer from 2027.

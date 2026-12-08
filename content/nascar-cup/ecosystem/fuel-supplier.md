@@ -11,10 +11,13 @@ sources:
   - title: "Penalty Violation Examples (L1, L2, L3, Race Disqualifications)"
     publisher: Jayski (NASCAR Digital Media)
     url: https://www.jayski.com/nascar-cup-series/penalty-violation-examples/
+  - title: "2026 REGULATIONS EXPLAINED: All you need to know about F1's Advanced Sustainable Fuels"
+    publisher: Formula 1
+    url: https://www.formula1.com/en/latest/article/2026-regulations-explained-all-you-need-to-know-about-f1s-advanced.4h53Szn4Z3VsD6rGcR3LtU
 verified: false
 ---
 
-Unlike Formula 1, where each team has its own fuel supplier, every car in the
+Unlike Formula 1, where teams have their own fuel suppliers, every car in the
 NASCAR Cup Series runs the same fuel from one official supplier: a 98-octane
 unleaded blend with 15% ethanol, delivered to every race by the supplier's own
 transport. From 2026 a second partner supplies zero-carbon bioethanol for the

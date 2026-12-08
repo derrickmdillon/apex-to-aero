@@ -15,8 +15,7 @@ verified: false
 ---
 
 One company is the sole tyre supplier for all three of NASCAR's national
-series. For each race it picks the tyres to suit the track, and each team gets
-a set number of them for the weekend. Working with NASCAR, it has moved to
-softer tyres that wear more, so managing them and choosing when to change them
-is a large part of race strategy. Teams must use the tyres as supplied:
-modifying them can bring a penalty at the rule book's most serious level.
+series. For each race it picks the tyres to suit the track; the Series
+Overview's tyres section explains each team's allocation and why managing the
+tyres matters. Teams must use the tyres as supplied: modifying them can bring a
+penalty at the rule book's most serious level.
