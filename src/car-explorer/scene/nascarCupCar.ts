@@ -39,7 +39,7 @@ export const nascarCupAssemblyModels: readonly AssemblyModel[] = [
   },
   {
     id: "nascar-cup/rear-spoiler",
-    explode: [-0.55, 0.45, 0],
+    explode: [-0.3, 0.75, 0],
     components: [{ id: "blade", build: buildSpoilerBlade, open: [0, 0, 0] }],
   },
 ];
