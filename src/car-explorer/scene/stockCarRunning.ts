@@ -19,7 +19,7 @@ import {
   wheelNutsAt,
   type WheelLayout,
 } from "./running.ts";
-import { AXLES, at, tube } from "./stockCar.ts";
+import { AXLES, at, DRIVER_Z, tube } from "./stockCar.ts";
 
 const [FRONT_AXLE, REAR_AXLE] = AXLES;
 
@@ -27,34 +27,34 @@ const [FRONT_AXLE, REAR_AXLE] = AXLES;
  * The wheels: 18-inch wheels with 12-inch-wide tyres, pushed out just
  * proud of the body sides so they show in the wheel arches.
  */
-const layout: WheelLayout = {
+export const stockCarWheels: WheelLayout = {
   front: { x: FRONT_AXLE, z: 0.89, width: 0.305, disc: 0.17 },
   rear: { x: REAR_AXLE, z: 0.89, width: 0.305, disc: 0.165 },
 };
 
 /** The four tyres. */
-export function buildStockTyres(m: CarMaterials): Group[] {
-  return tyresAt(layout, m);
+export function buildTyres(m: CarMaterials): Group[] {
+  return tyresAt(stockCarWheels, m);
 }
 
 /** The four wheels. */
-export function buildStockWheels(m: CarMaterials): Group[] {
-  return rimsAt(layout, m);
+export function buildWheels(m: CarMaterials): Group[] {
+  return rimsAt(stockCarWheels, m);
 }
 
 /** The single centre-locking lug nut on each wheel. */
 export function buildLugNuts(m: CarMaterials): Group[] {
-  return wheelNutsAt(layout, m);
+  return wheelNutsAt(stockCarWheels, m);
 }
 
 /** The brake rotors inside the wheels. */
 export function buildRotors(m: CarMaterials): Group[] {
-  return brakeDiscsAt(layout, m);
+  return brakeDiscsAt(stockCarWheels, m);
 }
 
-/** One caliper per wheel. */
-export function buildStockCalipers(m: CarMaterials): Group[] {
-  return callipersAt(layout, m);
+/** One calliper per wheel. */
+export function buildCallipers(m: CarMaterials): Group[] {
+  return callipersAt(stockCarWheels, m);
 }
 
 /** Where the hub sits inside each wheel, on the right side. */
@@ -164,9 +164,6 @@ export function buildRearCoilOvers(m: CarMaterials): Mesh[] {
   return coilOvers(REAR_AXLE, m);
 }
 
-/** Where the driver sits: on the left of the car. */
-const DRIVER_Z = -0.37;
-
 /** Where the steering wheel's hub sits, in front of the driver. */
 const WHEEL_HUB = at(0.3, 0.7, DRIVER_Z);
 
@@ -174,7 +171,7 @@ const WHEEL_HUB = at(0.3, 0.7, DRIVER_Z);
 const RACK = { x: FRONT_AXLE + 0.17, y: 0.3, halfWidth: 0.36 } as const;
 
 /** The steering wheel, facing the driver. */
-export function buildStockSteeringWheel(m: CarMaterials): Mesh[] {
+export function buildSteeringWheel(m: CarMaterials): Mesh[] {
   const rim = new TorusGeometry(0.18, 0.018, 10, 48);
   rim.rotateY(Math.PI / 2);
   rim.rotateZ(0.35);
@@ -202,7 +199,7 @@ export function buildSteeringShaft(m: CarMaterials): Mesh[] {
 }
 
 /** The rack across the front, with a tie rod out to each front upright. */
-export function buildStockSteeringRack(m: CarMaterials): Mesh[] {
+export function buildSteeringRack(m: CarMaterials): Mesh[] {
   const rack = new CylinderGeometry(0.03, 0.03, RACK.halfWidth * 2, 20);
   rack.rotateX(Math.PI / 2);
   rack.translate(RACK.x, RACK.y, 0);

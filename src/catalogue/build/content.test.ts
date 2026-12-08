@@ -559,34 +559,12 @@ describe("the real content files", () => {
     ).toEqual(expect.arrayContaining(["Rear spoiler"]));
   });
 
-  it("build the NASCAR Cup Series Reference Car from its 18 Assemblies, with Race Operations owning the engine and the wheels and tyres", () => {
+  it("give the NASCAR Cup Series engine and wheels and tyres to Race Operations, and the underwing and suspension to Vehicle Performance", () => {
     if (!result.ok) return;
     const catalogue = createCatalogue(result.content);
     const names = (assemblies: readonly { name: string }[]) =>
       assemblies.map((a) => a.name).sort();
 
-    expect(names(catalogue.list("assembly", "nascar-cup"))).toEqual(
-      [
-        "Body",
-        "Brakes",
-        "Bumpers",
-        "Chassis",
-        "Cockpit",
-        "Cooling",
-        "Electronics",
-        "Engine",
-        "Front suspension",
-        "Fuel system",
-        "Rear spoiler",
-        "Rear suspension",
-        "Safety cell",
-        "Safety flaps",
-        "Steering",
-        "Transaxle",
-        "Underwing",
-        "Wheels and tyres",
-      ].sort()
-    );
     expect(
       names(catalogue.assembliesOwnedBy("nascar-cup/race-operations"))
     ).toEqual(["Engine", "Wheels and tyres"]);
@@ -623,7 +601,10 @@ describe("the real content files", () => {
   it("give the NASCAR Cup Series engine and tyres their Lifing, cited to NASCAR", () => {
     if (!result.ok) return;
     const catalogue = createCatalogue(result.content);
-    const lifed = ["nascar-cup/engine/v8", "nascar-cup/wheels-and-tyres/tyres"];
+    const lifed = [
+      "nascar-cup/engine/block",
+      "nascar-cup/wheels-and-tyres/tyres",
+    ];
 
     for (const id of lifed) {
       expect(

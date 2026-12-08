@@ -18,11 +18,11 @@ import {
   buildRearCoilOvers,
   buildRearControlArms,
   buildRotors,
-  buildStockCalipers,
-  buildStockSteeringRack,
-  buildStockSteeringWheel,
-  buildStockTyres,
-  buildStockWheels,
+  buildCallipers,
+  buildSteeringRack,
+  buildSteeringWheel,
+  buildTyres,
+  buildWheels,
   buildSteeringShaft,
 } from "./stockCarRunning.ts";
 import {
@@ -42,10 +42,10 @@ import {
   buildSeat,
   buildShifter,
   buildSplitter,
-  buildStockDiffuser,
+  buildDiffuser,
   buildTransaxle,
   buildUndertray,
-  buildV8,
+  buildEngineBlock,
   buildWindowNet,
 } from "./stockCarSystems.ts";
 
@@ -85,7 +85,7 @@ export const nascarCupAssemblyModels: readonly AssemblyModel[] = [
     components: [
       { id: "splitter", build: buildSplitter, open: [0.4, 0, 0] },
       { id: "undertray", build: buildUndertray, open: [0, 0, 0] },
-      { id: "diffuser", build: buildStockDiffuser, open: [-0.4, 0, 0] },
+      { id: "diffuser", build: buildDiffuser, open: [-0.4, 0, 0] },
     ],
   },
   {
@@ -121,7 +121,7 @@ export const nascarCupAssemblyModels: readonly AssemblyModel[] = [
     id: "nascar-cup/engine",
     explode: [0.6, 0.55, 0],
     components: [
-      { id: "v8", build: buildV8, open: [0, 0, 0] },
+      { id: "block", build: buildEngineBlock, open: [0, 0, 0] },
       { id: "tapered-spacer", build: buildIntakeAndSpacer, open: [0, 0.3, 0] },
     ],
   },
@@ -175,11 +175,11 @@ export const nascarCupAssemblyModels: readonly AssemblyModel[] = [
     components: [
       {
         id: "steering-wheel",
-        build: buildStockSteeringWheel,
+        build: buildSteeringWheel,
         open: [-0.25, 0.1, 0],
       },
       { id: "steering-shaft", build: buildSteeringShaft, open: [0, 0.1, 0] },
-      { id: "rack", build: buildStockSteeringRack, open: [0.25, 0, 0] },
+      { id: "rack", build: buildSteeringRack, open: [0.25, 0, 0] },
     ],
   },
   {
@@ -189,8 +189,8 @@ export const nascarCupAssemblyModels: readonly AssemblyModel[] = [
     components: [
       { id: "rotors", build: buildRotors, open: [0, 0, 0], spread: 0.3 },
       {
-        id: "calipers",
-        build: buildStockCalipers,
+        id: "callipers",
+        build: buildCallipers,
         open: [0, 0.15, 0],
         spread: 0.3,
       },
@@ -201,8 +201,8 @@ export const nascarCupAssemblyModels: readonly AssemblyModel[] = [
     explode: [0, 0, 0],
     spread: 0.8,
     components: [
-      { id: "tyres", build: buildStockTyres, open: [0, 0, 0], spread: 0.35 },
-      { id: "wheels", build: buildStockWheels, open: [0, 0, 0], spread: 0.15 },
+      { id: "tyres", build: buildTyres, open: [0, 0, 0], spread: 0.35 },
+      { id: "wheels", build: buildWheels, open: [0, 0, 0], spread: 0.15 },
       { id: "lug-nut", build: buildLugNuts, open: [0, 0, 0], spread: 0.45 },
     ],
   },

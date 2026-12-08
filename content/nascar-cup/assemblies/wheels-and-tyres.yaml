@@ -1,43 +1,35 @@
 name: Wheels and tyres
 owner: race-operations
 summary: |-
-  The four wheels: 18-inch aluminium wheels, each held on by a single
-  centre-locking lug nut, with tyres from the series' one tyre supplier. The
-  Next Gen car replaced 15-inch steel wheels with five lug nuts, which also
-  ended penalties for missed lug nuts at pit stops.
+  The four wheels, each held on by a single lug nut, with tyres from the
+  series' one tyre supplier. How the tyres are chosen and handed out for
+  each event is covered under "Tyres" in the Series Overview.
 
   **Single source.** Every team uses the same wheels and the same tyres;
   the Tire Technician in Race Operations looks after the team's sets at the
   track.
 sources: &wheels
-  - title: "All about NASCAR's Next Gen car"
-    publisher: RACER
-    url: https://racer.com/racerpedia/series-guides/nascar/all-about-nascar-s-next-gen-car
   - title: "Goodyear tire notes: Anticipation rises for new package, increased horsepower at Darlington"
     publisher: NASCAR
     url: https://www.nascar.com/news-media/2026/03/17/cup-series-2026-goodyear-tires-rules-darlington-preview/
+  - title: "Hendrick Motorsports unveils Hexagon Metrology Lab"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2025/02/08/hendrick-motorsports-unveils-hexagon-metrology-lab/
 verified: false
 components:
   - id: tyres
     name: Tyres
     summary: >-
-      Slick tyres for the dry, and a treaded wet-weather tyre for rain on
-      road courses and approved ovals. The left-side and right-side tyres
-      are different constructions, and the combination is chosen for each
-      track. NASCAR and the tyre supplier have moved to softer tyres that
-      wear faster, so drivers have to manage them and crew chiefs have more
-      strategy choices.
+      The tyres, the car's only contact with the track. Teams use slicks in
+      the dry and a wet-weather tyre in the rain.
     lifing:
       summary: |-
-        Tyres are lifed per event. Each team gets a set number of tyre sets
-        for the weekend: at Darlington in March 2026, 12 sets, of which 10
-        were new sets for the race, one was for practice and one for
-        qualifying, which then carried over to the race.
+        Tyres are lifed per event: each team gets a set number of tyre sets
+        for the weekend, including a qualifying set that carries over to the
+        race.
 
         When NASCAR moved to a single 50-minute practice session in July
-        2026, it added one more practice set to each weekend's allotment. So
-        the crew chief decides from the start of the weekend which sets to
-        use, and when.
+        2026, it added one more practice set at each applicable weekend.
       sources:
         - title: "Goodyear tire notes: Anticipation rises for new package, increased horsepower at Darlington"
           publisher: NASCAR
@@ -52,22 +44,17 @@ components:
       - title: "NASCAR alters wet-weather tire protocol, putting more in teams' discretion"
         publisher: NASCAR
         url: https://www.nascar.com/news-media/2026/09/16/nascar-alters-wet-weather-tire-protocol-putting-more-in-teams-discretion/
-      - title: "NASCAR to roll out horsepower increase, sporting rules updates for 2027"
-        publisher: NASCAR
-        url: https://www.nascar.com/news-media/2026/11/20/nascar-to-roll-out-horsepower-increase-sporting-rules-updates-for-2027/
     verified: false
   - id: wheels
     name: Wheels
     summary: >-
-      18-inch aluminium wheels, the same on every car, in place of
-      the 15-inch steel wheels used before the Next Gen car.
+      The wheels the tyres are mounted on, the same on every car.
     sources: *wheels
     verified: false
   - id: lug-nut
     name: Lug nut
     summary: >-
-      One large nut at the centre of each wheel, which the tyre changers
-      spin off and on at a pit stop. It replaced five smaller lug nuts per
-      wheel.
+      The one nut that holds each wheel on, which the tyre changers spin
+      off and on at a pit stop.
     sources: *wheels
     verified: false

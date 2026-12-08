@@ -4,6 +4,7 @@
 import type { SeriesId } from "../../catalogue/model.ts";
 import { f1AssemblyModels } from "./f1Car.ts";
 import { nascarCupAssemblyModels } from "./nascarCupCar.ts";
+import { stockCarWheels } from "./stockCarRunning.ts";
 import type { AssemblyModel } from "./referenceCar.ts";
 import type { ShadowFootprint } from "./studio.ts";
 
@@ -75,10 +76,7 @@ const referenceCars: Readonly<Record<SeriesId, RegisteredCar>> = {
     shadow: {
       body: { x: 0, halfLength: 2.4, halfWidth: 0.92 },
       nose: null,
-      tyres: tyrePairs(
-        { x: 1.4, z: 0.89, width: 0.305 },
-        { x: -1.4, z: 0.89, width: 0.305 }
-      ),
+      tyres: tyrePairs(stockCarWheels.front, stockCarWheels.rear),
     },
   },
 };

@@ -1,9 +1,8 @@
 name: Steering
 owner: car-build
 summary: |-
-  Turns the front wheels. The Next Gen car moved to rack-and-pinion
-  steering, replacing a recirculating-ball steering box that dated back to
-  a 1950s truck design.
+  Turns the front wheels, through a steering shaft and a rack across the
+  front of the car.
 
   **Single source.** The rack and the steering shaft come from a supplier
   and are the same for every team.
@@ -31,7 +30,7 @@ components:
   - id: rack
     name: Steering rack
     summary: >-
-      The rack-and-pinion unit across the front of the car, which turns the
-      shaft's rotation into the sideways push that steers the front wheels.
+      The unit across the front of the car that turns the shaft's rotation
+      into the sideways push that steers the front wheels.
     sources: *steering
     verified: false

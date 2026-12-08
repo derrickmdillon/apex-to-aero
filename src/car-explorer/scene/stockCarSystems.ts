@@ -12,16 +12,16 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import { strut } from "./geometry.ts";
 import type { CarMaterials } from "./materials.ts";
 import { part, sideName, sides } from "./parts.ts";
-import { at, greenhouseAt, lowerBodyAt, tube } from "./stockCar.ts";
+import type { Point } from "./running.ts";
+import { at, DRIVER_Z, greenhouseAt, lowerBodyAt, tube } from "./stockCar.ts";
 
 type Material = CarMaterials[keyof CarMaterials];
-type Triple = readonly [number, number, number];
 
 /** A rounded box of the given size, centred at `centre`, turned by `tilt` radians about z. */
 function box(
   name: string,
-  size: Triple,
-  centre: Triple,
+  size: Point,
+  centre: Point,
   material: Material,
   tilt = 0
 ): Mesh {
@@ -31,9 +31,6 @@ function box(
   geometry.translate(...centre);
   return part(name, geometry, material);
 }
-
-/** Where the driver sits: on the left of the car. */
-const DRIVER_Z = -0.37;
 
 // Underwing --------------------------------------------------------------
 
@@ -54,8 +51,8 @@ export function buildUndertray(m: CarMaterials): Mesh[] {
 const DIFFUSER_TILT = -0.32;
 
 /** The diffuser at the tail, with the fewer strakes of this setup. */
-export function buildStockDiffuser(m: CarMaterials): Mesh[] {
-  const centre: Triple = [-2.2, 0.18, 0];
+export function buildDiffuser(m: CarMaterials): Mesh[] {
+  const centre: Point = [-2.2, 0.18, 0];
   const strakes = [0.22, 0.52].flatMap((z) =>
     sides.map((side) =>
       box(
@@ -183,8 +180,8 @@ export function buildWindowNet(m: CarMaterials): Mesh[] {
 /** The engine sits behind the front axle, between the front wheels. */
 const ENGINE = { x: 1.12, length: 0.62 } as const;
 
-/** The V8: the block, its two cylinder banks and the sump. */
-export function buildV8(m: CarMaterials): Mesh[] {
+/** The engine: the block, its two cylinder banks in a V and the sump. */
+export function buildEngineBlock(m: CarMaterials): Mesh[] {
   // Each bank leans out from the centre line, making the V.
   const banks = sides.map((side) => {
     const bank = new RoundedBoxGeometry(ENGINE.length, 0.14, 0.2, 2, 0.01);

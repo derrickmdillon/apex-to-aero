@@ -1,6 +1,6 @@
 // The NASCAR Cup Series Reference Car's chassis, body and rear spoiler: a
 // generic, symmetric, unbranded stock car (ADR-0001, ADR-0002). Also the
-// body shape and frame helpers the car's other Assemblies fit around.
+// body shape and tubing helpers the car's other Assemblies fit around.
 // Car axes: x forward, y up, z to the right. Units are metres.
 import { BoxGeometry, CylinderGeometry, Vector3, type Mesh } from "three";
 import {
@@ -24,6 +24,9 @@ const CLIP_JOINS = { front: 0.95, rear: -0.95 } as const;
 
 /** The two hoops of the roll cage: their x, and the height of their tops. */
 const HOOPS = { front: 0.05, main: -0.6, top: 1.12, halfWidth: 0.66 } as const;
+
+/** Where the driver sits: on the left of the car. */
+export const DRIVER_Z = -0.37;
 
 /** Frame tubing: about 4 cm across. */
 const TUBE = 0.04;
@@ -62,15 +65,20 @@ function loft(stations: Station[], from: number, to: number) {
   });
 }
 
-/** A length of frame tubing from a to b, `size` across (frame tubing by default). */
+/** A length of metal tubing from a to b, `size` across. */
 export function tube(
   name: string,
   a: Vector3,
   b: Vector3,
   m: CarMaterials,
-  size: number = TUBE
+  size: number
 ): Mesh {
   return part(name, strut(a, b, size, size), m.metal);
+}
+
+/** A length of frame tubing from a to b. */
+function frameTube(name: string, a: Vector3, b: Vector3, m: CarMaterials) {
+  return tube(name, a, b, m, TUBE);
 }
 
 /** A point in car space. */
@@ -93,15 +101,35 @@ function frame(
     const z = halfWidth * side;
     const s = sideName(side);
     return [
-      tube(`${name}-lower-rail-${s}`, at(front, low, z), at(back, low, z), m),
-      tube(`${name}-upper-rail-${s}`, at(front, high, z), at(back, high, z), m),
-      tube(`${name}-front-post-${s}`, at(front, low, z), at(front, high, z), m),
-      tube(`${name}-back-post-${s}`, at(back, low, z), at(back, high, z), m),
-      tube(`${name}-brace-${s}`, at(front, high, z), at(back, low, z), m),
+      frameTube(
+        `${name}-lower-rail-${s}`,
+        at(front, low, z),
+        at(back, low, z),
+        m
+      ),
+      frameTube(
+        `${name}-upper-rail-${s}`,
+        at(front, high, z),
+        at(back, high, z),
+        m
+      ),
+      frameTube(
+        `${name}-front-post-${s}`,
+        at(front, low, z),
+        at(front, high, z),
+        m
+      ),
+      frameTube(
+        `${name}-back-post-${s}`,
+        at(back, low, z),
+        at(back, high, z),
+        m
+      ),
+      frameTube(`${name}-brace-${s}`, at(front, high, z), at(back, low, z), m),
     ];
   });
   const across = (end: string, x: number, level: string, y: number) =>
-    tube(
+    frameTube(
       `${name}-${end}-${level}-cross-member`,
       at(x, y, -halfWidth),
       at(x, y, halfWidth),
@@ -149,30 +177,35 @@ export function buildCentreSection(m: CarMaterials): Mesh[] {
     const hoopZ = HOOPS.halfWidth * side;
     const s = sideName(side);
     return [
-      tube(`sill-${s}`, at(front, floor, z), at(rear, floor, z), m),
-      tube(`door-bar-low-${s}`, at(0.8, 0.38, z), at(-0.8, 0.38, z), m),
-      tube(`door-bar-high-${s}`, at(0.8, 0.56, z), at(-0.8, 0.56, z), m),
-      tube(`door-bar-diagonal-${s}`, at(0.8, 0.56, z), at(-0.8, 0.38, z), m),
-      tube(`a-post-${s}`, at(front, floor, z), at(0.62, 0.78, z), m),
-      tube(
+      frameTube(`sill-${s}`, at(front, floor, z), at(rear, floor, z), m),
+      frameTube(`door-bar-low-${s}`, at(0.8, 0.38, z), at(-0.8, 0.38, z), m),
+      frameTube(`door-bar-high-${s}`, at(0.8, 0.56, z), at(-0.8, 0.56, z), m),
+      frameTube(
+        `door-bar-diagonal-${s}`,
+        at(0.8, 0.56, z),
+        at(-0.8, 0.38, z),
+        m
+      ),
+      frameTube(`a-post-${s}`, at(front, floor, z), at(0.62, 0.78, z), m),
+      frameTube(
         `windscreen-bar-${s}`,
         at(0.62, 0.78, z),
         at(HOOPS.front, top, hoopZ),
         m
       ),
-      tube(
+      frameTube(
         `main-hoop-leg-${s}`,
         at(HOOPS.main, floor, z),
         at(HOOPS.main, top, hoopZ),
         m
       ),
-      tube(
+      frameTube(
         `roof-rail-${s}`,
         at(HOOPS.front, top, hoopZ),
         at(HOOPS.main, top, hoopZ),
         m
       ),
-      tube(
+      frameTube(
         `rear-stay-${s}`,
         at(HOOPS.main, top, hoopZ),
         at(rear, 0.6, 0.45 * side),
@@ -181,13 +214,18 @@ export function buildCentreSection(m: CarMaterials): Mesh[] {
     ];
   });
   const hoopTop = (name: string, x: number) =>
-    tube(name, at(x, top, -HOOPS.halfWidth), at(x, top, HOOPS.halfWidth), m);
+    frameTube(
+      name,
+      at(x, top, -HOOPS.halfWidth),
+      at(x, top, HOOPS.halfWidth),
+      m
+    );
   return [
     ...cage,
     hoopTop("main-hoop-top", HOOPS.main),
     hoopTop("front-hoop-top", HOOPS.front),
-    tube("floor-front", at(front, floor, -hw), at(front, floor, hw), m),
-    tube("floor-back", at(rear, floor, -hw), at(rear, floor, hw), m),
+    frameTube("floor-front", at(front, floor, -hw), at(front, floor, hw), m),
+    frameTube("floor-back", at(rear, floor, -hw), at(rear, floor, hw), m),
   ];
 }
 

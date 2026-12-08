@@ -1,8 +1,7 @@
 name: Brakes
 owner: car-build
 summary: |-
-  A disc brake at each wheel. The Next Gen car's brakes are larger and more
-  powerful than those of earlier Cup cars.
+  A disc brake at each wheel.
 
   **Single source.** The brake system comes from one supplier and is the
   same for every team.
@@ -22,8 +21,8 @@ components:
       the car.
     sources: *brakes
     verified: false
-  - id: calipers
-    name: Calipers
+  - id: callipers
+    name: Callipers
     summary: >-
       The clamps that grip each rotor when the driver presses the brake
       pedal.

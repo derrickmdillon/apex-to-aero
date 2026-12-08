@@ -15,4 +15,4 @@ verified: false
 
 The upswept exit at the back of the car's underside, which helps the air under the car make downforce. Vertical strakes inside it steady the car, and how many it carries is part of the rules package.
 
-Formula 1 cars also have a diffuser, at the back of their floor. NASCAR Cup Series cars only gained one with the Next Gen car in 2022.
+Formula 1 cars also have a diffuser, at the back of their floor. In the NASCAR Cup Series the diffuser is part of the single-source underwing, the same on every car.

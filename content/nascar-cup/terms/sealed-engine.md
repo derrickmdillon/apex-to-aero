@@ -10,6 +10,6 @@ sources:
 verified: false
 ---
 
-An engine NASCAR has sealed. In 2026 each full-time Cup team had to run sealed engines in 17 points races (20 from 2027), so teams and engine builders plan which engine runs where.
+An engine NASCAR has sealed. In 2026 each full-time NASCAR Cup Series team had to run sealed engines in 17 points races (20 from 2027), so teams and engine builders plan which engine runs where.
 
 In Formula 1 every power unit is sealed, and each driver has a small allocation for the whole season, with grid penalties for going over it. In the NASCAR Cup Series the rule counts the races run on sealed engines instead.

@@ -26,7 +26,6 @@ components:
   - id: coil-overs
     name: Coil-over dampers
     summary: >-
-      A spring wound around a damper on each side. The dampers are
-      five-way adjustable.
+      A spring wound around a damper on each side.
     sources: *front
     verified: false

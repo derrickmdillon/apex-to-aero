@@ -1,10 +1,9 @@
 name: Transaxle
 owner: car-build
 summary: |-
-  Takes the engine's power to the rear wheels. On the Next Gen car the
-  gearbox moved to the back and was combined with the rear gears into one
-  unit, a transaxle, with a five-speed sequential gearbox in place of the
-  old four-speed H-pattern. A shaft runs back from the engine to it.
+  Takes the engine's power to the rear wheels: a transaxle, the gearbox
+  and the rear gears in one unit at the back of the car, with a shaft
+  running back to it from the engine.
 
   **Single source.** The transaxle and the shafts come from suppliers and
   are the same for every team.
@@ -20,9 +19,7 @@ components:
   - id: gearbox
     name: Transaxle unit
     summary: >-
-      The five-speed sequential gearbox and the rear gears in one case,
-      between the rear wheels. Being sequential, it changes one gear up or
-      one gear down at a time.
+      The gearbox and the rear gears in one case, between the rear wheels.
     sources: *transaxle
     verified: false
   - id: propshaft

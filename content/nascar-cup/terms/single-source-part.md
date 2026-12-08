@@ -14,6 +14,6 @@ sources:
 verified: false
 ---
 
-A part every team buys from the same supplier, meant to be identical on every car. About 85% of the Next Gen car is made of them, so teams measure each part they receive and choose which ones to fit.
+A part every team buys from the same supplier, meant to be identical on every car. Most of the Next Gen car is made of them, so teams measure each part they receive and choose which ones to fit.
 
 Formula 1 has a few such parts, called standard supply components, such as the ECU and the tyres. In the NASCAR Cup Series most of the car is single-source, so a team builds its car more than it designs it.

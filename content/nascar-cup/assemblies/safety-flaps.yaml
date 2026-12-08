@@ -5,9 +5,6 @@ summary: |-
   the air flowing over it so the car is less likely to lift off the ground.
   The roof flaps and the A-post flaps deploy together.
 
-  **New for 2026:** A-post flaps are required at every track, not only at
-  superspeedways, and the surface under each flap must be bright orange.
-
   **Single source.** The flaps are the same on every car; teams fit them but
   don't design them.
 sources: &flaps
@@ -30,8 +27,8 @@ components:
     name: A-post flaps
     summary: >-
       A flap on each body post beside the windscreen, which opens together
-      with the roof flaps. From 2026 every car carries them at every track,
-      painted bright orange underneath; earlier rules asked only for a
-      high-visibility or contrasting colour.
+      with the roof flaps. The surface under each flap must be bright
+      orange; earlier rules asked only for a high-visibility or contrasting
+      colour.
     sources: *flaps
     verified: false

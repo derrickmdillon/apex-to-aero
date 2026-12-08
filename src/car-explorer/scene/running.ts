@@ -260,7 +260,8 @@ export function buildBrakeDucts(m: CarMaterials): Group[] {
   return brakeDuctsAt(axles, m);
 }
 
-type Point = readonly [number, number, number];
+/** A point in car space: x, y, z in metres. */
+export type Point = readonly [number, number, number];
 type Link = readonly [string, Point, Point];
 
 const front = {
