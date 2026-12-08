@@ -3,8 +3,11 @@ import { scenePalette } from "../../scenePalette.ts";
 import type { Vec3 } from "./board.ts";
 import {
   Box,
+  DataHall,
   Desk,
   Figure,
+  FuelTank,
+  Headquarters,
   Room,
   Screen,
   Simulator,
@@ -14,6 +17,7 @@ import {
 } from "./blocks.tsx";
 import {
   NascarCockpit,
+  NascarEcosystem,
   NascarGarage,
   NascarPitBox,
   NascarRaceShop,
@@ -196,9 +200,7 @@ function Ecosystem() {
       <Box p={[0, 0.05, 0]} s={[5, 0.1, 4]} c={structureLight} />
 
       {/* Sanctioning Body: a tall, stepped headquarters. */}
-      <Box p={[0, 0.9, -0.6]} s={[1.4, 1.6, 1]} c={structure} />
-      <Box p={[0, 1.9, -0.6]} s={[1, 0.4, 0.7]} c={structure} />
-      <Screen p={[0, 1.1, -0.08]} s={[0.9, 0.3, 0.04]} />
+      <Headquarters p={[0, 0.1, -0.6]} />
 
       {/* Power unit maker: a long works hall with roof lights. */}
       <group position={[-1.6, 0.1, -1.1]}>
@@ -226,21 +228,11 @@ function Ecosystem() {
 
       {/* Fuel supplier: two upright tanks. */}
       {[1.3, 1.95].map((x) => (
-        <mesh key={x} position={[x, 0.55, -1.1]}>
-          <cylinderGeometry args={[0.3, 0.3, 0.9, 10]} />
-          <meshStandardMaterial color={structure} roughness={0.6} flatShading />
-        </mesh>
+        <FuelTank key={x} p={[x, 0.1, -1.1]} />
       ))}
 
       {/* Timing, data and software: a server hall and a mast. */}
-      <group position={[1.5, 0.1, 0.9]}>
-        <Box p={[0, 0.35, 0]} s={[1.2, 0.7, 0.9]} c={carbon} />
-        {[-0.3, 0, 0.3].map((x) => (
-          <Screen key={x} p={[x, 0.4, 0.46]} s={[0.18, 0.45, 0.02]} />
-        ))}
-        <Box p={[0.75, 1, -0.2]} s={[0.08, 2, 0.08]} c={structureLight} />
-        <Box p={[0.75, 1.9, -0.2]} s={[0.5, 0.06, 0.06]} c={structureLight} />
-      </group>
+      <DataHall p={[1.5, 0.1, 0.9]} />
 
       <Figure p={[0.4, 0.1, 1.2]} />
       <Figure p={[-0.4, 0.1, 0.6]} />
@@ -266,6 +258,7 @@ const props: Readonly<Record<string, ComponentType>> = {
   "nascar-cup/spotter-stand": NascarSpotterStand,
   "nascar-cup/remote-operations": NascarRemoteOperations,
   "nascar-cup/race-shop": NascarRaceShop,
+  "nascar-cup/ecosystem": NascarEcosystem,
 };
 
 /** The diorama prop for a Location, by its catalogue ID. */
