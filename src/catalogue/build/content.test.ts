@@ -124,6 +124,32 @@ describe("the real content files", () => {
     ]);
   });
 
+  it("end the NASCAR Cup Series Journey in the Ecosystem, after the race shop, with NASCAR, the Manufacturers and their engine builders, and the single-source Suppliers", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const locations = catalogue.list("location", "nascar-cup");
+    const ecosystem = catalogue.list("ecosystem", "nascar-cup");
+    const namesOf = (type: string) =>
+      ecosystem.filter((e) => e.type === type).map((e) => e.name);
+
+    expect(locations.map((l) => l.id).slice(-2)).toEqual([
+      "nascar-cup/race-shop",
+      "nascar-cup/ecosystem",
+    ]);
+    expect(namesOf("sanctioning-body")).toEqual(["NASCAR"]);
+    expect(namesOf("manufacturer")).toEqual(
+      expect.arrayContaining(["Manufacturers", "Engine builders"])
+    );
+    expect(namesOf("supplier")).toEqual(
+      expect.arrayContaining([
+        "Tyre supplier",
+        "Fuel supplier",
+        "Electronics supplier",
+        "Single-source parts suppliers",
+      ])
+    );
+  });
+
   it("meet the Crew Chief and the over-the-wall crew at the pit box, the Spotter at the spotter stand, the Strategist in the war room and the car's builders and the team's leaders at the race shop", () => {
     if (!result.ok) return;
     const catalogue = createCatalogue(result.content);
