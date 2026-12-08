@@ -269,8 +269,8 @@ one-lime-part rule.
 
 - **Studio style.** The Reference Car is still built in code (ADR-0002), but
   with smooth, physically based materials instead of flat shading: clearcoat
-  paint, a carbon-weave texture on aero parts, rubber tyres and metal
-  suspension. Paint is a neutral off-white, silver or graphite, never a
+  paint, a carbon-weave texture on aero parts, rubber tyres, metal
+  suspension and dark, glossy window glass. Paint is a neutral off-white, silver or graphite, never a
   team colour.
 - **Lighting:** ACES Filmic tone mapping, an image-based studio environment
   generated in code (soft panels on a dim dome, no downloaded HDR), plus a

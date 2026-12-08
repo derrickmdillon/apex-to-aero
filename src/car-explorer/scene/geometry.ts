@@ -337,6 +337,11 @@ function resample(
   return { points, shade };
 }
 
+/** How many rings a body loft from `from` to `to` uses: 64 per metre. */
+export function loftSteps(from: number, to: number): number {
+  return Math.ceil(Math.abs(to - from) * 64);
+}
+
 /** Lofts a body between two stations along x, through a section table. */
 export function stationLoft(
   stations: Station[],

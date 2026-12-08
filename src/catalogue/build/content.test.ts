@@ -538,6 +538,20 @@ describe("the real content files", () => {
     }
   });
 
+  it("give the NASCAR Cup Series Reference Car a chassis and body owned by Car Build, and a rear spoiler owned by Vehicle Performance", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const names = (assemblies: readonly { name: string }[]) =>
+      assemblies.map((a) => a.name);
+
+    expect(names(catalogue.assembliesOwnedBy("nascar-cup/car-build"))).toEqual(
+      expect.arrayContaining(["Chassis", "Body"])
+    );
+    expect(
+      names(catalogue.assembliesOwnedBy("nascar-cup/vehicle-performance"))
+    ).toEqual(expect.arrayContaining(["Rear spoiler"]));
+  });
+
   it("draw every Assembly and Component of each Series' Reference Car in 3D, and nothing that isn't one", () => {
     if (!result.ok) return;
     const catalogue = createCatalogue(result.content);

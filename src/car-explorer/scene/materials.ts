@@ -23,6 +23,7 @@ const finish = {
   rim: "#2a2b2e",
   metal: "#b8bbbf",
   mirror: "#ffffff",
+  glass: "#0b0d10",
   void: "#050505",
   duct: "#1c1d1f",
   marking: "#8e8e8e",
@@ -40,6 +41,8 @@ export interface CarMaterials {
   rim: MeshStandardMaterial;
   metal: MeshStandardMaterial;
   mirror: MeshStandardMaterial;
+  /** Dark, glossy window glass. */
+  glass: MeshStandardMaterial;
   void: MeshStandardMaterial;
   /** The dark inside of an inlet or duct: lighter than void, so it has depth. */
   duct: MeshStandardMaterial;
@@ -119,6 +122,7 @@ export function createMaterials(): CarMaterials {
     rim: standard(finish.rim, 1, 0.32),
     metal: standard(finish.metal, 1, 0.22),
     mirror: standard(finish.mirror, 1, 0.02),
+    glass: standard(finish.glass, 0.1, 0.06),
     void: standard(finish.void, 0, 0.9),
     duct: standard(finish.duct, 0.2, 0.55),
     marking: standard(finish.marking, 0, 0.7),
