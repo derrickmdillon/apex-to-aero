@@ -14,6 +14,7 @@ import {
 } from "./blocks.tsx";
 import {
   NascarCockpit,
+  NascarEcosystem,
   NascarGarage,
   NascarPitBox,
   NascarRaceShop,
@@ -266,6 +267,7 @@ const props: Readonly<Record<string, ComponentType>> = {
   "nascar-cup/spotter-stand": NascarSpotterStand,
   "nascar-cup/remote-operations": NascarRemoteOperations,
   "nascar-cup/race-shop": NascarRaceShop,
+  "nascar-cup/ecosystem": NascarEcosystem,
 };
 
 /** The diorama prop for a Location, by its catalogue ID. */

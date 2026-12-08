@@ -15,3 +15,5 @@ locations:
   # right-hand side of the board for the Ecosystem.
   remote-operations: [0.5, 0.02, -12.4]
   race-shop: [-6, 0.02, -12.2]
+  # Right of the war room, past the back stretch.
+  ecosystem: [7.5, 0.02, -12.4]

@@ -300,3 +300,73 @@ export function NascarRaceShop() {
     </group>
   );
 }
+
+/**
+ * The organisations around a Cup team, as a cluster of unmarked buildings:
+ * NASCAR's headquarters in the middle, three Manufacturers' engine shops in
+ * a row, a supplier's parts warehouse with crates, a tyre store, fuel tanks
+ * and an electronics lab with a mast.
+ */
+export function NascarEcosystem() {
+  const { structure, structureLight, carbon } = scenePalette;
+  return (
+    <group>
+      <Box p={[0, 0.05, 0]} s={[5.2, 0.1, 4.2]} c={structureLight} />
+
+      {/* NASCAR: a tall, stepped headquarters. */}
+      <Box p={[0, 0.9, -0.5]} s={[1.3, 1.6, 1]} c={structure} />
+      <Box p={[0, 1.9, -0.5]} s={[0.9, 0.4, 0.7]} c={structure} />
+      <Screen p={[0, 1.1, 0.02]} s={[0.8, 0.3, 0.04]} />
+
+      {/* Manufacturers and their engine builders: three engine shops. */}
+      {[-2.05, -1.35, 1.35].map((x) => (
+        <group key={x} position={[x, 0.1, -1.4]}>
+          <Box p={[0, 0.35, 0]} s={[0.6, 0.7, 1]} c={carbon} />
+          <Box p={[0, 0.75, 0]} s={[0.45, 0.1, 0.9]} c={structureLight} />
+        </group>
+      ))}
+
+      {/* Single-source parts suppliers: a warehouse with crates outside. */}
+      <group position={[-1.7, 0.1, 0.8]}>
+        <Box p={[0, 0.4, -0.2]} s={[1.2, 0.8, 0.8]} c={structure} />
+        {[-0.35, 0.1, 0.55].map((x) => (
+          <Box
+            key={x}
+            p={[x, 0.15, 0.55]}
+            s={[0.35, 0.3, 0.35]}
+            c={structureLight}
+          />
+        ))}
+        <Box p={[0.1, 0.45, 0.55]} s={[0.3, 0.3, 0.3]} c={structureLight} />
+      </group>
+
+      {/* Tyre supplier: stacks of tyres. */}
+      {[-0.35, 0.3].map((x) => (
+        <group key={x} position={[x, 0.1, 1.4]}>
+          <Tyre p={[0, 0.15, 0]} />
+          <Tyre p={[0, 0.43, 0]} />
+        </group>
+      ))}
+
+      {/* Fuel supplier: two upright tanks. */}
+      {[-1.6, -0.9].map((z) => (
+        <mesh key={z} position={[2.15, 0.55, z]}>
+          <cylinderGeometry args={[0.28, 0.28, 0.9, 10]} />
+          <meshStandardMaterial color={structure} roughness={0.6} flatShading />
+        </mesh>
+      ))}
+
+      {/* Electronics supplier: a lab with screens and a mast. */}
+      <group position={[1.5, 0.1, 1]}>
+        <Box p={[0, 0.35, 0]} s={[1.1, 0.7, 0.9]} c={carbon} />
+        {[-0.25, 0.05, 0.35].map((x) => (
+          <Screen key={x} p={[x, 0.4, 0.46]} s={[0.18, 0.4, 0.02]} />
+        ))}
+        <Box p={[0.7, 1, -0.2]} s={[0.08, 2, 0.08]} c={structureLight} />
+      </group>
+
+      <Figure p={[0.4, 0.1, 0.4]} />
+      <Figure p={[-0.5, 0.1, 0.1]} />
+    </group>
+  );
+}
