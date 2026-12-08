@@ -440,6 +440,47 @@ describe("the real content files", () => {
     expect(catalogue.whereTaught("f1/plank")).toContainEqual(deepDive);
   });
 
+  it("offer the NASCAR Cup Series lifing Deep Dive at the garage and the race shop, from sealed engines to damage, pointing to the Components on the NASCAR Reference Car", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const lifingAt = (location: string) =>
+      catalogue
+        .deepDivesAt(location)
+        .find((deepDive) => deepDive.subject === "lifing");
+    const lifing = lifingAt("nascar-cup/garage");
+
+    expect(lifingAt("nascar-cup/race-shop")).toBe(lifing);
+    expect(lifing?.sections.map((section) => section.title)).toEqual([
+      "What lifing means in the NASCAR Cup Series",
+      "Sealed engines",
+      "Single-source parts",
+      "Tyres for the weekend",
+      "Pit guns",
+      "Damage and the Damaged Vehicle Policy",
+    ]);
+    expect(lifing?.sections.flatMap((section) => section.components)).toEqual(
+      expect.arrayContaining([
+        "nascar-cup/engine/block",
+        "nascar-cup/wheels-and-tyres/tyres",
+        "nascar-cup/wheels-and-tyres/lug-nut",
+        "nascar-cup/body/panels",
+      ])
+    );
+  });
+
+  it("teach lifing and the pit gun in the NASCAR Cup Series lifing Deep Dive, saying how lifing differs from Formula 1", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const deepDive = { kind: "deep-dive", id: "nascar-cup/lifing" };
+    const lifing = catalogue.get("term", "nascar-cup/lifing");
+
+    expect(catalogue.whereTaught("nascar-cup/lifing")).toContainEqual(deepDive);
+    expect(catalogue.whereTaught("nascar-cup/pit-gun")).toContainEqual(
+      deepDive
+    );
+    expect(JSON.stringify(lifing.definition)).toContain("Formula 1");
+  });
+
   it("offer the simulation Deep Dive at the factory, teaching the simulator, vehicle models and correlation", () => {
     if (!result.ok) return;
     const catalogue = createCatalogue(result.content);
