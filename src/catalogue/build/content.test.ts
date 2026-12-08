@@ -73,23 +73,12 @@ describe("the real content files", () => {
     );
   });
 
-  it("use every Term in the Dictionary somewhere outside its own entry, in every Series", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
-    const unused = catalogue
-      .allSeries()
-      .flatMap((series) => catalogue.list("term", series.id))
-      .filter((term) => catalogue.whereTaught(term.id).length === 0)
-      .map((term) => term.id);
-
-    expect(unused).toEqual([]);
-  });
-
-  it("teach every NASCAR Cup Series Term in a lesson, not only in another Term's definition", () => {
+  it("teach every Term in a lesson, not only in another Term's definition, in every Series", () => {
     if (!result.ok) return;
     const catalogue = createCatalogue(result.content);
     const untaught = catalogue
-      .list("term", "nascar-cup")
+      .allSeries()
+      .flatMap((series) => catalogue.list("term", series.id))
       .filter((term) =>
         catalogue.whereTaught(term.id).every((ref) => ref.kind === "term")
       )
@@ -98,35 +87,52 @@ describe("the real content files", () => {
     expect(untaught).toEqual([]);
   });
 
-  it("say, in a NASCAR Term that overlaps an F1 Term, how it differs from the F1 one", () => {
+  it("say, in a NASCAR Cup Series Term that overlaps an F1 Term or Location, how they differ, citing a source for the F1 side", () => {
     if (!result.ok) return;
     const catalogue = createCatalogue(result.content);
-    const overlaps = {
-      "nascar-cup/caution": "f1/safety-car",
-      "nascar-cup/impound": "f1/parc-ferme",
-      "nascar-cup/red-flag": "f1/red-flag",
-      "nascar-cup/pit-road": "f1/pit-lane",
-      "nascar-cup/pit-stop": "f1/pit-stop",
-      "nascar-cup/over-the-wall-crew": "f1/pit-stop",
-      "nascar-cup/wet-weather-tyre": "f1/wet-tyre",
-      "nascar-cup/intermediate": "f1/intermediate-tyre",
-      "nascar-cup/uncontrolled-tyre": "f1/unsafe-release",
-      "nascar-cup/duel": "f1/sprint-qualifying",
-      "nascar-cup/stage": "f1/sprint",
-      "nascar-cup/the-chase": "f1/drivers-championship",
-      "nascar-cup/owner-points": "f1/constructors-championship",
-    };
-    const silent = Object.entries(overlaps)
-      .filter(([nascar, f1]) => {
-        const definition = JSON.stringify(
-          catalogue.get("term", nascar).definition
-        ).toLowerCase();
-        const f1Name = catalogue.get("term", f1).name.toLowerCase();
+    const overlaps = [
+      ["nascar-cup/caution", catalogue.get("term", "f1/safety-car")],
+      ["nascar-cup/impound", catalogue.get("term", "f1/parc-ferme")],
+      ["nascar-cup/red-flag", catalogue.get("term", "f1/red-flag")],
+      ["nascar-cup/pit-road", catalogue.get("term", "f1/pit-lane")],
+      ["nascar-cup/pit-road-speed", catalogue.get("term", "f1/pit-limiter")],
+      ["nascar-cup/pit-box", catalogue.get("location", "f1/pit-wall")],
+      ["nascar-cup/pit-stop", catalogue.get("term", "f1/pit-stop")],
+      ["nascar-cup/over-the-wall-crew", catalogue.get("term", "f1/pit-stop")],
+      ["nascar-cup/wet-weather-tyre", catalogue.get("term", "f1/wet-tyre")],
+      [
+        "nascar-cup/intermediate",
+        catalogue.get("term", "f1/intermediate-tyre"),
+      ],
+      [
+        "nascar-cup/uncontrolled-tyre",
+        catalogue.get("term", "f1/unsafe-release"),
+      ],
+      ["nascar-cup/duel", catalogue.get("term", "f1/sprint-qualifying")],
+      ["nascar-cup/stage", catalogue.get("term", "f1/sprint")],
+      [
+        "nascar-cup/the-chase",
+        catalogue.get("term", "f1/drivers-championship"),
+      ],
+      [
+        "nascar-cup/owner-points",
+        catalogue.get("term", "f1/constructors-championship"),
+      ],
+    ] as const;
+    const silent = overlaps
+      .filter(([id, f1]) => {
+        const term = catalogue.get("term", id);
+        const definition = JSON.stringify(term.definition).toLowerCase();
+        const cited = term.sources.some((source) =>
+          f1.sources.some((f1Source) => f1Source.url === source.url)
+        );
         return !(
-          definition.includes("formula 1") && definition.includes(f1Name)
+          definition.includes("formula 1") &&
+          definition.includes(f1.name.toLowerCase()) &&
+          cited
         );
       })
-      .map(([nascar]) => nascar);
+      .map(([id]) => id);
 
     expect(silent).toEqual([]);
   });

@@ -24,7 +24,8 @@ more who may help the driver but do nothing else. Other crew members stay
 behind the wall, catching old tyres and handing over fuel cans and new tyres. A
 top team's stop takes around 8 to 12 seconds.
 
-The crew may not step onto pit road until the car is one pit box away. The one
+The crew may not step onto pit road until the car is one pit box away, so,
+unlike a Formula 1 crew, they can't stand waiting in the box. The one
 exception is a dual-purpose crew member, who may step out early carrying two
 tyres, or a pit gun or the jack with one tyre. When all four tyres are changed,
 the outside tyres must go first. Each wheel is held on by a single centre nut,

@@ -7,4 +7,4 @@ sources:
 verified: false
 ---
 
-The one pit crew member allowed into the pit box before the car is one box away, carrying two tyres, or a pit gun or the jack with one tyre. Their job must be done first.
+The one pit crew member allowed into the pit box early, before the rest of the crew may step out, carrying two tyres, or a pit gun or the jack with one tyre. Their job must be done first.

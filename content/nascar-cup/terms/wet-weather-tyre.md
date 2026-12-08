@@ -5,6 +5,9 @@ sources:
   - title: "NASCAR alters wet-weather tire protocol, putting more in teams' discretion"
     publisher: "NASCAR"
     url: https://www.nascar.com/news-media/2026/09/16/nascar-alters-wet-weather-tire-protocol-putting-more-in-teams-discretion/
+  - title: "FIA 2026 F1 Regulations – Section B: Sporting (Issue 6)"
+    publisher: "FIA"
+    url: https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_b_sporting_-_iss_06_-_2026-04-28.pdf
 verified: false
 ---
 
