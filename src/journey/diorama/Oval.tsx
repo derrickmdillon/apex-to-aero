@@ -111,7 +111,7 @@ export function Oval() {
       />
       <Grandstand p={[0, 0, front + TRACK_WIDTH / 2 + 1]} />
       {/* The teams' haulers, parked in the infield on either side of the garage. */}
-      <Hauler p={[-7, 0, -1]} />
+      <Hauler p={[-8.5, 0, -1]} />
       <Hauler p={[3.5, 0, -1.2]} />
       <Hauler p={[3.5, 0, -3]} />
     </group>

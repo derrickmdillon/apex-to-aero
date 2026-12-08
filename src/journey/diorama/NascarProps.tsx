@@ -101,11 +101,11 @@ export function NascarGarage() {
       <Box p={[2.1, 1, 0]} s={[0.1, 2, 2.8]} c={structure} />
       <Box p={[0, 2.05, -1]} s={[4.3, 0.1, 0.9]} c={carbon} />
       <StockCar p={[-0.2, 0.04, 0.1]} />
-      <Figure p={[-1.7, 0.04, 0.9]} />
+      <Figure p={[-0.9, 0.04, 1.1]} />
       <Figure p={[1.2, 0.04, 1]} />
       <Figure p={[0.6, 0.04, -0.9]} />
       <Box p={[-1.5, 0.45, -1.05]} s={[0.8, 0.9, 0.45]} c={carbon} />
-      <group position={[1.75, 0.04, -0.2]}>
+      <group position={[-1.7, 0.04, 1]}>
         <Tyre p={[0, 0.15, 0]} />
         <Tyre p={[0, 0.43, 0]} />
         <Tyre p={[0, 0.71, 0]} />
