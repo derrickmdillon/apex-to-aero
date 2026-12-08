@@ -73,6 +73,41 @@ describe("the real content files", () => {
     );
   });
 
+  it("start the NASCAR Cup Series Journey at the car and cockpit, then go to the garage and hauler", () => {
+    if (!result.ok) return;
+    const locations = createCatalogue(result.content).list(
+      "location",
+      "nascar-cup"
+    );
+
+    expect(locations.slice(0, 2).map((l) => l.id)).toEqual([
+      "nascar-cup/cockpit",
+      "nascar-cup/garage",
+    ]);
+  });
+
+  it("meet the Driver at the NASCAR cockpit, and the Car Chief's road crew and the Hauler Driver in the garage", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const namesAt = (location: string) =>
+      catalogue.rolesAt(location).map((role) => role.name);
+    const departmentOf = (role: string) =>
+      catalogue.get("department", catalogue.get("role", role).department).name;
+
+    expect(namesAt("nascar-cup/cockpit")).toContain("Driver");
+    expect(namesAt("nascar-cup/garage")).toEqual(
+      expect.arrayContaining([
+        "Car Chief",
+        "Mechanic",
+        "Tire Technician",
+        "Engine Tuner",
+        "Hauler Driver",
+      ])
+    );
+    expect(departmentOf("nascar-cup/driver")).toBe("Drivers");
+    expect(departmentOf("nascar-cup/car-chief")).toBe("Race Operations");
+  });
+
   it("use every Term in the Dictionary somewhere outside its own entry, in every Series", () => {
     if (!result.ok) return;
     const catalogue = createCatalogue(result.content);

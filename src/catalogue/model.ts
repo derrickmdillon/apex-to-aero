@@ -109,7 +109,7 @@ export interface Location extends Sourced {
  * The ground and track a Journey diorama board is built on. Each shape is
  * drawn in code; a Series names the one its board uses.
  */
-export type BoardShape = "paddock";
+export type BoardShape = "paddock" | "oval";
 
 /** A point on a diorama board, in scene units: x right, y up, z towards the viewer. */
 export type BoardPoint = readonly [number, number, number];

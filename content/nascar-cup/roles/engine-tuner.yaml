@@ -1,0 +1,16 @@
+name: Engine Tuner
+department: race-operations
+locations: [garage]
+comparableTo: []
+summary: >-
+  Looks after the engine at the track as part of the road crew. A Cup team
+  doesn't build its own engines: they come from an engine builder that
+  supplies its manufacturer's teams.
+sources:
+  - title: "NASCAR Cup Series Championship race rosters (8 November 2026)"
+    publisher: NASCAR (via Jayski)
+    url: https://www.jayski.com/wp-content/uploads/sites/31/2026/11/5/2026-homestead-cup-rosters.pdf
+  - title: "2026 NASCAR Cup Series Team & Driver Chart"
+    publisher: Jayski (NASCAR Digital Media)
+    url: https://www.jayski.com/cup-teams/2026-nascar-cup-series-team-driver-chart/
+verified: false

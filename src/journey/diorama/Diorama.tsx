@@ -5,6 +5,7 @@ import type { BoardLayout, BoardShape } from "../../catalogue/index.ts";
 import { scenePalette } from "../../scenePalette.ts";
 import { boardView, locationView, placeOf, type Vec3 } from "./board.ts";
 import { LocationProp } from "./LocationProp.tsx";
+import { Oval } from "./Oval.tsx";
 
 /** How quickly the camera closes on its goal, per second (DESIGN.md). */
 const CAMERA_DAMPING = 1.8;
@@ -85,6 +86,8 @@ function Ground({ shape }: { shape: BoardShape }) {
   switch (shape) {
     case "paddock":
       return <Paddock />;
+    case "oval":
+      return <Oval />;
   }
 }
 

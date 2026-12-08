@@ -44,6 +44,7 @@ export function placeOf(board: BoardLayout, locationId: string): Vec3 {
 
 const boardViews: Readonly<Record<BoardShape, View>> = {
   paddock: { position: [4, 22, 22], target: [0, 0, -1] },
+  oval: { position: [3, 27, 26], target: [0, 0, -2] },
 };
 
 /** The camera's high view of a whole board. */

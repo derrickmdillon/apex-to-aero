@@ -1,0 +1,19 @@
+name: Driver
+department: drivers
+locations: [cockpit]
+comparableTo: []
+summary: >-
+  Races the car. Alone in the cockpit, the Driver relies on the spotter's
+  calls about the cars around them and on the crew chief's calls about the
+  race, and holds the pit road speed limit by watching the engine rpm.
+sources:
+  - title: "Best Daytona 500 Radio Moments From NASCAR Cup Opener: Radioactive Highlights"
+    publisher: FOX Sports
+    url: https://www.foxsports.com/stories/nascar/daytona-500-radio-moments-radioactive-reddick-keselowski-elliott-bubba
+  - title: "Bell ready to race Pocono despite wrist injury"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2026/06/13/2026-cup-series-pocono-christopher-bell-wrist-injury-update/
+  - title: What happens during a NASCAR pit stop?
+    publisher: Motorsport.com
+    url: https://www.motorsport.com/nascar-cup/news/how-do-nascar-pit-stops-work/10810575/
+verified: false
