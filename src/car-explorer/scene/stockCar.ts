@@ -1,5 +1,6 @@
 // The NASCAR Cup Series Reference Car's chassis, body and rear spoiler: a
-// generic, symmetric, unbranded stock car (ADR-0001, ADR-0002).
+// generic, symmetric, unbranded stock car (ADR-0001, ADR-0002). Also the
+// body shape and frame helpers the car's other Assemblies fit around.
 // Car axes: x forward, y up, z to the right. Units are metres.
 import { BoxGeometry, CylinderGeometry, Vector3, type Mesh } from "three";
 import {
@@ -16,7 +17,7 @@ import { part, sideName, sides } from "./parts.ts";
 const SEGS = 96;
 
 /** Where the axles sit along the car (a wheelbase of about 2.8 m). */
-const AXLES = [1.4, -1.4] as const;
+export const AXLES = [1.4, -1.4] as const;
 
 /** Where the centre section meets the front clip and the rear clip. */
 const CLIP_JOINS = { front: 0.95, rear: -0.95 } as const;
@@ -48,9 +49,9 @@ const greenhouse: Station[] = [
 ];
 
 /** The lower body's section at any x; its `top` is the hood and deck line. */
-const lowerBodyAt = sectionAlong(lowerBody);
+export const lowerBodyAt = sectionAlong(lowerBody);
 /** The greenhouse's section at any x. */
-const greenhouseAt = sectionAlong(greenhouse);
+export const greenhouseAt = sectionAlong(greenhouse);
 
 function loft(stations: Station[], from: number, to: number) {
   return stationLoft(stations, from, to, {
@@ -61,12 +62,19 @@ function loft(stations: Station[], from: number, to: number) {
   });
 }
 
-/** A length of frame tubing from a to b. */
-function tube(name: string, a: Vector3, b: Vector3, m: CarMaterials): Mesh {
-  return part(name, strut(a, b, TUBE, TUBE), m.metal);
+/** A length of frame tubing from a to b, `size` across (frame tubing by default). */
+export function tube(
+  name: string,
+  a: Vector3,
+  b: Vector3,
+  m: CarMaterials,
+  size: number = TUBE
+): Mesh {
+  return part(name, strut(a, b, size, size), m.metal);
 }
 
-const at = (x: number, y: number, z: number) => new Vector3(x, y, z);
+/** A point in car space. */
+export const at = (x: number, y: number, z: number) => new Vector3(x, y, z);
 
 /**
  * A box frame between two stations: a lower and upper rail on each side,
@@ -183,11 +191,11 @@ export function buildCentreSection(m: CarMaterials): Mesh[] {
   ];
 }
 
-/** The dark opening of one wheel arch, flush with the side of the body. */
+/** The dark opening of one wheel arch, just proud of the side of the body. */
 function wheelArch(x: number, side: 1 | -1, m: CarMaterials): Mesh {
-  const geometry = new CylinderGeometry(0.34, 0.34, 0.02, 40);
+  const geometry = new CylinderGeometry(0.39, 0.39, 0.01, 48);
   geometry.rotateX(Math.PI / 2);
-  geometry.translate(x, 0.35, 0.995 * side);
+  geometry.translate(x, 0.37, 1.004 * side);
   return part(
     `wheel-arch-${x > 0 ? "front" : "rear"}-${sideName(side)}`,
     geometry,

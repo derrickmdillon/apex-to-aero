@@ -1,0 +1,74 @@
+name: Engine
+owner: race-operations
+summary: |-
+  A normally aspirated pushrod V8 at the front of the car. Each of the three
+  manufacturers has its own engine, built by an engine builder that supplies
+  that manufacturer's teams, so a Cup team has no engine department of its
+  own. At the track, the Engine Tuner in Race Operations looks after it.
+
+  NASCAR sets how much power the engine makes at each type of track with a
+  tapered spacer. **Shown here: the short track and road course setup**,
+  with a target of about 750 horsepower at road courses and ovals shorter
+  than 1.5 miles in 2026. Intermediate ovals ran about 670 horsepower in
+  2026. Superspeedways began 2026 at about 510 horsepower and were cut to
+  about 465 from Daytona in August, along with a shorter spoiler.
+
+  **Built by the manufacturer's engine builder**, not by the team. NASCAR
+  requires sealed engines at many races, which makes engines lifed.
+sources: &engine
+  - title: "All about NASCAR's Next Gen car"
+    publisher: RACER
+    url: https://racer.com/racerpedia/series-guides/nascar/all-about-nascar-s-next-gen-car
+  - title: "NASCAR officials to boost Cup Series horsepower on select tracks in 2026"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2025/10/08/nascar-officials-to-boost-cup-series-horsepower-on-select-tracks-in-2026/
+  - title: "NASCAR announces rule changes for summer Cup race at Daytona"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2026/07/15/nascar-announces-rule-changes-for-summer-cup-race-at-daytona/
+  - title: "NASCAR to roll out horsepower increase, sporting rules updates for 2027"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2026/11/20/nascar-to-roll-out-horsepower-increase-sporting-rules-updates-for-2027/
+verified: false
+components:
+  - id: v8
+    name: V8 engine
+    summary: >-
+      The engine itself: eight cylinders in a V, with pushrods working the
+      valves and no turbocharger. NASCAR chose 750 horsepower for the 2026
+      short track and road course package because engine builders could
+      reach it without redesigning the engine's internal parts; more power
+      would shorten how far each engine can run.
+    lifing:
+      summary: |-
+        In 2026 every full-time Cup team had to run a sealed engine in 17
+        points races. Seal credits could carry over from one season to the
+        next, up to five engines' worth.
+
+        For 2027 NASCAR raised the number to 20 races and removed the cap on
+        credits carried over, so engine builders and teams plan across the
+        season which engine runs where.
+      sources:
+        - title: "NASCAR to roll out horsepower increase, sporting rules updates for 2027"
+          publisher: NASCAR
+          url: https://www.nascar.com/news-media/2026/11/20/nascar-to-roll-out-horsepower-increase-sporting-rules-updates-for-2027/
+    sources: *engine
+    verified: false
+  - id: tapered-spacer
+    name: Intake and tapered spacer
+    summary: >-
+      The intake manifold on top of the engine, and the tapered spacer
+      NASCAR fits on top of it to limit the air going in. A larger spacer
+      lets in more air and makes more power: a larger one gave the 2026 short
+      track and road course package its jump from 670 to 750 horsepower, and
+      a smaller one holds superspeedway cars to about 465.
+    sources:
+      - title: "NASCAR officials to boost Cup Series horsepower on select tracks in 2026"
+        publisher: NASCAR
+        url: https://www.nascar.com/news-media/2025/10/08/nascar-officials-to-boost-cup-series-horsepower-on-select-tracks-in-2026/
+      - title: "NASCAR announces rule changes for summer Cup race at Daytona"
+        publisher: NASCAR
+        url: https://www.nascar.com/news-media/2026/07/15/nascar-announces-rule-changes-for-summer-cup-race-at-daytona/
+      - title: "All about NASCAR's Next Gen car"
+        publisher: RACER
+        url: https://racer.com/racerpedia/series-guides/nascar/all-about-nascar-s-next-gen-car
+    verified: false

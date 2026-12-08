@@ -1,0 +1,34 @@
+name: Rear suspension
+owner: vehicle-performance
+summary: |-
+  Holds each rear wheel to the chassis. The Next Gen car brought independent
+  rear suspension to the NASCAR Cup Series: each rear wheel moves on its
+  own, replacing the solid rear axle and truck arms that Cup cars had used
+  for decades. Like the front, each side has double wishbones and a
+  five-way-adjustable coil-over damper.
+
+  **Single source.** The arms, springs and dampers come from suppliers and
+  are the same for every team; teams choose how to adjust them.
+sources: &rear
+  - title: "All about NASCAR's Next Gen car"
+    publisher: RACER
+    url: https://racer.com/racerpedia/series-guides/nascar/all-about-nascar-s-next-gen-car
+  - title: "Hendrick Motorsports unveils Hexagon Metrology Lab"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2025/02/08/hendrick-motorsports-unveils-hexagon-metrology-lab/
+verified: false
+components:
+  - id: control-arms
+    name: Control arms
+    summary: >-
+      The upper and lower arms on each side that let each rear wheel move up
+      and down independently of the other.
+    sources: *rear
+    verified: false
+  - id: coil-overs
+    name: Coil-over dampers
+    summary: >-
+      A spring wound around a five-way-adjustable damper on each side, the
+      rear's main set-up adjustment now that the solid axle is gone.
+    sources: *rear
+    verified: false

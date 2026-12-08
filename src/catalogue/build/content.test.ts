@@ -153,6 +153,13 @@ describe("the real content files", () => {
         "nascar-cup/owner-points",
         catalogue.get("term", "f1/constructors-championship"),
       ],
+      [
+        "nascar-cup/single-source-part",
+        catalogue.get("term", "f1/standard-supply-component"),
+      ],
+      ["nascar-cup/sealed-engine", catalogue.get("term", "f1/power-unit")],
+      ["nascar-cup/splitter", catalogue.get("assembly", "f1/front-wing")],
+      ["nascar-cup/diffuser", catalogue.get("component", "f1/floor/diffuser")],
     ] as const;
     const silent = overlaps
       .filter(([id, f1]) => {
@@ -474,6 +481,79 @@ describe("the real content files", () => {
     expect(
       names(catalogue.assembliesOwnedBy("nascar-cup/vehicle-performance"))
     ).toEqual(expect.arrayContaining(["Rear spoiler"]));
+  });
+
+  it("build the NASCAR Cup Series Reference Car from its 18 Assemblies, with Race Operations owning the engine and the wheels and tyres", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const names = (assemblies: readonly { name: string }[]) =>
+      assemblies.map((a) => a.name).sort();
+
+    expect(names(catalogue.list("assembly", "nascar-cup"))).toEqual(
+      [
+        "Body",
+        "Brakes",
+        "Bumpers",
+        "Chassis",
+        "Cockpit",
+        "Cooling",
+        "Electronics",
+        "Engine",
+        "Front suspension",
+        "Fuel system",
+        "Rear spoiler",
+        "Rear suspension",
+        "Safety cell",
+        "Safety flaps",
+        "Steering",
+        "Transaxle",
+        "Underwing",
+        "Wheels and tyres",
+      ].sort()
+    );
+    expect(
+      names(catalogue.assembliesOwnedBy("nascar-cup/race-operations"))
+    ).toEqual(["Engine", "Wheels and tyres"]);
+    expect(
+      names(catalogue.assembliesOwnedBy("nascar-cup/vehicle-performance"))
+    ).toEqual(
+      expect.arrayContaining([
+        "Underwing",
+        "Front suspension",
+        "Rear suspension",
+      ])
+    );
+  });
+
+  it("teach the splitter, diffuser, roof flaps, sealed engine and single-source part on the NASCAR Cup Series Reference Car", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const untaught = [
+      "nascar-cup/splitter",
+      "nascar-cup/diffuser",
+      "nascar-cup/roof-flaps",
+      "nascar-cup/sealed-engine",
+      "nascar-cup/single-source-part",
+    ].filter(
+      (term) =>
+        !catalogue
+          .whereTaught(term)
+          .some((ref) => ref.kind === "assembly" || ref.kind === "component")
+    );
+
+    expect(untaught).toEqual([]);
+  });
+
+  it("give the NASCAR Cup Series engine and tyres their Lifing, cited to NASCAR", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const lifed = ["nascar-cup/engine/v8", "nascar-cup/wheels-and-tyres/tyres"];
+
+    for (const id of lifed) {
+      expect(
+        catalogue.get("component", id).lifing?.sources.map((s) => s.publisher)
+      ).toContain("NASCAR");
+    }
   });
 
   it("draw every Assembly and Component of each Series' Reference Car in 3D, and nothing that isn't one", () => {

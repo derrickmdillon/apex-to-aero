@@ -1,0 +1,31 @@
+name: Brakes
+owner: car-build
+summary: |-
+  A disc brake at each wheel. The Next Gen car's brakes are larger and more
+  powerful than those of earlier Cup cars.
+
+  **Single source.** The brake system comes from one supplier and is the
+  same for every team.
+sources: &brakes
+  - title: "All about NASCAR's Next Gen car"
+    publisher: RACER
+    url: https://racer.com/racerpedia/series-guides/nascar/all-about-nascar-s-next-gen-car
+  - title: "Full list of vendors, parts suppliers for NASCAR's Next Gen car"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2021/05/05/vendors-parts-suppliers-list-next-gen-car/
+verified: false
+components:
+  - id: rotors
+    name: Rotors
+    summary: >-
+      The brake discs, which turn with the wheels and are squeezed to slow
+      the car.
+    sources: *brakes
+    verified: false
+  - id: calipers
+    name: Calipers
+    summary: >-
+      The clamps that grip each rotor when the driver presses the brake
+      pedal.
+    sources: *brakes
+    verified: false

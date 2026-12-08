@@ -19,11 +19,21 @@ export const FLOOR_COLOR = "#080808";
 /** Size in metres of the plane the contact shadow texture covers. */
 export const SHADOW_SIZE = { length: 6.6, width: 2.8 } as const;
 
+/** Where a Reference Car meets the floor, in car space (metres). */
+export interface ShadowFootprint {
+  /** The body's soft oval: its centre along x and its half length and width. */
+  readonly body: { x: number; halfLength: number; halfWidth: number };
+  /** A lighter patch under a nose that reaches past the body, if any. */
+  readonly nose: { x: number; length: number; halfWidth: number } | null;
+  /** Each tyre's contact patch: its centre and width. */
+  readonly tyres: readonly { x: number; z: number; width: number }[];
+}
+
 /**
  * A soft contact shadow painted into a canvas: a blurred footprint of the
  * body plus darker pools under each tyre. Car x maps to canvas x.
  */
-export function contactShadow(): Texture {
+export function contactShadow(footprint: ShadowFootprint): Texture {
   const ppm = 80;
   const w = Math.round(SHADOW_SIZE.length * ppm);
   const h = Math.round(SHADOW_SIZE.width * ppm);
@@ -37,18 +47,29 @@ export function contactShadow(): Texture {
     ctx.filter = `blur(${Math.round(0.16 * ppm)}px)`;
     ctx.fillStyle = "rgba(0,0,0,0.7)";
     ctx.beginPath();
-    ctx.ellipse(px(-0.3), pz(0), 1.85 * ppm, 0.7 * ppm, 0, 0, Math.PI * 2);
+    const { body, nose, tyres } = footprint;
+    ctx.ellipse(
+      px(body.x),
+      pz(0),
+      body.halfLength * ppm,
+      body.halfWidth * ppm,
+      0,
+      0,
+      Math.PI * 2
+    );
     ctx.fill();
-    ctx.fillStyle = "rgba(0,0,0,0.4)";
-    ctx.fillRect(px(2.2), pz(-0.95), 0.75 * ppm, 1.9 * ppm);
+    if (nose !== null) {
+      ctx.fillStyle = "rgba(0,0,0,0.4)";
+      ctx.fillRect(
+        px(nose.x),
+        pz(-nose.halfWidth),
+        nose.length * ppm,
+        2 * nose.halfWidth * ppm
+      );
+    }
     ctx.filter = `blur(${Math.round(0.05 * ppm)}px)`;
     ctx.fillStyle = "rgba(0,0,0,0.95)";
-    for (const [x, z, tw] of [
-      [1.8, 0.85, 0.3],
-      [1.8, -0.85, 0.3],
-      [-1.8, 0.81, 0.38],
-      [-1.8, -0.81, 0.38],
-    ] as const) {
+    for (const { x, z, width: tw } of tyres) {
       ctx.beginPath();
       ctx.ellipse(px(x), pz(z), 0.28 * ppm, (tw / 2) * ppm, 0, 0, Math.PI * 2);
       ctx.fill();

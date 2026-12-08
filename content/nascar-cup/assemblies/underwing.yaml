@@ -1,0 +1,69 @@
+name: Underwing
+owner: vehicle-performance
+summary: |-
+  The underside of the car: a splitter at the front, a flat carbon-fibre
+  undertray along the whole length of the car, and a diffuser at the back.
+  Air is fed from the splitter, under the car, to the diffuser, so much of
+  the Next Gen car's downforce comes from underneath rather than from the
+  shape of the body.
+
+  **Shown here: the short track and road course setup**, which uses fewer
+  strakes in the diffuser than the setup for longer ovals, so the car has
+  less downforce and is harder to drive.
+
+  **Single source.** Like most of the car, the underwing comes from a
+  supplier and is the same for every team.
+sources: &underwing
+  - title: "All about NASCAR's Next Gen car"
+    publisher: RACER
+    url: https://racer.com/racerpedia/series-guides/nascar/all-about-nascar-s-next-gen-car
+  - title: "NASCAR issues technical updates, specifying rules for 750-horsepower tracks, A-post flaps"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2025/11/14/nascar-2026-rule-book-technical-updates/
+  - title: "Hendrick Motorsports unveils Hexagon Metrology Lab"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2025/02/08/hendrick-motorsports-unveils-hexagon-metrology-lab/
+verified: false
+components:
+  - id: splitter
+    name: Splitter
+    summary: >-
+      The stepped lip under the nose, which splits the air: some goes over
+      the car and some is fed under it, making downforce at the front. In
+      2026 the car still carried splitter stuffers, pieces under the nose
+      added early in the Next Gen era to make the front's downforce steadier
+      as the nose moved up and down. NASCAR is removing them for 2027.
+    sources:
+      - title: "All about NASCAR's Next Gen car"
+        publisher: RACER
+        url: https://racer.com/racerpedia/series-guides/nascar/all-about-nascar-s-next-gen-car
+      - title: "NASCAR to roll out horsepower increase, sporting rules updates for 2027"
+        publisher: NASCAR
+        url: https://www.nascar.com/news-media/2026/11/20/nascar-to-roll-out-horsepower-increase-sporting-rules-updates-for-2027/
+    verified: false
+  - id: undertray
+    name: Undertray
+    summary: >-
+      The flat carbon-fibre floor that runs the full length of the car,
+      carrying air from the splitter back to the diffuser.
+    sources: *underwing
+    verified: false
+  - id: diffuser
+    name: Diffuser
+    summary: >-
+      The upswept exit at the back of the underwing, new to NASCAR Cup Series
+      cars with the Next Gen. It lets the air from under the car slow down and
+      expand, which helps the underwing make downforce. Vertical strakes
+      inside it steady the car; the short track and road course setup runs
+      fewer of them.
+    sources:
+      - title: "All about NASCAR's Next Gen car"
+        publisher: RACER
+        url: https://racer.com/racerpedia/series-guides/nascar/all-about-nascar-s-next-gen-car
+      - title: "Goodyear tire notes: Anticipation rises for new package, increased horsepower at Darlington"
+        publisher: NASCAR
+        url: https://www.nascar.com/news-media/2026/03/17/cup-series-2026-goodyear-tires-rules-darlington-preview/
+      - title: "NASCAR issues technical updates, specifying rules for 750-horsepower tracks, A-post flaps"
+        publisher: NASCAR
+        url: https://www.nascar.com/news-media/2025/11/14/nascar-2026-rule-book-technical-updates/
+    verified: false

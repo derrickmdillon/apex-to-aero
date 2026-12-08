@@ -1,0 +1,32 @@
+name: Front suspension
+owner: vehicle-performance
+summary: |-
+  Holds each front wheel to the chassis and lets it move over bumps. Each
+  side has upper and lower control arms (double wishbones) and a coil-over
+  damper.
+
+  **Single source.** The arms, springs and dampers come from suppliers and
+  are the same for every team; teams choose how to adjust them.
+sources: &front
+  - title: "All about NASCAR's Next Gen car"
+    publisher: RACER
+    url: https://racer.com/racerpedia/series-guides/nascar/all-about-nascar-s-next-gen-car
+  - title: "Hendrick Motorsports unveils Hexagon Metrology Lab"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2025/02/08/hendrick-motorsports-unveils-hexagon-metrology-lab/
+verified: false
+components:
+  - id: control-arms
+    name: Control arms
+    summary: >-
+      The upper and lower arms on each side that join the wheel's upright
+      to the chassis and guide it as the suspension moves.
+    sources: *front
+    verified: false
+  - id: coil-overs
+    name: Coil-over dampers
+    summary: >-
+      A spring wound around a damper on each side. The dampers are
+      five-way adjustable.
+    sources: *front
+    verified: false

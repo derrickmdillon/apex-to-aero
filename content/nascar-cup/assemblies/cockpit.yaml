@@ -1,0 +1,32 @@
+name: Cockpit
+owner: car-build
+summary: |-
+  Where the driver works: the gear shifter and the digital
+  display in front of the driver. The seat and the window net are in the
+  safety cell, and the steering wheel is part of the steering.
+
+  **Single source.** The shifter and the display are the same on every car.
+sources: &cockpit
+  - title: "All about NASCAR's Next Gen car"
+    publisher: RACER
+    url: https://racer.com/racerpedia/series-guides/nascar/all-about-nascar-s-next-gen-car
+  - title: "Powering first NASCAR race with next-generation electronics platform"
+    publisher: Motion Applied
+    url: https://motionapplied.com/news/powering-first-nascar-race-with-next-generation-electronics-platform/
+verified: false
+components:
+  - id: shifter
+    name: Shifter
+    summary: >-
+      The gear lever for the five-speed sequential gearbox, which replaced
+      the old four-speed H-pattern manual.
+    sources: *cockpit
+    verified: false
+  - id: display
+    name: Driver display
+    summary: >-
+      The digital screen in front of the driver, which shows live
+      information from the car's electronics. A new display arrived with the
+      new electronics platform in May 2026.
+    sources: *cockpit
+    verified: false

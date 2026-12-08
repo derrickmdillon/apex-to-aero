@@ -5,6 +5,7 @@ import type { SeriesId } from "../../catalogue/model.ts";
 import { f1AssemblyModels } from "./f1Car.ts";
 import { nascarCupAssemblyModels } from "./nascarCupCar.ts";
 import type { AssemblyModel } from "./referenceCar.ts";
+import type { ShadowFootprint } from "./studio.ts";
 
 /** How a Series' Reference Car is built and shown. */
 export interface RegisteredCar {
@@ -19,7 +20,29 @@ export interface RegisteredCar {
    * doesn't spend GPU and setup time on geometry nobody can see.
    */
   readonly landing: ReadonlySet<string>;
+  /** Where the car meets the floor, for its painted contact shadow. */
+  readonly shadow: ShadowFootprint;
 }
+
+/** Both sides' tyres on axles at the given x, with the tyres' z and width. */
+function tyrePairs(
+  ...axles: readonly { x: number; z: number; width: number }[]
+): ShadowFootprint["tyres"] {
+  return axles.flatMap(({ x, z, width }) => [
+    { x, z, width },
+    { x, z: -z, width },
+  ]);
+}
+
+/** The F1 car's footprint: a narrow body, a wide front wing, four wheels. */
+const f1Shadow: ShadowFootprint = {
+  body: { x: -0.3, halfLength: 1.85, halfWidth: 0.7 },
+  nose: { x: 2.2, length: 0.75, halfWidth: 0.95 },
+  tyres: tyrePairs(
+    { x: 1.8, z: 0.85, width: 0.3 },
+    { x: -1.8, z: 0.81, width: 0.38 }
+  ),
+};
 
 const referenceCars: Readonly<Record<SeriesId, RegisteredCar>> = {
   f1: {
@@ -38,10 +61,25 @@ const referenceCars: Readonly<Record<SeriesId, RegisteredCar>> = {
       "f1/brakes",
       "f1/wheels-and-tyres",
     ]),
+    shadow: f1Shadow,
   },
   "nascar-cup": {
     assemblies: nascarCupAssemblyModels,
-    landing: new Set(["nascar-cup/body", "nascar-cup/rear-spoiler"]),
+    landing: new Set([
+      "nascar-cup/body",
+      "nascar-cup/rear-spoiler",
+      "nascar-cup/underwing",
+      "nascar-cup/safety-flaps",
+      "nascar-cup/wheels-and-tyres",
+    ]),
+    shadow: {
+      body: { x: 0, halfLength: 2.4, halfWidth: 0.92 },
+      nose: null,
+      tyres: tyrePairs(
+        { x: 1.4, z: 0.89, width: 0.305 },
+        { x: -1.4, z: 0.89, width: 0.305 }
+      ),
+    },
   },
 };
 
@@ -53,6 +91,11 @@ export function registeredSeries(): readonly SeriesId[] {
 /** A Series' Reference Car Assemblies; none for a Series without a car yet. */
 export function assemblyModelsOf(series: SeriesId): readonly AssemblyModel[] {
   return referenceCars[series]?.assemblies ?? [];
+}
+
+/** Where a Series' Reference Car meets the floor (the F1 car's for a Series without a car). */
+export function shadowOf(series: SeriesId): ShadowFootprint {
+  return referenceCars[series]?.shadow ?? f1Shadow;
 }
 
 /** The Assemblies the landing hero draws for a Series' Reference Car. */
