@@ -3,30 +3,24 @@ import { catalogue, type DeepDive } from "../catalogue/index.ts";
 import { placeOf } from "../content-ui/places.ts";
 import { Prose } from "../content-ui/Prose.tsx";
 import { Sourcing } from "../content-ui/Sourcing.tsx";
+import { LinkListSection } from "./LinkListSection.tsx";
 import { stageTitle } from "./stageTitle.ts";
 import type { JourneyState } from "./useJourney.ts";
 
 /** Links that open the Car Explorer at each Component a section discusses. */
 function OnTheCar({ components }: { components: readonly string[] }) {
-  if (components.length === 0) return null;
   return (
-    <section className="on-the-car" aria-labelledby="deep-dive-on-the-car">
-      <h3 id="deep-dive-on-the-car" className="label on-the-car__title">
-        See it on the Reference Car
-      </h3>
-      <ul className="owned-assemblies__list">
-        {components.map((id) => {
-          const place = placeOf({ kind: "component", id });
-          return (
-            <li key={id}>
-              <a className="label text-link" href={place.href ?? undefined}>
-                {place.name}
-              </a>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
+    <LinkListSection
+      id="deep-dive-on-the-car"
+      title="See it on the Reference Car"
+      heading="h3"
+      className="on-the-car"
+      headingClassName="label on-the-car__title"
+      links={components.map((id) => {
+        const place = placeOf({ kind: "component", id });
+        return { key: id, label: place.name, href: place.href ?? undefined };
+      })}
+    />
   );
 }
 

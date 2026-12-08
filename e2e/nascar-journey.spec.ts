@@ -53,3 +53,25 @@ test("the NASCAR Cup Series Journey goes on from the garage to the pit box, the 
   }
   await expect(page.getByRole("alert")).toBeHidden();
 });
+
+test("a NASCAR Cup Series Role links to a comparable Formula 1 Role, which links back", async ({
+  page,
+}) => {
+  await page.goto("/journey/nascar-cup");
+  for (const stage of ["Car and cockpit", "Garage and hauler"]) {
+    await page.getByRole("button", { name: `Next: ${stage}` }).click();
+  }
+
+  await page
+    .getByRole("article", { name: "Car Chief", exact: true })
+    .getByRole("link", { name: "No. 1 Mechanic, Formula 1" })
+    .click();
+
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Race Operations" })
+  ).toBeVisible();
+  await expect(page.getByText("Formula 1 Journey · Department")).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Car Chief, NASCAR Cup Series" })
+  ).toBeVisible();
+});
