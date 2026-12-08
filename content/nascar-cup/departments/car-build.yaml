@@ -1,0 +1,13 @@
+name: Car Build
+responsibility: >-
+  Builds the team's cars at the race shop. In the Next Gen era about 85% of a
+  NASCAR Cup Series car is made of parts every team buys from the same suppliers, so instead
+  of making the car from scratch, Car Build assembles it and checks what
+  arrives: quality control measures each supplied part on receipt, and the
+  measurements go into a database the engineers use to put together each car,
+  first virtually and then for real.
+sources:
+  - title: "Hendrick Motorsports unveils Hexagon Metrology Lab"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2025/02/08/hendrick-motorsports-unveils-hexagon-metrology-lab/
+verified: false

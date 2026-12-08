@@ -10,6 +10,7 @@ import {
   type Mesh,
 } from "three";
 import {
+  loftSteps,
   plate,
   sectionAlong,
   sectionRing,
@@ -101,7 +102,7 @@ function sidepodStations(side: 1 | -1): Station[] {
 
 const loft = (from: number, to: number, capStart: boolean, capEnd: boolean) =>
   stationLoft(spine, from, to, {
-    steps: Math.ceil(Math.abs(to - from) * 64),
+    steps: loftSteps(from, to),
     segs: SEGS,
     capStart,
     capEnd,

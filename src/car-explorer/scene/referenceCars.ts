@@ -3,6 +3,7 @@
 // list, so a Series' car is added here and nowhere else.
 import type { SeriesId } from "../../catalogue/model.ts";
 import { f1AssemblyModels } from "./f1Car.ts";
+import { nascarCupAssemblyModels } from "./nascarCupCar.ts";
 import type { AssemblyModel } from "./referenceCar.ts";
 
 /** How a Series' Reference Car is built and shown. */
@@ -37,6 +38,10 @@ const referenceCars: Readonly<Record<SeriesId, RegisteredCar>> = {
       "f1/brakes",
       "f1/wheels-and-tyres",
     ]),
+  },
+  "nascar-cup": {
+    assemblies: nascarCupAssemblyModels,
+    landing: new Set(["nascar-cup/body", "nascar-cup/rear-spoiler"]),
   },
 };
 

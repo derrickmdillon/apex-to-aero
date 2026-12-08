@@ -1,0 +1,49 @@
+name: Chassis
+owner: car-build
+summary: |-
+  The car's frame, welded from rectangular steel tubing and built in three
+  sections: a front clip ahead of the driver, a centre section around the
+  driver, and a rear clip behind.
+
+  **Single source.** Teams no longer design and weld their own frames: one
+  supplier makes all three sections for every team, and the team builds its
+  car around them. The Reference Car is shown in its short track and road
+  course setup.
+sources: &chassis
+  - title: "Full list of vendors, parts suppliers for NASCAR's Next Gen car"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2021/05/05/vendors-parts-suppliers-list-next-gen-car/
+  - title: "Stock reborn: NASCAR, manufacturers unveil Next Gen models for 2022 Cup Series"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2021/05/05/stock-reborn-nascar-manufacturers-unveil-next-gen-models-for-2022-cup-series/
+  - title: "Next Gen receives significant safety updates set to debut at Atlanta"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2023/06/08/next-gen-receives-significant-safety-updates-set-to-debut-at-atlanta/
+  - title: "Hendrick Motorsports unveils Hexagon Metrology Lab"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2025/02/08/hendrick-motorsports-unveils-hexagon-metrology-lab/
+verified: false
+components:
+  - id: front-clip
+    name: Front clip
+    summary: >-
+      The front section of the frame, ahead of the driver. It is built to
+      crush in a head-on hit with the wall, absorbing energy so less of it
+      reaches the driver; NASCAR has softened it since the car's debut to make
+      that crush zone larger.
+    sources: *chassis
+    verified: false
+  - id: centre-section
+    name: Centre section
+    summary: >-
+      The middle of the frame, around the driver, with door bars along each
+      side that stop another car pushing into the cockpit in a side impact.
+    sources: *chassis
+    verified: false
+  - id: rear-clip
+    name: Rear clip
+    summary: >-
+      The rear section of the frame, behind the driver, made by the same
+      supplier as the front clip and centre section.
+    sources: *chassis
+    verified: false
