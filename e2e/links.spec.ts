@@ -90,3 +90,39 @@ test("a link to a Component opens the Car Explorer with it selected and its Asse
     "8 mm"
   );
 });
+
+test("in the NASCAR Cup Series, a Learner goes from an Assembly to its owning Department and back to another Assembly it owns", async ({
+  page,
+}) => {
+  await page.goto("/car-explorer/nascar-cup");
+  await page
+    .getByRole("navigation", { name: "Parts" })
+    .getByRole("button", { name: "Engine" })
+    .click();
+
+  await page
+    .getByRole("region", { name: "Engine" })
+    .getByRole("link", { name: /^Race Operations/ })
+    .click();
+
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Race Operations" })
+  ).toBeVisible();
+  await expect(
+    page.getByText("NASCAR Cup Series Journey · Department")
+  ).toBeVisible();
+  const owned = page.getByRole("region", { name: "Assemblies it owns" });
+  await expect(owned.getByRole("link", { name: "Engine" })).toBeVisible();
+
+  await owned.getByRole("link", { name: "Wheels and tyres" }).click();
+
+  await expect(page).toHaveURL(/\/car-explorer\/nascar-cup\?/);
+  await expect(
+    page
+      .getByRole("navigation", { name: "Parts" })
+      .getByRole("button", { name: "Wheels and tyres" })
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    page.getByRole("region", { name: "Wheels and tyres" })
+  ).toContainText("Owned by Race Operations");
+});
