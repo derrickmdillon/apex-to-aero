@@ -1,7 +1,7 @@
 name: Simulator Driver
 department: vehicle-performance
 locations: [race-shop]
-comparableTo: []
+comparableTo: [f1/simulator-driver]
 summary: >-
   Drives the team's simulator at the race shop, so the engineers can check
   that the simulation behaves like the real car and try set-up ideas in it.
