@@ -86,7 +86,7 @@ describe("the real content files", () => {
     ]);
   });
 
-  it("meet the Driver at the NASCAR cockpit, and the Car Chief's road crew and the Hauler Driver in the garage", () => {
+  it("meet the Driver at the NASCAR Cup Series cockpit, and the Car Chief's road crew and the Hauler Driver in the garage", () => {
     if (!result.ok) return;
     const catalogue = createCatalogue(result.content);
     const namesAt = (location: string) =>

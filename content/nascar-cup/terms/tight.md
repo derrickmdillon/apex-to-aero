@@ -1,6 +1,5 @@
 ---
 name: "Tight"
-alternativeNames: ["loose"]
 sources:
   - title: "What Cup drivers said at Kansas after Tyler Reddick earned fifth win this year for Michael Jordan team"
     publisher: NBC Sports
@@ -8,7 +7,6 @@ sources:
 verified: false
 ---
 
-How drivers describe the car's balance through a corner. A tight car won't
-turn as much as the driver wants; drivers call the opposite balance loose. A
-car can swing from tight to loose during a race, and the crew keeps adjusting
-its balance to bring it back.
+How drivers describe a car that won't turn through a corner as much as they
+want. Its opposite is loose. A car's balance can swing from tight to loose
+during a race, and the crew keeps adjusting the car to bring it back.

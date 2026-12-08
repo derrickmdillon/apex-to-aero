@@ -3,7 +3,13 @@ import { useRef, useState } from "react";
 import { Vector3, type Mesh } from "three";
 import type { BoardLayout, BoardShape } from "../../catalogue/index.ts";
 import { scenePalette } from "../../scenePalette.ts";
-import { boardView, locationView, placeOf, type Vec3 } from "./board.ts";
+import {
+  boardView,
+  locationView,
+  markerHeightOf,
+  placeOf,
+  type Vec3,
+} from "./board.ts";
 import { LocationProp } from "./LocationProp.tsx";
 import { Oval } from "./Oval.tsx";
 
@@ -92,13 +98,13 @@ function Ground({ shape }: { shape: BoardShape }) {
 }
 
 /** The spinning accent marker over the Learner's current Location. */
-function YouAreHere({ place }: { place: Vec3 }) {
+function YouAreHere({ place, height }: { place: Vec3; height: number }) {
   const marker = useRef<Mesh>(null);
   useFrame((_, delta) => {
     if (marker.current) marker.current.rotation.y += delta * 1.5;
   });
   return (
-    <mesh ref={marker} position={[place[0], place[1] + 3.2, place[2]]}>
+    <mesh ref={marker} position={[place[0], place[1] + height, place[2]]}>
       <octahedronGeometry args={[0.35, 0]} />
       <meshStandardMaterial
         color={scenePalette.accent}
@@ -172,7 +178,9 @@ export default function Diorama({
           <LocationProp locationId={id} />
         </group>
       ))}
-      {place === null ? null : <YouAreHere place={place} />}
+      {place === null || current === null ? null : (
+        <YouAreHere place={place} height={markerHeightOf(current)} />
+      )}
     </Canvas>
   );
 }

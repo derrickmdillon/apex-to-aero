@@ -3,8 +3,8 @@ department: drivers
 locations: [cockpit]
 comparableTo: []
 summary: >-
-  Races the car. Alone in the cockpit, the Driver relies on the spotter's
-  calls about the cars around them and on the crew chief's calls about the
+  Races the car. Alone in the cockpit, the Driver relies on the Spotter's
+  calls about the cars around them and on the Crew Chief's calls about the
   race, and holds the pit road speed limit by watching the engine rpm.
 sources:
   - title: "Best Daytona 500 Radio Moments From NASCAR Cup Opener: Radioactive Highlights"

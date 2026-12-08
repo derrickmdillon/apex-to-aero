@@ -1,10 +1,11 @@
 import { scenePalette } from "../../scenePalette.ts";
 import type { Vec3 } from "./board.ts";
-import { Box, Figure, Hauler, Screen, Tyre } from "./blocks.tsx";
+import { Box, Figure, Screen, Tyre, Wheel } from "./blocks.tsx";
 
 /*
- * The NASCAR Cup Series' Location props (ADR-0003), in the same low-poly
- * block style as the Formula 1 ones (DESIGN.md, "Journey world").
+ * The NASCAR Cup Series' Location props (ADR-0003), and the hauler its board
+ * parks in the infield, in the same low-poly block style as the Formula 1
+ * props (DESIGN.md, "Journey world").
  */
 
 /**
@@ -13,7 +14,7 @@ import { Box, Figure, Hauler, Screen, Tyre } from "./blocks.tsx";
  * rear spoiler.
  */
 function StockCar({ p = [0, 0, 0] }: { p?: Vec3 }) {
-  const { bodywork, carbon, tyre } = scenePalette;
+  const { bodywork, carbon } = scenePalette;
   return (
     <group position={p} scale={0.8}>
       <Box p={[0, 0.42, 0]} s={[3.3, 0.42, 1.3]} c={bodywork} />
@@ -34,14 +35,39 @@ function StockCar({ p = [0, 0, 0] }: { p?: Vec3 }) {
       <Box p={[-1.62, 0.72, 0]} s={[0.05, 0.2, 1.2]} c={carbon} />
       {[-1.05, 1.05].flatMap((x) =>
         [-0.6, 0.6].map((z) => (
-          <mesh
+          <Wheel
             key={`${x},${z}`}
-            position={[x, 0.33, z]}
-            rotation-x={Math.PI / 2}
-          >
-            <cylinderGeometry args={[0.33, 0.33, 0.24, 10]} />
-            <meshStandardMaterial color={tyre} roughness={0.9} flatShading />
-          </mesh>
+            p={[x, 0.33, z]}
+            radius={0.33}
+            width={0.24}
+          />
+        ))
+      )}
+    </group>
+  );
+}
+
+/**
+ * A NASCAR Cup Series team's hauler, unmarked: a tractor unit and a long
+ * trailer, facing +x, about 5 units long.
+ */
+export function Hauler({ p = [0, 0, 0] }: { p?: Vec3 }) {
+  const { structure, structureLight, carbon } = scenePalette;
+  return (
+    <group position={p}>
+      <Box p={[-0.6, 0.85, 0]} s={[3.8, 1.4, 1]} c={structureLight} />
+      <Box p={[-0.6, 0.12, 0]} s={[3.6, 0.1, 0.9]} c={carbon} />
+      <Box p={[1.85, 0.6, 0]} s={[0.9, 0.9, 0.95]} c={structure} />
+      <Box p={[2.15, 0.78, 0]} s={[0.32, 0.36, 0.8]} c={carbon} />
+      {[-2.1, -1.6, 1.0, 2.0].flatMap((x) =>
+        [-0.4, 0.4].map((z) => (
+          <Wheel
+            key={`${x},${z}`}
+            p={[x, 0.2, z]}
+            radius={0.2}
+            width={0.16}
+            segments={8}
+          />
         ))
       )}
     </group>
@@ -62,36 +88,29 @@ export function NascarCockpit() {
 
 /**
  * One car's stall in the infield garage, open at the front, with the car,
- * its road crew, a tool cart and a screen, with tyres stacked outside and the
- * team's hauler parked beside it.
+ * its road crew, a tool cart, stacked tyres and a screen under a canopy at
+ * the back. The team's hauler is parked beside it on the board.
  */
 export function NascarGarage() {
   const { structure, structureLight, carbon } = scenePalette;
   return (
     <group>
-      <group position={[0, 0, 0.9]}>
-        <Box p={[0, 0.02, 0]} s={[4.2, 0.04, 2.8]} c={structureLight} />
-        <Box p={[0, 1, -1.4]} s={[4.2, 2, 0.1]} c={structure} />
-        <Box p={[-2.1, 1, 0]} s={[0.1, 2, 2.8]} c={structure} />
-        <Box p={[2.1, 1, 0]} s={[0.1, 2, 2.8]} c={structure} />
-        <Box p={[0, 2.05, 0]} s={[4.3, 0.1, 2.9]} c={carbon} />
-        <StockCar p={[0, 0.04, 0.1]} />
-        <Figure p={[-1.7, 0.04, 0.8]} />
-        <Figure p={[1.6, 0.04, 0.9]} />
-        <Figure p={[0.8, 0.04, -0.9]} />
-        <Box p={[-1.5, 0.45, -1.05]} s={[0.8, 0.9, 0.45]} c={carbon} />
-        <Screen p={[0, 1.2, -1.33]} s={[2, 0.8, 0.04]} />
+      <Box p={[0, 0.02, 0]} s={[4.2, 0.04, 2.8]} c={structureLight} />
+      <Box p={[0, 1, -1.4]} s={[4.2, 2, 0.1]} c={structure} />
+      <Box p={[-2.1, 1, 0]} s={[0.1, 2, 2.8]} c={structure} />
+      <Box p={[2.1, 1, 0]} s={[0.1, 2, 2.8]} c={structure} />
+      <Box p={[0, 2.05, -1]} s={[4.3, 0.1, 0.9]} c={carbon} />
+      <StockCar p={[-0.2, 0.04, 0.1]} />
+      <Figure p={[-1.7, 0.04, 0.9]} />
+      <Figure p={[1.2, 0.04, 1]} />
+      <Figure p={[0.6, 0.04, -0.9]} />
+      <Box p={[-1.5, 0.45, -1.05]} s={[0.8, 0.9, 0.45]} c={carbon} />
+      <group position={[1.75, 0.04, -0.2]}>
+        <Tyre p={[0, 0.15, 0]} />
+        <Tyre p={[0, 0.43, 0]} />
+        <Tyre p={[0, 0.71, 0]} />
       </group>
-      {/* Tyres stacked outside the stall, ready for the weekend. */}
-      {[1.0, 1.7].map((z) => (
-        <group key={z} position={[2.7, 0, z]}>
-          <Tyre p={[0, 0.15, 0]} />
-          <Tyre p={[0, 0.43, 0]} />
-          <Tyre p={[0, 0.71, 0]} />
-        </group>
-      ))}
-      <Hauler p={[-5, 0, 0.6]} />
-      <Figure p={[-3.6, 0, 1.6]} />
+      <Screen p={[0, 1.2, -1.33]} s={[2, 0.8, 0.04]} />
     </group>
   );
 }

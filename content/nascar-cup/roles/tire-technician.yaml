@@ -4,8 +4,9 @@ locations: [garage]
 comparableTo: []
 summary: >-
   Looks after the car's tyres at the track. Each team has a fixed number of
-  sets for the weekend, and teams run tyre pressures as low as they dare to
-  find speed.
+  sets for the weekend, and drivers say teams run tyre pressures as low as
+  possible to find speed. Tire Technician is the title NASCAR's 2026 rosters
+  use.
 sources:
   - title: "NASCAR Cup Series Championship race rosters (8 November 2026)"
     publisher: NASCAR (via Jayski)
@@ -13,4 +14,7 @@ sources:
   - title: "Familiar Goodyear tire setup returns for Cup, O’Reilly doubleheader at Kansas"
     publisher: NASCAR
     url: https://www.nascar.com/news-media/2026/04/14/cup-series-2026-kansas-speedway-spring-goodyear-tire-preview/
+  - title: "Goodyear tire notes: Anticipation rises for new package, increased horsepower at Darlington"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2026/03/17/cup-series-2026-goodyear-tires-rules-darlington-preview/
 verified: false

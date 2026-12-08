@@ -22,8 +22,8 @@ verified: false
 
 The Journey starts where the racing happens: in the car. The **Driver** is
 alone in the cockpit, and hears the team through an earpiece. Two voices
-matter most on the radio: the **spotter**, watching the track from high above
-it and calling out the cars around them, and the **crew chief**, who runs the
+matter most on the radio: the **Spotter**, watching the track from high above
+it and calling out the cars around them, and the **Crew Chief**, who runs the
 car's race from pit road.
 
 Every Next Gen car carries the same electronics, supplied to all teams and

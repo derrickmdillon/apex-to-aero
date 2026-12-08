@@ -70,29 +70,28 @@ export function Figure({ p }: { p: Vec3 }) {
 }
 
 /**
- * A NASCAR team's hauler, unmarked: a tractor unit and a long trailer, facing
- * +x, about 5 units long.
+ * A wheel standing upright, its axle along z, so a vehicle facing +x rolls
+ * on it.
  */
-export function Hauler({ p = [0, 0, 0] }: { p?: Vec3 }) {
-  const { structure, structureLight, carbon, tyre } = scenePalette;
+export function Wheel({
+  p,
+  radius,
+  width,
+  segments = 10,
+}: {
+  p: Vec3;
+  radius: number;
+  width: number;
+  segments?: number;
+}) {
   return (
-    <group position={p}>
-      <Box p={[-0.6, 0.85, 0]} s={[3.8, 1.4, 1]} c={structureLight} />
-      <Box p={[-0.6, 0.12, 0]} s={[3.6, 0.1, 0.9]} c={carbon} />
-      <Box p={[1.85, 0.6, 0]} s={[0.9, 0.9, 0.95]} c={structure} />
-      <Box p={[2.15, 0.78, 0]} s={[0.32, 0.36, 0.8]} c={carbon} />
-      {[-2.1, -1.6, 1.0, 2.0].flatMap((x) =>
-        [-0.4, 0.4].map((z) => (
-          <mesh
-            key={`${x},${z}`}
-            position={[x, 0.2, z]}
-            rotation-x={Math.PI / 2}
-          >
-            <cylinderGeometry args={[0.2, 0.2, 0.16, 8]} />
-            <meshStandardMaterial color={tyre} roughness={0.9} flatShading />
-          </mesh>
-        ))
-      )}
-    </group>
+    <mesh position={p} rotation-x={Math.PI / 2}>
+      <cylinderGeometry args={[radius, radius, width, segments]} />
+      <meshStandardMaterial
+        color={scenePalette.tyre}
+        roughness={0.9}
+        flatShading
+      />
+    </mesh>
   );
 }

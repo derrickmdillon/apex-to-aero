@@ -11,5 +11,5 @@ verified: false
 ---
 
 The team members who travel to the track to prepare and run the car, such as
-the car chief, mechanics, engineers and the spotter. NASCAR's rosters list
+the Car Chief, Mechanics, engineers and the Spotter. NASCAR's rosters list
 them separately from the pit crew.

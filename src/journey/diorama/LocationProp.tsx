@@ -1,7 +1,7 @@
 import type { ComponentType } from "react";
 import { scenePalette } from "../../scenePalette.ts";
 import type { Vec3 } from "./board.ts";
-import { Box, Figure, Screen, Tyre } from "./blocks.tsx";
+import { Box, Figure, Screen, Tyre, Wheel } from "./blocks.tsx";
 import { NascarCockpit, NascarGarage } from "./NascarProps.tsx";
 
 /*
@@ -23,18 +23,7 @@ function Car({ p = [0, 0, 0] }: { p?: Vec3 }) {
       <Box p={[-1.5, 0.75, 0]} s={[0.3, 0.08, 1.2]} c={scenePalette.carbon} />
       {[-1.1, 1.1].flatMap((x) =>
         [-0.75, 0.75].map((z) => (
-          <mesh
-            key={`${x},${z}`}
-            position={[x, 0.3, z]}
-            rotation-x={Math.PI / 2}
-          >
-            <cylinderGeometry args={[0.33, 0.33, 0.3, 10]} />
-            <meshStandardMaterial
-              color={scenePalette.tyre}
-              roughness={0.9}
-              flatShading
-            />
-          </mesh>
+          <Wheel key={`${x},${z}`} p={[x, 0.3, z]} radius={0.33} width={0.3} />
         ))
       )}
     </group>

@@ -26,17 +26,20 @@ sources:
   - title: "Three teams fail pre-race Cup Series inspection twice at Darlington; car chiefs ejected"
     publisher: NASCAR
     url: https://www.nascar.com/news-media/2026/03/21/cup-series-pre-race-inspection-failures-darlington-raceway-spring-2026/
+  - title: "Goodyear tire notes: Anticipation rises for new package, increased horsepower at Darlington"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2026/03/17/cup-series-2026-goodyear-tires-rules-darlington-preview/
 verified: false
 ---
 
 At the track, each car is prepared in its stall in the garage by its road
 crew, led by the **Car Chief**. NASCAR's rosters list who travels with each
-car: the Car Chief, mechanics, engineers, a tire technician, an engine tuner,
-the spotter and the hauler drivers.
+car: the Car Chief, Mechanics, engineers, a Tire Technician, an Engine
+Tuner, the Spotter and the Hauler Drivers.
 
 The team's hauler brings everything. It is a tractor-trailer with the two
 cars riding upstairs and the equipment below, driven to the track by two
-hauler drivers taking turns. When it arrives, the crew unloads the tyres, the
+Hauler Drivers taking turns. When it arrives, the crew unloads the tyres, the
 fuel and finally the cars, and everyone knows their part in it.
 
 Before the car can run, it must pass NASCAR's inspection. A car that fails
@@ -49,5 +52,5 @@ qualifying carries over to the race. After qualifying, the cars are impounded,
 and only limited changes are allowed before the race.
 
 Cup teams don't build their own engines. Each comes from an engine builder
-that supplies the teams of one manufacturer, and the engine tuner looks after
+that supplies the teams of one manufacturer, and the Engine Tuner looks after
 it at the track.

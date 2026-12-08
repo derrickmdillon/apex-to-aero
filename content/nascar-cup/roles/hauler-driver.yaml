@@ -4,8 +4,8 @@ locations: [garage]
 comparableTo: []
 summary: >-
   Drives the hauler, carrying two cars and the team's equipment from race to
-  race, with a co-driver taking turns at the wheel. At the track the hauler
-  drivers unload the tyres, fuel and cars and keep the hauler stocked with
+  race, with a co-driver taking turns at the wheel. At the track the Hauler
+  Drivers unload the tyres, fuel and cars and keep the hauler stocked with
   parts.
 sources:
   - title: "On the road to Victory Lane: An interview with RFK Racing’s hauler team"
