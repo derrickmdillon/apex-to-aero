@@ -7,6 +7,12 @@ sources:
   - title: "Feature: Explaining the Role of an F1 Sim Driver"
     publisher: "Mercedes-AMG F1 Team"
     url: https://www.mercedesamgf1.com/news/feature-explaining-the-role-of-an-f1-sim-driver
+  - title: "How Do You Set Up a Formula One Car?"
+    publisher: "Mercedes-AMG F1 Team"
+    url: https://www.mercedesamgf1.com/news/how-do-you-set-up-a-formula-one-car
+  - title: "What does an F1 performance engineer do?"
+    publisher: "Williams Racing"
+    url: https://careers.williamsf1.com/blog/2025-8/what-does-an-f1-performance-engineer-do
 verified: false
 ---
 

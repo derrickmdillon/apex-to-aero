@@ -459,7 +459,7 @@ describe("the real content files", () => {
     const simulationAt = (location: string) =>
       catalogue
         .deepDivesAt(location)
-        .find((each) => each.subject === "simulation");
+        .find((deepDive) => deepDive.subject === "simulation");
     const simulation = simulationAt("nascar-cup/race-shop");
     const deepDive = { kind: "deep-dive", id: "nascar-cup/simulation" };
 

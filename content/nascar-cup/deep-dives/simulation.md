@@ -42,10 +42,9 @@ sections:
 
       Where the NASCAR Cup Series differs from Formula 1: most of the Next
       Gen car is made of single-source parts, the same for every team, so a
-      Cup team doesn't model new parts of its own design. Instead the race
-      shop measures every supplied part it receives, and the measurements go
-      into a database the race engineers use to put each car together
-      virtually from the parts they choose.
+      NASCAR Cup Series team doesn't model new parts of its own design. Its
+      vehicle model is built from the supplied parts it measures at the race
+      shop, which the race shop stop of the Journey explains.
     components:
       - front-suspension/coil-overs
       - rear-suspension/coil-overs
@@ -105,7 +104,7 @@ sections:
 
   - title: Testing and wind tunnel rules
     body: |
-      In 2026 Cup cars ran on track away from race weekends in a few kinds
+      In 2026 NASCAR Cup Series cars ran on track away from race weekends in a few kinds
       of test:
 
       - **Organisational tests.** In January 2026 NASCAR held a one-day test
@@ -123,8 +122,8 @@ sections:
         track that is new, repaved or racing within 60 days.
 
       NASCAR's 2026 rules for the **wind tunnel**, where cars or models are
-      tested in moving air, are not public. In the 2027 rule book, labelled
-      here as 2027: wind tunnel time is given to each Manufacturer, not each
+      tested in moving air, are not public. Under the 2027 rule book, wind
+      tunnel time is given to each Manufacturer, not each
       team, at 125 hours a year, and only in tunnels NASCAR has approved.
 
       Where the NASCAR Cup Series differs from Formula 1: F1 limits each
@@ -169,6 +168,9 @@ sources:
   - title: "How F1’s new sliding scale aero testing rules work – and what impact they will have on racing"
     publisher: Formula 1
     url: https://www.formula1.com/en/latest/article/how-f1s-new-sliding-scale-aero-testing-rules-work-and-what-impact-they-will.pn0sG8N4A0cjbNRbdYx8a
+  - title: "FIA 2026 F1 Regulations – Section B: Sporting (Issue 6)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_b_sporting_-_iss_06_-_2026-04-28.pdf
 verified: false
 ---
 

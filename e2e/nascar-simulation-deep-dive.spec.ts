@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("the NASCAR Cup Series simulation Deep Dive opens from the war room, shows a Component on the NASCAR Reference Car, returns to the war room and is offered at the race shop", async ({
+test("the NASCAR Cup Series simulation Deep Dive opens from the war room, shows a Component on the NASCAR Cup Series Reference Car, returns to the war room and is offered at the race shop", async ({
   page,
 }) => {
   await page.goto("/journey/nascar-cup");

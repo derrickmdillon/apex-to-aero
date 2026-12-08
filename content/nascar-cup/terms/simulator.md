@@ -8,9 +8,12 @@ sources:
   - title: "How GM is perfecting their sim tools for the unknowns of San Diego, Chicagoland"
     publisher: "Motorsport.com"
     url: https://www.motorsport.com/nascar-cup/news/how-general-motors-is-using-their-sim-tools-for-more-than-driver-training/10830485/
-  - title: "Feature: Explaining the Role of an F1 Sim Driver"
-    publisher: "Mercedes-AMG F1 Team"
-    url: https://www.mercedesamgf1.com/news/feature-explaining-the-role-of-an-f1-sim-driver
+  - title: "FORMULA WHY: How do F1 simulators work and why do teams need them?"
+    publisher: "Formula 1"
+    url: https://www.formula1.com/en/latest/article/formula-why-how-do-f1-simulators-work-and-why-do-teams-need-them.3UjYyfeFMumTpkge6BZrwA.3UjYyfeFMumTpkge6BZrwA
+  - title: "Insider’s guide: Who does what in an F1 team?"
+    publisher: "Motorsport.com"
+    url: https://www.motorsport.com/f1/news/insiders-guide-f1-team-who-does-what/8025042/
 verified: false
 ---
 
