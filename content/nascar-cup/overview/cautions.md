@@ -20,6 +20,12 @@ sources:
   - title: "Hauler Talk: NASCAR addresses policy of waiting on the yellow after a crash"
     publisher: NASCAR
     url: https://www.nascar.com/news-media/2026/02/17/hauler-talk-nascar-addresses-policy-of-waiting-on-the-yellow-after-a-crash/
+  - title: "Hauler Talk: Red flag should have been displayed at Daytona for late-crash cleanup"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2026/09/01/hauler-talk-red-flag-should-have-been-displayed-at-daytona-for-late-crash-cleanup/
+  - title: "Hauler Talk: NASCAR explains why rules were adjusted for Day's team at San Diego"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2026/06/24/hauler-talk-nascar-explains-why-rules-were-adjusted-for-days-team-at-san-diego/
 verified: false
 ---
 
@@ -44,3 +50,8 @@ wet-weather tyres to slicks. No fuel may be added before it.
 
 A caution in the last few laps can send the race into overtime: a restart,
 then a two-lap shootout to the finish.
+
+For a bigger job, such as cleaning oil off the track or repairing a wall,
+NASCAR can show the red flag instead and stop the race, so the work isn't
+undone by cars driving past. Teams may not work on their cars while the race
+is stopped.

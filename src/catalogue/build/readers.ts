@@ -38,7 +38,7 @@ export interface Ordered<T> {
   readonly entity: T;
 }
 
-const BOARD_SHAPES: readonly BoardShape[] = ["paddock"];
+const BOARD_SHAPES: readonly BoardShape[] = ["paddock", "oval"];
 
 const DEEP_DIVE_SUBJECTS: readonly DeepDiveSubject[] = [
   "data-performance-engineering",

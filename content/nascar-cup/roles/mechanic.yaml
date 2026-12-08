@@ -1,0 +1,16 @@
+name: Mechanic
+department: race-operations
+locations: [garage]
+comparableTo: []
+summary: >-
+  Prepares and works on the car at the track as part of the road crew, under
+  the Car Chief. Some teams list specialists among their mechanics, such as
+  an Interior Specialist for the cockpit.
+sources:
+  - title: "NASCAR Cup Series Championship race rosters (8 November 2026)"
+    publisher: NASCAR (via Jayski)
+    url: https://www.jayski.com/wp-content/uploads/sites/31/2026/11/5/2026-homestead-cup-rosters.pdf
+  - title: "The Interview: Jesse Saunders, car chief"
+    publisher: People Who Race (NASCAR)
+    url: https://nascar.substack.com/p/jessesaunders
+verified: false

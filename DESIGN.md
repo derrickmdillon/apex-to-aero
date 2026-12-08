@@ -227,8 +227,11 @@ one-lime-part rule.
   `content/<series>/board.yaml` (ADR-0003). The F1 board is a paddock: the
   track and pit lane at the front, the garages and pit wall beside them, and
   remote operations, the factory and the Ecosystem buildings towards the
-  back. Every Location is always visible in its place, so the Learner sees
-  how they relate.
+  back. The NASCAR Cup Series board is an oval: the front stretch and pit
+  road towards the viewer, a grandstand beyond the front stretch with the
+  spotter stand on its roof, the garage stalls and haulers in the infield,
+  and the team's home base past the back stretch. Every Location is always
+  visible in its place, so the Learner sees how they relate.
 - **Locations are simple block props,** about 4 units across, built from
   boxes and low-segment cylinders in `structure` and `structure-light`
   greys. Screens use `screen` with a faint glow. Location props don't use

@@ -73,16 +73,103 @@ describe("the real content files", () => {
     );
   });
 
-  it("use every Term in the Dictionary somewhere outside its own entry, in every Series", () => {
+  it("start the NASCAR Cup Series Journey at the car and cockpit, then go to the garage and hauler", () => {
+    if (!result.ok) return;
+    const locations = createCatalogue(result.content).list(
+      "location",
+      "nascar-cup"
+    );
+
+    expect(locations.slice(0, 2).map((l) => l.id)).toEqual([
+      "nascar-cup/cockpit",
+      "nascar-cup/garage",
+    ]);
+  });
+
+  it("meet the Driver at the NASCAR Cup Series cockpit, and the Car Chief's road crew and the Hauler Driver in the garage", () => {
     if (!result.ok) return;
     const catalogue = createCatalogue(result.content);
-    const unused = catalogue
+    const namesAt = (location: string) =>
+      catalogue.rolesAt(location).map((role) => role.name);
+    const departmentOf = (role: string) =>
+      catalogue.get("department", catalogue.get("role", role).department).name;
+
+    expect(namesAt("nascar-cup/cockpit")).toContain("Driver");
+    expect(namesAt("nascar-cup/garage")).toEqual(
+      expect.arrayContaining([
+        "Car Chief",
+        "Mechanic",
+        "Tire Technician",
+        "Engine Tuner",
+        "Hauler Driver",
+      ])
+    );
+    expect(departmentOf("nascar-cup/driver")).toBe("Drivers");
+    expect(departmentOf("nascar-cup/car-chief")).toBe("Race Operations");
+  });
+
+  it("teach every Term in a lesson, not only in another Term's definition, in every Series", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const untaught = catalogue
       .allSeries()
       .flatMap((series) => catalogue.list("term", series.id))
-      .filter((term) => catalogue.whereTaught(term.id).length === 0)
+      .filter((term) =>
+        catalogue.whereTaught(term.id).every((ref) => ref.kind === "term")
+      )
       .map((term) => term.id);
 
-    expect(unused).toEqual([]);
+    expect(untaught).toEqual([]);
+  });
+
+  it("say, in a NASCAR Cup Series Term that overlaps an F1 Term or Location, how they differ, citing a source for the F1 side", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const overlaps = [
+      ["nascar-cup/caution", catalogue.get("term", "f1/safety-car")],
+      ["nascar-cup/impound", catalogue.get("term", "f1/parc-ferme")],
+      ["nascar-cup/red-flag", catalogue.get("term", "f1/red-flag")],
+      ["nascar-cup/pit-road", catalogue.get("term", "f1/pit-lane")],
+      ["nascar-cup/pit-road-speed", catalogue.get("term", "f1/pit-limiter")],
+      ["nascar-cup/pit-box", catalogue.get("location", "f1/pit-wall")],
+      ["nascar-cup/pit-stop", catalogue.get("term", "f1/pit-stop")],
+      ["nascar-cup/over-the-wall-crew", catalogue.get("term", "f1/pit-stop")],
+      ["nascar-cup/wet-weather-tyre", catalogue.get("term", "f1/wet-tyre")],
+      [
+        "nascar-cup/intermediate",
+        catalogue.get("term", "f1/intermediate-tyre"),
+      ],
+      [
+        "nascar-cup/uncontrolled-tyre",
+        catalogue.get("term", "f1/unsafe-release"),
+      ],
+      ["nascar-cup/duel", catalogue.get("term", "f1/sprint-qualifying")],
+      ["nascar-cup/stage", catalogue.get("term", "f1/sprint")],
+      [
+        "nascar-cup/the-chase",
+        catalogue.get("term", "f1/drivers-championship"),
+      ],
+      [
+        "nascar-cup/owner-points",
+        catalogue.get("term", "f1/constructors-championship"),
+      ],
+    ] as const;
+    const silent = overlaps
+      .filter(([id, f1]) => {
+        const term = catalogue.get("term", id);
+        const definition = JSON.stringify(term.definition).toLowerCase();
+        const cited = term.sources.some((source) =>
+          f1.sources.some((f1Source) => f1Source.url === source.url)
+        );
+        return !(
+          definition.includes("formula 1") &&
+          definition.includes(f1.name.toLowerCase()) &&
+          cited
+        );
+      })
+      .map(([id]) => id);
+
+    expect(silent).toEqual([]);
   });
 
   it("highlight Terms in the F1 Series Overview where they are taught", () => {

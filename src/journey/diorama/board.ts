@@ -44,11 +44,25 @@ export function placeOf(board: BoardLayout, locationId: string): Vec3 {
 
 const boardViews: Readonly<Record<BoardShape, View>> = {
   paddock: { position: [4, 22, 22], target: [0, 0, -1] },
+  oval: { position: [3, 30, 29], target: [0, 0, -1] },
 };
 
 /** The camera's high view of a whole board. */
 export function boardView(shape: BoardShape): View {
   return boardViews[shape];
+}
+
+/** How high the "you are here" marker floats over most Location props. */
+const MARKER_HEIGHT = 3.2;
+
+/** Low props whose marker sits nearer, so it reads as over them, not behind. */
+const markerHeights: Readonly<Record<string, number>> = {
+  "nascar-cup/cockpit": 1.8,
+};
+
+/** How high above a Location's place the "you are here" marker floats. */
+export function markerHeightOf(locationId: string): number {
+  return markerHeights[locationId] ?? MARKER_HEIGHT;
 }
 
 /** A three-quarter view in to a Location standing at `place`. */

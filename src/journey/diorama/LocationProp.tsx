@@ -1,73 +1,17 @@
 import type { ComponentType } from "react";
 import { scenePalette } from "../../scenePalette.ts";
-import { localName, type Vec3 } from "./board.ts";
+import type { Vec3 } from "./board.ts";
+import { Box, Figure, Screen, Tyre, Wheel } from "./blocks.tsx";
+import { NascarCockpit, NascarGarage } from "./NascarProps.tsx";
 
 /*
  * Low-poly block props for each Location, centred on the origin and about
  * 4 units across, in `structure` greys (DESIGN.md: Location props never use
  * the accent). To add a Location's prop, write a component and add it to
- * `props` under the Location's name within its Series.
+ * `props` under the Location's ID: each Series builds its own places
+ * (ADR-0003). The Formula 1 props are here; other Series' props live in
+ * their own files.
  */
-
-function Box({ p, s, c, r }: { p: Vec3; s: Vec3; c: string; r?: Vec3 }) {
-  return (
-    <mesh position={p} rotation={r}>
-      <boxGeometry args={s} />
-      <meshStandardMaterial color={c} roughness={0.7} flatShading />
-    </mesh>
-  );
-}
-
-function Screen({ p, s }: { p: Vec3; s: Vec3 }) {
-  return (
-    <mesh position={p}>
-      <boxGeometry args={s} />
-      <meshStandardMaterial
-        color={scenePalette.screen}
-        emissive={scenePalette.screen}
-        emissiveIntensity={0.35}
-        roughness={0.4}
-      />
-    </mesh>
-  );
-}
-
-function Tyre({ p }: { p: Vec3 }) {
-  return (
-    <mesh position={p}>
-      <cylinderGeometry args={[0.3, 0.3, 0.28, 10]} />
-      <meshStandardMaterial
-        color={scenePalette.tyre}
-        roughness={0.9}
-        flatShading
-      />
-    </mesh>
-  );
-}
-
-/** A person, as a simple pawn, so a Location's Roles have a place to stand. */
-function Figure({ p }: { p: Vec3 }) {
-  return (
-    <group position={p}>
-      <mesh position={[0, 0.35, 0]}>
-        <cylinderGeometry args={[0.14, 0.2, 0.7, 6]} />
-        <meshStandardMaterial
-          color={scenePalette.structureLight}
-          roughness={0.8}
-          flatShading
-        />
-      </mesh>
-      <mesh position={[0, 0.85, 0]}>
-        <icosahedronGeometry args={[0.15, 0]} />
-        <meshStandardMaterial
-          color={scenePalette.structureLight}
-          roughness={0.8}
-          flatShading
-        />
-      </mesh>
-    </group>
-  );
-}
 
 /** The stylised, unbranded car. */
 function Car({ p = [0, 0, 0] }: { p?: Vec3 }) {
@@ -79,18 +23,7 @@ function Car({ p = [0, 0, 0] }: { p?: Vec3 }) {
       <Box p={[-1.5, 0.75, 0]} s={[0.3, 0.08, 1.2]} c={scenePalette.carbon} />
       {[-1.1, 1.1].flatMap((x) =>
         [-0.75, 0.75].map((z) => (
-          <mesh
-            key={`${x},${z}`}
-            position={[x, 0.3, z]}
-            rotation-x={Math.PI / 2}
-          >
-            <cylinderGeometry args={[0.33, 0.33, 0.3, 10]} />
-            <meshStandardMaterial
-              color={scenePalette.tyre}
-              roughness={0.9}
-              flatShading
-            />
-          </mesh>
+          <Wheel key={`${x},${z}`} p={[x, 0.3, z]} radius={0.33} width={0.3} />
         ))
       )}
     </group>
@@ -337,16 +270,18 @@ function Placeholder() {
 }
 
 const props: Readonly<Record<string, ComponentType>> = {
-  cockpit: Cockpit,
-  garage: Garage,
-  "pit-wall": PitWall,
-  "remote-operations": RemoteOperations,
-  factory: Factory,
-  ecosystem: Ecosystem,
+  "f1/cockpit": Cockpit,
+  "f1/garage": Garage,
+  "f1/pit-wall": PitWall,
+  "f1/remote-operations": RemoteOperations,
+  "f1/factory": Factory,
+  "f1/ecosystem": Ecosystem,
+  "nascar-cup/cockpit": NascarCockpit,
+  "nascar-cup/garage": NascarGarage,
 };
 
 /** The diorama prop for a Location, by its catalogue ID. */
 export function LocationProp({ locationId }: { locationId: string }) {
-  const Prop = props[localName(locationId)] ?? Placeholder;
+  const Prop = props[locationId] ?? Placeholder;
   return <Prop />;
 }
