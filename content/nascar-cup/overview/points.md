@@ -15,9 +15,9 @@ verified: false
 
 Race points go by finishing position: 55 for the winner, then 35 for
 second, 34 for third, 33 for fourth, and one fewer for each place after that.
-Stage points are added on top, and one bonus point goes to the driver who sets
-the fastest lap of the race. From 2026 that point can't be earned once the car
-has been repaired in the garage.
+Stage points are added on top, and one bonus point, the fastest lap point, goes
+to the driver who sets the fastest lap of the race. From 2026 that point can't
+be earned once the car has been repaired in the garage.
 
 The championship is decided in two parts:
 
