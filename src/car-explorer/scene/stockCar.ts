@@ -1,5 +1,6 @@
 // The NASCAR Cup Series Reference Car's chassis, body and rear spoiler: a
-// generic, symmetric, unbranded stock car (ADR-0001, ADR-0002).
+// generic, symmetric, unbranded stock car (ADR-0001, ADR-0002). Also the
+// body shape and tubing helpers the car's other Assemblies fit around.
 // Car axes: x forward, y up, z to the right. Units are metres.
 import { BoxGeometry, CylinderGeometry, Vector3, type Mesh } from "three";
 import {
@@ -16,13 +17,16 @@ import { part, sideName, sides } from "./parts.ts";
 const SEGS = 96;
 
 /** Where the axles sit along the car (a wheelbase of about 2.8 m). */
-const AXLES = [1.4, -1.4] as const;
+export const AXLES = [1.4, -1.4] as const;
 
 /** Where the centre section meets the front clip and the rear clip. */
 const CLIP_JOINS = { front: 0.95, rear: -0.95 } as const;
 
 /** The two hoops of the roll cage: their x, and the height of their tops. */
 const HOOPS = { front: 0.05, main: -0.6, top: 1.12, halfWidth: 0.66 } as const;
+
+/** Where the driver sits: on the left of the car. */
+export const DRIVER_Z = -0.37;
 
 /** Frame tubing: about 4 cm across. */
 const TUBE = 0.04;
@@ -48,9 +52,9 @@ const greenhouse: Station[] = [
 ];
 
 /** The lower body's section at any x; its `top` is the hood and deck line. */
-const lowerBodyAt = sectionAlong(lowerBody);
+export const lowerBodyAt = sectionAlong(lowerBody);
 /** The greenhouse's section at any x. */
-const greenhouseAt = sectionAlong(greenhouse);
+export const greenhouseAt = sectionAlong(greenhouse);
 
 function loft(stations: Station[], from: number, to: number) {
   return stationLoft(stations, from, to, {
@@ -61,12 +65,24 @@ function loft(stations: Station[], from: number, to: number) {
   });
 }
 
-/** A length of frame tubing from a to b. */
-function tube(name: string, a: Vector3, b: Vector3, m: CarMaterials): Mesh {
-  return part(name, strut(a, b, TUBE, TUBE), m.metal);
+/** A length of metal tubing from a to b, `size` across. */
+export function tube(
+  name: string,
+  a: Vector3,
+  b: Vector3,
+  m: CarMaterials,
+  size: number
+): Mesh {
+  return part(name, strut(a, b, size, size), m.metal);
 }
 
-const at = (x: number, y: number, z: number) => new Vector3(x, y, z);
+/** A length of frame tubing from a to b. */
+function frameTube(name: string, a: Vector3, b: Vector3, m: CarMaterials) {
+  return tube(name, a, b, m, TUBE);
+}
+
+/** A point in car space. */
+export const at = (x: number, y: number, z: number) => new Vector3(x, y, z);
 
 /**
  * A box frame between two stations: a lower and upper rail on each side,
@@ -85,15 +101,35 @@ function frame(
     const z = halfWidth * side;
     const s = sideName(side);
     return [
-      tube(`${name}-lower-rail-${s}`, at(front, low, z), at(back, low, z), m),
-      tube(`${name}-upper-rail-${s}`, at(front, high, z), at(back, high, z), m),
-      tube(`${name}-front-post-${s}`, at(front, low, z), at(front, high, z), m),
-      tube(`${name}-back-post-${s}`, at(back, low, z), at(back, high, z), m),
-      tube(`${name}-brace-${s}`, at(front, high, z), at(back, low, z), m),
+      frameTube(
+        `${name}-lower-rail-${s}`,
+        at(front, low, z),
+        at(back, low, z),
+        m
+      ),
+      frameTube(
+        `${name}-upper-rail-${s}`,
+        at(front, high, z),
+        at(back, high, z),
+        m
+      ),
+      frameTube(
+        `${name}-front-post-${s}`,
+        at(front, low, z),
+        at(front, high, z),
+        m
+      ),
+      frameTube(
+        `${name}-back-post-${s}`,
+        at(back, low, z),
+        at(back, high, z),
+        m
+      ),
+      frameTube(`${name}-brace-${s}`, at(front, high, z), at(back, low, z), m),
     ];
   });
   const across = (end: string, x: number, level: string, y: number) =>
-    tube(
+    frameTube(
       `${name}-${end}-${level}-cross-member`,
       at(x, y, -halfWidth),
       at(x, y, halfWidth),
@@ -141,30 +177,35 @@ export function buildCentreSection(m: CarMaterials): Mesh[] {
     const hoopZ = HOOPS.halfWidth * side;
     const s = sideName(side);
     return [
-      tube(`sill-${s}`, at(front, floor, z), at(rear, floor, z), m),
-      tube(`door-bar-low-${s}`, at(0.8, 0.38, z), at(-0.8, 0.38, z), m),
-      tube(`door-bar-high-${s}`, at(0.8, 0.56, z), at(-0.8, 0.56, z), m),
-      tube(`door-bar-diagonal-${s}`, at(0.8, 0.56, z), at(-0.8, 0.38, z), m),
-      tube(`a-post-${s}`, at(front, floor, z), at(0.62, 0.78, z), m),
-      tube(
+      frameTube(`sill-${s}`, at(front, floor, z), at(rear, floor, z), m),
+      frameTube(`door-bar-low-${s}`, at(0.8, 0.38, z), at(-0.8, 0.38, z), m),
+      frameTube(`door-bar-high-${s}`, at(0.8, 0.56, z), at(-0.8, 0.56, z), m),
+      frameTube(
+        `door-bar-diagonal-${s}`,
+        at(0.8, 0.56, z),
+        at(-0.8, 0.38, z),
+        m
+      ),
+      frameTube(`a-post-${s}`, at(front, floor, z), at(0.62, 0.78, z), m),
+      frameTube(
         `windscreen-bar-${s}`,
         at(0.62, 0.78, z),
         at(HOOPS.front, top, hoopZ),
         m
       ),
-      tube(
+      frameTube(
         `main-hoop-leg-${s}`,
         at(HOOPS.main, floor, z),
         at(HOOPS.main, top, hoopZ),
         m
       ),
-      tube(
+      frameTube(
         `roof-rail-${s}`,
         at(HOOPS.front, top, hoopZ),
         at(HOOPS.main, top, hoopZ),
         m
       ),
-      tube(
+      frameTube(
         `rear-stay-${s}`,
         at(HOOPS.main, top, hoopZ),
         at(rear, 0.6, 0.45 * side),
@@ -173,21 +214,26 @@ export function buildCentreSection(m: CarMaterials): Mesh[] {
     ];
   });
   const hoopTop = (name: string, x: number) =>
-    tube(name, at(x, top, -HOOPS.halfWidth), at(x, top, HOOPS.halfWidth), m);
+    frameTube(
+      name,
+      at(x, top, -HOOPS.halfWidth),
+      at(x, top, HOOPS.halfWidth),
+      m
+    );
   return [
     ...cage,
     hoopTop("main-hoop-top", HOOPS.main),
     hoopTop("front-hoop-top", HOOPS.front),
-    tube("floor-front", at(front, floor, -hw), at(front, floor, hw), m),
-    tube("floor-back", at(rear, floor, -hw), at(rear, floor, hw), m),
+    frameTube("floor-front", at(front, floor, -hw), at(front, floor, hw), m),
+    frameTube("floor-back", at(rear, floor, -hw), at(rear, floor, hw), m),
   ];
 }
 
-/** The dark opening of one wheel arch, flush with the side of the body. */
+/** The dark opening of one wheel arch, just proud of the side of the body. */
 function wheelArch(x: number, side: 1 | -1, m: CarMaterials): Mesh {
-  const geometry = new CylinderGeometry(0.34, 0.34, 0.02, 40);
+  const geometry = new CylinderGeometry(0.39, 0.39, 0.01, 48);
   geometry.rotateX(Math.PI / 2);
-  geometry.translate(x, 0.35, 0.995 * side);
+  geometry.translate(x, 0.37, 1.004 * side);
   return part(
     `wheel-arch-${x > 0 ? "front" : "rear"}-${sideName(side)}`,
     geometry,

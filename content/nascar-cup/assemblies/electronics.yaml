@@ -1,0 +1,43 @@
+name: Electronics
+owner: vehicle-performance
+summary: |-
+  The car's electronic brain: control units that run the engine, manage
+  the car's data and communications, and send live information to the
+  driver's display. A new generation of these units ran on every car for
+  the first time at the 2026 All-Star Race at Dover in May.
+
+  **Single source.** Every team uses the same units from the same supplier,
+  which brought the new platform into service with NASCAR and the
+  manufacturers' engine builders.
+sources: &electronics
+  - title: "Powering first NASCAR race with next-generation electronics platform"
+    publisher: Motion Applied
+    url: https://motionapplied.com/news/powering-first-nascar-race-with-next-generation-electronics-platform/
+verified: false
+components:
+  - id: ecu
+    name: Engine control unit
+    summary: >-
+      The ECU: the computer that controls the engine and manages the car's
+      data. It is the same unit on every car.
+    sources: *electronics
+    verified: false
+  - id: engine-interface-unit
+    name: Engine interface unit
+    summary: >-
+      A second unit that works with the ECU to control the engine, part of
+      the same platform.
+    sources: *electronics
+    verified: false
+  - id: incident-data-recorder
+    name: Incident data recorder
+    summary: >-
+      NASCAR's crash recorder, mounted on the left frame rail. A completely
+      new system arrived in 2023, with more data channels and its own GPS
+      speed data, giving NASCAR's safety engineers more to work with when
+      they analyse a crash.
+    sources:
+      - title: "New safety enhancements, updates on data collection"
+        publisher: NASCAR
+        url: https://www.nascar.com/news-media/2023/02/01/nascar-enhances-safety-of-next-gen-car-mandates-data-collection-for-2023/
+    verified: false

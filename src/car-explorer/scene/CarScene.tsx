@@ -22,7 +22,7 @@ import {
   prefersReducedMotion,
   type Quality,
 } from "./quality.ts";
-import { assemblyModelsOf } from "./referenceCars.ts";
+import { assemblyModelsOf, shadowOf } from "./referenceCars.ts";
 import {
   buildReferenceCar,
   partIdOf,
@@ -309,8 +309,8 @@ function Effects() {
   return null;
 }
 
-function Floor({ quality }: { quality: Quality }) {
-  const shadow = useMemo(() => contactShadow(), []);
+function Floor({ quality, series }: { quality: Quality; series: SeriesId }) {
+  const shadow = useMemo(() => contactShadow(shadowOf(series)), [series]);
   const grid = useMemo(() => createGrid(), []);
   const mirror = useMemo(
     () => (quality === "high" ? createMirror() : null),
@@ -389,7 +389,7 @@ export default function CarScene(props: CarSceneProps) {
       <color attach="background" args={[scenePalette.background]} />
       {quality === "software" ? <FlatEnvironment /> : <StudioEnvironment />}
       <Lights quality={quality} />
-      <Floor quality={quality} />
+      <Floor quality={quality} series={props.series} />
       <Car {...props} />
       <Controls />
       {quality === "high" ? <Effects /> : null}

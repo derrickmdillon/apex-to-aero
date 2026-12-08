@@ -2,7 +2,10 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import { createMaterials } from "./car-explorer/scene/materials.ts";
 import { buildReferenceCar } from "./car-explorer/scene/referenceCar.ts";
-import { landingModelsOf } from "./car-explorer/scene/referenceCars.ts";
+import {
+  landingModelsOf,
+  shadowOf,
+} from "./car-explorer/scene/referenceCars.ts";
 import {
   contactShadow,
   FLOOR_COLOR,
@@ -34,7 +37,7 @@ function HomeCar() {
 
 /** A soft, cheap floor contact shadow rather than a live shadow map. */
 function HomeFloor() {
-  const shadow = useMemo(() => contactShadow(), []);
+  const shadow = useMemo(() => contactShadow(shadowOf("f1")), []);
   return (
     <group>
       <mesh rotation-x={-Math.PI / 2} position-y={0.001}>
