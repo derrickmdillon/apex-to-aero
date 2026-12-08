@@ -1,5 +1,5 @@
 ---
-name: Remote operations room
+name: War room
 order: 5
 sources:
   - title: "“Something Is Missing With Toyota”- Insider Reveals Surprising War-Room Detail That Separates HMS From JGR & 23XI"

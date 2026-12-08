@@ -35,12 +35,8 @@ race shop, work out the numbers and the options, but the call is the Crew
 Chief's.
 
 When the car pits, the **Pit Crew** goes to work in the pit box. The
-over-the-wall crew is a jackman, two tyre changers, a tyre carrier and a
-fueler, plus one more crew member who may help the Driver. None of them may
-step off the wall until the car is one pit box away. Behind the wall, the
-rest of the crew hands over tyres and fuel and catches the old tyres. The
-best crews take about 8 to 12 seconds over a stop.
-
-NASCAR's rules say what each of them may do: the fueler only adds fuel, and
-the outside tyres are changed first. A mistake costs a penalty, usually a
-pass-through under green or a restart at the tail of the field under caution.
+over-the-wall crew is the Jackman, the Front and Rear Tire Changers, the
+Tire Carrier and the Fueler, plus one more crew member who may help the
+Driver. Behind the wall, the rest of the crew hands over tyres and fuel and
+catches the old tyres. The rules they work under, and the penalties for
+breaking them, are in the Series Overview's pit stops section.

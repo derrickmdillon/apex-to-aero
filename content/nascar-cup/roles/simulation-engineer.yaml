@@ -4,7 +4,7 @@ locations: [race-shop]
 comparableTo: []
 summary: >-
   Builds the simulation of the car: the tracks scanned to the millimetre, the
-  tire models, the shocks and the aero packages, so set-ups can be tried
+  tyre models, the shocks and the aero packages, so set-ups can be tried
   before the car reaches the track.
 sources:
   - title: "A peek behind the curtain: Inside the simulation world of 23XI Racing"

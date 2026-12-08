@@ -108,7 +108,7 @@ describe("the real content files", () => {
     expect(departmentOf("nascar-cup/car-chief")).toBe("Race Operations");
   });
 
-  it("continue the NASCAR Cup Series Journey from the garage to the pit box, the spotter stand, the remote operations room and the race shop", () => {
+  it("continue the NASCAR Cup Series Journey from the garage to the pit box, the spotter stand, the war room and the race shop", () => {
     if (!result.ok) return;
     const locations = createCatalogue(result.content).list(
       "location",

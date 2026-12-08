@@ -1,7 +1,7 @@
 name: Trackside Engineering
 responsibility: >-
   Runs each car's race weekend: decides how the car is set up and calls the
-  race from the pit box. The Crew Chief leads it, with the race engineers who
+  race from the pit box. The Crew Chief leads it, with the Race Engineers who
   travel with the car.
 sources:
   - title: "NASCAR Cup Series Championship race rosters (8 November 2026)"

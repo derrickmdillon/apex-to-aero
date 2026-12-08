@@ -3,7 +3,7 @@ department: pit-crew
 locations: [pit-box]
 comparableTo: []
 summary: >-
-  Raises the car on the jack so the tires can be changed, one side at a time,
+  Raises the car on the jack so the tyres can be changed, one side at a time,
   and drops it when the stop is done, which sends the car on its way.
 sources:
   - title: "What happens during a NASCAR pit stop?"

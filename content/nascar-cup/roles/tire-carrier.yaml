@@ -3,8 +3,8 @@ department: pit-crew
 locations: [pit-box]
 comparableTo: []
 summary: >-
-  Runs the new tires round the car to the changers and takes the old ones back
-  to the wall, under control: a tire that gets away earns a penalty.
+  Runs the new tyres round the car to the Tire Changers and takes the old ones
+  back to the wall, under control: a tyre that gets away earns a penalty.
 sources:
   - title: "What happens during a NASCAR pit stop?"
     publisher: "Motorsport.com"

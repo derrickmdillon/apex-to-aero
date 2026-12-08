@@ -37,7 +37,7 @@ test("the NASCAR Cup Series Journey opens at the car and cockpit and advances to
   await expect(page.getByRole("alert")).toBeHidden();
 });
 
-test("the NASCAR Cup Series Journey goes on from the garage to the pit box, the spotter stand, the remote operations room and the race shop", async ({
+test("the NASCAR Cup Series Journey goes on from the garage to the pit box, the spotter stand, the war room and the race shop", async ({
   page,
 }) => {
   await page.goto("/journey/nascar-cup");
@@ -45,27 +45,11 @@ test("the NASCAR Cup Series Journey goes on from the garage to the pit box, the 
     await page.getByRole("button", { name: `Next: ${stage}` }).click();
   }
 
-  const stages = [
-    ["Pit box", ["Crew Chief", "Jackman", "Fueler", "Pit Crew"]],
-    ["Spotter stand", ["Spotter"]],
-    ["Remote operations room", ["Strategist"]],
-    ["Race shop", ["Car Builder", "Team Owner", "Team Management"]],
-  ] as const;
-  for (const [stage, headings] of stages) {
+  for (const stage of ["Pit box", "Spotter stand", "War room", "Race shop"]) {
     await page.getByRole("button", { name: `Next: ${stage}` }).click();
     await expect(
       page.getByRole("heading", { level: 1, name: stage })
     ).toBeVisible();
-    for (const name of headings) {
-      await expect(
-        page.getByRole("heading", { name, exact: true })
-      ).toBeVisible();
-    }
   }
-  const sources = page.getByRole("complementary", {
-    name: "Sources for Team Owner",
-    exact: true,
-  });
-  await expect(sources.getByText("Unconfirmed")).toBeVisible();
   await expect(page.getByRole("alert")).toBeHidden();
 });

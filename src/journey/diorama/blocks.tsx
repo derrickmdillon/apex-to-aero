@@ -104,11 +104,89 @@ export function Desk({ p, staffed = true }: { p: Vec3; staffed?: boolean }) {
       <Box p={[0, 0.4, 0]} s={[0.9, 0.06, 0.5]} c={carbon} />
       <Box p={[0, 0.2, -0.2]} s={[0.8, 0.4, 0.06]} c={carbon} />
       <Screen p={[0, 0.65, -0.15]} s={[0.6, 0.38, 0.04]} />
-      {staffed && (
-        <group position={[0, 0, 0.45]} scale={0.75}>
-          <Figure p={[0, 0, 0]} />
-        </group>
+      {staffed && <SmallFigure p={[0, 0, 0.45]} scale={0.75} />}
+    </group>
+  );
+}
+
+/** A person drawn smaller, to sit in a car, at a desk or on a small prop. */
+export function SmallFigure({ p, scale }: { p: Vec3; scale: number }) {
+  return (
+    <group position={p} scale={scale}>
+      <Figure p={[0, 0, 0]} />
+    </group>
+  );
+}
+
+/**
+ * The shell of a building cut open so the camera can see in: a floor, a back
+ * wall and either both side walls or only the left one. A quartered room
+ * has low dividers splitting its floor into four areas.
+ */
+export function Room({
+  width,
+  depth,
+  height,
+  walls,
+  quartered,
+}: {
+  width: number;
+  depth: number;
+  height: number;
+  walls: "back-and-sides" | "back-and-left";
+  quartered: boolean;
+}) {
+  const { structure, structureLight } = scenePalette;
+  const side = width / 2 - 0.05;
+  const sides = walls === "back-and-sides" ? [-side, side] : [-side];
+  return (
+    <group>
+      <Box p={[0, 0.05, 0]} s={[width, 0.1, depth]} c={structureLight} />
+      <Box
+        p={[0, height / 2, -(depth / 2 - 0.05)]}
+        s={[width, height, 0.1]}
+        c={structure}
+      />
+      {sides.map((x) => (
+        <Box
+          key={x}
+          p={[x, height / 2, 0]}
+          s={[0.1, height, depth]}
+          c={structure}
+        />
+      ))}
+      {quartered && (
+        <>
+          <Box p={[0, 0.25, 0]} s={[0.06, 0.3, depth - 0.2]} c={structure} />
+          <Box p={[0, 0.25, 0]} s={[width - 0.2, 0.3, 0.06]} c={structure} />
+        </>
       )}
+    </group>
+  );
+}
+
+/**
+ * A driver-in-the-loop simulator: a cockpit on legs before a wraparound
+ * screen, with a driver in it.
+ */
+export function Simulator({ p }: { p: Vec3 }) {
+  const { bodywork, structureLight } = scenePalette;
+  return (
+    <group position={p}>
+      <Box p={[0, 0.55, 0]} s={[0.9, 0.3, 0.5]} c={bodywork} />
+      {[-0.35, 0.35].flatMap((x) =>
+        [-0.18, 0.18].map((z) => (
+          <Box
+            key={`${x},${z}`}
+            p={[x, 0.22, z]}
+            s={[0.06, 0.45, 0.06]}
+            c={structureLight}
+            r={[0, 0, x > 0 ? 0.3 : -0.3]}
+          />
+        ))
+      )}
+      <Screen p={[-0.85, 0.75, 0]} s={[0.05, 0.8, 1.6]} />
+      <SmallFigure p={[0.05, 0.6, 0]} scale={0.5} />
     </group>
   );
 }

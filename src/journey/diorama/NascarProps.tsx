@@ -1,6 +1,16 @@
 import { scenePalette } from "../../scenePalette.ts";
 import type { Vec3 } from "./board.ts";
-import { Box, Desk, Figure, Screen, Tyre, Wheel } from "./blocks.tsx";
+import {
+  Box,
+  Desk,
+  Figure,
+  Room,
+  Screen,
+  Simulator,
+  SmallFigure,
+  Tyre,
+  Wheel,
+} from "./blocks.tsx";
 
 /*
  * The NASCAR Cup Series' Location props (ADR-0003), and the hauler its board
@@ -79,9 +89,7 @@ export function NascarCockpit() {
   return (
     <group>
       <StockCar />
-      <group position={[-0.15, 0.4, 0.15]} scale={0.5}>
-        <Figure p={[0, 0, 0]} />
-      </group>
+      <SmallFigure p={[-0.15, 0.4, 0.15]} scale={0.5} />
     </group>
   );
 }
@@ -115,15 +123,6 @@ export function NascarGarage() {
   );
 }
 
-/** A person standing in a scaled-down group, for props drawn smaller. */
-function SmallFigure({ p, scale = 0.7 }: { p: Vec3; scale?: number }) {
-  return (
-    <group position={p} scale={scale}>
-      <Figure p={[0, 0, 0]} />
-    </group>
-  );
-}
-
 /**
  * The team's cart behind the pit wall, with the Crew Chief and an engineer
  * on its deck under an awning, screens facing the track, and stacked tyres
@@ -143,7 +142,7 @@ export function NascarPitBox() {
         <Screen key={x} p={[x, 1.58, 0.32]} s={[0.7, 0.32, 0.04]} />
       ))}
       {[-0.45, 0.45].map((x) => (
-        <SmallFigure key={x} p={[x, 1.16, -0.25]} />
+        <SmallFigure key={x} p={[x, 1.16, -0.25]} scale={0.7} />
       ))}
       {[-1.12, 1.12].map((x) => (
         <Box key={x} p={[x, 1.7, -0.6]} s={[0.06, 1.1, 0.06]} c={structure} />
@@ -212,13 +211,16 @@ export function NascarSpotterStand() {
  * facing it, the back row raised.
  */
 export function NascarRemoteOperations() {
-  const { structure, structureLight } = scenePalette;
+  const { structure } = scenePalette;
   return (
     <group>
-      <Box p={[0, 0.05, 0]} s={[4.2, 0.1, 3.2]} c={structureLight} />
-      <Box p={[0, 1.05, -1.55]} s={[4.2, 2.1, 0.1]} c={structure} />
-      <Box p={[-2.05, 1.05, 0]} s={[0.1, 2.1, 3.2]} c={structure} />
-      <Box p={[2.05, 1.05, 0]} s={[0.1, 2.1, 3.2]} c={structure} />
+      <Room
+        width={4.2}
+        depth={3.2}
+        height={2.1}
+        walls="back-and-sides"
+        quartered={false}
+      />
       <Screen p={[0, 1.35, -1.47]} s={[2.2, 1, 0.04]} />
       {[-1.5, 1.5].map((x) => (
         <Screen key={x} p={[x, 1.35, -1.47]} s={[0.6, 1, 0.04]} />
@@ -240,14 +242,16 @@ export function NascarRemoteOperations() {
  * parts are measured, and the simulator.
  */
 export function NascarRaceShop() {
-  const { structure, structureLight, carbon } = scenePalette;
+  const { structureLight, carbon } = scenePalette;
   return (
     <group>
-      <Box p={[0, 0.05, 0]} s={[5.4, 0.1, 4.2]} c={structureLight} />
-      <Box p={[0, 1.4, -2.05]} s={[5.4, 2.8, 0.1]} c={structure} />
-      <Box p={[-2.65, 1.4, 0]} s={[0.1, 2.8, 4.2]} c={structure} />
-      <Box p={[0, 0.25, 0]} s={[0.06, 0.3, 4]} c={structure} />
-      <Box p={[0, 0.25, 0]} s={[5.2, 0.3, 0.06]} c={structure} />
+      <Room
+        width={5.4}
+        depth={4.2}
+        height={2.8}
+        walls="back-and-left"
+        quartered
+      />
 
       {/* Assembly (front left): a car on a stand with its builders. */}
       <Box p={[-1.35, 0.25, 1.05]} s={[2.2, 0.3, 0.8]} c={carbon} />
@@ -290,24 +294,9 @@ export function NascarRaceShop() {
         <Figure p={[0.55, 0, 0.75]} />
       </group>
 
-      {/* Simulator (front right): a cockpit before a wraparound screen. */}
-      <group position={[1.35, 0.1, 1.05]}>
-        <Box p={[0, 0.55, 0]} s={[0.9, 0.3, 0.5]} c={scenePalette.bodywork} />
-        {[-0.35, 0.35].flatMap((x) =>
-          [-0.18, 0.18].map((z) => (
-            <Box
-              key={`${x},${z}`}
-              p={[x, 0.22, z]}
-              s={[0.06, 0.45, 0.06]}
-              c={structureLight}
-              r={[0, 0, x > 0 ? 0.3 : -0.3]}
-            />
-          ))
-        )}
-        <Screen p={[-0.85, 0.75, 0]} s={[0.05, 0.8, 1.6]} />
-        <SmallFigure p={[0.05, 0.6, 0]} scale={0.5} />
-        <Desk p={[0.9, 0, 0.2]} />
-      </group>
+      {/* Simulator (front right), with an engineer's desk beside it. */}
+      <Simulator p={[1.35, 0.1, 1.05]} />
+      <Desk p={[2.25, 0.1, 1.25]} />
     </group>
   );
 }

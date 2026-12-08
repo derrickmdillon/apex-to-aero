@@ -1,7 +1,17 @@
 import type { ComponentType } from "react";
 import { scenePalette } from "../../scenePalette.ts";
 import type { Vec3 } from "./board.ts";
-import { Box, Desk, Figure, Screen, Tyre, Wheel } from "./blocks.tsx";
+import {
+  Box,
+  Desk,
+  Figure,
+  Room,
+  Screen,
+  Simulator,
+  SmallFigure,
+  Tyre,
+  Wheel,
+} from "./blocks.tsx";
 import {
   NascarCockpit,
   NascarGarage,
@@ -42,9 +52,7 @@ function Cockpit() {
   return (
     <group>
       <Car />
-      <group position={[0.15, 0.3, 0]} scale={0.55}>
-        <Figure p={[0, 0, 0]} />
-      </group>
+      <SmallFigure p={[0.15, 0.3, 0]} scale={0.55} />
     </group>
   );
 }
@@ -91,9 +99,7 @@ function PitWall() {
       {[-1.8, -0.6, 0.6, 1.8].map((x) => (
         <group key={x} position={[x, 0.3, 0.1]}>
           <Screen p={[0, 0.5, 0.35]} s={[0.7, 0.35, 0.04]} />
-          <group position={[0, 0, -0.25]} scale={0.75}>
-            <Figure p={[0, 0, 0]} />
-          </group>
+          <SmallFigure p={[0, 0, -0.25]} scale={0.75} />
         </group>
       ))}
     </group>
@@ -105,13 +111,16 @@ function PitWall() {
  * screens, in a room with its front opened up so the camera can see in.
  */
 function RemoteOperations() {
-  const { structure, structureLight } = scenePalette;
+  const { structure } = scenePalette;
   return (
     <group>
-      <Box p={[0, 0.05, 0]} s={[4.4, 0.1, 3.4]} c={structureLight} />
-      <Box p={[0, 1.1, -1.65]} s={[4.4, 2.2, 0.1]} c={structure} />
-      <Box p={[-2.15, 1.1, 0]} s={[0.1, 2.2, 3.4]} c={structure} />
-      <Box p={[2.15, 1.1, 0]} s={[0.1, 2.2, 3.4]} c={structure} />
+      <Room
+        width={4.4}
+        depth={3.4}
+        height={2.2}
+        walls="back-and-sides"
+        quartered={false}
+      />
       <Screen p={[0, 1.4, -1.57]} s={[3.6, 1.1, 0.04]} />
       {[-1.2, 0, 1.2].map((x) => (
         <Desk key={x} p={[x, 0.1, -0.5]} />
@@ -129,14 +138,16 @@ function RemoteOperations() {
  * manufacturing floor, the wind tunnel and the simulator.
  */
 function Factory() {
-  const { structure, structureLight, carbon } = scenePalette;
+  const { structureLight, carbon } = scenePalette;
   return (
     <group>
-      <Box p={[0, 0.05, 0]} s={[5.4, 0.1, 4.2]} c={structureLight} />
-      <Box p={[0, 1.4, -2.05]} s={[5.4, 2.8, 0.1]} c={structure} />
-      <Box p={[-2.65, 1.4, 0]} s={[0.1, 2.8, 4.2]} c={structure} />
-      <Box p={[0, 0.25, 0]} s={[0.06, 0.3, 4]} c={structure} />
-      <Box p={[0, 0.25, 0]} s={[5.2, 0.3, 0.06]} c={structure} />
+      <Room
+        width={5.4}
+        depth={4.2}
+        height={2.8}
+        walls="back-and-left"
+        quartered
+      />
 
       {/* Design office (back left): desks with screens. */}
       {[-1.9, -0.7].map((x) => (
@@ -167,25 +178,8 @@ function Factory() {
         </group>
       </group>
 
-      {/* Simulator (front right): a cockpit on legs before a curved screen. */}
-      <group position={[1.35, 0.1, 1.05]}>
-        <Box p={[0, 0.55, 0]} s={[0.9, 0.3, 0.5]} c={scenePalette.bodywork} />
-        {[-0.35, 0.35].flatMap((x) =>
-          [-0.18, 0.18].map((z) => (
-            <Box
-              key={`${x},${z}`}
-              p={[x, 0.22, z]}
-              s={[0.06, 0.45, 0.06]}
-              c={structureLight}
-              r={[0, 0, x > 0 ? 0.3 : -0.3]}
-            />
-          ))
-        )}
-        <Screen p={[-0.85, 0.75, 0]} s={[0.05, 0.8, 1.6]} />
-        <group position={[0.05, 0.6, 0]} scale={0.5}>
-          <Figure p={[0, 0, 0]} />
-        </group>
-      </group>
+      {/* Simulator (front right). */}
+      <Simulator p={[1.35, 0.1, 1.05]} />
     </group>
   );
 }
