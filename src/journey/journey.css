@@ -238,36 +238,24 @@ a.button {
   text-decoration: none;
 }
 
-.owned-assemblies__list {
+/* The links in a LinkListSection, such as the Assemblies a Department owns */
+.link-list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.owned-assemblies__list li {
+.link-list li {
   margin-bottom: var(--space-xs);
 }
 
-.info-card .owned-assemblies {
-  margin-top: var(--space-sm);
-}
-
-/* Comparable-to links from a Role to Roles in other Series (#34) */
+.info-card .owned-assemblies,
 .comparable-roles {
   margin-top: var(--space-sm);
 }
 
-.comparable-roles__list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.comparable-roles__list li {
-  margin-bottom: var(--space-xs);
-}
-
-.department-role__tag {
+/* The "Comparable to" heading under each Role on a Department page (#34) */
+.department-roles__comparable-heading {
   margin: var(--space-xxs) 0;
   color: var(--color-muted);
   font-size: var(--size-caption);

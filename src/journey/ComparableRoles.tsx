@@ -1,5 +1,6 @@
 import { catalogue, type Role } from "../catalogue/index.ts";
 import { departmentHref } from "../deepLinks.ts";
+import { LinkListSection } from "./LinkListSection.tsx";
 
 /**
  * "Comparable to" links from a Role to Roles in other Series, each opening
@@ -8,7 +9,7 @@ import { departmentHref } from "../deepLinks.ts";
  */
 export function ComparableRoles({
   role,
-  heading: Heading,
+  heading,
   headingClassName,
 }: {
   role: Role;
@@ -16,29 +17,18 @@ export function ComparableRoles({
   heading: "h3" | "h4";
   headingClassName: string;
 }) {
-  const comparable = catalogue.comparableRoles(role.id);
-  if (comparable.length === 0) return null;
-
-  const headingId = `${role.id}-comparable`;
   return (
-    <section className="comparable-roles" aria-labelledby={headingId}>
-      <Heading id={headingId} className={headingClassName}>
-        Comparable to
-      </Heading>
-      <ul className="comparable-roles__list">
-        {comparable.map((other) => (
-          <li key={other.id}>
-            <a
-              className="label text-link"
-              href={departmentHref(
-                catalogue.get("department", other.department)
-              )}
-            >
-              {other.name}, {catalogue.get("series", other.series).name}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <LinkListSection
+      id={`${role.id}-comparable`}
+      title="Comparable to"
+      heading={heading}
+      className="comparable-roles"
+      headingClassName={headingClassName}
+      links={catalogue.comparableRoles(role.id).map((other) => ({
+        key: other.id,
+        label: `${other.name}, ${catalogue.get("series", other.series).name}`,
+        href: departmentHref(catalogue.get("department", other.department)),
+      }))}
+    />
   );
 }

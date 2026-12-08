@@ -1,7 +1,7 @@
 name: Competition Director
 department: team-management
 locations: [race-shop]
-comparableTo: [f1/technical-director]
+comparableTo: []
 summary: >-
   Runs the competition side of all the team's cars. NASCAR's rosters list the
   same Competition Director for each of a team's cars, among its

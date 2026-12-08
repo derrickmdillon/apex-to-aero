@@ -3,6 +3,7 @@ import { Prose } from "../content-ui/Prose.tsx";
 import { Sourcing } from "../content-ui/Sourcing.tsx";
 import { assemblyHref } from "../deepLinks.ts";
 import { ComparableRoles } from "./ComparableRoles.tsx";
+import { LinkListSection } from "./LinkListSection.tsx";
 
 /**
  * The Assemblies a Department owns, each a link that opens the Car Explorer
@@ -10,7 +11,7 @@ import { ComparableRoles } from "./ComparableRoles.tsx";
  */
 export function OwnedAssemblies({
   department,
-  heading: Heading,
+  heading,
   className,
   headingClassName,
 }: {
@@ -20,25 +21,19 @@ export function OwnedAssemblies({
   className: string;
   headingClassName: string;
 }) {
-  const assemblies = catalogue.assembliesOwnedBy(department.id);
-  if (assemblies.length === 0) return null;
-
-  const headingId = `${department.id}-assemblies`;
   return (
-    <section className={className} aria-labelledby={headingId}>
-      <Heading id={headingId} className={headingClassName}>
-        Assemblies it owns
-      </Heading>
-      <ul className="owned-assemblies__list">
-        {assemblies.map((assembly) => (
-          <li key={assembly.id}>
-            <a className="label text-link" href={assemblyHref(assembly)}>
-              {assembly.name}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <LinkListSection
+      id={`${department.id}-assemblies`}
+      title="Assemblies it owns"
+      heading={heading}
+      className={className}
+      headingClassName={headingClassName}
+      links={catalogue.assembliesOwnedBy(department.id).map((assembly) => ({
+        key: assembly.id,
+        label: assembly.name,
+        href: assemblyHref(assembly),
+      }))}
+    />
   );
 }
 
@@ -61,7 +56,7 @@ function RolesIn({ department }: { department: Department }) {
             <ComparableRoles
               role={role}
               heading="h3"
-              headingClassName="label department-role__tag"
+              headingClassName="label department-roles__comparable-heading"
             />
           </li>
         ))}

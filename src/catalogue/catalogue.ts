@@ -143,6 +143,31 @@ function groupBy<T>(items: readonly T[], keys: (item: T) => readonly string[]) {
   return (key: string): readonly T[] => groups.get(key) ?? [];
 }
 
+/**
+ * Each Role's comparable Roles, by name. A comparison is declared on one
+ * Role but holds both ways, so each declared link is filed under both of
+ * its Roles: the one that declares it and the one it names.
+ */
+function comparablePairs(roles: readonly Role[]) {
+  const byId = new Map(roles.map((role) => [role.id, role]));
+  const comparable = new Map<string, Set<Role>>();
+  const file = (role: string, other: Role) => {
+    const found = comparable.get(role) ?? new Set();
+    found.add(other);
+    comparable.set(role, found);
+  };
+  for (const role of roles) {
+    for (const id of role.comparableTo) {
+      const named = byId.get(id);
+      if (named === undefined) continue;
+      file(role.id, named);
+      file(named.id, role);
+    }
+  }
+  return (role: string): readonly Role[] =>
+    byLabel([...(comparable.get(role) ?? [])]);
+}
+
 /** Builds the query interface over checked content. */
 export function createCatalogue(content: ContentSet): Catalogue {
   const lists: { [K in ListKind]: readonly EntitiesByKind[K][] } = {
@@ -199,14 +224,7 @@ export function createCatalogue(content: ContentSet): Catalogue {
     find,
     rolesAt: groupBy(lists.role, (role) => role.locations),
     rolesIn: groupBy(lists.role, (role) => [role.department]),
-    comparableRoles: groupBy(lists.role, (role) => [
-      ...new Set([
-        ...role.comparableTo,
-        ...lists.role
-          .filter((other) => other.comparableTo.includes(role.id))
-          .map((other) => other.id),
-      ]),
-    ]),
+    comparableRoles: comparablePairs(lists.role),
     assembliesOwnedBy: groupBy(lists.assembly, (a) => [a.owner]),
     deepDivesAt: groupBy(lists["deep-dive"], (d) => d.locations),
     whereTaught: (term) =>
