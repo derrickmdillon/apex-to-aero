@@ -375,7 +375,7 @@ describe("the real content files", () => {
     }
   });
 
-  it("give the NASCAR Reference Car a chassis and body owned by Car Build, and a rear spoiler owned by Vehicle Performance", () => {
+  it("give the NASCAR Cup Series Reference Car a chassis and body owned by Car Build, and a rear spoiler owned by Vehicle Performance", () => {
     if (!result.ok) return;
     const catalogue = createCatalogue(result.content);
     const names = (assemblies: readonly { name: string }[]) =>

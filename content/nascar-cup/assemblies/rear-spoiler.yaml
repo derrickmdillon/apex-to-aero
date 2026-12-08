@@ -12,7 +12,8 @@ summary: |-
   passing easier.
 
   **Single source.** Teams don't design the spoiler: like most of the Next
-  Gen car, it comes from a supplier that makes the same part for every team.
+  Gen car, its parts come from suppliers (its base from one supplier for
+  every team), and NASCAR sets its height.
 sources: &spoiler
   - title: "NASCAR issues technical updates, specifying rules for 750-horsepower tracks, A-post flaps"
     publisher: NASCAR
@@ -23,9 +24,12 @@ sources: &spoiler
   - title: "NASCAR announces changes to Talladega rules package"
     publisher: NASCAR
     url: https://www.nascar.com/news-media/2026/10/01/nascar-announces-changes-to-talladega-rules-package/
-  - title: "All about NASCAR's Next Gen car"
-    publisher: RACER
-    url: https://racer.com/racerpedia/series-guides/nascar/all-about-nascar-s-next-gen-car
+  - title: "Full list of vendors, parts suppliers for NASCAR's Next Gen car"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2021/05/05/vendors-parts-suppliers-list-next-gen-car/
+  - title: "Hendrick Motorsports unveils Hexagon Metrology Lab"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2025/02/08/hendrick-motorsports-unveils-hexagon-metrology-lab/
 verified: false
 components:
   - id: blade

@@ -1,7 +1,7 @@
 name: Car Build
 responsibility: >-
   Builds the team's cars at the race shop. In the Next Gen era about 85% of a
-  Cup car is made of parts every team buys from the same suppliers, so instead
+  NASCAR Cup Series car is made of parts every team buys from the same suppliers, so instead
   of making the car from scratch, Car Build assembles it and checks what
   arrives: quality control measures each supplied part on receipt, and the
   measurements go into a database the engineers use to put together each car,

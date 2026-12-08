@@ -2,12 +2,12 @@ name: Body
 owner: car-build
 summary: |-
   The skin of the car: composite panels hung on the chassis. Each
-  manufacturer styles its body to look like its road car, but the Reference
-  Car's body is generic and unbranded. Older Cup cars were skewed to one side
-  to turn left better on ovals; the Next Gen body is symmetrical, because the
-  same car races on ovals and road courses.
+  manufacturer styles its body to look more like its road car, but the
+  Reference Car's body is generic and unbranded. Before the Next Gen car,
+  teams skewed the body and offset the tail to one side to make sideforce on
+  ovals; the Next Gen body is symmetrical.
 
-  **Single source.** The panels come from a supplier and are meant to be the
+  **Single source.** The panels come from suppliers and are meant to be the
   same on every car; teams fit them but don't shape them. After a crash, a
   crew may only take original panels off or put them back on with fasteners
   or tape. The Reference Car is shown in its short track and road course
@@ -16,15 +16,18 @@ sources: &body
   - title: "Stock reborn: NASCAR, manufacturers unveil Next Gen models for 2022 Cup Series"
     publisher: NASCAR
     url: https://www.nascar.com/news-media/2021/05/05/stock-reborn-nascar-manufacturers-unveil-next-gen-models-for-2022-cup-series/
-  - title: "All about NASCAR's Next Gen car"
-    publisher: RACER
-    url: https://racer.com/racerpedia/series-guides/nascar/all-about-nascar-s-next-gen-car
+  - title: "Full list of vendors, parts suppliers for NASCAR's Next Gen car"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2021/05/05/vendors-parts-suppliers-list-next-gen-car/
   - title: "Hendrick Motorsports unveils Hexagon Metrology Lab"
     publisher: NASCAR
     url: https://www.nascar.com/news-media/2025/02/08/hendrick-motorsports-unveils-hexagon-metrology-lab/
   - title: "NASCAR Damaged Vehicle Policy – Rule 8.8.9"
     publisher: Jayski (NASCAR Digital Media)
     url: https://www.jayski.com/nascar-corporate-and-rules-news/damaged-vehicle-policy/
+  - title: "All about NASCAR's Next Gen car"
+    publisher: RACER
+    url: https://racer.com/racerpedia/series-guides/nascar/all-about-nascar-s-next-gen-car
 verified: false
 components:
   - id: panels
@@ -32,27 +35,33 @@ components:
     summary: >-
       The doors, fenders and quarter panels along the sides of the car. They
       are made of a tough composite instead of the old sheet metal, so they
-      flex and spring back from the contact that is part of Cup racing.
+      take the bumping and banging of NASCAR Cup Series racing with less
+      damage.
     sources: *body
     verified: false
   - id: hood
     name: Hood
     summary: >-
-      The panel over the engine. Louvres in it let hot air out of the
-      radiator, so cooling the engine no longer depends on how much of the
-      grille a team tapes over. Each manufacturer styles its own louvres; the
-      Reference Car's are generic.
-    sources: *body
+      The panel over the engine, between the front fenders. Like the deck lid
+      at the back of the car, it comes from one supplier for every team.
+    sources:
+      - title: "Full list of vendors, parts suppliers for NASCAR's Next Gen car"
+        publisher: NASCAR
+        url: https://www.nascar.com/news-media/2021/05/05/vendors-parts-suppliers-list-next-gen-car/
+      - title: "NASCAR issues technical updates, specifying rules for 750-horsepower tracks, A-post flaps"
+        publisher: NASCAR
+        url: https://www.nascar.com/news-media/2025/11/14/nascar-2026-rule-book-technical-updates/
     verified: false
   - id: roof
     name: Roof and pillars
     summary: >-
-      The roof over the driver and the pillars either side of the windscreen.
-      From 2026 every car carries flaps in the roof and in these pillars,
-      which pop up together if the car spins, to help stop it lifting off the
-      ground.
+      The greenhouse over the driver: the roof, and the body posts that run from the hood's edge to the roof along each side of the
+      windscreen. The greenhouse comes from one supplier for every team.
     sources:
       - title: "NASCAR issues technical updates, specifying rules for 750-horsepower tracks, A-post flaps"
         publisher: NASCAR
         url: https://www.nascar.com/news-media/2025/11/14/nascar-2026-rule-book-technical-updates/
+      - title: "Full list of vendors, parts suppliers for NASCAR's Next Gen car"
+        publisher: NASCAR
+        url: https://www.nascar.com/news-media/2021/05/05/vendors-parts-suppliers-list-next-gen-car/
     verified: false
