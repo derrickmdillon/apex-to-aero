@@ -10,6 +10,7 @@ import {
 import { Prose } from "../content-ui/Prose.tsx";
 import { Sourcing } from "../content-ui/Sourcing.tsx";
 import { pathFor } from "../screens.ts";
+import { ComparableRoles } from "./ComparableRoles.tsx";
 import { OwnedAssemblies } from "./DepartmentStage.tsx";
 import { localName } from "./diorama/board.ts";
 
@@ -22,6 +23,11 @@ function RoleCard({ role }: { role: Role }) {
         {role.name}
       </h3>
       <Prose prose={role.summary} />
+      <ComparableRoles
+        role={role}
+        heading="h4"
+        headingClassName="label info-card__tag"
+      />
       <Sourcing item={role} label={role.name} />
     </article>
   );

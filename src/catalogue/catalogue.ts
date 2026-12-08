@@ -53,6 +53,11 @@ export interface Catalogue {
   rolesAt(location: string): readonly Role[];
   /** The Roles in a Department, by name. */
   rolesIn(department: string): readonly Role[];
+  /**
+   * The Roles in other Series comparable to a Role, by name. A comparison
+   * declared on either Role shows from both.
+   */
+  comparableRoles(role: string): readonly Role[];
   /** The Assemblies a Department owns, by name. */
   assembliesOwnedBy(department: string): readonly Assembly[];
   /** The Deep Dives that branch off a Location, by title. */
@@ -194,6 +199,14 @@ export function createCatalogue(content: ContentSet): Catalogue {
     find,
     rolesAt: groupBy(lists.role, (role) => role.locations),
     rolesIn: groupBy(lists.role, (role) => [role.department]),
+    comparableRoles: groupBy(lists.role, (role) => [
+      ...new Set([
+        ...role.comparableTo,
+        ...lists.role
+          .filter((other) => other.comparableTo.includes(role.id))
+          .map((other) => other.id),
+      ]),
+    ]),
     assembliesOwnedBy: groupBy(lists.assembly, (a) => [a.owner]),
     deepDivesAt: groupBy(lists["deep-dive"], (d) => d.locations),
     whereTaught: (term) =>

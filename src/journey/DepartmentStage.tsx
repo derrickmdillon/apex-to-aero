@@ -2,6 +2,7 @@ import { catalogue, type Department } from "../catalogue/index.ts";
 import { Prose } from "../content-ui/Prose.tsx";
 import { Sourcing } from "../content-ui/Sourcing.tsx";
 import { assemblyHref } from "../deepLinks.ts";
+import { ComparableRoles } from "./ComparableRoles.tsx";
 
 /**
  * The Assemblies a Department owns, each a link that opens the Car Explorer
@@ -57,6 +58,11 @@ function RolesIn({ department }: { department: Department }) {
             {role.locations
               .map((id) => catalogue.get("location", id).name)
               .join(", ")}
+            <ComparableRoles
+              role={role}
+              heading="h3"
+              headingClassName="label department-role__tag"
+            />
           </li>
         ))}
       </ul>
