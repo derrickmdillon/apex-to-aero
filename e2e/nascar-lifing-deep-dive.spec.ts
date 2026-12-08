@@ -50,10 +50,10 @@ test("the NASCAR Cup Series lifing Deep Dive is offered at the garage and the ra
     page.getByRole("heading", { level: 2, name: "Sealed engines" })
   ).toBeVisible();
 
-  while (
-    await page.getByRole("button", { name: /^Next section/ }).isVisible()
-  ) {
+  // From section 2 (Sealed engines) to the last of the six sections.
+  for (const section of [3, 4, 5, 6]) {
     await page.getByRole("button", { name: /^Next section/ }).click();
+    await expect(page.getByText(`Section ${section} of 6`)).toBeVisible();
   }
   await page.getByRole("button", { name: /Finish Deep Dive/ }).click();
   await expect(

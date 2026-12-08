@@ -14,6 +14,6 @@ sources:
 verified: false
 ---
 
-Setting how much use a part can safely take and tracking its use, so it is serviced or replaced before it runs out. A part with such a limit is said to be lifed.
+Setting how much use a part can safely take, such as a distance, a running time or a number of laps, and tracking its use so it is serviced or replaced before it runs out. A part with such a limit is said to be lifed.
 
 In Formula 1 a team makes most of its own parts and keeps its own lifing records for them. In the NASCAR Cup Series much of the lifing is set by NASCAR's rules instead, such as sealed engines for a set number of races and a fixed number of tyre sets for each event.
