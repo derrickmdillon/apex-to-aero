@@ -47,6 +47,23 @@ test("a Learner clicks a Term to keep its definition open, and Escape closes it"
   await expect(popover).toBeHidden();
 });
 
+test("a Learner searches for a word both series use and finds each series' Term under its own heading", async ({
+  page,
+}) => {
+  await page.goto("/dictionary");
+
+  await page.getByLabel("Search the Dictionary").fill("pit stop");
+
+  const pitStopIn = (series: string) =>
+    page
+      .getByRole("region", { name: series })
+      .getByRole("article", { name: "Pit stop" });
+
+  await expect(pitStopIn("Formula 1")).toBeVisible();
+  await expect(pitStopIn("NASCAR Cup Series")).toBeVisible();
+  await expect(pitStopIn("NASCAR Cup Series")).toContainText("Formula 1");
+});
+
 test("a Learner searches the Dictionary by a Term's other name", async ({
   page,
 }) => {

@@ -5,6 +5,9 @@ sources:
   - title: "NASCAR Cup Series 2026 Qualifying Procedures (Rules 7.4–7.7)"
     publisher: Jayski (NASCAR Digital Media)
     url: https://www.jayski.com/nascar-cup-series/nascar-cup-series-2026-qualifying-procedures/
+  - title: How the 2026 Daytona 500 lineup is set with single-car qualifying, Duel races
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2026/02/08/how-the-2026-daytona-500-lineup-is-set-with-single-car-qualifying-duel-races/
 verified: false
 ---
 
@@ -19,5 +22,5 @@ qualifying is lost, they break ties in qualifying.
 
 The Daytona 500, the first race of the season, has its own procedure. Qualifying
 sets the front row and two places for Open Teams, then two 150-mile qualifying
-races set the rest of the 40-car field. Every Charter Team starts whatever its
-result.
+races, the Duels, set the rest of the 40-car field. Every Charter Team starts
+whatever its result.
