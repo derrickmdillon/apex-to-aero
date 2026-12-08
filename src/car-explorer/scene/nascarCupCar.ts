@@ -30,16 +30,16 @@ export const nascarCupAssemblyModels: readonly AssemblyModel[] = [
   },
   {
     id: "nascar-cup/body",
-    explode: [0, 1.4, 0],
+    explode: [0, 1.3, 0],
     components: [
       { id: "panels", build: buildBodyPanels, open: [0, 0, 0] },
       { id: "hood", build: buildHood, open: [0.25, 0.45, 0] },
-      { id: "roof", build: buildRoof, open: [0, 0.45, 0] },
+      { id: "roof", build: buildRoof, open: [0, 0.35, 0] },
     ],
   },
   {
     id: "nascar-cup/rear-spoiler",
-    explode: [-0.35, 0.35, 0],
+    explode: [0.15, 1.55, 0],
     components: [{ id: "blade", build: buildSpoilerBlade, open: [0, 0, 0] }],
   },
 ];
