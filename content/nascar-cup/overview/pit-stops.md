@@ -8,14 +8,21 @@ sources:
   - title: What happens during a NASCAR pit stop?
     publisher: Motorsport.com
     url: https://www.motorsport.com/nascar-cup/news/how-do-nascar-pit-stops-work/10810575/
+  - title: "NASCAR Damaged Vehicle Policy – Rule 8.8.9"
+    publisher: Jayski (NASCAR Digital Media)
+    url: https://www.jayski.com/nascar-corporate-and-rules-news/damaged-vehicle-policy/
 verified: false
 ---
 
-Each team has its own pit box on pit road, and only six crew members may go
-over the wall to work on the car: a jackman, two tyre changers, a tyre carrier
-and a fueler, plus one more who may help the driver but do nothing else. Other
-crew members stay behind the wall, catching old tyres and handing over fuel
-cans and new tyres. A top team's stop takes around 8 to 12 seconds.
+Each team has its own pit box on pit road. At each pit stop the team chooses
+what the car gets: four new tyres or a two-tyre stop, changing just one side;
+fuel or not; and any small adjustments or repairs.
+
+Only six crew members, the over-the-wall crew, may go over the wall to work on
+the car: a jackman, two tyre changers, a tyre carrier and a fueler, plus one
+more who may help the driver but do nothing else. Other crew members stay
+behind the wall, catching old tyres and handing over fuel cans and new tyres. A
+top team's stop takes around 8 to 12 seconds.
 
 The crew may not step onto pit road until the car is one pit box away. The one
 exception is a dual-purpose crew member, who may step out early carrying two
@@ -43,3 +50,9 @@ without stopping, or a restart from the tail of the field under caution. Adding
 fuel before the start or before a competition caution costs at least a lap.
 The worst is a wheel coming off on track: the car is held for two laps, and the
 tyre changer and jackman are suspended for two races.
+
+A car damaged in a crash comes under the Damaged Vehicle Policy. It may be
+repaired only in its pit box, where the crew has seven minutes on pit road
+(eight at Atlanta), or in the garage repair area. Once back on track, the car
+must reach minimum speed within three laps under green, or it is out of the
+race.

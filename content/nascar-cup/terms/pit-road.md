@@ -11,3 +11,5 @@ verified: false
 ---
 
 NASCAR's name for the pit lane: the road beside the track where each team has its pit box. NASCAR sets its speed limit for each event, and drivers hold it by watching the engine rpm.
+
+Where the pit lane in Formula 1 runs past each team's garage, pit road runs past the pit boxes, with the crews' equipment behind the pit wall. And unlike a Formula 1 crew, which waits in its box, a NASCAR crew may not step onto pit road until its car is one pit box away.

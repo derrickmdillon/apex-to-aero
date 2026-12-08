@@ -85,6 +85,52 @@ describe("the real content files", () => {
     expect(unused).toEqual([]);
   });
 
+  it("teach every NASCAR Cup Series Term in a lesson, not only in another Term's definition", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const untaught = catalogue
+      .list("term", "nascar-cup")
+      .filter((term) =>
+        catalogue.whereTaught(term.id).every((ref) => ref.kind === "term")
+      )
+      .map((term) => term.id);
+
+    expect(untaught).toEqual([]);
+  });
+
+  it("say, in a NASCAR Term that overlaps an F1 Term, how it differs from the F1 one", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const overlaps = {
+      "nascar-cup/caution": "f1/safety-car",
+      "nascar-cup/impound": "f1/parc-ferme",
+      "nascar-cup/red-flag": "f1/red-flag",
+      "nascar-cup/pit-road": "f1/pit-lane",
+      "nascar-cup/pit-stop": "f1/pit-stop",
+      "nascar-cup/over-the-wall-crew": "f1/pit-stop",
+      "nascar-cup/wet-weather-tyre": "f1/wet-tyre",
+      "nascar-cup/intermediate": "f1/intermediate-tyre",
+      "nascar-cup/uncontrolled-tyre": "f1/unsafe-release",
+      "nascar-cup/duel": "f1/sprint-qualifying",
+      "nascar-cup/stage": "f1/sprint",
+      "nascar-cup/the-chase": "f1/drivers-championship",
+      "nascar-cup/owner-points": "f1/constructors-championship",
+    };
+    const silent = Object.entries(overlaps)
+      .filter(([nascar, f1]) => {
+        const definition = JSON.stringify(
+          catalogue.get("term", nascar).definition
+        ).toLowerCase();
+        const f1Name = catalogue.get("term", f1).name.toLowerCase();
+        return !(
+          definition.includes("formula 1") && definition.includes(f1Name)
+        );
+      })
+      .map(([nascar]) => nascar);
+
+    expect(silent).toEqual([]);
+  });
+
   it("highlight Terms in the F1 Series Overview where they are taught", () => {
     if (!result.ok) return;
     const catalogue = createCatalogue(result.content);

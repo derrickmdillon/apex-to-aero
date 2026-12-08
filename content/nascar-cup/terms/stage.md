@@ -13,4 +13,6 @@ sources:
 verified: false
 ---
 
-One of the parts a NASCAR Cup Series race is split into. The top ten at the end of each of the first two stages score stage points, and the final stage decides the race. A stage is part of one race, not a separate race.
+One of the parts a NASCAR Cup Series race is split into. The top ten at the end of each of the first two stages score stage points, and the final stage decides the race.
+
+Unlike a Sprint in Formula 1, which is a separate, shorter race, a stage is part of one race.

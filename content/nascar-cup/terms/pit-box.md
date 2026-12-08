@@ -1,5 +1,6 @@
 ---
 name: "Pit box"
+alternativeNames: ["pit stall"]
 sources:
   - title: "NASCAR Rules Rev. Jan. 2026: National Series Pit Road Penalties"
     publisher: "NASCAR (via Jayski)"

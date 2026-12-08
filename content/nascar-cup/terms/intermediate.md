@@ -12,3 +12,5 @@ verified: false
 ---
 
 An oval of 1.5 miles or longer that isn't a superspeedway. Intermediates have their own rules package.
+
+Not to be confused with the intermediate tyre in Formula 1: in the NASCAR Cup Series, an intermediate is a type of track, not a tyre.

@@ -9,3 +9,5 @@ verified: false
 ---
 
 A pit road penalty for a removed tyre that the crew doesn't keep under control, such as one that rolls outside the allowed area.
+
+It is not the same as an unsafe release in Formula 1, which punishes sending the car out into danger or with a loose wheel. This penalty is about the tyre the crew has taken off.

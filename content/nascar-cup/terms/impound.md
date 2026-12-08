@@ -10,4 +10,6 @@ sources:
 verified: false
 ---
 
-After qualifying, NASCAR may impound the cars. Teams may then make only limited adjustments to the car before the race.
+After a car's qualifying attempt, NASCAR may impound it. Teams may then make only limited adjustments to the car before the race.
+
+Impound is like parc fermé in Formula 1, which freezes the car between qualifying and the race. But it starts only once the car has finished its qualifying run, not when it first goes out, and NASCAR decides whether to apply it.
