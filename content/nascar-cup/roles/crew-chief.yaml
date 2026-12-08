@@ -1,7 +1,7 @@
 name: Crew Chief
 department: trackside-engineering
 locations: [pit-box, garage]
-comparableTo: []
+comparableTo: [f1/race-engineer, f1/head-of-strategy]
 summary: >-
   Leads each car's team on a race weekend. Decides how the car is set up,
   working out the set-up and the plan for each session with the Race Engineer,

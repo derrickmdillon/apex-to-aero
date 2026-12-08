@@ -1,7 +1,7 @@
 name: Car Chief
 department: race-operations
 locations: [garage]
-comparableTo: []
+comparableTo: [f1/number-one-mechanic]
 summary: >-
   Leads the road crew and is responsible for the physical car: makes sure it
   is built the way the Crew Chief and engineers want, and that it gets

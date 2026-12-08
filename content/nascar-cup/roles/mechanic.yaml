@@ -1,7 +1,7 @@
 name: Mechanic
 department: race-operations
 locations: [garage]
-comparableTo: []
+comparableTo: [f1/mechanic]
 summary: >-
   Prepares and works on the car at the track as part of the road crew, under
   the Car Chief. Some teams list specialists among their mechanics, such as

@@ -1,7 +1,7 @@
 name: Strategist
 department: vehicle-performance
 locations: [remote-operations]
-comparableTo: []
+comparableTo: [f1/strategy-engineer]
 summary: >-
   Works out the race's strategy options as it unfolds, from the war room at
   the race shop: runs the numbers on staying out or pitting and gives them to
