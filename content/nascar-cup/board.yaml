@@ -1,4 +1,9 @@
-# The NASCAR Cup Series Journey diorama (ADR-0003). A placeholder paddock
-# board until the oval board arrives with the first NASCAR Locations (#27).
-shape: paddock
-locations: {}
+# The NASCAR Cup Series Journey diorama (ADR-0003, DESIGN.md "Journey
+# world"): an oval board with the front stretch and pit road at the front
+# (+z), a grandstand beyond the front stretch (its roof is for the spotter
+# stand), the garage and haulers in the infield, and room past the back
+# stretch (-z) for the team's home base. Points are [x, y, z] in scene units.
+shape: oval
+locations:
+  cockpit: [-4, 0.05, 5.5]
+  garage: [-2, 0.02, -1.5]
