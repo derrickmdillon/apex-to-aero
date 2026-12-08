@@ -55,9 +55,15 @@ export function boardView(shape: BoardShape): View {
 /** How high the "you are here" marker floats over most Location props. */
 const MARKER_HEIGHT = 3.2;
 
-/** Low props whose marker sits nearer, so it reads as over them, not behind. */
+/**
+ * Props whose marker sits nearer, so it reads as over them, not over what
+ * stands behind them: low props, and the spotter stand, which is already
+ * high on the grandstand's roof.
+ */
 const markerHeights: Readonly<Record<string, number>> = {
   "nascar-cup/cockpit": 1.8,
+  "nascar-cup/pit-box": 2.7,
+  "nascar-cup/spotter-stand": 1.05,
 };
 
 /** How high above a Location's place the "you are here" marker floats. */

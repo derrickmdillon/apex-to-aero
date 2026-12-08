@@ -1,6 +1,16 @@
 import { scenePalette } from "../../scenePalette.ts";
 import type { Vec3 } from "./board.ts";
-import { Box, Figure, Screen, Tyre, Wheel } from "./blocks.tsx";
+import {
+  Box,
+  Desk,
+  Figure,
+  Room,
+  Screen,
+  Simulator,
+  SmallFigure,
+  Tyre,
+  Wheel,
+} from "./blocks.tsx";
 
 /*
  * The NASCAR Cup Series' Location props (ADR-0003), and the hauler its board
@@ -79,9 +89,7 @@ export function NascarCockpit() {
   return (
     <group>
       <StockCar />
-      <group position={[-0.15, 0.4, 0.15]} scale={0.5}>
-        <Figure p={[0, 0, 0]} />
-      </group>
+      <SmallFigure p={[-0.15, 0.4, 0.15]} scale={0.5} />
     </group>
   );
 }
@@ -111,6 +119,184 @@ export function NascarGarage() {
         <Tyre p={[0, 0.71, 0]} />
       </group>
       <Screen p={[0, 1.2, -1.33]} s={[2, 0.8, 0.04]} />
+    </group>
+  );
+}
+
+/**
+ * The team's cart behind the pit wall, with the Crew Chief and an engineer
+ * on its deck under an awning, screens facing the track, and stacked tyres
+ * beside it; in front, over the wall, the car in its marked pit box on pit
+ * road with the over-the-wall crew round it. The board draws the pit wall
+ * and pit road between them.
+ */
+export function NascarPitBox() {
+  const { structure, structureLight, carbon } = scenePalette;
+  return (
+    <group>
+      {/* The cart, its deck, the screens and the awning. */}
+      <Box p={[0, 0.55, -0.1]} s={[2.2, 1.1, 0.9]} c={structure} />
+      <Box p={[0, 1.13, -0.1]} s={[2.4, 0.06, 1.1]} c={carbon} />
+      <Box p={[0, 1.3, 0.3]} s={[2.1, 0.3, 0.22]} c={carbon} />
+      {[-0.55, 0.55].map((x) => (
+        <Screen key={x} p={[x, 1.58, 0.32]} s={[0.7, 0.32, 0.04]} />
+      ))}
+      {[-0.45, 0.45].map((x) => (
+        <SmallFigure key={x} p={[x, 1.16, -0.25]} scale={0.7} />
+      ))}
+      {[-1.12, 1.12].map((x) => (
+        <Box key={x} p={[x, 1.7, -0.6]} s={[0.06, 1.1, 0.06]} c={structure} />
+      ))}
+      <Box p={[0, 2.25, -0.1]} s={[2.5, 0.05, 1.3]} c={structureLight} />
+      <group position={[-1.6, 0, 0.1]}>
+        <Tyre p={[0, 0.15, 0]} />
+        <Tyre p={[0, 0.43, 0]} />
+      </group>
+
+      {/* The pit box on pit road: its lines, the car and its crew. */}
+      {[-1.6, 1.6].map((x) => (
+        <Box
+          key={x}
+          p={[x, 0.035, 1.3]}
+          s={[0.06, 0.01, 0.9]}
+          c={structureLight}
+        />
+      ))}
+      <StockCar p={[0, 0.02, 1.3]} />
+      <SmallFigure p={[0, 0.02, 2.05]} scale={0.8} />
+      <SmallFigure p={[0.85, 0.02, 2.05]} scale={0.8} />
+      <SmallFigure p={[-0.85, 0.02, 2.05]} scale={0.8} />
+      <group position={[0.45, 0.02, 2.35]}>
+        <SmallFigure p={[0, 0, 0]} scale={0.8} />
+        <Wheel p={[0.25, 0.3, 0]} radius={0.26} width={0.2} />
+      </group>
+      <group position={[-1.45, 0.02, 0.95]}>
+        <SmallFigure p={[0, 0, 0]} scale={0.8} />
+        <Box p={[0.22, 0.5, 0]} s={[0.14, 0.3, 0.14]} c={carbon} />
+      </group>
+    </group>
+  );
+}
+
+/**
+ * The spotter stand on the grandstand's roof: a railed platform facing the
+ * track, with two spotters at the rail and a radio mast behind them.
+ */
+export function NascarSpotterStand() {
+  const { structure, structureLight, carbon } = scenePalette;
+  return (
+    <group>
+      <Box p={[0, 0.03, 0]} s={[2, 0.06, 0.72]} c={structure} />
+      <Box p={[0, 0.25, -0.34]} s={[2, 0.05, 0.04]} c={structureLight} />
+      {[-0.98, 0.98].map((x) => (
+        <Box
+          key={x}
+          p={[x, 0.15, 0]}
+          s={[0.04, 0.25, 0.72]}
+          c={structureLight}
+        />
+      ))}
+      {[-0.45, 0.35].map((x) => (
+        <SmallFigure key={x} p={[x, 0.06, -0.08]} scale={0.75} />
+      ))}
+      <Box p={[0.85, 0.7, 0.25]} s={[0.05, 1.3, 0.05]} c={carbon} />
+      <Box p={[0.85, 1.3, 0.25]} s={[0.4, 0.04, 0.04]} c={carbon} />
+    </group>
+  );
+}
+
+/**
+ * The race-day war room at the race shop, its front opened up: a wall of
+ * screens with the race and its data, and two rows of engineers' desks
+ * facing it, the back row raised.
+ */
+export function NascarRemoteOperations() {
+  const { structure } = scenePalette;
+  return (
+    <group>
+      <Room
+        width={4.2}
+        depth={3.2}
+        height={2.1}
+        walls="back-and-sides"
+        quartered={false}
+      />
+      <Screen p={[0, 1.35, -1.47]} s={[2.2, 1, 0.04]} />
+      {[-1.5, 1.5].map((x) => (
+        <Screen key={x} p={[x, 1.35, -1.47]} s={[0.6, 1, 0.04]} />
+      ))}
+      {[-0.6, 0.6].map((x) => (
+        <Desk key={x} p={[x, 0.1, -0.6]} />
+      ))}
+      <Box p={[0, 0.2, 0.75]} s={[4, 0.2, 1.2]} c={structure} />
+      {[-1.2, 0, 1.2].map((x) => (
+        <Desk key={x} p={[x, 0.3, 0.5]} />
+      ))}
+    </group>
+  );
+}
+
+/**
+ * The race shop, cut open into four areas: the assembly floor where a car
+ * is built from supplied parts, the parts racks, the metrology bench where
+ * parts are measured, and the simulator.
+ */
+export function NascarRaceShop() {
+  const { structureLight, carbon } = scenePalette;
+  return (
+    <group>
+      <Room
+        width={5.4}
+        depth={4.2}
+        height={2.8}
+        walls="back-and-left"
+        quartered
+      />
+
+      {/* Assembly (front left): a car on a stand with its builders. */}
+      <Box p={[-1.35, 0.25, 1.05]} s={[2.2, 0.3, 0.8]} c={carbon} />
+      <group position={[-1.35, 0.4, 1.05]} scale={0.75}>
+        <StockCar />
+      </group>
+      <Figure p={[-2.1, 0.1, 1.75]} />
+      <Figure p={[-0.6, 0.1, 1.75]} />
+
+      {/* Parts racks (back left): shelves of supplied parts. */}
+      {[-2.1, -1.1].map((x) => (
+        <group key={x} position={[x, 0.1, -1.6]}>
+          {[0.3, 0.8, 1.3].map((y) => (
+            <Box key={y} p={[0, y, 0]} s={[0.85, 0.06, 0.5]} c={carbon} />
+          ))}
+          {[0.45, 0.95].map((y) => (
+            <Box
+              key={y}
+              p={[0.1, y, 0]}
+              s={[0.4, 0.2, 0.3]}
+              c={structureLight}
+            />
+          ))}
+        </group>
+      ))}
+      <Figure p={[-0.6, 0.1, -0.9]} />
+
+      {/* Metrology (back right): a measuring bench with an arm and a screen. */}
+      <group position={[1.1, 0.1, -1.2]}>
+        <Box p={[0, 0.4, 0]} s={[1.2, 0.8, 0.8]} c={structureLight} />
+        <Box p={[-0.3, 0.9, 0]} s={[0.3, 0.2, 0.25]} c={carbon} />
+        <Box
+          p={[0.1, 1.05, -0.15]}
+          s={[0.07, 0.55, 0.07]}
+          c={carbon}
+          r={[0, 0, -0.5]}
+        />
+        <Box p={[0.35, 1.2, -0.15]} s={[0.5, 0.06, 0.06]} c={carbon} />
+        <Screen p={[1.1, 0.9, -0.6]} s={[0.7, 0.45, 0.04]} />
+        <Figure p={[0.55, 0, 0.75]} />
+      </group>
+
+      {/* Simulator (front right), with an engineer's desk beside it. */}
+      <Simulator p={[1.35, 0.1, 1.05]} />
+      <Desk p={[2.25, 0.1, 1.25]} />
     </group>
   );
 }

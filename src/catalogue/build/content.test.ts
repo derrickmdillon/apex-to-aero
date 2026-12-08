@@ -108,6 +108,78 @@ describe("the real content files", () => {
     expect(departmentOf("nascar-cup/car-chief")).toBe("Race Operations");
   });
 
+  it("continue the NASCAR Cup Series Journey from the garage to the pit box, the spotter stand, the war room and the race shop", () => {
+    if (!result.ok) return;
+    const locations = createCatalogue(result.content).list(
+      "location",
+      "nascar-cup"
+    );
+
+    expect(locations.slice(1, 6).map((l) => l.id)).toEqual([
+      "nascar-cup/garage",
+      "nascar-cup/pit-box",
+      "nascar-cup/spotter-stand",
+      "nascar-cup/remote-operations",
+      "nascar-cup/race-shop",
+    ]);
+  });
+
+  it("meet the Crew Chief and the over-the-wall crew at the pit box, the Spotter at the spotter stand, the Strategist in the war room and the car's builders and the team's leaders at the race shop", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const namesAt = (location: string) =>
+      catalogue.rolesAt(location).map((role) => role.name);
+    const departmentOf = (role: string) =>
+      catalogue.get("department", catalogue.get("role", role).department).name;
+
+    expect(namesAt("nascar-cup/pit-box")).toEqual(
+      expect.arrayContaining([
+        "Crew Chief",
+        "Race Engineer",
+        "Jackman",
+        "Front Tire Changer",
+        "Rear Tire Changer",
+        "Tire Carrier",
+        "Fueler",
+      ])
+    );
+    expect(namesAt("nascar-cup/spotter-stand")).toEqual(["Spotter"]);
+    expect(namesAt("nascar-cup/remote-operations")).toContain("Strategist");
+    expect(namesAt("nascar-cup/race-shop")).toEqual(
+      expect.arrayContaining([
+        "Performance Engineer",
+        "Simulation Engineer",
+        "Simulator Driver",
+        "Car Builder",
+        "Quality Control Inspector",
+        "Competition Director",
+        "Team Owner",
+      ])
+    );
+    expect(departmentOf("nascar-cup/crew-chief")).toBe("Trackside Engineering");
+    expect(departmentOf("nascar-cup/fueler")).toBe("Pit Crew");
+    expect(departmentOf("nascar-cup/team-owner")).toBe("Team Management");
+  });
+
+  it("teach the spotter, crew chief, car chief and war room Terms at the NASCAR Cup Series Locations where the Learner meets them", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const location = (id: string) => ({ kind: "location", id });
+
+    expect(catalogue.whereTaught("nascar-cup/spotter")).toContainEqual(
+      location("nascar-cup/spotter-stand")
+    );
+    expect(catalogue.whereTaught("nascar-cup/crew-chief")).toContainEqual(
+      location("nascar-cup/pit-box")
+    );
+    expect(catalogue.whereTaught("nascar-cup/car-chief")).toContainEqual(
+      location("nascar-cup/garage")
+    );
+    expect(catalogue.whereTaught("nascar-cup/war-room")).toContainEqual(
+      location("nascar-cup/remote-operations")
+    );
+  });
+
   it("teach every Term in a lesson, not only in another Term's definition, in every Series", () => {
     if (!result.ok) return;
     const catalogue = createCatalogue(result.content);
@@ -132,6 +204,10 @@ describe("the real content files", () => {
       ["nascar-cup/pit-road", catalogue.get("term", "f1/pit-lane")],
       ["nascar-cup/pit-road-speed", catalogue.get("term", "f1/pit-limiter")],
       ["nascar-cup/pit-box", catalogue.get("location", "f1/pit-wall")],
+      [
+        "nascar-cup/war-room",
+        catalogue.get("location", "f1/remote-operations"),
+      ],
       ["nascar-cup/pit-stop", catalogue.get("term", "f1/pit-stop")],
       ["nascar-cup/over-the-wall-crew", catalogue.get("term", "f1/pit-stop")],
       ["nascar-cup/wet-weather-tyre", catalogue.get("term", "f1/wet-tyre")],

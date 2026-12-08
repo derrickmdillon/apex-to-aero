@@ -1,8 +1,25 @@
 import type { ComponentType } from "react";
 import { scenePalette } from "../../scenePalette.ts";
 import type { Vec3 } from "./board.ts";
-import { Box, Figure, Screen, Tyre, Wheel } from "./blocks.tsx";
-import { NascarCockpit, NascarGarage } from "./NascarProps.tsx";
+import {
+  Box,
+  Desk,
+  Figure,
+  Room,
+  Screen,
+  Simulator,
+  SmallFigure,
+  Tyre,
+  Wheel,
+} from "./blocks.tsx";
+import {
+  NascarCockpit,
+  NascarGarage,
+  NascarPitBox,
+  NascarRaceShop,
+  NascarRemoteOperations,
+  NascarSpotterStand,
+} from "./NascarProps.tsx";
 
 /*
  * Low-poly block props for each Location, centred on the origin and about
@@ -35,9 +52,7 @@ function Cockpit() {
   return (
     <group>
       <Car />
-      <group position={[0.15, 0.3, 0]} scale={0.55}>
-        <Figure p={[0, 0, 0]} />
-      </group>
+      <SmallFigure p={[0.15, 0.3, 0]} scale={0.55} />
     </group>
   );
 }
@@ -65,23 +80,6 @@ function Garage() {
   );
 }
 
-/** A desk with a screen on it, facing +z, with someone sitting at it. */
-function Desk({ p, staffed = true }: { p: Vec3; staffed?: boolean }) {
-  const { carbon } = scenePalette;
-  return (
-    <group position={p}>
-      <Box p={[0, 0.4, 0]} s={[0.9, 0.06, 0.5]} c={carbon} />
-      <Box p={[0, 0.2, -0.2]} s={[0.8, 0.4, 0.06]} c={carbon} />
-      <Screen p={[0, 0.65, -0.15]} s={[0.6, 0.38, 0.04]} />
-      {staffed && (
-        <group position={[0, 0, 0.45]} scale={0.75}>
-          <Figure p={[0, 0, 0]} />
-        </group>
-      )}
-    </group>
-  );
-}
-
 /**
  * The covered stand between the pit lane and the track: a raised row of
  * desks and screens facing the track, under a canopy, with the race
@@ -101,9 +99,7 @@ function PitWall() {
       {[-1.8, -0.6, 0.6, 1.8].map((x) => (
         <group key={x} position={[x, 0.3, 0.1]}>
           <Screen p={[0, 0.5, 0.35]} s={[0.7, 0.35, 0.04]} />
-          <group position={[0, 0, -0.25]} scale={0.75}>
-            <Figure p={[0, 0, 0]} />
-          </group>
+          <SmallFigure p={[0, 0, -0.25]} scale={0.75} />
         </group>
       ))}
     </group>
@@ -115,13 +111,16 @@ function PitWall() {
  * screens, in a room with its front opened up so the camera can see in.
  */
 function RemoteOperations() {
-  const { structure, structureLight } = scenePalette;
+  const { structure } = scenePalette;
   return (
     <group>
-      <Box p={[0, 0.05, 0]} s={[4.4, 0.1, 3.4]} c={structureLight} />
-      <Box p={[0, 1.1, -1.65]} s={[4.4, 2.2, 0.1]} c={structure} />
-      <Box p={[-2.15, 1.1, 0]} s={[0.1, 2.2, 3.4]} c={structure} />
-      <Box p={[2.15, 1.1, 0]} s={[0.1, 2.2, 3.4]} c={structure} />
+      <Room
+        width={4.4}
+        depth={3.4}
+        height={2.2}
+        walls="back-and-sides"
+        quartered={false}
+      />
       <Screen p={[0, 1.4, -1.57]} s={[3.6, 1.1, 0.04]} />
       {[-1.2, 0, 1.2].map((x) => (
         <Desk key={x} p={[x, 0.1, -0.5]} />
@@ -139,14 +138,16 @@ function RemoteOperations() {
  * manufacturing floor, the wind tunnel and the simulator.
  */
 function Factory() {
-  const { structure, structureLight, carbon } = scenePalette;
+  const { structureLight, carbon } = scenePalette;
   return (
     <group>
-      <Box p={[0, 0.05, 0]} s={[5.4, 0.1, 4.2]} c={structureLight} />
-      <Box p={[0, 1.4, -2.05]} s={[5.4, 2.8, 0.1]} c={structure} />
-      <Box p={[-2.65, 1.4, 0]} s={[0.1, 2.8, 4.2]} c={structure} />
-      <Box p={[0, 0.25, 0]} s={[0.06, 0.3, 4]} c={structure} />
-      <Box p={[0, 0.25, 0]} s={[5.2, 0.3, 0.06]} c={structure} />
+      <Room
+        width={5.4}
+        depth={4.2}
+        height={2.8}
+        walls="back-and-left"
+        quartered
+      />
 
       {/* Design office (back left): desks with screens. */}
       {[-1.9, -0.7].map((x) => (
@@ -177,25 +178,8 @@ function Factory() {
         </group>
       </group>
 
-      {/* Simulator (front right): a cockpit on legs before a curved screen. */}
-      <group position={[1.35, 0.1, 1.05]}>
-        <Box p={[0, 0.55, 0]} s={[0.9, 0.3, 0.5]} c={scenePalette.bodywork} />
-        {[-0.35, 0.35].flatMap((x) =>
-          [-0.18, 0.18].map((z) => (
-            <Box
-              key={`${x},${z}`}
-              p={[x, 0.22, z]}
-              s={[0.06, 0.45, 0.06]}
-              c={structureLight}
-              r={[0, 0, x > 0 ? 0.3 : -0.3]}
-            />
-          ))
-        )}
-        <Screen p={[-0.85, 0.75, 0]} s={[0.05, 0.8, 1.6]} />
-        <group position={[0.05, 0.6, 0]} scale={0.5}>
-          <Figure p={[0, 0, 0]} />
-        </group>
-      </group>
+      {/* Simulator (front right). */}
+      <Simulator p={[1.35, 0.1, 1.05]} />
     </group>
   );
 }
@@ -278,6 +262,10 @@ const props: Readonly<Record<string, ComponentType>> = {
   "f1/ecosystem": Ecosystem,
   "nascar-cup/cockpit": NascarCockpit,
   "nascar-cup/garage": NascarGarage,
+  "nascar-cup/pit-box": NascarPitBox,
+  "nascar-cup/spotter-stand": NascarSpotterStand,
+  "nascar-cup/remote-operations": NascarRemoteOperations,
+  "nascar-cup/race-shop": NascarRaceShop,
 };
 
 /** The diorama prop for a Location, by its catalogue ID. */

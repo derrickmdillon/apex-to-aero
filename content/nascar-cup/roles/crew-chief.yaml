@@ -1,0 +1,27 @@
+name: Crew Chief
+department: trackside-engineering
+locations: [pit-box, garage]
+comparableTo: []
+summary: >-
+  Leads each car's team on a race weekend. Decides how the car is set up,
+  working out the set-up and the plan for each session with the Race Engineer,
+  and calls the race from on top of the pit box: the strategy, such as when to
+  pit and whether to stay out, and the radio to the Driver. The engineers
+  bring the numbers; the Crew Chief makes the call.
+sources:
+  - title: "Phil Surgen talks AI in NASCAR and his new role at Trackhouse"
+    publisher: "Motorsport.com"
+    url: https://au.motorsport.com/nascar-cup/news/phil-surgen-talks-ai-in-nascar-and-his-new-trackhouse-role-for-2026/10796300/
+  - title: "Chase Elliott’s Crew Chief Comes Clean on Agonising Fear Behind Winning Calls"
+    publisher: "Yahoo Sports"
+    url: https://sports.yahoo.com/articles/chase-elliott-crew-chief-comes-020140861.html
+  - title: "How Shane van Gisbergen’s Crew Talked Him Through a 29-Second Comeback at Watkins Glen"
+    publisher: "Yahoo Sports"
+    url: https://sports.yahoo.com/nascar/articles/shane-van-gisbergen-crew-talked-061500114.html
+  - title: "NASCAR Cup Series Championship race rosters (8 November 2026)"
+    publisher: "NASCAR (via Jayski)"
+    url: https://www.jayski.com/wp-content/uploads/sites/31/2026/11/5/2026-homestead-cup-rosters.pdf
+  - title: "Lead Race Engineer, NASCAR Cup Team"
+    publisher: "Richard Childress Racing (via Racer Jobs)"
+    url: https://www.racerjobs.com/jobs/656651523-lead-race-engineer-nascar-cup-team-at-rcr-enterprises-llc
+verified: false
