@@ -1,9 +1,12 @@
-import { Canvas, useFrame } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { useLayoutEffect, useMemo, useRef } from "react";
+import { Vector3 } from "three";
+import type { SeriesId } from "./catalogue/model.ts";
 import { createMaterials } from "./car-explorer/scene/materials.ts";
 import { buildReferenceCar } from "./car-explorer/scene/referenceCar.ts";
 import {
   landingModelsOf,
+  registeredSeries,
   shadowOf,
 } from "./car-explorer/scene/referenceCars.ts";
 import {
@@ -24,26 +27,23 @@ function FirstFrame({ onFirstFrame }: { onFirstFrame: () => void }) {
   return null;
 }
 
-/** The light, static studio F1 Reference Car used only on the landing page. */
-function HomeCar() {
+/** Metres between neighbouring cars' centre lines on the grid. */
+const LANE = 2.7;
+/** How far each car sits behind the one before it, like a staggered grid. */
+const STAGGER = 1.4;
+
+/** One Series' Reference Car: its exterior Assemblies and contact shadow. */
+function HomeCar({ series }: { series: SeriesId }) {
   const materials = useMemo(() => createMaterials(), []);
   const car = useMemo(
-    () => buildReferenceCar(landingModelsOf("f1"), materials),
-    [materials]
+    () => buildReferenceCar(landingModelsOf(series), materials),
+    [series, materials]
   );
+  const shadow = useMemo(() => contactShadow(shadowOf(series)), [series]);
 
-  return <primitive object={car.root} rotation-y={-0.44} />;
-}
-
-/** A soft, cheap floor contact shadow rather than a live shadow map. */
-function HomeFloor() {
-  const shadow = useMemo(() => contactShadow(shadowOf("f1")), []);
   return (
     <group>
-      <mesh rotation-x={-Math.PI / 2} position-y={0.001}>
-        <circleGeometry args={[24, 64]} />
-        <meshStandardMaterial color={FLOOR_COLOR} roughness={0.76} />
-      </mesh>
+      <primitive object={car.root} />
       <mesh rotation-x={-Math.PI / 2} position-y={0.004}>
         <planeGeometry args={[SHADOW_SIZE.length, SHADOW_SIZE.width]} />
         <meshBasicMaterial
@@ -58,8 +58,90 @@ function HomeFloor() {
 }
 
 /**
- * A studio-lite landing scene: refined Reference Car materials and geometry,
- * but a static 1x render with no shadow map, reflection or post-processing.
+ * Every registered Reference Car side by side, the first nearest the camera
+ * and the rest staggered back across the floor, centred on the origin.
+ */
+function HomeCars() {
+  const series = registeredSeries();
+  const middle = (series.length - 1) / 2;
+  return (
+    <group rotation-y={-0.44}>
+      {series.map((id, i) => (
+        <group
+          key={id}
+          position={[(middle - i) * STAGGER, 0, (i - middle) * -LANE]}
+        >
+          <HomeCar series={id} />
+        </group>
+      ))}
+    </group>
+  );
+}
+
+/** The studio floor: a near-black disc the cars' shadows sit on. */
+function HomeFloor() {
+  return (
+    <mesh rotation-x={-Math.PI / 2} position-y={0.001}>
+      <circleGeometry args={[24, 64]} />
+      <meshStandardMaterial color={FLOOR_COLOR} roughness={0.76} />
+    </mesh>
+  );
+}
+
+/** A camera view, and the narrowest stage shape it fits without pulling back. */
+interface View {
+  readonly position: Vector3;
+  readonly target: Vector3;
+  readonly aspect: number;
+}
+
+/** With the hero copy over the stage: the cars sit right of centre. */
+const BESIDE_COPY: View = {
+  position: new Vector3(8.6, 3.0, 8.4),
+  target: new Vector3(-2.6, 0.3, 0.6),
+  aspect: 1.6,
+};
+
+/** With the hero copy under the stage (phones): the cars are centred. */
+const ABOVE_COPY: View = {
+  position: new Vector3(8.4, 3.6, 8.2),
+  target: new Vector3(0, 0.1, 0),
+  aspect: 0.95,
+};
+
+/** The stage width below which the hero copy moves under the stage. */
+const COPY_UNDER_STAGE_BELOW = 768;
+
+/**
+ * Frames the cars for the stage's shape: right of centre where the hero copy
+ * overlays the stage, centred where it sits underneath, and pulled back on a
+ * stage narrower than the view was set for, so both cars always fit.
+ */
+function Framing() {
+  const camera = useThree((state) => state.camera);
+  const width = useThree((state) => state.size.width);
+  const height = useThree((state) => state.size.height);
+  const invalidate = useThree((state) => state.invalidate);
+
+  useLayoutEffect(() => {
+    const view = width < COPY_UNDER_STAGE_BELOW ? ABOVE_COPY : BESIDE_COPY;
+    const pullBack = Math.max(1, view.aspect / (width / height));
+    camera.position
+      .copy(view.position)
+      .sub(view.target)
+      .multiplyScalar(pullBack)
+      .add(view.target);
+    camera.lookAt(view.target);
+    invalidate();
+  }, [width, height, camera, invalidate]);
+
+  return null;
+}
+
+/**
+ * A studio-lite landing scene: the F1 and NASCAR Cup Series Reference Cars
+ * side by side, with refined materials and geometry but a static 1x render
+ * with no shadow map, reflection or post-processing.
  */
 export default function PreviewScene({
   onFirstFrame,
@@ -70,7 +152,7 @@ export default function PreviewScene({
     <Canvas
       dpr={1}
       frameloop="demand"
-      camera={{ position: [7.6, 2.5, 7.4], fov: 32, near: 0.1, far: 50 }}
+      camera={{ position: [8.6, 3.0, 8.4], fov: 32, near: 0.1, far: 50 }}
     >
       <color attach="background" args={[scenePalette.background]} />
       <hemisphereLight
@@ -86,10 +168,9 @@ export default function PreviewScene({
         intensity={1.25}
         color={scenePalette.rimLight}
       />
-      <group position={[0.9, 0, 0]} scale={0.94}>
-        <HomeFloor />
-        <HomeCar />
-      </group>
+      <Framing />
+      <HomeFloor />
+      <HomeCars />
       <FirstFrame onFirstFrame={onFirstFrame} />
     </Canvas>
   );

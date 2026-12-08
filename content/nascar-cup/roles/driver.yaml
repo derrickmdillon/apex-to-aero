@@ -1,7 +1,7 @@
 name: Driver
 department: drivers
 locations: [cockpit]
-comparableTo: []
+comparableTo: [f1/driver]
 summary: >-
   Races the car. Alone in the cockpit, the Driver relies on the Spotter's
   calls about the cars around them and on the Crew Chief's calls about the
