@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("the NASCAR data and performance engineering Deep Dive opens from the pit box, shows its Components on the NASCAR car, returns there, and is offered in the garage, the war room and the race shop", async ({
+test("the NASCAR Cup Series data and performance engineering Deep Dive opens from the pit box, shows its Components on the NASCAR car, returns there, and is offered in the garage, the war room and the race shop", async ({
   page,
 }) => {
   await page.goto("/journey/nascar-cup");

@@ -8,6 +8,9 @@ sources:
   - title: "Do competing NASCAR teams share information? JGR weighs in (December 2024)"
     publisher: Sportskeeda
     url: https://www.sportskeeda.com/nascar/do-competing-nascar-teams-share-information-jgr-weighs
+  - title: "Why the reality of F1 engineering debriefs isn't what Drive to Survive makes out"
+    publisher: Autosport
+    url: https://www.autosport.com/f1/news/why-the-reality-of-f1-engineering-debriefs-isnt-what-drive-to-survive-makes-out/10523801/
 verified: false
 ---
 

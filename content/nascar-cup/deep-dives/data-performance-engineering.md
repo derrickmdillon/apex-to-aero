@@ -27,8 +27,10 @@ sections:
       and seeing the same data, the gaps between cars have become tiny.
 
       Not everyone likes it. Some drivers say it hands a rival years of
-      learning on a sheet of paper, and in 2025 one driver argued that
-      drivers should only see their own teammates' data. Within a
+      learning on a sheet of paper. In 2025 one driver argued that a team
+      should only see its own teammates' data, or, so that single-car teams
+      still had something to compare with, the data of the other teams of
+      its manufacturer. Within a
       manufacturer, or between teams with a technical alliance, teams share
       far more than the common set, up to all of their technical data.
     components:
@@ -51,13 +53,7 @@ sections:
       road between two loops is over the limit gets a speeding penalty (the
       Series Overview's pit stops section explains the limit and the
       penalties). Loop data also shows where each car is on track and
-      against the cars around it, and NASCAR builds statistics from it, such
-      as how many times each driver passed another car under green. Detailed
-      loop data isn't published; fans see the statistics built from it.
-
-      Put loop data next to the shared car data, and a NASCAR Cup Series
-      team can see both where a rival gains time and how the rival drives
-      to gain it.
+      against the cars around it.
 
   - title: Measuring single-source parts
     body: |
@@ -94,8 +90,8 @@ sections:
   - title: Test-car data
     body: |
       Test cars carry far more sensors than the data shared on race day.
-      One team described its test car in 2024: at least a thousand channels for each wheel, measuring
-      brake pressure, the speed and temperature of each wheel, surface and
+      One team described its test car in 2024: at least a thousand channels
+      for each wheel, measuring brake pressure, the speed and temperature of each wheel, surface and
       bolt temperatures, tyre pressure and much more.
 
       Teams can hardly test, so these runs are precious. The data feeds the
@@ -176,9 +172,18 @@ sources:
   - title: "“Something Is Missing With Toyota”- Insider Reveals Surprising War-Room Detail That Separates HMS From JGR & 23XI"
     publisher: EssentiallySports
     url: https://www.essentiallysports.com/nascar-news-something-is-missing-with-toyota-insider-reveals-surprising-war-room-detail-that-separates-hms-from-jgr-23xi/
-  - title: "FIA 2026 F1 Regulations – Section C: Technical (Issue 17), Article C8"
+  - title: "FIA 2026 F1 Regulations – Section C: Technical (Issue 17)"
     publisher: FIA
     url: https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf
+  - title: "The insider’s guide to… The Pit Wall"
+    publisher: Formula 1
+    url: https://www.formula1.com/en/latest/article/the-insiders-guide-to-the-pit-wall.CFwHwjTcLNO5Gf4B3Dy4o
+  - title: "How McLaren uses high-tech to make race-deciding strategy calls"
+    publisher: Autosport
+    url: https://www.autosport.com/f1/news/how-mclaren-uses-high-tech-to-make-race-deciding-strategy-calls/10387019/
+  - title: "Insider’s guide: Who does what in an F1 team?"
+    publisher: Motorsport.com
+    url: https://www.motorsport.com/f1/news/insiders-guide-f1-team-who-does-what/8025042/
   - title: Watch Out for Speeding Penalties at Bristol
     publisher: Building Speed
     url: https://buildingspeed.org/2026/04/10/watch-out-for-speeding-penalties-at-bristol/

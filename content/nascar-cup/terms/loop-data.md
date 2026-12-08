@@ -1,6 +1,6 @@
 ---
 name: "Loop data"
-alternativeNames: ["scoring loop"]
+alternativeNames: []
 sources:
   - title: Watch Out for Speeding Penalties at Bristol
     publisher: Building Speed
@@ -11,4 +11,4 @@ sources:
 verified: false
 ---
 
-The record of when each car crossed each scoring loop: a wire buried in the track and in pit road that picks up the transponder every car carries. NASCAR times cars between loops on pit road to catch speeding, and builds statistics such as green-flag passes from it.
+The record of when each car crossed each scoring loop, a wire buried in the track and in pit road that picks up the transponder every car carries. Timing cars between two loops on pit road is how NASCAR catches speeding.

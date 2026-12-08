@@ -8,4 +8,4 @@ sources:
 verified: false
 ---
 
-Measuring parts precisely, with measuring arms and laser scanners. Because most of the Next Gen car is made of single-source parts, teams measure the parts they receive, put the measurements in a database for their simulation, and choose which parts to fit to each car.
+Measuring parts precisely, with measuring arms and laser scanners, down to ten-thousandths of an inch. NASCAR Cup Series teams measure the single-source parts they receive and keep the measurements in a database their engineers and simulation use.
