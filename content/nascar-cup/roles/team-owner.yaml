@@ -1,0 +1,16 @@
+name: Team Owner
+department: team-management
+locations: [race-shop]
+comparableTo: []
+summary: >-
+  Owns the team. The team's cars score owner points, and its charters, which
+  guarantee a car a starting spot in every race, can be bought, sold or leased
+  to another team.
+sources:
+  - title: "NASCAR Cup Series 2026 Qualifying Procedures (Rules 7.4–7.7)"
+    publisher: "Jayski (NASCAR Digital Media)"
+    url: https://www.jayski.com/nascar-cup-series/nascar-cup-series-2026-qualifying-procedures/
+  - title: "How NASCAR's ownership charter system works"
+    publisher: "Motorsport.com"
+    url: https://www.motorsport.com/nascar-cup/news/how-nascars-ownership-charter-system-works/10779373/
+verified: false

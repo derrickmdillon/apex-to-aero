@@ -1,0 +1,18 @@
+name: Tire Carrier
+department: pit-crew
+locations: [pit-box]
+comparableTo: []
+summary: >-
+  Runs the new tires round the car to the changers and takes the old ones back
+  to the wall, under control: a tire that gets away earns a penalty.
+sources:
+  - title: "What happens during a NASCAR pit stop?"
+    publisher: "Motorsport.com"
+    url: https://www.motorsport.com/nascar-cup/news/how-do-nascar-pit-stops-work/10810575/
+  - title: "NASCAR Rules Rev. Jan. 2026: National Series Pit Road Penalties"
+    publisher: "NASCAR (via Jayski)"
+    url: https://www.jayski.com/wp-content/uploads/sites/31/2026/1/16/pit-road-penalties.pdf
+  - title: "NASCAR Cup Series Championship race rosters (8 November 2026)"
+    publisher: "NASCAR (via Jayski)"
+    url: https://www.jayski.com/wp-content/uploads/sites/31/2026/11/5/2026-homestead-cup-rosters.pdf
+verified: false

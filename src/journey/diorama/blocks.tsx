@@ -95,3 +95,20 @@ export function Wheel({
     </mesh>
   );
 }
+
+/** A desk with a screen on it, facing +z, with someone sitting at it. */
+export function Desk({ p, staffed = true }: { p: Vec3; staffed?: boolean }) {
+  const { carbon } = scenePalette;
+  return (
+    <group position={p}>
+      <Box p={[0, 0.4, 0]} s={[0.9, 0.06, 0.5]} c={carbon} />
+      <Box p={[0, 0.2, -0.2]} s={[0.8, 0.4, 0.06]} c={carbon} />
+      <Screen p={[0, 0.65, -0.15]} s={[0.6, 0.38, 0.04]} />
+      {staffed && (
+        <group position={[0, 0, 0.45]} scale={0.75}>
+          <Figure p={[0, 0, 0]} />
+        </group>
+      )}
+    </group>
+  );
+}

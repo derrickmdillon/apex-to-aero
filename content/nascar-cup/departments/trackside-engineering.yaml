@@ -1,0 +1,16 @@
+name: Trackside Engineering
+responsibility: >-
+  Runs each car's race weekend: decides how the car is set up and calls the
+  race from the pit box. The Crew Chief leads it, with the race engineers who
+  travel with the car.
+sources:
+  - title: "NASCAR Cup Series Championship race rosters (8 November 2026)"
+    publisher: "NASCAR (via Jayski)"
+    url: https://www.jayski.com/wp-content/uploads/sites/31/2026/11/5/2026-homestead-cup-rosters.pdf
+  - title: "Lead Race Engineer, NASCAR Cup Team"
+    publisher: "Richard Childress Racing (via Racer Jobs)"
+    url: https://www.racerjobs.com/jobs/656651523-lead-race-engineer-nascar-cup-team-at-rcr-enterprises-llc
+  - title: "Phil Surgen talks AI in NASCAR and his new role at Trackhouse"
+    publisher: "Motorsport.com"
+    url: https://au.motorsport.com/nascar-cup/news/phil-surgen-talks-ai-in-nascar-and-his-new-trackhouse-role-for-2026/10796300/
+verified: false

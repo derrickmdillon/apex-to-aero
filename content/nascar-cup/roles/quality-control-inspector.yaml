@@ -1,0 +1,13 @@
+name: Quality Control Inspector
+department: car-build
+locations: [race-shop]
+comparableTo: []
+summary: >-
+  Checks every supplied part when it arrives at the race shop, measuring it
+  with scanners and measuring arms. The measurements go into a database the
+  engineers use to choose the parts for each car.
+sources:
+  - title: "Hendrick Motorsports unveils Hexagon Metrology Lab"
+    publisher: "NASCAR"
+    url: https://www.nascar.com/news-media/2025/02/08/hendrick-motorsports-unveils-hexagon-metrology-lab/
+verified: false

@@ -1,0 +1,12 @@
+name: Car Builder
+department: car-build
+locations: [race-shop]
+comparableTo: []
+summary: >-
+  Assembles the team's cars at the race shop from the supplied parts every
+  team buys, putting together the best parts for each car.
+sources:
+  - title: "Hendrick Motorsports unveils Hexagon Metrology Lab"
+    publisher: "NASCAR"
+    url: https://www.nascar.com/news-media/2025/02/08/hendrick-motorsports-unveils-hexagon-metrology-lab/
+verified: false
