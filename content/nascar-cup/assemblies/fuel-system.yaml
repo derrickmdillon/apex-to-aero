@@ -1,0 +1,32 @@
+name: Fuel system
+owner: car-build
+summary: |-
+  Stores the car's fuel and feeds it to the engine. Every car runs the same
+  fuel: an unleaded blend of 98 octane with 15% ethanol, brought to each
+  race by the series' official fuel supplier through its own distribution
+  system.
+
+  **Single source.** The fuel cell comes from a supplier and is the same
+  for every team.
+sources: &fuel
+  - title: "Official Fuel of NASCAR"
+    publisher: Sunoco
+    url: https://sunoco.com/official-fuel-of-nascar
+  - title: "Full list of vendors, parts suppliers for NASCAR's Next Gen car"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2021/05/05/vendors-parts-suppliers-list-next-gen-car/
+verified: false
+components:
+  - id: fuel-cell
+    name: Fuel cell
+    summary: >-
+      The car's fuel tank, at the back of the car within the rear clip. NASCAR's 2023 safety changes to the rear clip
+      were designed to crush in a crash while protecting the fuel cell.
+    sources:
+      - title: "Full list of vendors, parts suppliers for NASCAR's Next Gen car"
+        publisher: NASCAR
+        url: https://www.nascar.com/news-media/2021/05/05/vendors-parts-suppliers-list-next-gen-car/
+      - title: "New safety enhancements, updates on data collection"
+        publisher: NASCAR
+        url: https://www.nascar.com/news-media/2023/02/01/nascar-enhances-safety-of-next-gen-car-mandates-data-collection-for-2023/
+    verified: false

@@ -1,0 +1,41 @@
+name: Bumpers
+owner: car-build
+summary: |-
+  The structures at the very front and back of the car, under the bumper
+  covers of the body. NASCAR Cup Series cars touch each other often, so how
+  stiff the bumpers are matters to the drivers. Drivers criticised the Next
+  Gen car because a bump from behind is jarring for the driver, so in June
+  2026 NASCAR banned energy-absorbing foam in the front and rear bumper
+  structures at the remaining short track races, making them softer.
+
+  **Single source.** The bumper structures come from a supplier and are the
+  same for every team.
+sources: &bumpers
+  - title: "NASCAR updates bumper rules for short tracks"
+    publisher: Jayski (NASCAR Digital Media)
+    url: https://www.jayski.com/2026/06/25/nascar-updates-bumper-rules-for-short-tracks/
+  - title: "Next Gen receives significant safety updates set to debut at Atlanta"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2023/06/08/next-gen-receives-significant-safety-updates-set-to-debut-at-atlanta/
+  - title: "Full list of vendors, parts suppliers for NASCAR's Next Gen car"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2021/05/05/vendors-parts-suppliers-list-next-gen-car/
+verified: false
+components:
+  - id: front-bumper
+    name: Front bumper
+    summary: >-
+      The structure across the nose. NASCAR softened its struts in 2023, as
+      part of a set of safety updates, and from June 2026 it carries no
+      energy-absorbing foam at short tracks, so pushing another car hurts
+      less.
+    sources: *bumpers
+    verified: false
+  - id: rear-bumper
+    name: Rear bumper
+    summary: >-
+      The structure across the tail, which takes the hits from cars behind.
+      Like the front bumper, it has run without energy-absorbing foam at
+      short tracks since June 2026.
+    sources: *bumpers
+    verified: false

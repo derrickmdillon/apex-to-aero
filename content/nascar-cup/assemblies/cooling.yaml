@@ -1,0 +1,38 @@
+name: Cooling
+owner: car-build
+summary: |-
+  Keeps the engine at its working temperature: air comes in through the
+  grille, passes through the radiator, and leaves through louvres in the
+  hood.
+
+  **Single source.** The cooling parts come from suppliers and are the same
+  for every team.
+sources: &cooling
+  - title: "All about NASCAR's Next Gen car"
+    publisher: RACER
+    url: https://racer.com/racerpedia/series-guides/nascar/all-about-nascar-s-next-gen-car
+  - title: "Stock reborn: NASCAR, manufacturers unveil Next Gen models for 2022 Cup Series"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2021/05/05/stock-reborn-nascar-manufacturers-unveil-next-gen-models-for-2022-cup-series/
+  - title: "NASCAR Damaged Vehicle Policy – Rule 8.8.9"
+    publisher: Jayski (NASCAR Digital Media)
+    url: https://www.jayski.com/nascar-corporate-and-rules-news/damaged-vehicle-policy/
+verified: false
+components:
+  - id: radiator
+    name: Radiator
+    summary: >-
+      The radiator behind the grille, which cools the engine's water. The
+      grille in front of it is one of the few places a crew may patch after
+      a crash: under the Damaged Vehicle Policy, wire mesh screens are
+      allowed only to repair the radiator's air inlet.
+    sources: *cooling
+    verified: false
+  - id: hood-louvres
+    name: Hood louvres
+    summary: >-
+      Slatted vents in the hood where the hot air from the radiator leaves
+      the car. The Reference Car's are generic, without any manufacturer's
+      styling.
+    sources: *cooling
+    verified: false
