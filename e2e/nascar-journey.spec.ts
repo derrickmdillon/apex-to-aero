@@ -36,3 +36,20 @@ test("the NASCAR Cup Series Journey opens at the car and cockpit and advances to
   ).toBeVisible();
   await expect(page.getByRole("alert")).toBeHidden();
 });
+
+test("the NASCAR Cup Series Journey goes on from the garage to the pit box, the spotter stand, the war room and the race shop", async ({
+  page,
+}) => {
+  await page.goto("/journey/nascar-cup");
+  for (const stage of ["Car and cockpit", "Garage and hauler"]) {
+    await page.getByRole("button", { name: `Next: ${stage}` }).click();
+  }
+
+  for (const stage of ["Pit box", "Spotter stand", "War room", "Race shop"]) {
+    await page.getByRole("button", { name: `Next: ${stage}` }).click();
+    await expect(
+      page.getByRole("heading", { level: 1, name: stage })
+    ).toBeVisible();
+  }
+  await expect(page.getByRole("alert")).toBeHidden();
+});

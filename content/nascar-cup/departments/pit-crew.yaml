@@ -1,0 +1,16 @@
+name: Pit Crew
+responsibility: >-
+  Services the car during the race. Each car's over-the-wall crew is five
+  people: the Jackman, the Front and Rear Tire Changers, the Tire Carrier and
+  the Fueler. NASCAR's rosters also list the crew's coach.
+sources:
+  - title: "NASCAR Cup Series Championship race rosters (8 November 2026)"
+    publisher: "NASCAR (via Jayski)"
+    url: https://www.jayski.com/wp-content/uploads/sites/31/2026/11/5/2026-homestead-cup-rosters.pdf
+  - title: "NASCAR Rules Rev. Jan. 2026: National Series Pit Road Penalties"
+    publisher: "NASCAR (via Jayski)"
+    url: https://www.jayski.com/wp-content/uploads/sites/31/2026/1/16/pit-road-penalties.pdf
+  - title: "What happens during a NASCAR pit stop?"
+    publisher: "Motorsport.com"
+    url: https://www.motorsport.com/nascar-cup/news/how-do-nascar-pit-stops-work/10810575/
+verified: false

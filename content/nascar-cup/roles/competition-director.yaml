@@ -1,0 +1,14 @@
+name: Competition Director
+department: team-management
+locations: [race-shop]
+comparableTo: []
+summary: >-
+  Runs the competition side of all the team's cars. NASCAR's rosters list the
+  same Competition Director for each of a team's cars, among its
+  organisational staff; on some teams' rosters a technical director fills that
+  place.
+sources:
+  - title: "NASCAR Cup Series Championship race rosters (8 November 2026)"
+    publisher: "NASCAR (via Jayski)"
+    url: https://www.jayski.com/wp-content/uploads/sites/31/2026/11/5/2026-homestead-cup-rosters.pdf
+verified: false

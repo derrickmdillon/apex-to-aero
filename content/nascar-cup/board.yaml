@@ -7,3 +7,11 @@ shape: oval
 locations:
   cockpit: [-4, 0.05, 5.5]
   garage: [-2, 0.02, -1.5]
+  # The team's cart behind the pit wall; its pit box runs on to pit road.
+  pit-box: [2.5, 0.02, 2]
+  # On the grandstand's roof (see the grandstand in Oval.tsx).
+  spotter-stand: [3.5, 1.64, 9.1]
+  # Past the back stretch, the race shop with its war room, leaving the
+  # right-hand side of the board for the Ecosystem.
+  remote-operations: [0.5, 0.02, -12.4]
+  race-shop: [-6, 0.02, -12.2]
