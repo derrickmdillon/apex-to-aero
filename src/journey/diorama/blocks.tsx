@@ -190,3 +190,50 @@ export function Simulator({ p }: { p: Vec3 }) {
     </group>
   );
 }
+
+/** An upright fuel tank standing on the ground at `p`. */
+export function FuelTank({ p }: { p: Vec3 }) {
+  return (
+    <mesh position={[p[0], p[1] + 0.45, p[2]]}>
+      <cylinderGeometry args={[0.3, 0.3, 0.9, 10]} />
+      <meshStandardMaterial
+        color={scenePalette.structure}
+        roughness={0.6}
+        flatShading
+      />
+    </mesh>
+  );
+}
+
+/**
+ * A Sanctioning Body's headquarters: a tall, stepped block with a screen on
+ * its front.
+ */
+export function Headquarters({ p }: { p: Vec3 }) {
+  const { structure } = scenePalette;
+  return (
+    <group position={p}>
+      <Box p={[0, 0.8, 0]} s={[1.4, 1.6, 1]} c={structure} />
+      <Box p={[0, 1.8, 0]} s={[1, 0.4, 0.7]} c={structure} />
+      <Screen p={[0, 1, 0.52]} s={[0.9, 0.3, 0.04]} />
+    </group>
+  );
+}
+
+/**
+ * A data or electronics building: a low hall with a row of screens on its
+ * front and a radio mast beside it.
+ */
+export function DataHall({ p }: { p: Vec3 }) {
+  const { structureLight, carbon } = scenePalette;
+  return (
+    <group position={p}>
+      <Box p={[0, 0.35, 0]} s={[1.2, 0.7, 0.9]} c={carbon} />
+      {[-0.3, 0, 0.3].map((x) => (
+        <Screen key={x} p={[x, 0.4, 0.46]} s={[0.18, 0.45, 0.02]} />
+      ))}
+      <Box p={[0.75, 1, -0.2]} s={[0.08, 2, 0.08]} c={structureLight} />
+      <Box p={[0.75, 1.9, -0.2]} s={[0.5, 0.06, 0.06]} c={structureLight} />
+    </group>
+  );
+}

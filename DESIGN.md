@@ -197,10 +197,16 @@ one-lime-part rule.
 
 ### Landing hero
 
-- **Studio-lite Reference Car.** The landing hero uses the same procedural,
-  unbranded F1 Reference Car materials as the Car Explorer, but only its
-  exterior, recognisable Assemblies. It is a static three-quarter view, not an
-  interactive explorer.
+- **Studio-lite Reference Cars.** The landing hero shows every registered
+  Reference Car (F1 nearest, the NASCAR Cup Series car beside it, staggered
+  back like a grid) with the same procedural, unbranded materials as the Car
+  Explorer, but only their exterior, recognisable Assemblies, each on its own
+  contact shadow. It is a static three-quarter view, not an interactive
+  explorer.
+- **Framing:** where the hero copy overlays the stage, the cars sit right of
+  centre to clear it; below 768px, where the copy moves under the stage, they
+  are centred. A stage narrower than its view was framed for pulls the camera
+  back so both cars always fit.
 - **Budget:** render at 1x pixel density and on demand. Use direct studio
   lighting and a painted contact shadow; omit shadow maps, reflections,
   post-processing and the hidden power-unit/electronic Assemblies. The Car
