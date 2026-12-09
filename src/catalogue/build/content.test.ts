@@ -513,6 +513,39 @@ describe("the real content files", () => {
     }
   });
 
+  it("offer the NASCAR Cup Series simulation Deep Dive at the race shop and the war room, teaching its Terms and showing Components on the Reference Car", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const simulationAt = (location: string) =>
+      catalogue
+        .deepDivesAt(location)
+        .find((deepDive) => deepDive.subject === "simulation");
+    const simulation = simulationAt("nascar-cup/race-shop");
+    const deepDive = { kind: "deep-dive", id: "nascar-cup/simulation" };
+
+    expect(simulation?.id).toBe("nascar-cup/simulation");
+    expect(simulationAt("nascar-cup/remote-operations")?.id).toBe(
+      "nascar-cup/simulation"
+    );
+    for (const term of [
+      "nascar-cup/simulator",
+      "nascar-cup/correlation",
+      "nascar-cup/tyre-test",
+      "nascar-cup/wind-tunnel",
+    ]) {
+      expect(catalogue.whereTaught(term)).toContainEqual(deepDive);
+    }
+    expect(
+      simulation?.sections.flatMap((section) => section.components)
+    ).toEqual(
+      expect.arrayContaining([
+        "nascar-cup/front-suspension/coil-overs",
+        "nascar-cup/wheels-and-tyres/tyres",
+        "nascar-cup/rear-spoiler/blade",
+      ])
+    );
+  });
+
   it("offer the strategy Deep Dive at the pit wall and the remote operations room", () => {
     if (!result.ok) return;
     const catalogue = createCatalogue(result.content);
