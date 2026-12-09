@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { expectStageDrawn } from "./stage.ts";
 
 test("a Learner opens the Car Explorer, explodes the car and opens an Assembly's panel", async ({
   page,
@@ -10,7 +11,7 @@ test("a Learner opens the Car Explorer, explodes the car and opens an Assembly's
     page.getByRole("heading", { level: 1, name: "Car Explorer" })
   ).toBeVisible();
   await expect(page.getByText(/stylised, unbranded/i)).toBeVisible();
-  await expect(page.getByRole("status")).toBeHidden();
+  await expectStageDrawn(page);
   await expect(page.getByRole("alert")).toBeHidden();
 
   const explode = page.getByRole("button", { name: "Explode" });
@@ -52,7 +53,7 @@ test("a Learner opens the NASCAR Cup Series Car Explorer and selects an Assembly
   await expect(
     page.getByText("NASCAR Cup Series · Reference Car")
   ).toBeVisible();
-  await expect(page.getByRole("status")).toBeHidden();
+  await expectStageDrawn(page);
   await expect(page.getByRole("alert")).toBeHidden();
 
   const parts = page.getByRole("navigation", { name: "Parts" });
@@ -70,7 +71,7 @@ test("a Learner opens an Assembly into its Components and reads a Component's Li
   page,
 }) => {
   await page.goto("/car-explorer");
-  await expect(page.getByRole("status")).toBeHidden();
+  await expectStageDrawn(page);
 
   const parts = page.getByRole("navigation", { name: "Parts" });
   await expect(

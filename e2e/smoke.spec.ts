@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { expectStageDrawn } from "./stage.ts";
 
 test("a Learner sees the landing screen with the F1 Journey and Car Explorer", async ({
   page,
@@ -22,7 +23,7 @@ test("a Learner sees the landing screen with the F1 Journey and Car Explorer", a
   ).toBeVisible();
   await expect(page.getByRole("status")).toHaveText("Preparing 3D…");
   release();
-  await expect(page.getByRole("status")).toBeHidden();
+  await expectStageDrawn(page);
   await expect(page.getByRole("alert")).toBeHidden();
 });
 

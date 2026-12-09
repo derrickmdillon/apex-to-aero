@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { expectStageDrawn } from "./stage.ts";
 
 test("the Journey advances from the car and cockpit to the garage, and remembers it after a reload", async ({
   page,
@@ -22,7 +23,7 @@ test("the Journey advances from the car and cockpit to the garage, and remembers
     "href",
     /^https:\/\//
   );
-  await expect(page.getByRole("status")).toBeHidden();
+  await expectStageDrawn(page);
   await expect(page.getByRole("alert")).toBeHidden();
 
   await page.getByRole("button", { name: "Next: Garage" }).click();

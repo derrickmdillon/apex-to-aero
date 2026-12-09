@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { expectStageDrawn } from "./stage.ts";
 
 test("the NASCAR Cup Series Journey opens at the car and cockpit and advances to the garage and hauler", async ({
   page,
@@ -18,7 +19,7 @@ test("the NASCAR Cup Series Journey opens at the car and cockpit and advances to
     exact: true,
   });
   await expect(driverSources.getByText("Unconfirmed")).toBeVisible();
-  await expect(page.getByRole("status")).toBeHidden();
+  await expectStageDrawn(page);
   await expect(page.getByRole("alert")).toBeHidden();
 
   await page.getByRole("button", { name: "Next: Garage and hauler" }).click();

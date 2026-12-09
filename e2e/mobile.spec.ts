@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { expectStageDrawn } from "./stage.ts";
 
 // Runs in the "mobile" project only: a phone-width screen with touch.
 
@@ -26,7 +27,7 @@ test("on a phone, a Learner walks the Journey into a Deep Dive and reads a Term 
       name: /Map of the Formula 1 race weekend, at the Pit wall/,
     })
   ).toBeInViewport();
-  await expect(page.getByRole("status")).toBeHidden();
+  await expectStageDrawn(page);
   await expectNoSideScroll(page);
 
   await page
@@ -53,7 +54,7 @@ test("on a phone, a Learner picks Assemblies and Components with the car still i
   page,
 }) => {
   await page.goto("/car-explorer");
-  await expect(page.getByRole("status")).toBeHidden();
+  await expectStageDrawn(page);
   await expectNoSideScroll(page);
 
   const parts = page.getByRole("navigation", { name: "Parts" });
