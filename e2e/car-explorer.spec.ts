@@ -53,6 +53,9 @@ test("a Learner opens the NASCAR Cup Series Car Explorer and selects an Assembly
   await expect(
     page.getByText("NASCAR Cup Series · Reference Car")
   ).toBeVisible();
+  await expect(
+    page.getByText(/^Shown in its short track and road course setup/)
+  ).toBeVisible();
   await expectStageDrawn(page);
   await expect(page.getByRole("alert")).toBeHidden();
 

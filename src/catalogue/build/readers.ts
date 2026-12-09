@@ -80,7 +80,11 @@ function references(
 }
 
 function readClass(fields: Fields): SeriesClass {
-  return { id: fields.string("id"), name: fields.string("name") };
+  return {
+    id: fields.string("id"),
+    name: fields.string("name"),
+    setup: fields.has("setup") ? fields.string("setup") : null,
+  };
 }
 
 /** `<series>/series.yaml` */

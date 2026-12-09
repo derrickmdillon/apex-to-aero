@@ -1,19 +1,15 @@
 import { expect, test } from "@playwright/test";
+import { openJourneyAt, walkToStage } from "./journey.ts";
 
-test("the NASCAR Cup Series lifing Deep Dive is offered at the garage and the race shop, links to the sealed engine on the NASCAR Reference Car, and returns to the race shop", async ({
+test("the NASCAR Cup Series lifing Deep Dive is offered at the garage and the race shop, links to the sealed engine on the NASCAR Cup Series Reference Car, and returns to the race shop", async ({
   page,
 }) => {
-  await page.goto("/journey/nascar-cup");
-  for (const stage of ["Car and cockpit", "Garage and hauler"]) {
-    await page.getByRole("button", { name: `Next: ${stage}` }).click();
-  }
+  await openJourneyAt(page, "nascar-cup", "Garage and hauler");
   await expect(
     page.getByRole("button", { name: "Start: Lifing" })
   ).toBeVisible();
 
-  for (const stage of ["Pit box", "Spotter stand", "War room", "Race shop"]) {
-    await page.getByRole("button", { name: `Next: ${stage}` }).click();
-  }
+  await walkToStage(page, "Race shop");
   await page.getByRole("button", { name: "Start: Lifing" }).click();
   await expect(
     page.getByRole("heading", { level: 1, name: "Lifing" })

@@ -6,20 +6,13 @@ import {
   Quaternion,
   TorusGeometry,
   Vector3,
-  type Group,
   type Mesh,
 } from "three";
 import type { CarMaterials } from "./materials.ts";
 import { part, sideName, sides } from "./parts.ts";
-import {
-  brakeDiscsAt,
-  callipersAt,
-  rimsAt,
-  tyresAt,
-  wheelNutsAt,
-  type WheelLayout,
-} from "./running.ts";
-import { AXLES, at, DRIVER_Z, tube } from "./stockCar.ts";
+import { tube } from "./geometry.ts";
+import type { WheelLayout } from "./running.ts";
+import { AXLES, at, DRIVER_Z } from "./stockCar.ts";
 
 const [FRONT_AXLE, REAR_AXLE] = AXLES;
 
@@ -31,31 +24,6 @@ export const stockCarWheels: WheelLayout = {
   front: { x: FRONT_AXLE, z: 0.89, width: 0.305, disc: 0.17 },
   rear: { x: REAR_AXLE, z: 0.89, width: 0.305, disc: 0.165 },
 };
-
-/** The four tyres. */
-export function buildTyres(m: CarMaterials): Group[] {
-  return tyresAt(stockCarWheels, m);
-}
-
-/** The four wheels. */
-export function buildWheels(m: CarMaterials): Group[] {
-  return rimsAt(stockCarWheels, m);
-}
-
-/** The single centre-locking lug nut on each wheel. */
-export function buildLugNuts(m: CarMaterials): Group[] {
-  return wheelNutsAt(stockCarWheels, m);
-}
-
-/** The brake rotors inside the wheels. */
-export function buildRotors(m: CarMaterials): Group[] {
-  return brakeDiscsAt(stockCarWheels, m);
-}
-
-/** One calliper per wheel. */
-export function buildCallipers(m: CarMaterials): Group[] {
-  return callipersAt(stockCarWheels, m);
-}
 
 /** Where the hub sits inside each wheel, on the right side. */
 const HUB_Z = 0.7;

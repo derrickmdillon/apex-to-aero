@@ -1,6 +1,7 @@
-// Every Series' Reference Car (ADR-0001, ADR-0002), registered in one place.
-// The Car Explorer, the landing hero and the content check all read this
-// list, so a Series' car is added here and nowhere else.
+// Every Series' Reference Car (ADR-0001, ADR-0002), registered in one place:
+// a Series' car is added here and nowhere else. Which Series have a car is
+// read from the catalogue (`seriesWithReferenceCars`); the content check
+// keeps this registry equal to it.
 import type { SeriesId } from "../../catalogue/model.ts";
 import { f1AssemblyModels } from "./f1Car.ts";
 import { nascarCupAssemblyModels } from "./nascarCupCar.ts";
@@ -81,24 +82,45 @@ const referenceCars: Readonly<Record<SeriesId, RegisteredCar>> = {
   },
 };
 
-/** The Series that have a Reference Car. */
+/**
+ * The Series registered here. Only the content check reads this, to keep it
+ * equal to `seriesWithReferenceCars`, which the app asks instead.
+ */
 export function registeredSeries(): readonly SeriesId[] {
   return Object.keys(referenceCars);
 }
 
-/** A Series' Reference Car Assemblies; none for a Series without a car yet. */
-export function assemblyModelsOf(series: SeriesId): readonly AssemblyModel[] {
-  return referenceCars[series]?.assemblies ?? [];
+/** Thrown when asked for the Reference Car of a Series that has none. */
+export class UnregisteredCarError extends Error {
+  constructor(series: SeriesId) {
+    super(`No Reference Car is registered for ${series}`);
+    this.name = "UnregisteredCarError";
+  }
 }
 
-/** Where a Series' Reference Car meets the floor (the F1 car's for a Series without a car). */
+/**
+ * A Series' registered Reference Car. Callers ask only for Series with a
+ * Reference Car, and the content check registers each of those, so a miss
+ * is a bug.
+ */
+function carOf(series: SeriesId): RegisteredCar {
+  const car = referenceCars[series];
+  if (car === undefined) throw new UnregisteredCarError(series);
+  return car;
+}
+
+/** A Series' Reference Car Assemblies. */
+export function assemblyModelsOf(series: SeriesId): readonly AssemblyModel[] {
+  return carOf(series).assemblies;
+}
+
+/** Where a Series' Reference Car meets the floor. */
 export function shadowOf(series: SeriesId): ShadowFootprint {
-  return referenceCars[series]?.shadow ?? f1Shadow;
+  return carOf(series).shadow;
 }
 
 /** The Assemblies the landing hero draws for a Series' Reference Car. */
 export function landingModelsOf(series: SeriesId): readonly AssemblyModel[] {
-  const car = referenceCars[series];
-  if (car === undefined) return [];
+  const car = carOf(series);
   return car.assemblies.filter((model) => car.landing.has(model.id));
 }

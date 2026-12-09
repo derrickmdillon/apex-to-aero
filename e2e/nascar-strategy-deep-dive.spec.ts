@@ -1,22 +1,20 @@
 import { expect, test } from "@playwright/test";
+import { openJourneyAt, walkToStage } from "./journey.ts";
 
-test("the NASCAR Cup Series strategy Deep Dive is offered at the pit box, the spotter stand and the war room, points to the NASCAR car, and is recorded as completed", async ({
+test("the NASCAR Cup Series strategy Deep Dive is offered at the pit box, the spotter stand and the war room, points to the NASCAR Cup Series car, and is recorded as completed", async ({
   page,
 }) => {
-  await page.goto("/journey/nascar-cup");
-  for (const stage of ["Car and cockpit", "Garage and hauler", "Pit box"]) {
-    await page.getByRole("button", { name: `Next: ${stage}` }).click();
-  }
+  await openJourneyAt(page, "nascar-cup", "Pit box");
   await expect(
     page.getByRole("button", { name: "Start: Strategy" })
   ).toBeVisible();
 
-  await page.getByRole("button", { name: "Next: Spotter stand" }).click();
+  await walkToStage(page, "Spotter stand");
   await expect(
     page.getByRole("button", { name: "Start: Strategy" })
   ).toBeVisible();
 
-  await page.getByRole("button", { name: "Next: War room" }).click();
+  await walkToStage(page, "War room");
   await page.getByRole("button", { name: "Start: Strategy" }).click();
   await expect(
     page.getByRole("heading", { level: 1, name: "Strategy" })

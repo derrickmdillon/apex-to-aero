@@ -8,6 +8,10 @@ sanctioningBody: nascar
 classes:
   - id: next-gen
     name: Next Gen
+    # The setup its Reference Car is shown in; the Car Explorer says so.
+    setup: >-
+      Shown in its short track and road course setup: a 3-inch rear spoiler
+      and about 750 horsepower.
 sources:
   - title: "2026 NASCAR Rules"
     publisher: Jayski (NASCAR Digital Media)

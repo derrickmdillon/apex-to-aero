@@ -4,12 +4,24 @@ import {
   assemblyModelsOf,
   registeredSeries,
 } from "../../car-explorer/scene/referenceCars.ts";
-import { createCatalogue } from "../catalogue.ts";
+import { seriesWithReferenceCars } from "../../car-explorer/seriesWithCars.ts";
+import { hasLocationProp } from "../../journey/diorama/locationProps.ts";
+import { createCatalogue, type Catalogue } from "../catalogue.ts";
 import { CONTENT_DIR, readContentFiles } from "./files.ts";
 import { parseContent } from "./parse.ts";
 import { formatProblems } from "./vitePlugin.ts";
 
 const result = parseContent(readContentFiles(CONTENT_DIR));
+
+/** The catalogue of the real content files; fails the test if they don't load. */
+function realCatalogue(): Catalogue {
+  if (!result.ok) {
+    throw new Error(
+      `The content files don't load:\n${formatProblems(result.problems)}`
+    );
+  }
+  return createCatalogue(result.content);
+}
 
 describe("the real content files", () => {
   it("pass every content check", () => {
@@ -17,8 +29,7 @@ describe("the real content files", () => {
   });
 
   it("describe Formula 1 as of the 2026 Regulation Era, with the FIA as its Sanctioning Body", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
+    const catalogue = realCatalogue();
     const f1 = catalogue.get("series", "f1");
 
     expect(f1.name).toBe("Formula 1");
@@ -29,8 +40,7 @@ describe("the real content files", () => {
   });
 
   it("describe the NASCAR Cup Series, by its full name, as of the 2026 Regulation Era, with NASCAR as its Sanctioning Body and the Next Gen car as its one Class", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
+    const catalogue = realCatalogue();
     const cup = catalogue.get("series", "nascar-cup");
     const body = catalogue.get("ecosystem", cup.sanctioningBody);
 
@@ -42,10 +52,7 @@ describe("the real content files", () => {
   });
 
   it("give the NASCAR Cup Series Overview its rules, weekend, stages, points, charters, cautions, pit stop, tyre and rules package sections, in order", () => {
-    if (!result.ok) return;
-    const sections = createCatalogue(result.content).overview(
-      "nascar-cup"
-    ).sections;
+    const sections = realCatalogue().overview("nascar-cup").sections;
 
     expect(sections.map((s) => s.title)).toEqual([
       "Who sets the rules",
@@ -61,8 +68,7 @@ describe("the real content files", () => {
   });
 
   it("highlight Terms in the NASCAR Cup Series Overview where they are taught", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
+    const catalogue = realCatalogue();
     const section = (id: string) => ({ kind: "overview-section", id });
 
     expect(catalogue.whereTaught("nascar-cup/stage-points")).toContainEqual(
@@ -74,11 +80,7 @@ describe("the real content files", () => {
   });
 
   it("start the NASCAR Cup Series Journey at the car and cockpit, then go to the garage and hauler", () => {
-    if (!result.ok) return;
-    const locations = createCatalogue(result.content).list(
-      "location",
-      "nascar-cup"
-    );
+    const locations = realCatalogue().list("location", "nascar-cup");
 
     expect(locations.slice(0, 2).map((l) => l.id)).toEqual([
       "nascar-cup/cockpit",
@@ -87,8 +89,7 @@ describe("the real content files", () => {
   });
 
   it("meet the Driver at the NASCAR Cup Series cockpit, and the Car Chief's road crew and the Hauler Driver in the garage", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
+    const catalogue = realCatalogue();
     const namesAt = (location: string) =>
       catalogue.rolesAt(location).map((role) => role.name);
     const departmentOf = (role: string) =>
@@ -109,11 +110,7 @@ describe("the real content files", () => {
   });
 
   it("continue the NASCAR Cup Series Journey from the garage to the pit box, the spotter stand, the war room and the race shop", () => {
-    if (!result.ok) return;
-    const locations = createCatalogue(result.content).list(
-      "location",
-      "nascar-cup"
-    );
+    const locations = realCatalogue().list("location", "nascar-cup");
 
     expect(locations.slice(1, 6).map((l) => l.id)).toEqual([
       "nascar-cup/garage",
@@ -125,8 +122,7 @@ describe("the real content files", () => {
   });
 
   it("end the NASCAR Cup Series Journey in the Ecosystem, after the race shop, with a Sanctioning Body, Manufacturers and Suppliers", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
+    const catalogue = realCatalogue();
     const locations = catalogue.list("location", "nascar-cup");
     const typesOf = new Set(
       catalogue.list("ecosystem", "nascar-cup").map((entity) => entity.type)
@@ -144,8 +140,7 @@ describe("the real content files", () => {
   });
 
   it("meet the Crew Chief and the over-the-wall crew at the pit box, the Spotter at the spotter stand, the Strategist in the war room and the car's builders and the team's leaders at the race shop", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
+    const catalogue = realCatalogue();
     const namesAt = (location: string) =>
       catalogue.rolesAt(location).map((role) => role.name);
     const departmentOf = (role: string) =>
@@ -181,8 +176,7 @@ describe("the real content files", () => {
   });
 
   it("teach the spotter, crew chief, car chief and war room Terms at the NASCAR Cup Series Locations where the Learner meets them", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
+    const catalogue = realCatalogue();
     const location = (id: string) => ({ kind: "location", id });
 
     expect(catalogue.whereTaught("nascar-cup/spotter")).toContainEqual(
@@ -200,8 +194,7 @@ describe("the real content files", () => {
   });
 
   it("teach every Term in a lesson, not only in another Term's definition, in every Series", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
+    const catalogue = realCatalogue();
     const untaught = catalogue
       .allSeries()
       .flatMap((series) => catalogue.list("term", series.id))
@@ -214,8 +207,7 @@ describe("the real content files", () => {
   });
 
   it("say, in a NASCAR Cup Series Term that overlaps an F1 Term or Location, how they differ, citing a source for the F1 side", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
+    const catalogue = realCatalogue();
     const overlaps = [
       ["nascar-cup/caution", catalogue.get("term", "f1/safety-car")],
       ["nascar-cup/impound", catalogue.get("term", "f1/parc-ferme")],
@@ -276,8 +268,7 @@ describe("the real content files", () => {
   });
 
   it("highlight Terms in the F1 Series Overview where they are taught", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
+    const catalogue = realCatalogue();
 
     expect(catalogue.whereTaught("f1/sprint-qualifying")).toContainEqual({
       kind: "overview-section",
@@ -290,8 +281,7 @@ describe("the real content files", () => {
   });
 
   it("give the F1 Series Overview the rules, weekend, points and tyre sections, in order", () => {
-    if (!result.ok) return;
-    const sections = createCatalogue(result.content).overview("f1").sections;
+    const sections = realCatalogue().overview("f1").sections;
 
     expect(sections.map((s) => s.title)).toEqual([
       "Who sets the rules",
@@ -302,8 +292,7 @@ describe("the real content files", () => {
   });
 
   it("start the F1 Journey at the car and cockpit, then go to the garage", () => {
-    if (!result.ok) return;
-    const locations = createCatalogue(result.content).list("location", "f1");
+    const locations = realCatalogue().list("location", "f1");
 
     expect(locations.slice(0, 2).map((l) => l.id)).toEqual([
       "f1/cockpit",
@@ -312,8 +301,7 @@ describe("the real content files", () => {
   });
 
   it("meet the Driver and Race Engineer at the cockpit, and the mechanics in the garage", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
+    const catalogue = realCatalogue();
     const namesAt = (location: string) =>
       catalogue.rolesAt(location).map((role) => role.name);
 
@@ -326,8 +314,7 @@ describe("the real content files", () => {
   });
 
   it("continue the F1 Journey from the garage to the pit wall, the remote operations room and the factory", () => {
-    if (!result.ok) return;
-    const locations = createCatalogue(result.content).list("location", "f1");
+    const locations = realCatalogue().list("location", "f1");
 
     expect(locations.slice(1, 5).map((l) => l.id)).toEqual([
       "f1/garage",
@@ -338,8 +325,7 @@ describe("the real content files", () => {
   });
 
   it("meet the race leadership on the pit wall, strategists at remote operations, and the car's makers at the factory", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
+    const catalogue = realCatalogue();
     const namesAt = (location: string) =>
       catalogue.rolesAt(location).map((role) => role.name);
     const departmentsAt = (location: string) =>
@@ -373,8 +359,7 @@ describe("the real content files", () => {
   });
 
   it("end the F1 Journey in the Ecosystem, after the factory", () => {
-    if (!result.ok) return;
-    const locations = createCatalogue(result.content).list("location", "f1");
+    const locations = realCatalogue().list("location", "f1");
 
     expect(locations.map((l) => l.id).slice(-2)).toEqual([
       "f1/factory",
@@ -383,8 +368,7 @@ describe("the real content files", () => {
   });
 
   it("show a Sanctioning Body, Manufacturers and Suppliers in the F1 Ecosystem, including timing, data and software suppliers", () => {
-    if (!result.ok) return;
-    const ecosystem = createCatalogue(result.content).list("ecosystem", "f1");
+    const ecosystem = realCatalogue().list("ecosystem", "f1");
     const typesOf = new Set(ecosystem.map((entity) => entity.type));
     const suppliers = ecosystem
       .filter((entity) => entity.type === "supplier")
@@ -405,8 +389,7 @@ describe("the real content files", () => {
   });
 
   it("offer the data and performance engineering Deep Dive at the pit wall and the remote operations room", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
+    const catalogue = realCatalogue();
     const subjectsAt = (location: string) =>
       catalogue.deepDivesAt(location).map((deepDive) => deepDive.subject);
 
@@ -417,8 +400,7 @@ describe("the real content files", () => {
   });
 
   it("teach telemetry and the FIA Standard ECU in the data and performance engineering Deep Dive", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
+    const catalogue = realCatalogue();
     const deepDive = {
       kind: "deep-dive",
       id: "f1/data-performance-engineering",
@@ -429,8 +411,7 @@ describe("the real content files", () => {
   });
 
   it("offer the lifing Deep Dive at the garage, pointing to the lifed Components on the car", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
+    const catalogue = realCatalogue();
     const lifing = catalogue
       .deepDivesAt("f1/garage")
       .find((deepDive) => deepDive.subject === "lifing");
@@ -451,8 +432,7 @@ describe("the real content files", () => {
   });
 
   it("teach lifing and grid penalties in the lifing Deep Dive", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
+    const catalogue = realCatalogue();
     const deepDive = { kind: "deep-dive", id: "f1/lifing" };
 
     expect(catalogue.whereTaught("f1/lifing")).toContainEqual(deepDive);
@@ -460,9 +440,8 @@ describe("the real content files", () => {
     expect(catalogue.whereTaught("f1/plank")).toContainEqual(deepDive);
   });
 
-  it("offer the NASCAR Cup Series lifing Deep Dive at the garage and the race shop, from sealed engines to damage, pointing to the Components on the NASCAR Reference Car", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
+  it("offer the NASCAR Cup Series lifing Deep Dive at the garage and the race shop, from sealed engines to damage, pointing to the Components on the NASCAR Cup Series Reference Car", () => {
+    const catalogue = realCatalogue();
     const lifingAt = (location: string) =>
       catalogue
         .deepDivesAt(location)
@@ -489,8 +468,7 @@ describe("the real content files", () => {
   });
 
   it("teach lifing and the pit gun in the NASCAR Cup Series lifing Deep Dive, saying how lifing differs from Formula 1", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
+    const catalogue = realCatalogue();
     const deepDive = { kind: "deep-dive", id: "nascar-cup/lifing" };
     const lifing = catalogue.get("term", "nascar-cup/lifing");
 
@@ -502,8 +480,7 @@ describe("the real content files", () => {
   });
 
   it("offer the simulation Deep Dive at the factory, teaching the simulator, vehicle models and correlation", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
+    const catalogue = realCatalogue();
     const deepDive = { kind: "deep-dive", id: "f1/simulation" };
 
     expect(
@@ -515,8 +492,7 @@ describe("the real content files", () => {
   });
 
   it("offer the NASCAR Cup Series simulation Deep Dive at the race shop and the war room, teaching its Terms and showing Components on the Reference Car", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
+    const catalogue = realCatalogue();
     const simulationAt = (location: string) =>
       catalogue
         .deepDivesAt(location)
@@ -548,8 +524,7 @@ describe("the real content files", () => {
   });
 
   it("offer the strategy Deep Dive at the pit wall and the remote operations room", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
+    const catalogue = realCatalogue();
     const subjectsAt = (location: string) =>
       catalogue.deepDivesAt(location).map((deepDive) => deepDive.subject);
 
@@ -558,8 +533,7 @@ describe("the real content files", () => {
   });
 
   it("teach the undercut, the Safety Car and the Virtual Safety Car in the strategy Deep Dive", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
+    const catalogue = realCatalogue();
     const deepDive = { kind: "deep-dive", id: "f1/strategy" };
 
     for (const term of [
@@ -572,8 +546,7 @@ describe("the real content files", () => {
   });
 
   it("offer the NASCAR Cup Series strategy Deep Dive at the pit box, the spotter stand and the war room", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
+    const catalogue = realCatalogue();
     const subjectsAt = (location: string) =>
       catalogue.deepDivesAt(location).map((deepDive) => deepDive.subject);
 
@@ -587,8 +560,7 @@ describe("the real content files", () => {
   });
 
   it("teach the short pit, fuel only, stickers and scuffs, dirty air, the draft and the wave around in the NASCAR Cup Series strategy Deep Dive", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
+    const catalogue = realCatalogue();
     const deepDive = { kind: "deep-dive", id: "nascar-cup/strategy" };
     const untaught = [
       "nascar-cup/short-pit",
@@ -608,8 +580,7 @@ describe("the real content files", () => {
   });
 
   it("give the F1 Reference Car a floor, front wing and power unit, with Aerodynamics owning the aero parts", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
+    const catalogue = realCatalogue();
     const names = (assemblies: readonly { name: string }[]) =>
       assemblies.map((a) => a.name);
 
@@ -625,8 +596,7 @@ describe("the real content files", () => {
   });
 
   it("build the F1 Reference Car from 15 to 25 Assemblies, the running gear owned by Vehicle Dynamics", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
+    const catalogue = realCatalogue();
     const assemblies = catalogue.list("assembly", "f1");
 
     expect(assemblies.length).toBeGreaterThanOrEqual(15);
@@ -645,8 +615,7 @@ describe("the real content files", () => {
   });
 
   it("break every F1 Assembly into Components", () => {
-    if (!result.ok) return;
-    const empty = createCatalogue(result.content)
+    const empty = realCatalogue()
       .list("assembly", "f1")
       .filter((assembly) => assembly.components.length === 0)
       .map((assembly) => assembly.name);
@@ -655,8 +624,7 @@ describe("the real content files", () => {
   });
 
   it("give the lifed power unit elements, plank, tyres, fuel cell and gears their Lifing, cited to the regulations", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
+    const catalogue = realCatalogue();
     const lifed = [
       "f1/power-unit/ice",
       "f1/power-unit/turbocharger",
@@ -675,9 +643,16 @@ describe("the real content files", () => {
     }
   });
 
+  it("say, at the NASCAR Cup Series Car Build Department, that a Cup team's engineering organisation is smaller than an F1 team's because most of the car is single source", () => {
+    const carBuild = realCatalogue().get("department", "nascar-cup/car-build");
+    const text = JSON.stringify(carBuild.responsibility).toLowerCase();
+
+    expect(text).toContain("85%");
+    expect(text).toMatch(/smaller[^.]*formula 1/);
+  });
+
   it("give the NASCAR Cup Series Reference Car a chassis and body owned by Car Build, and a rear spoiler owned by Vehicle Performance", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
+    const catalogue = realCatalogue();
     const names = (assemblies: readonly { name: string }[]) =>
       assemblies.map((a) => a.name);
 
@@ -690,8 +665,7 @@ describe("the real content files", () => {
   });
 
   it("give the NASCAR Cup Series engine and wheels and tyres to Race Operations, and the underwing and suspension to Vehicle Performance", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
+    const catalogue = realCatalogue();
     const names = (assemblies: readonly { name: string }[]) =>
       assemblies.map((a) => a.name).sort();
 
@@ -710,8 +684,7 @@ describe("the real content files", () => {
   });
 
   it("teach the splitter, diffuser, roof flaps, sealed engine and single-source part on the NASCAR Cup Series Reference Car", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
+    const catalogue = realCatalogue();
     const untaught = [
       "nascar-cup/splitter",
       "nascar-cup/diffuser",
@@ -729,8 +702,7 @@ describe("the real content files", () => {
   });
 
   it("give the NASCAR Cup Series engine and tyres their Lifing, cited to NASCAR", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
+    const catalogue = realCatalogue();
     const lifed = [
       "nascar-cup/engine/block",
       "nascar-cup/wheels-and-tyres/tyres",
@@ -743,12 +715,23 @@ describe("the real content files", () => {
     }
   });
 
+  it("draw every Location of every Series as a prop on its Journey board", () => {
+    const catalogue = realCatalogue();
+    const unbuilt = catalogue
+      .allSeries()
+      .flatMap((series) => catalogue.list("location", series.id))
+      .map((location) => location.id)
+      .filter((id) => !hasLocationProp(id));
+
+    expect(unbuilt).toEqual([]);
+  });
+
   it("draw every Assembly and Component of each Series' Reference Car in 3D, and nothing that isn't one", () => {
-    if (!result.ok) return;
-    const catalogue = createCatalogue(result.content);
-    const series = catalogue.allSeries().map((s) => s.id);
+    const catalogue = realCatalogue();
+    const series = seriesWithReferenceCars(catalogue);
 
     expect(series).toContain("f1");
+    expect([...registeredSeries()].sort()).toEqual([...series].sort());
     for (const id of series) {
       const assemblies = catalogue.list("assembly", id);
       const models = assemblyModelsOf(id);
@@ -763,6 +746,5 @@ describe("the real content files", () => {
 
       expect([...modelled].sort()).toEqual([...inContent].sort());
     }
-    expect(series).toEqual(expect.arrayContaining([...registeredSeries()]));
   });
 });

@@ -39,7 +39,7 @@ describe("deep links between the Journey and the Car Explorer", () => {
     expect(assemblyAsked(search)).toBeNull();
   });
 
-  it("opens the NASCAR Car Explorer from a NASCAR Assembly link", () => {
+  it("opens the NASCAR Cup Series Car Explorer from a NASCAR Cup Series Assembly link", () => {
     const { route, search } = open(
       assemblyHref({ id: "nascar-cup/chassis", series: "nascar-cup" })
     );

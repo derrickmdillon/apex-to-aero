@@ -1,7 +1,7 @@
 import { scenePalette } from "../../scenePalette.ts";
 import type { Vec3 } from "./board.ts";
 import { Box } from "./blocks.tsx";
-import { Hauler } from "./NascarProps.tsx";
+import { Hauler } from "./NascarCupProps.tsx";
 
 /** Half the length of each straight, in scene units. */
 const STRAIGHT = 7;

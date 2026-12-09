@@ -6,9 +6,10 @@ import { createMaterials } from "./car-explorer/scene/materials.ts";
 import { buildReferenceCar } from "./car-explorer/scene/referenceCar.ts";
 import {
   landingModelsOf,
-  registeredSeries,
   shadowOf,
 } from "./car-explorer/scene/referenceCars.ts";
+import { seriesWithReferenceCars } from "./car-explorer/seriesWithCars.ts";
+import { catalogue } from "./catalogue/index.ts";
 import {
   contactShadow,
   FLOOR_COLOR,
@@ -62,7 +63,7 @@ function HomeCar({ series }: { series: SeriesId }) {
  * and the rest staggered back across the floor, centred on the origin.
  */
 function HomeCars() {
-  const series = registeredSeries();
+  const series = seriesWithReferenceCars(catalogue);
   const middle = (series.length - 1) / 2;
   return (
     <group rotation-y={-0.44}>

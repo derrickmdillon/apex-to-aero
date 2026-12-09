@@ -57,6 +57,12 @@ export type ProseInline =
 export interface SeriesClass {
   readonly id: string;
   readonly name: string;
+  /**
+   * The setup the Class's Reference Car is shown in, as a sentence for the
+   * Car Explorer, for a Class whose car races in more than one setup; `null`
+   * when it has just one.
+   */
+  readonly setup: string | null;
 }
 
 /** An organised racing competition, described as of one Regulation Era. */

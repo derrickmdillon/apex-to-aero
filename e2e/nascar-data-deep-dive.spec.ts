@@ -1,18 +1,17 @@
 import { expect, test } from "@playwright/test";
+import { openJourneyAt, walkToStage } from "./journey.ts";
 
-test("the NASCAR Cup Series data and performance engineering Deep Dive opens from the pit box, shows its Components on the NASCAR car, returns there, and is offered in the garage, the war room and the race shop", async ({
+test("the NASCAR Cup Series data and performance engineering Deep Dive opens from the pit box, shows its Components on the NASCAR Cup Series car, returns there, and is offered in the garage, the war room and the race shop", async ({
   page,
 }) => {
-  await page.goto("/journey/nascar-cup");
-  await page.getByRole("button", { name: "Next: Car and cockpit" }).click();
-  await page.getByRole("button", { name: "Next: Garage and hauler" }).click();
+  await openJourneyAt(page, "nascar-cup", "Garage and hauler");
   await expect(
     page.getByRole("button", {
       name: "Start: Data and performance engineering",
     })
   ).toBeVisible();
 
-  await page.getByRole("button", { name: "Next: Pit box" }).click();
+  await walkToStage(page, "Pit box");
   await page
     .getByRole("button", { name: "Start: Data and performance engineering" })
     .click();
@@ -52,9 +51,7 @@ test("the NASCAR Cup Series data and performance engineering Deep Dive opens fro
     page.getByRole("heading", { level: 1, name: "Pit box" })
   ).toBeVisible();
 
-  for (const stage of ["Spotter stand", "War room", "Race shop"]) {
-    await page.getByRole("button", { name: `Next: ${stage}` }).click();
-  }
+  await walkToStage(page, "Race shop");
   await expect(
     page.getByRole("button", {
       name: "Read again: Data and performance engineering",

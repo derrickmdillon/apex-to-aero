@@ -14,26 +14,15 @@ import {
   type Route,
 } from "./screens.ts";
 import { CarExplorer } from "./car-explorer/CarExplorer.tsx";
+import { seriesWithReferenceCars } from "./car-explorer/seriesWithCars.ts";
 import { DictionaryScreen } from "./dictionary/DictionaryScreen.tsx";
 import { JourneyScreen } from "./journey/JourneyScreen.tsx";
 import { Stage } from "./Stage.tsx";
 
 const APP_NAME = "Apex to Aero";
 
-/**
- * Whether a Series has a Reference Car to explore. The content check keeps
- * a Series' Assemblies and its registered Reference Car in step, so this
- * reads the catalogue rather than loading the 3D models.
- */
-function hasReferenceCar(series: Series): boolean {
-  return catalogue.list("assembly", series.id).length > 0;
-}
-
 /** The Series whose Car Explorer the Learner can open. */
-const seriesWithCars = catalogue
-  .allSeries()
-  .filter(hasReferenceCar)
-  .map((series) => series.id);
+const seriesWithCars = seriesWithReferenceCars(catalogue);
 
 /**
  * Lists every Series; choosing one keeps the Learner on the same kind of
@@ -119,7 +108,7 @@ function SeriesEntries({ series }: { series: Series }) {
       >
         From the cockpit outwards, through the whole team.
       </EntryCard>
-      {hasReferenceCar(series) ? (
+      {seriesWithCars.includes(series.id) ? (
         <EntryCard
           route={{ screen: "car-explorer", series: series.id }}
           tag={`${series.name} · Explore`}
