@@ -27,10 +27,9 @@ test("the NASCAR Cup Series strategy Deep Dive is offered at the pit box, the sp
       .getByRole("link", { name: "Tyres" })
   ).toHaveAttribute("href", /\/car-explorer\/nascar-cup/);
 
-  while (
-    await page.getByRole("button", { name: /^Next section/ }).isVisible()
-  ) {
-    await page.getByRole("button", { name: /^Next section/ }).click();
+  const nextSection = page.getByRole("button", { name: /^Next section/ });
+  while (await nextSection.isVisible()) {
+    await nextSection.click();
   }
   await page.getByRole("button", { name: /Finish Deep Dive/ }).click();
 

@@ -26,6 +26,9 @@ sources:
   - title: "Hauler Talk: NASCAR explains why rules were adjusted for Day's team at San Diego"
     publisher: NASCAR
     url: https://www.nascar.com/news-media/2026/06/24/hauler-talk-nascar-explains-why-rules-were-adjusted-for-days-team-at-san-diego/
+  - title: "NASCAR: Everything you need to know before watching a race"
+    publisher: Motorsport.com
+    url: https://www.motorsport.com/nascar-cup/news/everything-you-need-to-know-before-watching-nascar/10810171/
 verified: false
 ---
 
@@ -40,6 +43,9 @@ and a car leaving it rejoins at the back of the line.
 
 A caution can also give a lapped car its lap back. The first car one lap down
 when the caution comes out gets the free pass: it rejoins the lead lap.
+Other lapped cars can take a wave around: if the leaders pit, a lapped car
+that stays out is waved around to the back of the lead lap, but unlike the
+free pass car it may not pit for fuel or tyres under that caution.
 
 Before the race goes green again, drivers pick the inside or outside lane for
 the restart at a marked point on the track. This is the choose rule.

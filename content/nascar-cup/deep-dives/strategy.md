@@ -25,12 +25,14 @@ sections:
       left behind. Each place in a stage is worth a point, so winning both
       stages is worth about as much as gaining twenty places at the finish.
 
-      A caution near the end of a stage changes the sums again. At Texas in
-      May 2026 a caution came out late in Stage 1; five drivers stayed out
-      while the rest pitted, and the one in front won the stage after a
-      six-lap sprint to its end. Since August 2026 a caution in the last ten
-      laps ends the stage there and then (see the Overview), so staying out
-      at a late caution can win a stage outright.
+      A caution near the end of a stage used to change the sums again. At
+      Texas in May 2026, before the rule changed, a caution came out late in
+      Stage 1; five drivers stayed out while the rest pitted, and the one in
+      front won the stage after a six-lap sprint to its end. Since August
+      2026 a caution in the last ten laps ends the stage there and then, and
+      the top ten at that moment score the stage points (see the Overview).
+      There is nothing left of the stage to stay out for, so the call at that
+      caution is only about the next stage.
 
       _Where Formula 1 differs:_ a Formula 1 Grand Prix has no stages and no
       points part-way through. Its nearest thing, the Sprint, is a separate,
@@ -59,7 +61,7 @@ sections:
       - **Four tyres**: the most grip, the slowest stop.
 
       The right call depends on what everyone else does. At Phoenix in March
-      2026, the car that had led most of the race took four tyres at a late
+      2026, a car that had led 176 laps took four tyres at a late
       caution and fell from first to eighth. It fought back to second, but
       the winner was a car that took two. A crew chief who keeps the car out
       is betting on what the cars behind do. As one put it in 2026, if he
@@ -73,8 +75,7 @@ sections:
       under a Formula 1 Safety Car, but the choices aren't. A Formula 1 team
       brings several tyre compounds, so its call is which tyres to fit; a
       NASCAR Cup Series team has one tyre for each side, so its call is how
-      many. And a Formula 1 car may not take fuel during the race, so it has
-      no fuel-only stop.
+      many.
     components:
       - wheels-and-tyres/tyres
       - wheels-and-tyres/lug-nut
@@ -88,10 +89,10 @@ sections:
       - The **free pass** goes to the first car one lap down when the
         caution comes out (see the Overview). It rejoins the lead lap and may
         still pit.
-      - A **wave around** is for the other lapped cars. If the leaders pit,
-        a lapped car that stays out is waved past the pace car and rejoins
-        the back of the lead lap. The price is that it may not pit for fuel
-        or tyres under that caution.
+      - A **wave around** is for the other lapped cars that stay out when
+        the leaders pit (see the Overview). It gets the car its lap back,
+        but the price is that it may not pit for fuel or tyres under that
+        caution.
 
       So the crew chief of a lapped car has a real choice: pit, take fresh
       tyres and stay a lap down, or take the wave around on old tyres and get
@@ -117,8 +118,8 @@ sections:
       The superspeedways are where it matters most. There the cars run in a
       pack, in the **draft**, and saving fuel through the early green-flag runs
       has become part of every race there, often with the pack running three
-      wide. A car that saves enough fuel to be one of the
-      last to stop under green tends to come out in front, so a crew chief
+      wide. A car that saves enough fuel to be one of the last to stop
+      under green tends to come out in front, so a crew chief
       starting near the back saves more, and one with good track position
       tries to keep it.
 
@@ -163,6 +164,22 @@ sections:
       follows another runs in its **dirty air** and loses grip, so passing
       needs some clean air. When the tyres wear out quickly, the faster car
       can pass anyway; when they don't, it is better to be in front.
+
+      The left and right tyres are different (see the Overview), and the
+      supplier can change one side without the other. At Iowa in 2026 it
+      brought back the previous year's right-side tyre with a new left-side
+      tyre, built to wear more over a run. A two-tyre stop changes one side,
+      so a crew chief has to know how each side is wearing.
+
+      Rain brings its own calls. The Overview explains who chooses between
+      wet-weather tyres and slicks: the crew chief on a road course, and on
+      ovals, since September 2026, the crew chief too once NASCAR has started
+      the race in wet conditions. Before that, NASCAR decided when the field
+      switched to slicks on an oval, at a competition caution. Now, if
+      NASCAR rules pit road damp during a caution, stops under that caution
+      don't change positions:
+      cars that pit rejoin behind the cars that stayed out. Stops under green
+      still count.
 
       _Where Formula 1 differs:_ a Formula 1 driver must use two different
       dry compounds in a dry race. A NASCAR Cup Series team gets one tyre for
@@ -215,6 +232,11 @@ sections:
       chief said afterwards that the numbers favoured staying out, because
       once you have control of the race you don't want to give it up.
 
+      The restart is part of the plan too. Before it, drivers pick the
+      inside or outside lane at the choose rule (see the Overview), and the
+      leader may start the restart anywhere in a marked restart zone, but not
+      before it or after it.
+
       _Where Formula 1 differs:_ a Formula 1 race has no overtime. If the
       Safety Car is out on the last lap, the cars follow it to the finish
       without overtaking.
@@ -255,11 +277,12 @@ sections:
       The Overview explains the points and The Chase. Strategy has to fit
       them.
 
-      A win is worth 55 points, 20 more than second, so a call that gives the
-      car a chance to win can be worth the risk of losing a few places. At
-      Charlotte in The Chase in 2026, the winner scored 68 points, counting
-      stage points, and the runner-up 53, after the winner's pit crew got him
-      out ahead at the last stop.
+      A win pays far more than second place, which NASCAR says is meant to
+      reward drivers who go for wins, so a call that gives the car a chance
+      to win can be worth the risk of losing a few places. At Charlotte in
+      The Chase in 2026, the winner scored 68 points, counting stage points,
+      and the runner-up 53, after the winner's pit crew got him out ahead at
+      the last stop.
 
       With no eliminations, one bad race doesn't end a driver's championship,
       but it counts until the end. The reseed gives the regular-season leaders
@@ -267,8 +290,8 @@ sections:
       noted early in 2026 that a 100-point lead in the standings made nobody
       safe.
 
-      Stage points count all season. In the regular season, where only the
-      top 16 on points go through, a driver on the edge may stay out to
+      Stage points count all season. In the regular season, where places in
+      The Chase go on points alone, a driver on the edge may stay out to
       collect them; in The Chase, every stage is a chance to gain on rivals.
 
       _Where Formula 1 differs:_ the Formula 1 Drivers' Championship adds up
@@ -326,6 +349,9 @@ sources:
   - title: "Sunday Setup: New tire, late-stage caution wrinkle come into Iowa focus"
     publisher: NASCAR
     url: https://www.nascar.com/news-media/2026/08/08/cup-series-2026-sunday-setup-iowa-crew-chiefs-preview/
+  - title: "NASCAR alters wet-weather tire protocol, putting more in teams’ discretion"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2026/09/16/nascar-alters-wet-weather-tire-protocol-putting-more-in-teams-discretion/
   - title: "Hauler Talk: NASCAR makes moves to address fuel saving at superspeedways; McFarland yet to be cleared for Talladega"
     publisher: NASCAR
     url: https://www.nascar.com/news-media/2026/04/07/cup-series-hauler-talk-nascar-addresses-fuel-saving-superspeedways/
