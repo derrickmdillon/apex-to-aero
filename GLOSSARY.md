@@ -9,7 +9,7 @@ An organised racing competition with its own rules, calendar and title, such as 
 _Avoid_: Championship, category
 
 **Class**:
-A category of car that races within a series under its own technical rules, such as Hypercar and LMGT3 in WEC, or GTP and GTD in IMSA. Single-class series (F1, IndyCar, NASCAR Cup) have exactly one.
+A category of car that races within a series under its own technical rules, such as Hypercar and LMGT3 in WEC, or GTP, GTD Pro and GTD in IMSA. Single-class series (F1, IndyCar, NASCAR Cup) have exactly one.
 _Avoid_: Category, division
 
 **Regulation Era**:
@@ -27,21 +27,21 @@ Every organisation outside a team that shapes how it competes: the sanctioning b
 _Avoid_: Industry, paddock
 
 **Sanctioning Body**:
-The organisation that writes and enforces a series' rules, such as the FIA for Formula 1 or NASCAR for the NASCAR Cup Series.
+The organisation that writes and enforces a series' rules, such as the FIA for Formula 1 or NASCAR for the NASCAR Cup Series. A series may have more than one that write its rules jointly, such as the FIA and the ACO for WEC.
 _Avoid_: Governing body, organiser, regulator
 
 **Manufacturer**:
-A car or engine maker that supplies or backs teams, such as a power unit maker in Formula 1 or Ford, Chevrolet and Toyota in NASCAR.
+A car or engine maker that supplies or backs teams, such as a power unit maker in Formula 1 or Ford, Chevrolet and Toyota in NASCAR. In endurance racing a manufacturer may run its own factory team in the prototype class while selling GT3 cars to customer teams.
 _Avoid_: OEM, brand
 
 **Supplier**:
-A company that provides parts, data, software or services to teams or a series, such as tyres, timing or telemetry.
+A company that provides parts, data, software or services to teams or a series, such as tyres, timing or telemetry. Makers of a car's chassis or standard hybrid parts, such as the LMDh chassis builders, are suppliers, not manufacturers.
 _Avoid_: Vendor, partner
 
 ## Team structure
 
 **Archetypal Team**:
-A typical team for a series, used to explain how teams are structured. Real teams appear only as side examples.
+A typical team for a series, used to explain how teams are structured. Each series has one. In a multi-class series it enters a car in more than one class, such as a Hypercar and an LMGT3 car in WEC. Real teams appear only as side examples.
 _Avoid_: Real team, example team
 
 **Role**:
@@ -59,7 +59,7 @@ _Avoid_: Area, scene, room
 ## The car
 
 **Reference Car**:
-A stylised, unbranded car that represents a class, used to teach its parts. It is never a replica of a real team's car.
+A stylised, unbranded car that represents one or more classes of a series (in IMSA, GTD Pro and GTD share one), used to teach its parts. It is never a replica of a real team's car.
 _Avoid_: Model, replica
 
 **Assembly**:
