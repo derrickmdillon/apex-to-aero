@@ -244,9 +244,16 @@ one-lime-part rule.
 - **Locations are simple block props,** about 4 units across, built from
   boxes and low-segment cylinders in `structure` and `structure-light`
   greys. Screens use `screen` with a faint glow. Location props don't use
-  `accent`.
+  `accent`. Every Location has its own prop, and the content check fails
+  for one without; there is no placeholder block. Pieces of the board
+  itself, such as the NASCAR Cup Series haulers parked in the infield
+  (about 5 units long), are not Location props and may be larger.
 - **Where you are:** a small spinning `accent` octahedron floats above the
-  current Location. Nothing else in the world is lime.
+  current Location. It floats at one height over most props, but a
+  Location can set its own, so the marker reads as over a low prop (the
+  car on the front stretch, the pit box) or the spotter stand on the
+  grandstand's roof rather than over what stands behind it. Nothing else
+  in the world is lime.
 - **Camera:** opens on a high overview of the whole board. Choosing a
   Location (Next, or the list) flies the camera in to a three-quarter view
   of it, eased with exponential damping (about 1.8/s), never a cut. An
@@ -282,8 +289,8 @@ one-lime-part rule.
 - **Studio style.** The Reference Car is still built in code (ADR-0002), but
   with smooth, physically based materials instead of flat shading: clearcoat
   paint, a carbon-weave texture on aero parts, rubber tyres, metal
-  suspension and dark, glossy window glass. Paint is a neutral off-white, silver or graphite, never a
-  team colour.
+  suspension and dark, glossy window glass. Paint is a neutral off-white,
+  silver or graphite, never a team colour.
 - **Lighting:** ACES Filmic tone mapping, an image-based studio environment
   generated in code (soft panels on a dim dome, no downloaded HDR), plus a
   shadow-casting key light and a cool rim light.
