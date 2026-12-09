@@ -5,8 +5,8 @@ responsibility: >-
   of making the car from scratch, Car Build assembles it and checks what
   arrives: quality control measures each supplied part on receipt, and the
   measurements go into a database the engineers use to put together each car,
-  first virtually and then for real. That is why a Cup team's engineering
-  organisation is much smaller than a Formula 1 team's: no Cup team designs or
+  first virtually and then for real. That is why a NASCAR Cup Series team's engineering
+  organisation is much smaller than a Formula 1 team's: no team in the series designs or
   makes its own chassis, body or aero parts, so it needs no design,
   aerodynamics or manufacturing departments like an F1 team's.
 sources:
@@ -16,4 +16,7 @@ sources:
   - title: "Full list of vendors, parts suppliers for NASCAR's Next Gen car"
     publisher: NASCAR
     url: https://www.nascar.com/news-media/2021/05/05/vendors-parts-suppliers-list-next-gen-car/
+  - title: "FIA 2026 F1 Regulations – Section C: Technical (Issue 17)"
+    publisher: FIA
+    url: https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf
 verified: false

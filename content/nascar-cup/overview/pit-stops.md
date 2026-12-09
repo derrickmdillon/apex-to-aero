@@ -2,6 +2,9 @@
 title: Pit stops
 order: 7
 sources:
+  - title: "FIA 2026 F1 Regulations – Section B: Sporting (Issue 6)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_b_sporting_-_iss_06_-_2026-04-28.pdf
   - title: "NASCAR Rules Rev. Jan. 2026: National Series Pit Road Penalties"
     publisher: NASCAR (via Jayski)
     url: https://www.jayski.com/wp-content/uploads/sites/31/2026/1/16/pit-road-penalties.pdf
