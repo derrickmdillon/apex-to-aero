@@ -135,7 +135,7 @@ sections:
     body: |
       After a session or a race comes the **debrief**: engineers go back
       over what happened, check the Driver's feedback against the data, and
-      decide what to change. A Cup team's job posting in December 2026
+      decide what to change. A NASCAR Cup Series team's job posting in December 2026
       describes the Race Engineer leading these engineering reviews after
       each event, writing down what was learned and what is still unknown,
       and turning it into priorities for the next races. It also asks the

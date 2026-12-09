@@ -51,6 +51,6 @@ each team gets a fixed number of sets for the weekend, and the set used in
 qualifying carries over to the race. After qualifying, the cars are impounded,
 and only limited changes are allowed before the race.
 
-Cup teams don't build their own engines. Each comes from an engine builder
+NASCAR Cup Series teams don't build their own engines. Each comes from an engine builder
 that supplies the teams of one manufacturer, and the Engine Tuner looks after
 it at the track.

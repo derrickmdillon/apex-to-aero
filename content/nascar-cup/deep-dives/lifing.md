@@ -15,7 +15,7 @@ sections:
       use of thousands of parts it made itself. A NASCAR Cup Series team
       designs very little of its car. Most of it is made of single-source
       parts, its engines come from an engine builder, and its tyres come from
-      the series' one tyre supplier. So much of a Cup team's lifing is set by
+      the series' one tyre supplier. So much of a team's lifing is set by
       NASCAR's rules rather than by the team:
 
       - **Engines** must be sealed for a set number of races.
@@ -26,12 +26,12 @@ sections:
 
       The garage is where these limits meet the car on a race weekend, and
       the race shop is where the cars are built from the parts. The public
-      sources this app uses don't describe how a Cup team logs the use of its
+      sources this app uses don't describe how a team logs the use of its
       own parts, so this Deep Dive covers the limits NASCAR sets.
 
   - title: Sealed engines
     body: |
-      A Cup team doesn't build or rebuild its engines. Each comes from an
+      A NASCAR Cup Series team doesn't build or rebuild its engines. Each comes from an
       engine builder that supplies the teams of one manufacturer, and the
       Engine Tuner looks after it at the track (the garage Location explains
       who does what).
@@ -55,7 +55,7 @@ sections:
 
       _Where it differs from Formula 1:_ the sealed engine Term in the
       Dictionary compares this rule with Formula 1's power unit allocation.
-      The penalties differ too: failing a seal costs a Cup team points and
+      The penalties differ too: failing a seal costs a team points and
       money, not grid places.
     components:
       - engine/block
@@ -73,7 +73,7 @@ sections:
       - counterfeiting a single-source part can be an L3 penalty, as can
         modifying the tyres or the fuel.
 
-      So a Cup team can't rework a tired or imperfect supplied part to make
+      So a team can't rework a tired or imperfect supplied part to make
       it better. What it can do is measure each part it receives and choose
       which ones to fit, which is what the race shop does (see the race shop
       Location).
@@ -87,7 +87,7 @@ sections:
 
       _Where it differs from Formula 1:_ an F1 team designs and makes most of
       its parts, so it decides how far each can run and can repair its own
-      parts. For most of a Cup car, the part's design and what may be done
+      parts. For most of a NASCAR Cup Series car, the part's design and what may be done
       to it belong to the supplier and NASCAR.
     components:
       - body/panels
@@ -137,7 +137,7 @@ sections:
   - title: Damage and the Damaged Vehicle Policy
     body: |
       The Next Gen car's composite body panels are meant to take the bumping
-      of Cup racing with less damage (see the body panels in the Car
+      of NASCAR Cup Series racing with less damage (see the body panels in the Car
       Explorer). When a car is damaged in an accident during a race, NASCAR
       decides whether it comes under the **Damaged Vehicle Policy**, which
       limits how it may be repaired. The Series Overview's Pit stops section

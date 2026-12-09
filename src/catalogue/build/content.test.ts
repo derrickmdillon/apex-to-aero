@@ -643,7 +643,7 @@ describe("the real content files", () => {
     }
   });
 
-  it("say, at the NASCAR Cup Series Car Build Department, that a Cup team's engineering organisation is smaller than an F1 team's because most of the car is single source", () => {
+  it("say, at the NASCAR Cup Series Car Build Department, that a NASCAR Cup Series team's engineering organisation is smaller than an F1 team's because most of the car is single source", () => {
     const carBuild = realCatalogue().get("department", "nascar-cup/car-build");
     const text = JSON.stringify(carBuild.responsibility).toLowerCase();
 

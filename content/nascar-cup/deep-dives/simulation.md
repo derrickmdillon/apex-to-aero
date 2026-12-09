@@ -3,7 +3,7 @@ title: Simulation
 subject: simulation
 locations: [race-shop, remote-operations]
 sections:
-  - title: Why Cup teams simulate
+  - title: Why NASCAR Cup Series teams simulate
     body: |
       A NASCAR Cup Series team gets very little time with its car on track
       before a race. Practice at most events is a single short session, and
