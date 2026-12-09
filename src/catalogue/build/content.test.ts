@@ -236,6 +236,7 @@ describe("the real content files", () => {
       ["nascar-cup/sealed-engine", catalogue.get("term", "f1/power-unit")],
       ["nascar-cup/splitter", catalogue.get("assembly", "f1/front-wing")],
       ["nascar-cup/diffuser", catalogue.get("component", "f1/floor/diffuser")],
+      ["nascar-cup/short-pit", catalogue.get("term", "f1/undercut")],
     ] as const;
     const silent = overlaps
       .filter(([id, f1]) => {
@@ -475,6 +476,42 @@ describe("the real content files", () => {
     ]) {
       expect(catalogue.whereTaught(term)).toContainEqual(deepDive);
     }
+  });
+
+  it("offer the NASCAR Cup Series strategy Deep Dive at the pit box, the spotter stand and the war room", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const subjectsAt = (location: string) =>
+      catalogue.deepDivesAt(location).map((deepDive) => deepDive.subject);
+
+    for (const location of [
+      "nascar-cup/pit-box",
+      "nascar-cup/spotter-stand",
+      "nascar-cup/remote-operations",
+    ]) {
+      expect(subjectsAt(location)).toContain("strategy");
+    }
+  });
+
+  it("teach the short pit, fuel only, stickers and scuffs, dirty air, the draft and the wave around in the NASCAR Cup Series strategy Deep Dive", () => {
+    if (!result.ok) return;
+    const catalogue = createCatalogue(result.content);
+    const deepDive = { kind: "deep-dive", id: "nascar-cup/strategy" };
+    const untaught = [
+      "nascar-cup/short-pit",
+      "nascar-cup/fuel-only",
+      "nascar-cup/stickers-and-scuffs",
+      "nascar-cup/dirty-air",
+      "nascar-cup/draft",
+      "nascar-cup/wave-around",
+    ].filter(
+      (term) =>
+        !catalogue
+          .whereTaught(term)
+          .some((ref) => ref.kind === deepDive.kind && ref.id === deepDive.id)
+    );
+
+    expect(untaught).toEqual([]);
   });
 
   it("give the F1 Reference Car a floor, front wing and power unit, with Aerodynamics owning the aero parts", () => {
