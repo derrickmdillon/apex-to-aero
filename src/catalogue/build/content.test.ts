@@ -4,6 +4,7 @@ import {
   assemblyModelsOf,
   registeredSeries,
 } from "../../car-explorer/scene/referenceCars.ts";
+import { seriesWithReferenceCars } from "../../car-explorer/seriesWithCars.ts";
 import { hasLocationProp } from "../../journey/diorama/locationProps.ts";
 import { createCatalogue, type Catalogue } from "../catalogue.ts";
 import { CONTENT_DIR, readContentFiles } from "./files.ts";
@@ -727,9 +728,10 @@ describe("the real content files", () => {
 
   it("draw every Assembly and Component of each Series' Reference Car in 3D, and nothing that isn't one", () => {
     const catalogue = realCatalogue();
-    const series = catalogue.allSeries().map((s) => s.id);
+    const series = seriesWithReferenceCars(catalogue);
 
     expect(series).toContain("f1");
+    expect([...registeredSeries()].sort()).toEqual([...series].sort());
     for (const id of series) {
       const assemblies = catalogue.list("assembly", id);
       const models = assemblyModelsOf(id);
@@ -744,6 +746,5 @@ describe("the real content files", () => {
 
       expect([...modelled].sort()).toEqual([...inContent].sort());
     }
-    expect(series).toEqual(expect.arrayContaining([...registeredSeries()]));
   });
 });

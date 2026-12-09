@@ -14,17 +14,20 @@ import {
 import {
   buildFrontCoilOvers,
   buildFrontControlArms,
-  buildLugNuts,
   buildRearCoilOvers,
   buildRearControlArms,
-  buildRotors,
-  buildCallipers,
   buildSteeringRack,
   buildSteeringWheel,
-  buildTyres,
-  buildWheels,
   buildSteeringShaft,
+  stockCarWheels,
 } from "./stockCarRunning.ts";
+import {
+  buildBrakeDiscs,
+  buildCallipers,
+  buildRims,
+  buildTyres,
+  buildWheelNuts,
+} from "./running.ts";
 import {
   buildAPostFlaps,
   buildDriverDisplay,
@@ -187,10 +190,15 @@ export const nascarCupAssemblyModels: readonly AssemblyModel[] = [
     explode: [0, 0, 0],
     spread: 0.42,
     components: [
-      { id: "rotors", build: buildRotors, open: [0, 0, 0], spread: 0.3 },
+      {
+        id: "rotors",
+        build: (m) => buildBrakeDiscs(stockCarWheels, m),
+        open: [0, 0, 0],
+        spread: 0.3,
+      },
       {
         id: "callipers",
-        build: buildCallipers,
+        build: (m) => buildCallipers(stockCarWheels, m),
         open: [0, 0.15, 0],
         spread: 0.3,
       },
@@ -201,9 +209,24 @@ export const nascarCupAssemblyModels: readonly AssemblyModel[] = [
     explode: [0, 0, 0],
     spread: 0.8,
     components: [
-      { id: "tyres", build: buildTyres, open: [0, 0, 0], spread: 0.35 },
-      { id: "wheels", build: buildWheels, open: [0, 0, 0], spread: 0.15 },
-      { id: "lug-nut", build: buildLugNuts, open: [0, 0, 0], spread: 0.45 },
+      {
+        id: "tyres",
+        build: (m) => buildTyres(stockCarWheels, m),
+        open: [0, 0, 0],
+        spread: 0.35,
+      },
+      {
+        id: "wheels",
+        build: (m) => buildRims(stockCarWheels, m),
+        open: [0, 0, 0],
+        spread: 0.15,
+      },
+      {
+        id: "lug-nut",
+        build: (m) => buildWheelNuts(stockCarWheels, m),
+        open: [0, 0, 0],
+        spread: 0.45,
+      },
     ],
   },
   {

@@ -4,24 +4,18 @@
  * (ADR-0003); the board's shape decides the ground drawn under them and the
  * camera's view of the whole board.
  */
-import type {
-  BoardLayout,
-  BoardPoint,
-  BoardShape,
-} from "../../catalogue/index.ts";
+import type { BoardLayout, BoardShape } from "../../catalogue/index.ts";
 
-/** A point in the diorama, in scene units. */
-export type Vec3 = BoardPoint;
+/**
+ * A position, size or rotation in the diorama, in scene units: x right, y
+ * up, z towards the viewer. A board's places (`BoardPoint`) are positions.
+ */
+export type Vec3 = readonly [number, number, number];
 
 /** A camera position and the point it looks at. */
 export interface View {
   readonly position: Vec3;
   readonly target: Vec3;
-}
-
-/** A Location's name within its Series: `f1/garage` → `garage`. */
-export function localName(locationId: string): string {
-  return locationId.slice(locationId.indexOf("/") + 1);
 }
 
 /** Thrown when asked to draw a Location its Series' board has no place for. */

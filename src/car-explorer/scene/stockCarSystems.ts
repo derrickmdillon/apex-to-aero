@@ -12,8 +12,8 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import { strut } from "./geometry.ts";
 import type { CarMaterials } from "./materials.ts";
 import { part, sideName, sides } from "./parts.ts";
-import type { Point } from "./running.ts";
-import { at, DRIVER_Z, greenhouseAt, lowerBodyAt, tube } from "./stockCar.ts";
+import { tube, type Point } from "./geometry.ts";
+import { at, DRIVER_Z, greenhouseAt, lowerBodyAt } from "./stockCar.ts";
 
 type Material = CarMaterials[keyof CarMaterials];
 

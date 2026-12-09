@@ -1,6 +1,6 @@
 // The NASCAR Cup Series Reference Car's chassis, body and rear spoiler: a
 // generic, symmetric, unbranded stock car (ADR-0001, ADR-0002). Also the
-// body shape and tubing helpers the car's other Assemblies fit around.
+// body shape helpers the car's other Assemblies fit around.
 // Car axes: x forward, y up, z to the right. Units are metres.
 import { BoxGeometry, CylinderGeometry, Vector3, type Mesh } from "three";
 import {
@@ -9,6 +9,7 @@ import {
   station,
   stationLoft,
   strut,
+  tube,
   type Station,
 } from "./geometry.ts";
 import type { CarMaterials } from "./materials.ts";
@@ -63,17 +64,6 @@ function loft(stations: Station[], from: number, to: number) {
     capStart: true,
     capEnd: true,
   });
-}
-
-/** A length of metal tubing from a to b, `size` across. */
-export function tube(
-  name: string,
-  a: Vector3,
-  b: Vector3,
-  m: CarMaterials,
-  size: number
-): Mesh {
-  return part(name, strut(a, b, size, size), m.metal);
 }
 
 /** A length of frame tubing from a to b. */

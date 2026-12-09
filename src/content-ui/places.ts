@@ -94,10 +94,10 @@ export function placeOf(ref: ContentRef): Place {
 }
 
 /**
- * The Location where a Series' Journey shows its Ecosystem: by convention
- * the one named `ecosystem` (the diorama's `ecosystem` slot).
+ * The ID of the Location where a Series' Journey shows its Ecosystem: by
+ * convention every Series' `<series>/ecosystem`.
  */
-function ecosystemStageOf(series: string): string {
+export function ecosystemStageOf(series: string): string {
   return `${series}/ecosystem`;
 }
 

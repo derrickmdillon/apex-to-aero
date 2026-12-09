@@ -74,6 +74,7 @@ import {
   buildTrackRods,
   buildTyres,
   buildWheelNuts,
+  f1Wheels,
 } from "./running.ts";
 
 /** Both a radiator and its inlet vanes, so the radiators read through the inlet. */
@@ -301,14 +302,24 @@ export const f1AssemblyModels: readonly AssemblyModel[] = [
     explode: [0, 0, 0],
     spread: 0.42,
     components: [
-      { id: "discs", build: buildBrakeDiscs, open: [0, 0, 0], spread: 0.3 },
+      {
+        id: "discs",
+        build: (m) => buildBrakeDiscs(f1Wheels, m),
+        open: [0, 0, 0],
+        spread: 0.3,
+      },
       {
         id: "callipers",
-        build: buildCallipers,
+        build: (m) => buildCallipers(f1Wheels, m),
         open: [0, 0.1, 0],
         spread: 0.3,
       },
-      { id: "ducts", build: buildBrakeDucts, open: [0, 0, 0], spread: 0.08 },
+      {
+        id: "ducts",
+        build: (m) => buildBrakeDucts(f1Wheels, m),
+        open: [0, 0, 0],
+        spread: 0.08,
+      },
     ],
   },
   {
@@ -316,11 +327,21 @@ export const f1AssemblyModels: readonly AssemblyModel[] = [
     explode: [0, 0, 0],
     spread: 0.8,
     components: [
-      { id: "tyres", build: buildTyres, open: [0, 0, 0], spread: 0.35 },
-      { id: "rims", build: buildRims, open: [0, 0, 0], spread: 0.15 },
+      {
+        id: "tyres",
+        build: (m) => buildTyres(f1Wheels, m),
+        open: [0, 0, 0],
+        spread: 0.35,
+      },
+      {
+        id: "rims",
+        build: (m) => buildRims(f1Wheels, m),
+        open: [0, 0, 0],
+        spread: 0.15,
+      },
       {
         id: "wheel-nuts",
-        build: buildWheelNuts,
+        build: (m) => buildWheelNuts(f1Wheels, m),
         open: [0, 0, 0],
         spread: 0.45,
       },
