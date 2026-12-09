@@ -1,0 +1,12 @@
+name: Drivers
+responsibility: >-
+  Drives the car in every session and race, and talks to the Spotter and the
+  Crew Chief on the radio while doing it. Each car has its own Driver.
+sources:
+  - title: "Best Daytona 500 Radio Moments From NASCAR Cup Opener: Radioactive Highlights"
+    publisher: FOX Sports
+    url: https://www.foxsports.com/stories/nascar/daytona-500-radio-moments-radioactive-reddick-keselowski-elliott-bubba
+  - title: "NASCAR Cup Series Championship race rosters (8 November 2026)"
+    publisher: NASCAR (via Jayski)
+    url: https://www.jayski.com/wp-content/uploads/sites/31/2026/11/5/2026-homestead-cup-rosters.pdf
+verified: false

@@ -1,0 +1,15 @@
+name: Simulator Driver
+department: vehicle-performance
+locations: [race-shop]
+comparableTo: [f1/simulator-driver]
+summary: >-
+  Drives the team's simulator at the race shop, so the engineers can check
+  that the simulation behaves like the real car and try set-up ideas in it.
+sources:
+  - title: "A peek behind the curtain: Inside the simulation world of 23XI Racing"
+    publisher: "NASCAR"
+    url: https://www.nascar.com/news-media/2024/08/09/a-peek-behind-the-curtain-inside-the-simulation-world-23xi-racing/
+  - title: "RFK Racing selects Etecmo Simulation Suite for 2027 NASCAR Cup Series"
+    publisher: "Professional Motorsport World"
+    url: https://www.pmw-magazine.com/news/simulation/rfk-racing-selects-etecmo-simulation-suite-for-2027-nascar-cup-series.html
+verified: false

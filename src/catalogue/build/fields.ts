@@ -1,4 +1,4 @@
-import type { Citation, Prose } from "../model.ts";
+import type { BoardPoint, Citation, Prose } from "../model.ts";
 import { parseProse } from "./prose.ts";
 
 /** Reports one problem with the file being read. */
@@ -6,6 +6,14 @@ export type Report = (message: string) => void;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isPoint(value: unknown): value is BoardPoint {
+  return (
+    Array.isArray(value) &&
+    value.length === 3 &&
+    value.every((n: unknown) => typeof n === "number")
+  );
 }
 
 /**
@@ -100,6 +108,23 @@ export class Fields {
     }
     this.fail(`"${name}" must be a list of names`);
     return [];
+  }
+
+  /** A required set of named points, each written `[x, y, z]`. */
+  points(name: string): Map<string, BoardPoint> {
+    const value = this.#take(name);
+    const points = new Map<string, BoardPoint>();
+    if (!isRecord(value)) {
+      this.fail(
+        `"${name}" must be a set of names, each with a point [x, y, z]`
+      );
+      return points;
+    }
+    for (const [key, raw] of Object.entries(value)) {
+      if (isPoint(raw)) points.set(key, raw);
+      else this.fail(`"${name}.${key}" must be a point [x, y, z]`);
+    }
+    return points;
   }
 
   /** A required list of objects, each read by `read`. */

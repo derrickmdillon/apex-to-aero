@@ -1,0 +1,22 @@
+name: Race Engineer
+department: trackside-engineering
+locations: [garage, pit-box, remote-operations]
+comparableTo: [f1/performance-engineer]
+summary: >-
+  The Crew Chief's engineer for one car. Plans the set-up with the Crew Chief,
+  turns data and the Driver's feedback into changes in practice, qualifying
+  and the race, and runs the numbers on race day, at the track or from the war
+  room. Despite the shared title, it is closer to a Formula 1 Performance
+  Engineer than to a Formula 1 Race Engineer, whose radio link to the Driver
+  is the Crew Chief's job here.
+sources:
+  - title: "Lead Race Engineer, NASCAR Cup Team"
+    publisher: "Richard Childress Racing (via Racer Jobs)"
+    url: https://www.racerjobs.com/jobs/656651523-lead-race-engineer-nascar-cup-team-at-rcr-enterprises-llc
+  - title: "NASCAR Cup Series Championship race rosters (8 November 2026)"
+    publisher: "NASCAR (via Jayski)"
+    url: https://www.jayski.com/wp-content/uploads/sites/31/2026/11/5/2026-homestead-cup-rosters.pdf
+  - title: "Chase Elliott’s Crew Chief Comes Clean on Agonising Fear Behind Winning Calls"
+    publisher: "Yahoo Sports"
+    url: https://sports.yahoo.com/articles/chase-elliott-crew-chief-comes-020140861.html
+verified: false

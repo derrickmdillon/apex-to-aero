@@ -1,0 +1,16 @@
+name: Strategist
+department: vehicle-performance
+locations: [remote-operations]
+comparableTo: [f1/strategy-engineer]
+summary: >-
+  Works out the race's strategy options as it unfolds, from the war room at
+  the race shop: runs the numbers on staying out or pitting and gives them to
+  the Crew Chief, who decides.
+sources:
+  - title: "Chase Elliott’s Crew Chief Comes Clean on Agonising Fear Behind Winning Calls"
+    publisher: "Yahoo Sports"
+    url: https://sports.yahoo.com/articles/chase-elliott-crew-chief-comes-020140861.html
+  - title: "“Something Is Missing With Toyota”- Insider Reveals Surprising War-Room Detail That Separates HMS From JGR & 23XI"
+    publisher: "EssentiallySports"
+    url: https://www.essentiallysports.com/nascar-news-something-is-missing-with-toyota-insider-reveals-surprising-war-room-detail-that-separates-hms-from-jgr-23xi/
+verified: false

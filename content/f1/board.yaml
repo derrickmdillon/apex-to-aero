@@ -1,0 +1,12 @@
+# The Formula 1 Journey diorama (ADR-0003, DESIGN.md "Journey world"): a
+# paddock board with the track and pit lane at the front (+z), the garages
+# and pit wall beside them, and remote operations, the factory and the
+# Ecosystem towards the back (-z). Points are [x, y, z] in scene units.
+shape: paddock
+locations:
+  cockpit: [-7, 0.35, 7]
+  garage: [-7, 0.3, -0.5]
+  pit-wall: [1, 0.3, 4.4]
+  remote-operations: [3, 0.3, -6]
+  factory: [10, 0.3, -6]
+  ecosystem: [-8, 0.3, -8]

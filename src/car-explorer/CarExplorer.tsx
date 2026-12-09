@@ -32,9 +32,11 @@ function partName(id: string): string | undefined {
 }
 
 function CarStage({
+  series,
   state,
   dispatch,
 }: {
+  series: SeriesId;
   state: ExplorerState;
   dispatch: Dispatch;
 }) {
@@ -58,6 +60,7 @@ function CarStage({
         >
           <Suspense fallback={null}>
             <CarScene
+              series={series}
               state={state}
               dispatch={dispatch}
               onPointerAt={setPointer}
@@ -328,13 +331,13 @@ export function CarExplorer({
   const [state, dispatch] = useReducer(explorerReducer, part, (linked) =>
     openedAt(series, linked)
   );
-  const { name } = catalogue.get("series", series);
+  const { name, classes } = catalogue.get("series", series);
   const assemblies = catalogue.list("assembly", series);
   const panel = useRevealOnPhone(state.selected);
 
   return (
     <main className="car-explorer">
-      <CarStage state={state} dispatch={dispatch} />
+      <CarStage series={series} state={state} dispatch={dispatch} />
       <aside className="car-explorer__sidebar" aria-label="Car Explorer">
         <header className="car-explorer__header">
           <p className="label car-explorer__tag">{name} · Reference Car</p>
@@ -343,6 +346,15 @@ export function CarExplorer({
             A stylised, unbranded Reference Car built to teach the parts of a{" "}
             {name} car. It is not any real team's car.
           </p>
+          {classes.flatMap(({ id, setup }) =>
+            setup === null
+              ? []
+              : [
+                  <p key={id} className="car-explorer__note">
+                    {setup}
+                  </p>,
+                ]
+          )}
           <button
             type="button"
             className="car-explorer__button"

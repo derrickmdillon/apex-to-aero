@@ -5,7 +5,7 @@ import { CylinderGeometry, type Mesh } from "three";
 import { station, stationLoft } from "./geometry.ts";
 import type { CarMaterials } from "./materials.ts";
 import { part, sideName, sides } from "./parts.ts";
-import { axles, TYRE_RADIUS } from "./running.ts";
+import { f1Wheels, TYRE_RADIUS } from "./running.ts";
 
 /** The gearbox case, tapering from the engine back to the crash structure. */
 export function buildGearboxCase(m: CarMaterials): Mesh[] {
@@ -40,12 +40,12 @@ export function buildGears(m: CarMaterials): Mesh[] {
 
 /** The steel driveshafts from the gearbox out to the rear wheels. */
 export function buildDriveshafts(m: CarMaterials): Mesh[] {
-  const length = axles.rear.z - 0.12;
+  const length = f1Wheels.rear.z - 0.12;
   return sides.map((side) => {
     const shaft = new CylinderGeometry(0.02, 0.02, length, 16);
     shaft.rotateX(Math.PI / 2);
     shaft.translate(
-      axles.rear.x,
+      f1Wheels.rear.x,
       TYRE_RADIUS - 0.03,
       (0.12 + length / 2) * side
     );

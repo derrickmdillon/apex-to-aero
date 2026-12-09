@@ -1,0 +1,36 @@
+name: Steering
+owner: car-build
+summary: |-
+  Turns the front wheels, through a steering shaft and a rack across the
+  front of the car.
+
+  **Single source.** The rack and the steering shaft come from a supplier
+  and are the same for every team.
+sources: &steering
+  - title: "All about NASCAR's Next Gen car"
+    publisher: RACER
+    url: https://racer.com/racerpedia/series-guides/nascar/all-about-nascar-s-next-gen-car
+  - title: "Full list of vendors, parts suppliers for NASCAR's Next Gen car"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2021/05/05/vendors-parts-suppliers-list-next-gen-car/
+verified: false
+components:
+  - id: steering-wheel
+    name: Steering wheel
+    summary: >-
+      The wheel in front of the driver, on the end of the steering shaft.
+    sources: *steering
+    verified: false
+  - id: steering-shaft
+    name: Steering shaft
+    summary: >-
+      The shaft from the steering wheel forward to the rack.
+    sources: *steering
+    verified: false
+  - id: rack
+    name: Steering rack
+    summary: >-
+      The unit across the front of the car that turns the shaft's rotation
+      into the sideways push that steers the front wheels.
+    sources: *steering
+    verified: false

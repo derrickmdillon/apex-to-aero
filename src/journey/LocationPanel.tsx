@@ -7,11 +7,12 @@ import {
   type Location,
   type Role,
 } from "../catalogue/index.ts";
+import { ecosystemStageOf } from "../content-ui/places.ts";
 import { Prose } from "../content-ui/Prose.tsx";
 import { Sourcing } from "../content-ui/Sourcing.tsx";
 import { pathFor } from "../screens.ts";
+import { ComparableRoles } from "./ComparableRoles.tsx";
 import { OwnedAssemblies } from "./DepartmentStage.tsx";
-import { localName } from "./diorama/board.ts";
 
 function RoleCard({ role }: { role: Role }) {
   const department = catalogue.get("department", role.department);
@@ -22,6 +23,11 @@ function RoleCard({ role }: { role: Role }) {
         {role.name}
       </h3>
       <Prose prose={role.summary} />
+      <ComparableRoles
+        role={role}
+        heading="h4"
+        headingClassName="label info-card__tag"
+      />
       <Sourcing item={role} label={role.name} />
     </article>
   );
@@ -45,18 +51,27 @@ function DepartmentCard({ department }: { department: Department }) {
   );
 }
 
-/** Locations, by name within their Series, where the car is close enough to open the Car Explorer. */
+/**
+ * The Locations, by Location ID, where the car is close enough to open the
+ * Car Explorer. Each Series' Locations are its own (ADR-0003), so each is
+ * listed by its full ID.
+ */
 const CAR_EXPLORER_ENTRIES: ReadonlySet<string> = new Set([
-  "cockpit",
-  "garage",
+  "f1/cockpit",
+  "f1/garage",
+  "nascar-cup/cockpit",
+  "nascar-cup/garage",
 ]);
 
 function CarExplorerEntry({ location }: { location: Location }) {
-  if (!CAR_EXPLORER_ENTRIES.has(localName(location.id))) return null;
+  if (!CAR_EXPLORER_ENTRIES.has(location.id)) return null;
 
   return (
     <p className="location-panel__entry">
-      <a className="button" href={pathFor("car-explorer")}>
+      <a
+        className="button"
+        href={pathFor({ screen: "car-explorer", series: location.series })}
+      >
         Open the Car Explorer
       </a>
     </p>
@@ -182,7 +197,7 @@ export function LocationPanel({
         </>
       )}
 
-      {localName(location.id) === "ecosystem" ? (
+      {location.id === ecosystemStageOf(location.series) ? (
         <Ecosystem series={location.series} />
       ) : null}
     </div>

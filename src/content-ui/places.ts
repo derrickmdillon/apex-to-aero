@@ -18,7 +18,7 @@ export interface Place {
 
 /** Where a Term's Dictionary entry is. */
 export function dictionaryHref(term: string): string {
-  return `${pathFor("dictionary")}#${term}`;
+  return `${pathFor({ screen: "dictionary" })}#${term}`;
 }
 
 /**
@@ -32,7 +32,7 @@ export function placeOf(ref: ContentRef): Place {
       return {
         kind: "Series Overview",
         name: section.title,
-        href: `/journey/${section.series}#${section.id}`,
+        href: `${pathFor({ screen: "journey", series: section.series })}#${section.id}`,
       };
     }
     case "term":
@@ -47,7 +47,7 @@ export function placeOf(ref: ContentRef): Place {
       return {
         kind: "Component",
         name: `${assembly.name}: ${component.name}`,
-        href: componentHref(component.id),
+        href: componentHref(component),
       };
     }
     case "location": {
@@ -68,12 +68,14 @@ export function placeOf(ref: ContentRef): Place {
     }
     case "role":
       return named("Role", catalogue.get(ref.kind, ref.id).name);
-    case "assembly":
+    case "assembly": {
+      const assembly = catalogue.get(ref.kind, ref.id);
       return {
         kind: "Assembly",
-        name: catalogue.get(ref.kind, ref.id).name,
-        href: assemblyHref(ref.id),
+        name: assembly.name,
+        href: assemblyHref(assembly),
       };
+    }
     case "deep-dive":
       return named("Deep Dive", catalogue.get(ref.kind, ref.id).title);
     case "ecosystem": {
@@ -92,10 +94,10 @@ export function placeOf(ref: ContentRef): Place {
 }
 
 /**
- * The Location where a Series' Journey shows its Ecosystem: by convention
- * the one named `ecosystem` (the diorama's `ecosystem` slot).
+ * The ID of the Location where a Series' Journey shows its Ecosystem: by
+ * convention every Series' `<series>/ecosystem`.
  */
-function ecosystemStageOf(series: string): string {
+export function ecosystemStageOf(series: string): string {
   return `${series}/ecosystem`;
 }
 

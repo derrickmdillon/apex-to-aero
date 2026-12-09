@@ -1,0 +1,43 @@
+name: Safety cell
+owner: car-build
+summary: |-
+  What protects the driver inside the cage: the seat and the foam around
+  the driver's head, and the window net across the driver's door window.
+  The cage itself is part of the chassis's centre section.
+
+  **Team-fitted.** Unlike most of the car, the seat is fitted to each
+  driver by the team; NASCAR has worked with drivers and their interior
+  specialists on how to set up the head-surround foam.
+sources: &cell
+  - title: "New safety enhancements, updates on data collection"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2023/02/01/nascar-enhances-safety-of-next-gen-car-mandates-data-collection-for-2023/
+  - title: "NASCAR Rule Book update bans using hands to deflect air while driving"
+    publisher: Motorsport.com
+    url: https://au.motorsport.com/nascar-cup/news/nascar-rule-book-update-bans-using-hands-to-deflect-air-while-driving-/10795836/
+verified: false
+components:
+  - id: seat
+    name: Seat and head surround
+    summary: >-
+      The driver's seat, with approved foam around the driver's head. NASCAR
+      safety engineers have studied the heights, positions and gaps of that
+      foam that best protect a driver's head in a crash, and visited teams to
+      help them set it up.
+    sources:
+      - title: "New safety enhancements, updates on data collection"
+        publisher: NASCAR
+        url: https://www.nascar.com/news-media/2023/02/01/nascar-enhances-safety-of-next-gen-car-mandates-data-collection-for-2023/
+    verified: false
+  - id: window-net
+    name: Window net
+    summary: >-
+      The net across the driver's door window. In February 2026 NASCAR
+      banned drivers from pressing a hand against it during qualifying to
+      steer air away from the cockpit and cut drag, a trick seen mostly at
+      superspeedways.
+    sources:
+      - title: "NASCAR Rule Book update bans using hands to deflect air while driving"
+        publisher: Motorsport.com
+        url: https://au.motorsport.com/nascar-cup/news/nascar-rule-book-update-bans-using-hands-to-deflect-air-while-driving-/10795836/
+    verified: false

@@ -1,0 +1,20 @@
+name: Performance Engineer
+department: vehicle-performance
+locations: [race-shop, remote-operations]
+comparableTo: [f1/performance-engineer]
+summary: >-
+  Works at the race shop to make every car faster, supporting the Race
+  Engineers who travel with the cars: analyses data, builds the tools the
+  engineers use and looks for performance in the set-up. On race day,
+  engineers at the shop follow the race from the war room.
+sources:
+  - title: "Phil Surgen talks AI in NASCAR and his new role at Trackhouse"
+    publisher: "Motorsport.com"
+    url: https://au.motorsport.com/nascar-cup/news/phil-surgen-talks-ai-in-nascar-and-his-new-trackhouse-role-for-2026/10796300/
+  - title: "Lead Race Engineer, NASCAR Cup Team"
+    publisher: "Richard Childress Racing (via Racer Jobs)"
+    url: https://www.racerjobs.com/jobs/656651523-lead-race-engineer-nascar-cup-team-at-rcr-enterprises-llc
+  - title: "Chase Elliott’s Crew Chief Comes Clean on Agonising Fear Behind Winning Calls"
+    publisher: "Yahoo Sports"
+    url: https://sports.yahoo.com/articles/chase-elliott-crew-chief-comes-020140861.html
+verified: false

@@ -1,5 +1,7 @@
-// Running gear: wheels and tyres, brakes, front and rear suspension and the
-// steering. Car axes: x forward, y up, z to the right. Units are metres.
+// Running gear. The wheel, tyre and brake builders serve every Reference
+// Car, each drawing at the WheelLayout it is given; the suspension and
+// steering builders below them are the F1 car's.
+// Car axes: x forward, y up, z to the right. Units are metres.
 import {
   BoxGeometry,
   CylinderGeometry,
@@ -11,7 +13,7 @@ import {
   Vector3,
   type Mesh,
 } from "three";
-import { strut } from "./geometry.ts";
+import { strut, type Point } from "./geometry.ts";
 import type { CarMaterials } from "./materials.ts";
 import { assembly, part, sideName, sides } from "./parts.ts";
 
@@ -19,13 +21,18 @@ import { assembly, part, sideName, sides } from "./parts.ts";
 export const TYRE_RADIUS = 0.36;
 const RIM_RADIUS = 0.2286;
 
-/** Axle positions, tyre widths and brake disc radii (Article C11.3). */
-export const axles = {
+type Axle = "front" | "rear";
+
+/** Where a car's wheels sit: each axle's x, the wheels' z, tyre width and brake disc radius. */
+export type WheelLayout = Readonly<
+  Record<Axle, { x: number; z: number; width: number; disc: number }>
+>;
+
+/** The F1 car's axle positions, tyre widths and brake disc radii (Article C11.3). */
+export const f1Wheels = {
   front: { x: 1.8, z: 0.85, width: 0.305, disc: 0.165 },
   rear: { x: -1.8, z: 0.81, width: 0.38, disc: 0.135 },
-} as const;
-
-type Axle = keyof typeof axles;
+} as const satisfies WheelLayout;
 
 /** Tyre profile for a lathe around y: bead, bulged sidewall, slick tread. */
 function tyreProfile(width: number): Vector2[] {
@@ -103,10 +110,14 @@ interface Corner {
  * the axle along y, with -y outboard (the wheel nut) and +y inboard; local z
  * points up on both sides.
  */
-function atEachWheel(name: string, make: (corner: Corner) => Mesh[]): Group[] {
+function atEachWheel(
+  layout: WheelLayout,
+  name: string,
+  make: (corner: Corner) => Mesh[]
+): Group[] {
   return (["front", "rear"] as const).flatMap((axle) =>
     sides.map((side) => {
-      const a = axles[axle];
+      const a = layout[axle];
       const oriented = assembly(
         "oriented",
         ...make({ axle, side, width: a.width, disc: a.disc })
@@ -119,9 +130,9 @@ function atEachWheel(name: string, make: (corner: Corner) => Mesh[]): Group[] {
   );
 }
 
-/** The four tyres, with their sidewall markings. */
-export function buildTyres(m: CarMaterials): Group[] {
-  return atEachWheel("tyre", ({ width }) => [
+/** The four tyres, with their sidewall markings, laid out by `layout`. */
+export function buildTyres(layout: WheelLayout, m: CarMaterials): Group[] {
+  return atEachWheel(layout, "tyre", ({ width }) => [
     part("tyre", new LatheGeometry(tyreProfile(width), 96), m.tyre),
     part(
       "sidewall-band",
@@ -134,9 +145,9 @@ export function buildTyres(m: CarMaterials): Group[] {
   ]);
 }
 
-/** The four magnesium wheel rims, with hubs, spokes and polished lips. */
-export function buildRims(m: CarMaterials): Group[] {
-  return atEachWheel("rim", ({ width }) => [
+/** Four wheel rims, with hubs, spokes and polished lips, laid out by `layout`. */
+export function buildRims(layout: WheelLayout, m: CarMaterials): Group[] {
+  return atEachWheel(layout, "rim", ({ width }) => [
     part("rim", new LatheGeometry(rimProfile(width), 96), m.rim),
     part(
       "rim-lip",
@@ -158,9 +169,9 @@ export function buildRims(m: CarMaterials): Group[] {
   ]);
 }
 
-/** The single wheel nut at the centre of each wheel. */
-export function buildWheelNuts(m: CarMaterials): Group[] {
-  return atEachWheel("wheel-nut", ({ width }) => [
+/** The single wheel nut at the centre of each wheel, laid out by `layout`. */
+export function buildWheelNuts(layout: WheelLayout, m: CarMaterials): Group[] {
+  return atEachWheel(layout, "wheel-nut", ({ width }) => [
     part(
       "wheel-nut",
       new CylinderGeometry(0.032, 0.032, 0.04, 6).translate(
@@ -176,9 +187,9 @@ export function buildWheelNuts(m: CarMaterials): Group[] {
 /** Where the brake disc sits along the axle, inboard of the spokes. */
 const discY = (width: number) => width / 2 - 0.09;
 
-/** The four carbon brake discs inside the wheels. */
-export function buildBrakeDiscs(m: CarMaterials): Group[] {
-  return atEachWheel("brake-disc", ({ width, disc }) => [
+/** The four carbon brake discs inside the wheels, laid out by `layout`. */
+export function buildBrakeDiscs(layout: WheelLayout, m: CarMaterials): Group[] {
+  return atEachWheel(layout, "brake-disc", ({ width, disc }) => [
     part(
       "brake-disc",
       new CylinderGeometry(disc, disc, 0.032, 48).translate(0, discY(width), 0),
@@ -196,9 +207,9 @@ export function buildBrakeDiscs(m: CarMaterials): Group[] {
   ]);
 }
 
-/** One calliper per wheel, gripping the top-rear of its disc. */
-export function buildCallipers(m: CarMaterials): Group[] {
-  return atEachWheel("brake-calliper", ({ width, disc, side }) => {
+/** One calliper per wheel, gripping the top-rear of its disc, laid out by `layout`. */
+export function buildCallipers(layout: WheelLayout, m: CarMaterials): Group[] {
+  return atEachWheel(layout, "brake-calliper", ({ width, disc, side }) => {
     const calliper = new BoxGeometry(0.11, 0.07, 0.05);
     calliper.rotateY(0.6 * side);
     calliper.translate(-disc * 0.55, discY(width), disc * 0.85 * side);
@@ -206,9 +217,9 @@ export function buildCallipers(m: CarMaterials): Group[] {
   });
 }
 
-/** The brake ducts: the drums around each brake that feed it cooling air. */
-export function buildBrakeDucts(m: CarMaterials): Group[] {
-  return atEachWheel("brake-duct", ({ width }) => [
+/** The brake ducts: the drums around each brake that feed it cooling air, laid out by `layout`. */
+export function buildBrakeDucts(layout: WheelLayout, m: CarMaterials): Group[] {
+  return atEachWheel(layout, "brake-duct", ({ width }) => [
     part(
       "brake-duct",
       new CylinderGeometry(0.195, 0.195, width - 0.11, 48, 1, true).translate(
@@ -221,7 +232,6 @@ export function buildBrakeDucts(m: CarMaterials): Group[] {
   ]);
 }
 
-type Point = readonly [number, number, number];
 type Link = readonly [string, Point, Point];
 
 const front = {

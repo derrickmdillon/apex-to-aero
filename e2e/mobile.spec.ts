@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { expectStageDrawn } from "./stage.ts";
 
 // Runs in the "mobile" project only: a phone-width screen with touch.
 
@@ -22,9 +23,11 @@ test("on a phone, a Learner walks the Journey into a Deep Dive and reads a Term 
   }
   // Next sits at the foot of the page; the new stage starts at the top.
   await expect(
-    page.getByRole("img", { name: /Map of the paddock, at the Pit wall/ })
+    page.getByRole("img", {
+      name: /Map of the Formula 1 race weekend, at the Pit wall/,
+    })
   ).toBeInViewport();
-  await expect(page.getByRole("status")).toBeHidden();
+  await expectStageDrawn(page);
   await expectNoSideScroll(page);
 
   await page
@@ -51,7 +54,7 @@ test("on a phone, a Learner picks Assemblies and Components with the car still i
   page,
 }) => {
   await page.goto("/car-explorer");
-  await expect(page.getByRole("status")).toBeHidden();
+  await expectStageDrawn(page);
   await expectNoSideScroll(page);
 
   const parts = page.getByRole("navigation", { name: "Parts" });
@@ -76,6 +79,92 @@ test("on a phone, a Learner picks Assemblies and Components with the car still i
   await expectNoSideScroll(page);
 });
 
+test("on a phone, a Learner walks the NASCAR Cup Series Journey, flies out to the whole map and back, and opens a Deep Dive's Term", async ({
+  page,
+}) => {
+  await page.goto("/journey/nascar-cup");
+  await expectNoSideScroll(page);
+
+  for (const stage of ["Car and cockpit", "Garage and hauler", "Pit box"]) {
+    await page.getByRole("button", { name: `Next: ${stage}` }).tap();
+  }
+  const map = page.getByRole("img", {
+    name: /Map of the NASCAR Cup Series race weekend, at the Pit box/,
+  });
+  await expect(map).toBeInViewport();
+  await expectStageDrawn(page);
+
+  await page.getByRole("button", { name: "Whole map" }).tap();
+  await page.getByRole("button", { name: "Zoom in" }).tap();
+  await expect(page.getByRole("button", { name: "Whole map" })).toHaveAttribute(
+    "aria-pressed",
+    "false"
+  );
+  await expectNoSideScroll(page);
+
+  await page
+    .getByRole("button", { name: "Start: Data and performance engineering" })
+    .tap();
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "Data and performance engineering",
+    })
+  ).toBeInViewport();
+  await expectNoSideScroll(page);
+
+  await page.getByRole("button", { name: "Crew Chief", exact: true }).tap();
+  await expect(page.getByRole("dialog", { name: "Crew Chief" })).toBeInViewport(
+    { ratio: 1 }
+  );
+  await expectNoSideScroll(page);
+});
+
+test("on a phone, a Learner picks an Assembly of the NASCAR Cup Series car with the car still in view", async ({
+  page,
+}) => {
+  await page.goto("/car-explorer/nascar-cup");
+  await expectStageDrawn(page);
+  await expectNoSideScroll(page);
+
+  await page
+    .getByRole("navigation", { name: "Parts" })
+    .getByRole("button", { name: "Rear spoiler" })
+    .tap();
+
+  await expect(
+    page
+      .getByRole("region", { name: "Rear spoiler" })
+      .getByRole("heading", { name: "Rear spoiler" })
+  ).toBeInViewport();
+  await expect(
+    page.getByRole("img", { name: /The Reference Car in 3D/ })
+  ).toBeInViewport();
+  await expectNoSideScroll(page);
+});
+
+test("on the smallest phones, the series chooser shows every Series and switches by tapping", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/journey/f1");
+  const chooser = page.getByRole("navigation", { name: "Series" });
+  for (const series of ["F1", "NASCAR Cup Series"]) {
+    await expect(chooser.getByRole("link", { name: series })).toBeInViewport({
+      ratio: 1,
+    });
+  }
+
+  await chooser.getByRole("link", { name: "NASCAR Cup Series" }).tap();
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "How the NASCAR Cup Series works",
+    })
+  ).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the smallest phones (320px) don't scroll sideways on any screen", async ({
   page,
 }) => {
@@ -85,6 +174,9 @@ test("the smallest phones (320px) don't scroll sideways on any screen", async ({
     "/journey/f1",
     "/journey/f1?department=f1/aerodynamics",
     "/car-explorer?component=f1/power-unit/turbocharger",
+    "/journey/nascar-cup",
+    "/journey/nascar-cup?department=nascar-cup/pit-crew",
+    "/car-explorer/nascar-cup?component=nascar-cup/electronics/ecu",
     "/dictionary",
   ]) {
     await page.goto(path);

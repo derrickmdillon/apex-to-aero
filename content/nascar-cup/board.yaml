@@ -1,0 +1,19 @@
+# The NASCAR Cup Series Journey diorama (ADR-0003, DESIGN.md "Journey
+# world"): an oval board with the front stretch and pit road at the front
+# (+z), a grandstand beyond the front stretch (its roof is for the spotter
+# stand), the garage and haulers in the infield, and room past the back
+# stretch (-z) for the team's home base. Points are [x, y, z] in scene units.
+shape: oval
+locations:
+  cockpit: [-4, 0.05, 5.5]
+  garage: [-2, 0.02, -1.5]
+  # The team's cart behind the pit wall; its pit box runs on to pit road.
+  pit-box: [2.5, 0.02, 2]
+  # On the grandstand's roof (see the grandstand in Oval.tsx).
+  spotter-stand: [3.5, 1.64, 9.1]
+  # Past the back stretch, the race shop with its war room, leaving the
+  # right-hand side of the board for the Ecosystem.
+  remote-operations: [0.5, 0.02, -12.4]
+  race-shop: [-6, 0.02, -12.2]
+  # Right of the war room, past the back stretch.
+  ecosystem: [7.5, 0.02, -12.4]

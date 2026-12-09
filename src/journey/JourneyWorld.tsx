@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { catalogue, type SeriesId } from "../catalogue/index.ts";
 import { NoWebGL, RendererBoundary } from "../Stage.tsx";
 import { isWebGLAvailable } from "../webgl.ts";
 import { LocationPanel } from "./LocationPanel.tsx";
@@ -9,11 +10,13 @@ import type { JourneyState } from "./useJourney.ts";
 const Diorama = lazy(() => import("./diorama/Diorama.tsx"));
 
 function Scene({
+  series,
   locations,
   current,
   zoomedOut,
   onPick,
 }: {
+  series: SeriesId;
   locations: readonly string[];
   current: string;
   zoomedOut: boolean;
@@ -22,16 +25,19 @@ function Scene({
   const [hasWebGL] = useState(isWebGLAvailable);
   const [drawn, setDrawn] = useState(false);
   if (!hasWebGL) return <NoWebGL />;
+  const board = catalogue.board(series);
+  const { name } = catalogue.get("series", series);
 
   return (
     <RendererBoundary>
       <div
         className="journey-world__scene"
         role="img"
-        aria-label={`Map of the paddock, at the ${stageTitle(current)}`}
+        aria-label={`Map of the ${name} race weekend, at the ${stageTitle(current)}`}
       >
         <Suspense fallback={null}>
           <Diorama
+            board={board}
             locations={locations}
             current={current}
             zoomedOut={zoomedOut}
@@ -55,9 +61,11 @@ function Scene({
  * Roles and Departments, and the Back and Next controls.
  */
 export function JourneyWorld({
+  series,
   journey,
   location,
 }: {
+  series: SeriesId;
   journey: JourneyState;
   location: string;
 }) {
@@ -84,6 +92,7 @@ export function JourneyWorld({
     <main className="journey-world">
       <div className="journey-world__stage">
         <Scene
+          series={series}
           locations={locations}
           current={location}
           zoomedOut={zoomedOut}
@@ -95,7 +104,7 @@ export function JourneyWorld({
           aria-pressed={zoomedOut}
           onClick={() => setZoomedOutAt(zoomedOut ? null : location)}
         >
-          {zoomedOut ? "Zoom in" : "Whole paddock"}
+          {zoomedOut ? "Zoom in" : "Whole map"}
         </button>
       </div>
       <aside ref={panel} className="journey-world__panel" aria-label="Journey">

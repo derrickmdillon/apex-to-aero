@@ -1,0 +1,34 @@
+name: Safety flaps
+owner: car-build
+summary: |-
+  Flaps that lie flat in the bodywork and pop up when a car spins, spoiling
+  the air flowing over it so the car is less likely to lift off the ground.
+  The roof flaps and the A-post flaps deploy together.
+
+  **Single source.** The flaps are the same on every car; teams fit them but
+  don't design them.
+sources: &flaps
+  - title: "NASCAR issues technical updates, specifying rules for 750-horsepower tracks, A-post flaps"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2025/11/14/nascar-2026-rule-book-technical-updates/
+  - title: "All about NASCAR's Next Gen car"
+    publisher: RACER
+    url: https://racer.com/racerpedia/series-guides/nascar/all-about-nascar-s-next-gen-car
+verified: false
+components:
+  - id: roof-flaps
+    name: Roof flaps
+    summary: >-
+      Flaps set into the roof that open when the car turns backwards at
+      speed, so the air rushing over the roof can't lift the car.
+    sources: *flaps
+    verified: false
+  - id: a-post-flaps
+    name: A-post flaps
+    summary: >-
+      A flap on each body post beside the windscreen, which opens together
+      with the roof flaps. The surface under each flap must be bright
+      orange; earlier rules asked only for a high-visibility or contrasting
+      colour.
+    sources: *flaps
+    verified: false

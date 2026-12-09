@@ -161,6 +161,12 @@ Inter Variable is self-hosted, so the app needs no font CDN.
 
 - **Top nav:** 64px black bar with a 1px `hairline-faint` bottom edge. The
   wordmark is "Apex to Aero" in `label` with an accent rule under it.
+  On the right, the series chooser lists every Series by its short name
+  in `label` (the current one in `ink`, the others `muted`), then a
+  `hairline` divider and the Dictionary link. Below 768px the bar grows to
+  two rows: the wordmark and the Dictionary link, then the series chooser
+  on its own row under a `hairline-faint` rule, so every full short name
+  fits a 320px screen.
 - **Hero band:** full-width 3D stage (70vh, minimum 420px) with the h1 in
   `display-xl` and a `title-md` lead overlaid bottom-left. Overlaid copy
   doesn't take pointer events, so the scene stays interactive.
@@ -194,10 +200,16 @@ one-lime-part rule.
 
 ### Landing hero
 
-- **Studio-lite Reference Car.** The landing hero uses the same procedural,
-  unbranded F1 Reference Car materials as the Car Explorer, but only its
-  exterior, recognisable Assemblies. It is a static three-quarter view, not an
-  interactive explorer.
+- **Studio-lite Reference Cars.** The landing hero shows every registered
+  Reference Car (F1 nearest, the NASCAR Cup Series car beside it, staggered
+  back like a grid) with the same procedural, unbranded materials as the Car
+  Explorer, but only their exterior, recognisable Assemblies, each on its own
+  contact shadow. It is a static three-quarter view, not an interactive
+  explorer.
+- **Framing:** where the hero copy overlays the stage, the cars sit right of
+  centre to clear it; below 768px, where the copy moves under the stage, they
+  are centred. A stage narrower than its view was framed for pulls the camera
+  back so both cars always fit.
 - **Budget:** render at 1x pixel density and on demand. Use direct studio
   lighting and a painted contact shadow; omit shadow maps, reflections,
   post-processing and the hidden power-unit/electronic Assemblies. The Car
@@ -218,17 +230,30 @@ one-lime-part rule.
 
 ### Journey world
 
-- **One board.** The whole Journey is a single low-poly tabletop paddock map
-  on a dark `board` slab floating on black: the track and pit lane at the
-  front, the garages and pit wall beside them, and remote operations, the
-  factory and the Ecosystem buildings towards the back. Every Location is
-  always visible in its place, so the Learner sees how they relate.
+- **One board per Series.** A Series' whole Journey is a single low-poly
+  tabletop map on a dark `board` slab floating on black. Each Series names
+  its board's shape and places every Location on it in
+  `content/<series>/board.yaml` (ADR-0003). The F1 board is a paddock: the
+  track and pit lane at the front, the garages and pit wall beside them, and
+  remote operations, the factory and the Ecosystem buildings towards the
+  back. The NASCAR Cup Series board is an oval: the front stretch and pit
+  road towards the viewer, a grandstand beyond the front stretch with the
+  spotter stand on its roof, the garage stalls and haulers in the infield,
+  and the team's home base past the back stretch. Every Location is always
+  visible in its place, so the Learner sees how they relate.
 - **Locations are simple block props,** about 4 units across, built from
   boxes and low-segment cylinders in `structure` and `structure-light`
   greys. Screens use `screen` with a faint glow. Location props don't use
-  `accent`.
+  `accent`. Every Location has its own prop, and the content check fails
+  for one without; there is no placeholder block. Pieces of the board
+  itself, such as the NASCAR Cup Series haulers parked in the infield
+  (about 5 units long), are not Location props and may be larger.
 - **Where you are:** a small spinning `accent` octahedron floats above the
-  current Location. Nothing else in the world is lime.
+  current Location. It floats at one height over most props, but a
+  Location can set its own, so the marker reads as over a low prop (the
+  car on the front stretch, the pit box) or the spotter stand on the
+  grandstand's roof rather than over what stands behind it. Nothing else
+  in the world is lime.
 - **Camera:** opens on a high overview of the whole board. Choosing a
   Location (Next, or the list) flies the camera in to a three-quarter view
   of it, eased with exponential damping (about 1.8/s), never a cut. An
@@ -240,9 +265,12 @@ one-lime-part rule.
   uppercase display type, its description, and a `surface-card` panel for
   each Role and each of their Departments, with sources and the Verified
   badge. Back and Next stay pinned to the foot of the sidebar; Next names the
-  stage it leads to. A "Whole paddock" / "Zoom in" button over the
+  stage it leads to. A "Whole map" / "Zoom in" button over the
   bottom-left of the canvas flies the camera out and back. The canvas takes
-  the rest of the width; below 768px the sidebar stacks under a 50vh canvas.
+  the rest of the width; below 768px the sidebar stacks under a 50vh canvas,
+  and the board is framed a little higher so the button clears it.
+- **Performance:** the board draws on demand, while the camera flies or the
+  marker spins, and not at all while its canvas is scrolled off screen.
 - **Series Overview stage:** the Journey's first stage stays a text page;
   the same stage list and Next close it, and the diorama first appears when
   the Learner reaches the first Location.
@@ -260,9 +288,9 @@ one-lime-part rule.
 
 - **Studio style.** The Reference Car is still built in code (ADR-0002), but
   with smooth, physically based materials instead of flat shading: clearcoat
-  paint, a carbon-weave texture on aero parts, rubber tyres and metal
-  suspension. Paint is a neutral off-white, silver or graphite, never a
-  team colour.
+  paint, a carbon-weave texture on aero parts, rubber tyres, metal
+  suspension and dark, glossy window glass. Paint is a neutral off-white,
+  silver or graphite, never a team colour.
 - **Lighting:** ACES Filmic tone mapping, an image-based studio environment
   generated in code (soft panels on a dim dome, no downloaded HDR), plus a
   shadow-casting key light and a cool rim light.

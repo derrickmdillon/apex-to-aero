@@ -1,0 +1,60 @@
+name: Wheels and tyres
+owner: race-operations
+summary: |-
+  The four wheels, each held on by a single lug nut, with tyres from the
+  series' one tyre supplier. How the tyres are chosen and handed out for
+  each event is covered under "Tyres" in the Series Overview.
+
+  **Single source.** Every team uses the same wheels and the same tyres;
+  the Tire Technician in Race Operations looks after the team's sets at the
+  track.
+sources: &wheels
+  - title: "Goodyear tire notes: Anticipation rises for new package, increased horsepower at Darlington"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2026/03/17/cup-series-2026-goodyear-tires-rules-darlington-preview/
+  - title: "Hendrick Motorsports unveils Hexagon Metrology Lab"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2025/02/08/hendrick-motorsports-unveils-hexagon-metrology-lab/
+verified: false
+components:
+  - id: tyres
+    name: Tyres
+    summary: >-
+      The tyres, the car's only contact with the track. Teams use slicks in
+      the dry and a wet-weather tyre in the rain.
+    lifing:
+      summary: |-
+        Tyres are lifed per event: each team gets a set number of tyre sets
+        for the weekend, including a qualifying set that carries over to the
+        race.
+
+        When NASCAR moved to a single 50-minute practice session in July
+        2026, it added one more practice set at each applicable weekend.
+      sources:
+        - title: "Goodyear tire notes: Anticipation rises for new package, increased horsepower at Darlington"
+          publisher: NASCAR
+          url: https://www.nascar.com/news-media/2026/03/17/cup-series-2026-goodyear-tires-rules-darlington-preview/
+        - title: "NASCAR to implement 50-minute Cup practices beginning at New Hampshire"
+          publisher: NASCAR
+          url: https://www.nascar.com/news-media/2026/07/22/nascar-to-implement-50-minute-cup-practices-beginning-at-new-hampshire/
+    sources:
+      - title: "Goodyear tire notes: Anticipation rises for new package, increased horsepower at Darlington"
+        publisher: NASCAR
+        url: https://www.nascar.com/news-media/2026/03/17/cup-series-2026-goodyear-tires-rules-darlington-preview/
+      - title: "NASCAR alters wet-weather tire protocol, putting more in teams' discretion"
+        publisher: NASCAR
+        url: https://www.nascar.com/news-media/2026/09/16/nascar-alters-wet-weather-tire-protocol-putting-more-in-teams-discretion/
+    verified: false
+  - id: wheels
+    name: Wheels
+    summary: >-
+      The wheels the tyres are mounted on, the same on every car.
+    sources: *wheels
+    verified: false
+  - id: lug-nut
+    name: Lug nut
+    summary: >-
+      The one nut that holds each wheel on, which the tyre changers spin
+      off and on at a pit stop.
+    sources: *wheels
+    verified: false

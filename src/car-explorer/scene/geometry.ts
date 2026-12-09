@@ -1,4 +1,5 @@
 // Procedural geometry helpers for the Reference Car.
+// Car axes: x forward, y up, z to the right. Units are metres.
 import {
   BufferGeometry,
   CylinderGeometry,
@@ -8,7 +9,13 @@ import {
   Shape,
   Vector2,
   Vector3,
+  type Mesh,
 } from "three";
+import type { CarMaterials } from "./materials.ts";
+import { part } from "./parts.ts";
+
+/** A point in car space: x, y, z in metres. */
+export type Point = readonly [number, number, number];
 
 /** A closed cross-section loop, with an optional brightness per point. */
 export interface Ring {
@@ -337,6 +344,11 @@ function resample(
   return { points, shade };
 }
 
+/** How many rings a body loft from `from` to `to` uses: 64 per metre. */
+export function loftSteps(from: number, to: number): number {
+  return Math.ceil(Math.abs(to - from) * 64);
+}
+
 /** Lofts a body between two stations along x, through a section table. */
 export function stationLoft(
   stations: Station[],
@@ -503,4 +515,15 @@ export function strut(
   m.setPosition(new Vector3().addVectors(a, b).multiplyScalar(0.5));
   geometry.applyMatrix4(m);
   return geometry;
+}
+
+/** A length of metal tubing from a to b, `size` across. */
+export function tube(
+  name: string,
+  a: Vector3,
+  b: Vector3,
+  m: CarMaterials,
+  size: number
+): Mesh {
+  return part(name, strut(a, b, size, size), m.metal);
 }

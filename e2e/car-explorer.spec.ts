@@ -1,16 +1,17 @@
 import { expect, test } from "@playwright/test";
+import { expectStageDrawn } from "./stage.ts";
 
 test("a Learner opens the Car Explorer, explodes the car and opens an Assembly's panel", async ({
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: /Car Explorer/ }).click();
+  await page.getByRole("link", { name: /F1 Car Explorer/ }).click();
 
   await expect(
     page.getByRole("heading", { level: 1, name: "Car Explorer" })
   ).toBeVisible();
   await expect(page.getByText(/stylised, unbranded/i)).toBeVisible();
-  await expect(page.getByRole("status")).toBeHidden();
+  await expectStageDrawn(page);
   await expect(page.getByRole("alert")).toBeHidden();
 
   const explode = page.getByRole("button", { name: "Explode" });
@@ -38,11 +39,42 @@ test("a Learner opens the Car Explorer, explodes the car and opens an Assembly's
   await expect(floor).toHaveAttribute("aria-pressed", "false");
 });
 
+test("a Learner opens the NASCAR Cup Series Car Explorer and selects an Assembly, told its setup and sourcing", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByRole("link", { name: /NASCAR Cup Series Car Explorer/ })
+    .click();
+
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Car Explorer" })
+  ).toBeVisible();
+  await expect(
+    page.getByText("NASCAR Cup Series · Reference Car")
+  ).toBeVisible();
+  await expect(
+    page.getByText(/^Shown in its short track and road course setup/)
+  ).toBeVisible();
+  await expectStageDrawn(page);
+  await expect(page.getByRole("alert")).toBeHidden();
+
+  const parts = page.getByRole("navigation", { name: "Parts" });
+  const spoiler = parts.getByRole("button", { name: "Rear spoiler" });
+  await spoiler.click();
+  await expect(spoiler).toHaveAttribute("aria-pressed", "true");
+
+  const panel = page.getByRole("region", { name: "Rear spoiler" });
+  await expect(panel).toContainText("Owned by Vehicle Performance");
+  await expect(panel).toContainText("short track and road course setup");
+  await expect(panel).toContainText("Single source");
+});
+
 test("a Learner opens an Assembly into its Components and reads a Component's Lifing", async ({
   page,
 }) => {
   await page.goto("/car-explorer");
-  await expect(page.getByRole("status")).toBeHidden();
+  await expectStageDrawn(page);
 
   const parts = page.getByRole("navigation", { name: "Parts" });
   await expect(

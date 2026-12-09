@@ -59,5 +59,5 @@ function GuidedJourney({
       </SeriesOverviewStage>
     );
   }
-  return <JourneyWorld journey={journey} location={location} />;
+  return <JourneyWorld series={series} journey={journey} location={location} />;
 }

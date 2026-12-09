@@ -106,7 +106,7 @@ describe("Content Catalogue queries", () => {
     expect(catalogue.find("role", "f1/team-principal")).toBeUndefined();
   });
 
-  it("follows a comparable-to link to a Role in another Series", () => {
+  it("shows a comparable-to link from both Roles, whichever one declares it", () => {
     const withNascar = catalogueOf(
       fixtureWith({
         "f1/roles/race-engineer.yaml": (
@@ -114,6 +114,7 @@ describe("Content Catalogue queries", () => {
         ).replace("comparableTo: []", "comparableTo: [nascar-cup/crew-chief]"),
         "nascar-cup/series.yaml": `
 name: NASCAR Cup Series
+shortName: NASCAR Cup Series
 regulationEra: 2026
 sanctioningBody: nascar
 classes: [{ id: cup, name: Cup }]
@@ -152,11 +153,13 @@ verified: false
       })
     );
 
-    const engineer = withNascar.get("role", "f1/race-engineer");
-
-    expect(
-      engineer.comparableTo.map((id) => withNascar.get("role", id).name)
-    ).toEqual(["Crew Chief"]);
+    expect(names(withNascar.comparableRoles("f1/race-engineer"))).toEqual([
+      "Crew Chief",
+    ]);
+    expect(names(withNascar.comparableRoles("nascar-cup/crew-chief"))).toEqual([
+      "Race Engineer",
+    ]);
+    expect(withNascar.comparableRoles("f1/aerodynamicist")).toEqual([]);
     expect(names(withNascar.allSeries())).toEqual([
       "Formula 1",
       "NASCAR Cup Series",

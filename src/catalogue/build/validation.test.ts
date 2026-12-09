@@ -248,6 +248,36 @@ verified: false
     ]);
   });
 
+  it("rejects a Location with no place on its Series' Journey board", () => {
+    expectProblems(edited("f1/board.yaml", "  garage: [-7, 0.3, -0.5]\n", ""), [
+      ["f1/board.yaml", /no place for the Location f1\/garage/],
+    ]);
+  });
+
+  it("rejects a board place for a Location that doesn't exist", () => {
+    expectProblems(
+      edited(
+        "f1/board.yaml",
+        "locations:\n",
+        "locations:\n  pit-wall: [1, 0.3, 4]\n"
+      ),
+      [["f1/board.yaml", /f1\/pit-wall, which doesn't exist/]]
+    );
+  });
+
+  it("rejects a board place that isn't a point in 3D", () => {
+    expectProblems(edited("f1/board.yaml", "[-7, 0.3, -0.5]", "[-7, 0.3]"), [
+      ["f1/board.yaml", /"locations.garage" must be a point/],
+      ["f1/board.yaml", /no place for the Location f1\/garage/],
+    ]);
+  });
+
+  it("rejects a Series that has Locations but no Journey board", () => {
+    expectProblems(fixtureWith({ "f1/board.yaml": null }), [
+      ["f1/board.yaml", /missing/],
+    ]);
+  });
+
   it("rejects a misspelt field, so a typo can't silently drop content", () => {
     const problems = problemsIn(
       edited("f1/terms/plank.yaml", "alternativeNames:", "alternateNames:")
