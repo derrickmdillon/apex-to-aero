@@ -1,5 +1,11 @@
-import { Canvas, useFrame } from "@react-three/fiber";
-import { useRef, useState } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type RefObject,
+} from "react";
 import { Vector3, type Mesh } from "three";
 import type { BoardLayout, BoardShape } from "../../catalogue/index.ts";
 import { scenePalette } from "../../scenePalette.ts";
@@ -15,6 +21,64 @@ import { Oval } from "./Oval.tsx";
 
 /** How quickly the camera closes on its goal, per second (DESIGN.md). */
 const CAMERA_DAMPING = 1.8;
+/** Closer than this (in scene units), the flying camera snaps home. */
+const SETTLED = 1e-3;
+/**
+ * The longest step one frame animates. The board draws only while something
+ * moves on screen, so the first frame after a pause would otherwise jump;
+ * long enough that a slow device's frames still animate at full speed.
+ */
+const MAX_STEP_S = 1 / 4;
+/** The stage width below which the Journey is laid out for phones. */
+const PHONE_BELOW = 768;
+/**
+ * On a phone, how far up (in pixels) the board is framed, so what the camera
+ * looks at clears the zoom control over the bottom of the stage.
+ */
+const ZOOM_CONTROL_CLEARANCE_PX = 36;
+
+/**
+ * Whether the board's canvas is on screen. On a phone the Learner scrolls
+ * the panel under the stage, and nothing needs drawing while it's away.
+ */
+function useOnScreen(): RefObject<boolean> {
+  const element = useThree((s) => s.gl.domElement);
+  const invalidate = useThree((s) => s.invalidate);
+  const onScreen = useRef(true);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      onScreen.current = entry?.isIntersecting ?? true;
+      if (onScreen.current) invalidate();
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [element, invalidate]);
+  return onScreen;
+}
+
+/** On a phone, frames the board a little higher, clear of the zoom control. */
+function ClearOfZoomControl() {
+  const camera = useThree((s) => s.camera);
+  const width = useThree((s) => s.size.width);
+  const height = useThree((s) => s.size.height);
+  const invalidate = useThree((s) => s.invalidate);
+  useLayoutEffect(() => {
+    if (width < PHONE_BELOW) {
+      camera.setViewOffset(
+        width,
+        height,
+        0,
+        ZOOM_CONTROL_CLEARANCE_PX,
+        width,
+        height
+      );
+    } else {
+      camera.clearViewOffset();
+    }
+    invalidate();
+  }, [camera, width, height, invalidate]);
+  return null;
+}
 
 /** Eases the camera towards a view with exponential damping: never a cut. */
 function CameraFlight({
@@ -31,10 +95,27 @@ function CameraFlight({
 }) {
   const look = useRef(new Vector3(...start));
   const drawn = useRef(false);
+  const onScreen = useOnScreen();
+  const invalidate = useThree((s) => s.invalidate);
+  const [px, py, pz] = position;
+  const [tx, ty, tz] = target;
+  // A new goal starts a flight.
+  useEffect(() => invalidate(), [px, py, pz, tx, ty, tz, invalidate]);
   useFrame(({ camera }, delta) => {
-    const t = 1 - Math.exp(-CAMERA_DAMPING * delta);
-    camera.position.lerp(new Vector3(...position), t);
-    look.current.lerp(new Vector3(...target), t);
+    const goal = new Vector3(px, py, pz);
+    const goalLook = new Vector3(tx, ty, tz);
+    const t = 1 - Math.exp(-CAMERA_DAMPING * Math.min(delta, MAX_STEP_S));
+    camera.position.lerp(goal, t);
+    look.current.lerp(goalLook, t);
+    const settled =
+      camera.position.distanceTo(goal) < SETTLED &&
+      look.current.distanceTo(goalLook) < SETTLED;
+    if (settled) {
+      camera.position.copy(goal);
+      look.current.copy(goalLook);
+    } else if (onScreen.current) {
+      invalidate();
+    }
     camera.lookAt(look.current);
     if (!drawn.current) {
       drawn.current = true;
@@ -100,8 +181,13 @@ function Ground({ shape }: { shape: BoardShape }) {
 /** The spinning accent marker over the Learner's current Location. */
 function YouAreHere({ place, height }: { place: Vec3; height: number }) {
   const marker = useRef<Mesh>(null);
+  const onScreen = useOnScreen();
+  const invalidate = useThree((s) => s.invalidate);
   useFrame((_, delta) => {
-    if (marker.current) marker.current.rotation.y += delta * 1.5;
+    if (marker.current) {
+      marker.current.rotation.y += Math.min(delta, MAX_STEP_S) * 1.5;
+    }
+    if (onScreen.current) invalidate();
   });
   return (
     <mesh ref={marker} position={[place[0], place[1] + height, place[2]]}>
@@ -147,12 +233,15 @@ export default function Diorama({
 
   return (
     <Canvas
+      // Draws only while something moves on screen (DESIGN.md: Performance).
+      frameloop="demand"
       camera={{ position: [...whole.position], fov: 40 }}
       style={{
         cursor: onPick !== null && pointing !== null ? "pointer" : "auto",
       }}
     >
       <Lights />
+      <ClearOfZoomControl />
       <CameraFlight
         position={view.position}
         target={view.target}
