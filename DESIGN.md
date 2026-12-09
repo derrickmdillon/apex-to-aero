@@ -163,7 +163,10 @@ Inter Variable is self-hosted, so the app needs no font CDN.
   wordmark is "Apex to Aero" in `label` with an accent rule under it.
   On the right, the series chooser lists every Series by its short name
   in `label` (the current one in `ink`, the others `muted`), then a
-  `hairline` divider and the Dictionary link.
+  `hairline` divider and the Dictionary link. Below 768px the bar grows to
+  two rows: the wordmark and the Dictionary link, then the series chooser
+  on its own row under a `hairline-faint` rule, so every full short name
+  fits a 320px screen.
 - **Hero band:** full-width 3D stage (70vh, minimum 420px) with the h1 in
   `display-xl` and a `title-md` lead overlaid bottom-left. Overlaid copy
   doesn't take pointer events, so the scene stays interactive.
@@ -257,7 +260,10 @@ one-lime-part rule.
   badge. Back and Next stay pinned to the foot of the sidebar; Next names the
   stage it leads to. A "Whole map" / "Zoom in" button over the
   bottom-left of the canvas flies the camera out and back. The canvas takes
-  the rest of the width; below 768px the sidebar stacks under a 50vh canvas.
+  the rest of the width; below 768px the sidebar stacks under a 50vh canvas,
+  and the board is framed a little higher so the button clears it.
+- **Performance:** the board draws on demand, while the camera flies or the
+  marker spins, and not at all while its canvas is scrolled off screen.
 - **Series Overview stage:** the Journey's first stage stays a text page;
   the same stage list and Next close it, and the diorama first appears when
   the Learner reaches the first Location.
