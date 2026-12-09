@@ -64,7 +64,7 @@ function StockCar({ p = [0, 0, 0] }: { p?: Vec3 }) {
  * A NASCAR Cup Series team's hauler, unmarked: a tractor unit and a long
  * trailer, facing +x, about 5 units long.
  */
-export function Hauler({ p = [0, 0, 0] }: { p?: Vec3 }) {
+export function Hauler({ p }: { p: Vec3 }) {
   const { structure, structureLight, carbon } = scenePalette;
   return (
     <group position={p}>
@@ -88,7 +88,7 @@ export function Hauler({ p = [0, 0, 0] }: { p?: Vec3 }) {
 }
 
 /** The stock car on the front stretch, with its Driver aboard. */
-export function NascarCockpit() {
+export function NascarCupCockpit() {
   return (
     <group>
       <StockCar />
@@ -102,7 +102,7 @@ export function NascarCockpit() {
  * its road crew, a tool cart, stacked tyres and a screen under a canopy at
  * the back. The team's hauler is parked beside it on the board.
  */
-export function NascarGarage() {
+export function NascarCupGarage() {
   const { structure, structureLight, carbon } = scenePalette;
   return (
     <group>
@@ -133,7 +133,7 @@ export function NascarGarage() {
  * road with the over-the-wall crew round it. The board draws the pit wall
  * and pit road between them.
  */
-export function NascarPitBox() {
+export function NascarCupPitBox() {
   const { structure, structureLight, carbon } = scenePalette;
   return (
     <group>
@@ -185,7 +185,7 @@ export function NascarPitBox() {
  * The spotter stand on the grandstand's roof: a railed platform facing the
  * track, with two spotters at the rail and a radio mast behind them.
  */
-export function NascarSpotterStand() {
+export function NascarCupSpotterStand() {
   const { structure, structureLight, carbon } = scenePalette;
   return (
     <group>
@@ -213,7 +213,7 @@ export function NascarSpotterStand() {
  * screens with the race and its data, and two rows of engineers' desks
  * facing it, the back row raised.
  */
-export function NascarRemoteOperations() {
+export function NascarCupRemoteOperations() {
   const { structure } = scenePalette;
   return (
     <group>
@@ -244,7 +244,7 @@ export function NascarRemoteOperations() {
  * is built from supplied parts, the parts racks, the metrology bench where
  * parts are measured, and the simulator.
  */
-export function NascarRaceShop() {
+export function NascarCupRaceShop() {
   const { structureLight, carbon } = scenePalette;
   return (
     <group>
@@ -311,7 +311,7 @@ export function NascarRaceShop() {
  * warehouse with crates, a tyre stack, fuel tanks and an electronics hall
  * with a mast.
  */
-export function NascarEcosystem() {
+export function NascarCupEcosystem() {
   const { structure, structureLight, carbon } = scenePalette;
   return (
     <group>

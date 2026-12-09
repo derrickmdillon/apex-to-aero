@@ -331,7 +331,7 @@ export function CarExplorer({
   const [state, dispatch] = useReducer(explorerReducer, part, (linked) =>
     openedAt(series, linked)
   );
-  const { name } = catalogue.get("series", series);
+  const { name, classes } = catalogue.get("series", series);
   const assemblies = catalogue.list("assembly", series);
   const panel = useRevealOnPhone(state.selected);
 
@@ -346,6 +346,15 @@ export function CarExplorer({
             A stylised, unbranded Reference Car built to teach the parts of a{" "}
             {name} car. It is not any real team's car.
           </p>
+          {classes.flatMap(({ id, setup }) =>
+            setup === null
+              ? []
+              : [
+                  <p key={id} className="car-explorer__note">
+                    {setup}
+                  </p>,
+                ]
+          )}
           <button
             type="button"
             className="car-explorer__button"

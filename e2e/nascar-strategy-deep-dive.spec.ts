@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("the NASCAR Cup Series strategy Deep Dive is offered at the pit box, the spotter stand and the war room, points to the NASCAR car, and is recorded as completed", async ({
+test("the NASCAR Cup Series strategy Deep Dive is offered at the pit box, the spotter stand and the war room, points to the NASCAR Cup Series car, and is recorded as completed", async ({
   page,
 }) => {
   await page.goto("/journey/nascar-cup");

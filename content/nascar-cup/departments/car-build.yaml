@@ -5,9 +5,15 @@ responsibility: >-
   of making the car from scratch, Car Build assembles it and checks what
   arrives: quality control measures each supplied part on receipt, and the
   measurements go into a database the engineers use to put together each car,
-  first virtually and then for real.
+  first virtually and then for real. That is why a Cup team's engineering
+  organisation is much smaller than a Formula 1 team's: no Cup team designs or
+  makes its own chassis, body or aero parts, so it needs no design,
+  aerodynamics or manufacturing departments like an F1 team's.
 sources:
   - title: "Hendrick Motorsports unveils Hexagon Metrology Lab"
     publisher: NASCAR
     url: https://www.nascar.com/news-media/2025/02/08/hendrick-motorsports-unveils-hexagon-metrology-lab/
+  - title: "Full list of vendors, parts suppliers for NASCAR's Next Gen car"
+    publisher: NASCAR
+    url: https://www.nascar.com/news-media/2021/05/05/vendors-parts-suppliers-list-next-gen-car/
 verified: false

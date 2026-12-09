@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("the NASCAR Cup Series lifing Deep Dive is offered at the garage and the race shop, links to the sealed engine on the NASCAR Reference Car, and returns to the race shop", async ({
+test("the NASCAR Cup Series lifing Deep Dive is offered at the garage and the race shop, links to the sealed engine on the NASCAR Cup Series Reference Car, and returns to the race shop", async ({
   page,
 }) => {
   await page.goto("/journey/nascar-cup");
