@@ -65,11 +65,10 @@ const homeCars = referenceCarsIn(catalogue);
  * and the rest staggered back across the floor, centred on the origin.
  */
 function HomeCars() {
-  const cars = homeCars;
-  const middle = (cars.length - 1) / 2;
+  const middle = (homeCars.length - 1) / 2;
   return (
     <group rotation-y={-0.44}>
-      {cars.map((car, i) => (
+      {homeCars.map((car, i) => (
         <group
           key={`${car.series}/${car.class}`}
           position={[(middle - i) * STAGGER, 0, (i - middle) * -LANE]}

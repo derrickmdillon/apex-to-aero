@@ -33,7 +33,17 @@ describe("the real content files", () => {
 
     expect(f1.name).toBe("Formula 1");
     expect(f1.regulationEra).toBe(2026);
-    expect(f1.sanctioningBodies).toEqual(["f1/fia"]);
+    expect(
+      f1.sanctioningBodies.map((id) => {
+        const { name, type } = catalogue.get("ecosystem", id);
+        return { name, type };
+      })
+    ).toEqual([
+      {
+        name: "FIA (Fédération Internationale de l'Automobile)",
+        type: "sanctioning-body",
+      },
+    ]);
   });
 
   it("describe the NASCAR Cup Series, by its full name, as of the 2026 Regulation Era, with NASCAR as its Sanctioning Body and the Next Gen car as its one Class", () => {
