@@ -1,10 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { componentId } from "../../car-explorer/scene/referenceCar.ts";
+import { registeredCarParts } from "../../car-explorer/scene/referenceCars.ts";
 import {
-  assemblyModelsOf,
-  registeredSeries,
-} from "../../car-explorer/scene/referenceCars.ts";
-import { seriesWithReferenceCars } from "../../car-explorer/seriesWithCars.ts";
+  referenceCarProblems,
+  referenceCarsIn,
+} from "../../car-explorer/seriesWithCars.ts";
 import { hasLocationProp } from "../../journey/diorama/locationProps.ts";
 import { createCatalogue, type Catalogue } from "../catalogue.ts";
 import { CONTENT_DIR, readContentFiles } from "./files.ts";
@@ -724,25 +723,15 @@ describe("the real content files", () => {
     expect(unbuilt).toEqual([]);
   });
 
-  it("draw every Assembly and Component of each Series' Reference Car in 3D, and nothing that isn't one", () => {
+  it("draw every Assembly and Component of each Class's Reference Car in 3D, and nothing that isn't one", () => {
     const catalogue = realCatalogue();
-    const series = seriesWithReferenceCars(catalogue);
 
-    expect(series).toContain("f1");
-    expect([...registeredSeries()].sort()).toEqual([...series].sort());
-    for (const id of series) {
-      const assemblies = catalogue.list("assembly", id);
-      const models = assemblyModelsOf(id);
-      const inContent = [
-        ...assemblies.map((a) => a.id),
-        ...assemblies.flatMap((a) => a.components.map((c) => c.id)),
-      ];
-      const modelled = [
-        ...models.map((m) => m.id),
-        ...models.flatMap((m) => m.components.map((c) => componentId(m, c))),
-      ];
-
-      expect([...modelled].sort()).toEqual([...inContent].sort());
-    }
+    expect(referenceCarsIn(catalogue)).toEqual(
+      expect.arrayContaining([
+        { series: "f1", class: "f1" },
+        { series: "nascar-cup", class: "next-gen" },
+      ])
+    );
+    expect(referenceCarProblems(catalogue, registeredCarParts())).toEqual([]);
   });
 });

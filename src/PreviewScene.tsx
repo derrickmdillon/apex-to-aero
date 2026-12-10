@@ -1,14 +1,13 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useLayoutEffect, useMemo, useRef } from "react";
 import { Vector3 } from "three";
-import type { SeriesId } from "./catalogue/model.ts";
 import { createMaterials } from "./car-explorer/scene/materials.ts";
 import { buildReferenceCar } from "./car-explorer/scene/referenceCar.ts";
 import {
   landingModelsOf,
   shadowOf,
 } from "./car-explorer/scene/referenceCars.ts";
-import { seriesWithReferenceCars } from "./car-explorer/seriesWithCars.ts";
+import { referenceCarsIn, type CarKey } from "./car-explorer/seriesWithCars.ts";
 import { catalogue } from "./catalogue/index.ts";
 import {
   contactShadow,
@@ -33,14 +32,14 @@ const LANE = 2.7;
 /** How far each car sits behind the one before it, like a staggered grid. */
 const STAGGER = 1.4;
 
-/** One Series' Reference Car: its exterior Assemblies and contact shadow. */
-function HomeCar({ series }: { series: SeriesId }) {
+/** One Reference Car: its exterior Assemblies and contact shadow. */
+function HomeCar({ car: key }: { car: CarKey }) {
   const materials = useMemo(() => createMaterials(), []);
   const car = useMemo(
-    () => buildReferenceCar(landingModelsOf(series), materials),
-    [series, materials]
+    () => buildReferenceCar(landingModelsOf(key), materials),
+    [key, materials]
   );
-  const shadow = useMemo(() => contactShadow(shadowOf(series)), [series]);
+  const shadow = useMemo(() => contactShadow(shadowOf(key)), [key]);
 
   return (
     <group>
@@ -58,21 +57,24 @@ function HomeCar({ series }: { series: SeriesId }) {
   );
 }
 
+/** The Reference Cars the landing hero shows: every one, in catalogue order. */
+const homeCars = referenceCarsIn(catalogue);
+
 /**
  * Every registered Reference Car side by side, the first nearest the camera
  * and the rest staggered back across the floor, centred on the origin.
  */
 function HomeCars() {
-  const series = seriesWithReferenceCars(catalogue);
-  const middle = (series.length - 1) / 2;
+  const cars = homeCars;
+  const middle = (cars.length - 1) / 2;
   return (
     <group rotation-y={-0.44}>
-      {series.map((id, i) => (
+      {cars.map((car, i) => (
         <group
-          key={id}
+          key={`${car.series}/${car.class}`}
           position={[(middle - i) * STAGGER, 0, (i - middle) * -LANE]}
         >
-          <HomeCar series={id} />
+          <HomeCar car={car} />
         </group>
       ))}
     </group>

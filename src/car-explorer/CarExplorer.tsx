@@ -1,4 +1,12 @@
-import { lazy, Suspense, useEffect, useReducer, useRef, useState } from "react";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+} from "react";
 import {
   catalogue,
   type Assembly,
@@ -19,6 +27,7 @@ import {
   type ExplorerState,
 } from "./explorer.ts";
 import { prefersReducedMotion } from "./scene/quality.ts";
+import { firstReferenceCarOf, type CarKey } from "./seriesWithCars.ts";
 import type { PointerAt } from "./scene/CarScene.tsx";
 
 const CarScene = lazy(() => import("./scene/CarScene.tsx"));
@@ -32,11 +41,11 @@ function partName(id: string): string | undefined {
 }
 
 function CarStage({
-  series,
+  car,
   state,
   dispatch,
 }: {
-  series: SeriesId;
+  car: CarKey;
   state: ExplorerState;
   dispatch: Dispatch;
 }) {
@@ -60,7 +69,7 @@ function CarStage({
         >
           <Suspense fallback={null}>
             <CarScene
-              series={series}
+              car={car}
               state={state}
               dispatch={dispatch}
               onPointerAt={setPointer}
@@ -334,10 +343,11 @@ export function CarExplorer({
   const { name, classes } = catalogue.get("series", series);
   const assemblies = catalogue.list("assembly", series);
   const panel = useRevealOnPhone(state.selected);
+  const car = useMemo(() => firstReferenceCarOf(catalogue, series), [series]);
 
   return (
     <main className="car-explorer">
-      <CarStage series={series} state={state} dispatch={dispatch} />
+      <CarStage car={car} state={state} dispatch={dispatch} />
       <aside className="car-explorer__sidebar" aria-label="Car Explorer">
         <header className="car-explorer__header">
           <p className="label car-explorer__tag">{name} · Reference Car</p>

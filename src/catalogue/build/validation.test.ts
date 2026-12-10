@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { referenceCarProblems } from "../../car-explorer/seriesWithCars.ts";
+import { createCatalogue } from "../catalogue.ts";
 import { fixtureWith, validFixture } from "./fixture.ts";
 import { parseContent, type ContentProblem } from "./parse.ts";
 
@@ -339,5 +341,17 @@ ${SOURCES_BLOCK}verified: false
 
     const inFile = problems.filter((p) => p.file === "f1/terms/plank.yaml");
     expect(inFile.map((p) => p.message).join("\n")).toMatch(/YAML/);
+  });
+});
+
+describe("the Reference Car check", () => {
+  const result = parseContent(validFixture);
+  if (!result.ok) throw new Error("The fixture doesn't load");
+  const catalogue = createCatalogue(result.content);
+
+  it("rejects an Assembly whose Class has no Reference Car", () => {
+    expect(referenceCarProblems(catalogue, [])).toEqual([
+      expect.stringMatching(/f1\/floor.*Class f1 of f1 has no Reference Car/),
+    ]);
   });
 });
