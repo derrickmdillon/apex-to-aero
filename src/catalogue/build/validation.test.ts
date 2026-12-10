@@ -236,6 +236,35 @@ verified: false
     ]);
   });
 
+  it("rejects a Series with no Sanctioning Body", () => {
+    expectProblems(
+      edited(
+        "f1/series.yaml",
+        "sanctioningBodies: [fia]",
+        "sanctioningBodies: []"
+      ),
+      [["f1/series.yaml", /"sanctioningBodies".*at least one/]]
+    );
+  });
+
+  it("rejects a Series that names a Sanctioning Body that isn't one", () => {
+    expectProblems(
+      fixtureWith({
+        "f1/series.yaml": (validFixture["f1/series.yaml"] ?? "").replace(
+          "sanctioningBodies: [fia]",
+          "sanctioningBodies: [fia, pirelli]"
+        ),
+        "f1/ecosystem/pirelli.yaml": `
+name: Pirelli
+type: supplier
+summary: Makes the tyres.
+${SOURCES_BLOCK}verified: false
+`,
+      }),
+      [["f1/series.yaml", /f1\/pirelli.*supplier, not a sanctioning-body/]]
+    );
+  });
+
   it("rejects a Series with no Series Overview", () => {
     expectProblems(fixtureWith({ "f1/overview.md": null }), [
       ["f1/series.yaml", /overview/],

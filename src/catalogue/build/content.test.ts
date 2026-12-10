@@ -34,21 +34,19 @@ describe("the real content files", () => {
 
     expect(f1.name).toBe("Formula 1");
     expect(f1.regulationEra).toBe(2026);
-    expect(catalogue.get("ecosystem", f1.sanctioningBody).type).toBe(
-      "sanctioning-body"
-    );
+    expect(f1.sanctioningBodies).toEqual(["f1/fia"]);
   });
 
   it("describe the NASCAR Cup Series, by its full name, as of the 2026 Regulation Era, with NASCAR as its Sanctioning Body and the Next Gen car as its one Class", () => {
     const catalogue = realCatalogue();
     const cup = catalogue.get("series", "nascar-cup");
-    const body = catalogue.get("ecosystem", cup.sanctioningBody);
 
     expect(cup.name).toBe("NASCAR Cup Series");
     expect(cup.regulationEra).toBe(2026);
     expect(cup.classes.map((c) => c.name)).toEqual(["Next Gen"]);
-    expect(body.name).toBe("NASCAR");
-    expect(body.type).toBe("sanctioning-body");
+    expect(
+      cup.sanctioningBodies.map((id) => catalogue.get("ecosystem", id).name)
+    ).toEqual(["NASCAR"]);
   });
 
   it("give the NASCAR Cup Series Overview its rules, weekend, stages, points, charters, cautions, pit stop, tyre and rules package sections, in order", () => {

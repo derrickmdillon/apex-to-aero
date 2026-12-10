@@ -4,7 +4,7 @@ name: NASCAR Cup Series
 # because "NASCAR" alone means the Sanctioning Body.
 shortName: NASCAR Cup Series
 regulationEra: 2026
-sanctioningBody: nascar
+sanctioningBodies: [nascar]
 classes:
   - id: next-gen
     name: Next Gen

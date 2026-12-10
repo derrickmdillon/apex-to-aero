@@ -79,8 +79,12 @@ export interface Series extends Sourced {
   readonly shortName: string;
   /** The year of the Regulation Era the content describes, such as 2026. */
   readonly regulationEra: number;
-  /** The ID of the Ecosystem entity that is this Series' Sanctioning Body. */
-  readonly sanctioningBody: string;
+  /**
+   * The IDs of the Ecosystem entities that are this Series' Sanctioning
+   * Bodies, at least one (ADR-0004): the FIA and the ACO both write WEC's
+   * rules.
+   */
+  readonly sanctioningBodies: readonly string[];
   readonly classes: readonly SeriesClass[];
 }
 
