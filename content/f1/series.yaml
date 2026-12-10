@@ -3,7 +3,7 @@ name: Formula 1
 # The name the UI uses where space is short, such as the series chooser.
 shortName: F1
 regulationEra: 2026
-sanctioningBody: fia
+sanctioningBodies: [fia]
 classes:
   - id: f1
     name: Formula 1

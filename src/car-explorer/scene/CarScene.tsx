@@ -9,7 +9,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Color, Vector3 } from "three";
 import type { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import type { SeriesId } from "../../catalogue/model.ts";
+import type { CarKey } from "../seriesWithCars.ts";
 import { scenePalette } from "../../scenePalette.ts";
 import {
   openAssembly,
@@ -51,8 +51,8 @@ export interface PointerAt {
 
 /** What the scene needs from the Car Explorer screen. */
 export interface CarSceneProps {
-  /** The Series whose Reference Car to show. */
-  readonly series: SeriesId;
+  /** Which Reference Car to show. */
+  readonly car: CarKey;
   readonly state: ExplorerState;
   readonly dispatch: (event: ExplorerEvent) => void;
   /** Called as the pointer moves over a part, and with null when it leaves. */
@@ -220,7 +220,7 @@ function moveParts(
 }
 
 function Car({
-  series,
+  car: key,
   state,
   dispatch,
   onPointerAt,
@@ -228,8 +228,8 @@ function Car({
 }: CarSceneProps) {
   const materials = useMemo(() => createMaterials(), []);
   const car = useMemo(
-    () => buildReferenceCar(assemblyModelsOf(series), materials),
-    [series, materials]
+    () => buildReferenceCar(assemblyModelsOf(key), materials),
+    [key, materials]
   );
   const drawn = useRef(false);
   const invalidate = useThree((s) => s.invalidate);
@@ -309,8 +309,8 @@ function Effects() {
   return null;
 }
 
-function Floor({ quality, series }: { quality: Quality; series: SeriesId }) {
-  const shadow = useMemo(() => contactShadow(shadowOf(series)), [series]);
+function Floor({ quality, car }: { quality: Quality; car: CarKey }) {
+  const shadow = useMemo(() => contactShadow(shadowOf(car)), [car]);
   const grid = useMemo(() => createGrid(), []);
   const mirror = useMemo(
     () => (quality === "high" ? createMirror() : null),
@@ -389,7 +389,7 @@ export default function CarScene(props: CarSceneProps) {
       <color attach="background" args={[scenePalette.background]} />
       {quality === "software" ? <FlatEnvironment /> : <StudioEnvironment />}
       <Lights quality={quality} />
-      <Floor quality={quality} series={props.series} />
+      <Floor quality={quality} car={props.car} />
       <Car {...props} />
       <Controls />
       {quality === "high" ? <Effects /> : null}
