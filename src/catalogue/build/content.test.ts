@@ -814,12 +814,13 @@ describe("the real content files", () => {
         { series: "f1", class: "f1" },
         { series: "nascar-cup", class: "next-gen" },
         { series: "wec", class: "hypercar" },
+        { series: "wec", class: "lmgt3" },
       ])
     );
     expect(referenceCarProblems(catalogue, registeredCarParts())).toEqual([]);
   });
 
-  it("open the WEC Car Explorer on the Hypercar, with or without the Class in the address", () => {
+  it("open the WEC Car Explorer on the Hypercar without a Class in the address, and on the Class the address names", () => {
     const catalogue = realCatalogue();
     const shown = (path: string) => {
       const route = routeFor(path, catalogue.allSeries());
@@ -835,6 +836,10 @@ describe("the real content files", () => {
     expect(shown("/car-explorer/wec/hypercar")).toEqual({
       series: "wec",
       class: "hypercar",
+    });
+    expect(shown("/car-explorer/wec/lmgt3")).toEqual({
+      series: "wec",
+      class: "lmgt3",
     });
     expect(shown("/car-explorer/f1")).toEqual({ series: "f1", class: "f1" });
   });

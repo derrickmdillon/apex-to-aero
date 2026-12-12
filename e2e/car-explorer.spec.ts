@@ -165,3 +165,71 @@ test("a Learner follows a WEC Assembly link to the Hypercar with that Assembly s
     "Owned by Aerodynamics"
   );
 });
+
+test("a Learner switches the WEC Car Explorer from the Hypercar to the LMGT3 car and selects an Assembly", async ({
+  page,
+}) => {
+  await page.goto("/car-explorer/wec");
+  const classes = page.getByRole("navigation", { name: "Classes" });
+  await expect(classes.getByRole("link", { name: "Hypercar" })).toHaveAttribute(
+    "aria-current",
+    "page"
+  );
+
+  await classes.getByRole("link", { name: "LMGT3" }).click();
+
+  await expect(page).toHaveURL(/\/car-explorer\/wec\/lmgt3$/);
+  await expect(
+    page.getByText("FIA World Endurance Championship · LMGT3 · Reference Car")
+  ).toBeVisible();
+  await expect(classes.getByRole("link", { name: "LMGT3" })).toHaveAttribute(
+    "aria-current",
+    "page"
+  );
+  await expectStageDrawn(page);
+  await expect(page.getByRole("alert")).toBeHidden();
+
+  const parts = page.getByRole("navigation", { name: "Parts" });
+  await expect(
+    parts.getByRole("button", { name: "Hybrid system" })
+  ).toBeHidden();
+  const engine = parts.getByRole("button", { name: "Engine", exact: true });
+  await engine.click();
+  await expect(engine).toHaveAttribute("aria-pressed", "true");
+  const panel = page.getByRole("region", { name: "Engine" });
+  await expect(panel).toContainText("Owned by Powertrain and Hybrid");
+  await expect(panel).toContainText("power step");
+});
+
+test("a Learner follows a WEC LMGT3 Assembly link to the LMGT3 car with that Assembly selected", async ({
+  page,
+}) => {
+  await page.goto(
+    "/car-explorer/wec/lmgt3?assembly=wec/lmgt3-wheels-and-tyres"
+  );
+
+  await expect(
+    page.getByText("FIA World Endurance Championship · LMGT3 · Reference Car")
+  ).toBeVisible();
+  const wheels = page
+    .getByRole("navigation", { name: "Parts" })
+    .getByRole("button", { name: "Wheels and tyres" });
+  await expect(wheels).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    page.getByRole("region", { name: "Wheels and tyres" })
+  ).toContainText("Owned by Trackside Engineering");
+});
+
+test("a Learner sees no class switcher in a Series with one Class", async ({
+  page,
+}) => {
+  for (const path of ["/car-explorer/f1", "/car-explorer/nascar-cup"]) {
+    await page.goto(path);
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Car Explorer" })
+    ).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "Classes" })).toHaveCount(
+      0
+    );
+  }
+});

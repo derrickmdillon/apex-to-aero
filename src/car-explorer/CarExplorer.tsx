@@ -16,6 +16,7 @@ import {
 import { Prose } from "../content-ui/Prose.tsx";
 import { Sourcing } from "../content-ui/Sourcing.tsx";
 import { departmentHref } from "../deepLinks.ts";
+import { pathFor } from "../screens.ts";
 import { NoWebGL, RendererBoundary } from "../Stage.tsx";
 import { isWebGLAvailable } from "../webgl.ts";
 import "./car-explorer.css";
@@ -27,7 +28,11 @@ import {
   type ExplorerState,
 } from "./explorer.ts";
 import { prefersReducedMotion } from "./scene/quality.ts";
-import { referenceCarFor, type CarKey } from "./seriesWithCars.ts";
+import {
+  referenceCarFor,
+  referenceCarsIn,
+  type CarKey,
+} from "./seriesWithCars.ts";
 import type { PointerAt } from "./scene/CarScene.tsx";
 
 const CarScene = lazy(() => import("./scene/CarScene.tsx"));
@@ -289,6 +294,39 @@ function SelectedPanel({
   );
 }
 
+/**
+ * Links to each Class of the shown car's Series that has a Reference Car,
+ * the shown one marked current. Nothing for a Series with only one.
+ */
+function ClassSwitcher({ car }: { car: CarKey }) {
+  const { classes } = catalogue.get("series", car.series);
+  const withCars = referenceCarsIn(catalogue).filter(
+    (c) => c.series === car.series
+  );
+  if (withCars.length < 2) return null;
+  return (
+    <nav className="car-explorer__classes" aria-label="Classes">
+      <ul>
+        {withCars.map((c) => (
+          <li key={c.class}>
+            <a
+              className="car-explorer__class label"
+              href={pathFor({
+                screen: "car-explorer",
+                series: c.series,
+                class: c.class,
+              })}
+              aria-current={c.class === car.class ? "page" : undefined}
+            >
+              {classes.find((k) => k.id === c.class)?.name ?? c.class}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 /** Where the panel sits above the parts tree, under the pinned car. */
 const PHONE = "(max-width: 767px)";
 
@@ -374,6 +412,7 @@ export function CarExplorer({
               .join(" · ")}
           </p>
           <h1 className="car-explorer__h1">Car Explorer</h1>
+          <ClassSwitcher car={car} />
           <p className="car-explorer__note">
             A stylised, unbranded Reference Car built to teach the parts of{" "}
             {named === undefined

@@ -1,0 +1,43 @@
+class: lmgt3
+name: Bodywork
+owner: aerodynamics
+summary: |-
+  The outer skin of the LMGT3 car. Unlike a Hypercar, an LMGT3 car starts
+  from a road car: it is a GT3 car built to the FIA's GT3 rules, with an
+  extra FIA and ACO homologation that lets it race in WEC. A Manufacturer
+  sells the car to a customer team, which races it.
+
+  The car's aerodynamic configurations are homologated after tests in the
+  FIA and ACO's wind tunnel, so the team works within the shapes that have
+  been approved.
+sources: &body
+  - title: "2026 LMGT3 Technical Regulations"
+    publisher: FIA / ACO
+    url: https://www.fia.com/system/files/documents/2026_lmgt3_technical_regulations_2025.10.16_published_2025.10.17_clean_version.pdf
+  - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+verified: false
+components:
+  - id: body-shell
+    name: Body shell
+    summary: >-
+      The shell of the road car the LMGT3 car is based on: the bonnet over
+      the engine at the front, the roof, the doors and the wings over the
+      wheels.
+    sources: *body
+    verified: false
+  - id: splitter
+    name: Splitter
+    summary: >-
+      The flat blade under the front bumper, part of the car's homologated
+      aerodynamic configuration.
+    sources: *body
+    verified: false
+  - id: rear-wing
+    name: Rear wing
+    summary: >-
+      The wing above the boot lid. Its angle may only be set within the
+      range homologated for the car.
+    sources: *body
+    verified: false

@@ -87,7 +87,7 @@ describe("deep links between the Journey and the Car Explorer", () => {
   it("opens the linked Component's Class in a Series with several Classes", () => {
     const { route, search } = open(
       componentHref(
-        { id: "wec/bodywork/rear-wing", series: "wec", class: "lmgt3" },
+        { id: "wec/lmgt3-bodywork/rear-wing", series: "wec", class: "lmgt3" },
         WEC
       )
     );
@@ -97,7 +97,7 @@ describe("deep links between the Journey and the Car Explorer", () => {
       series: "wec",
       class: "lmgt3",
     });
-    expect(componentAsked(search)).toBe("wec/bodywork/rear-wing");
+    expect(componentAsked(search)).toBe("wec/lmgt3-bodywork/rear-wing");
   });
 
   it("opens the Series' Journey at the linked Department", () => {
