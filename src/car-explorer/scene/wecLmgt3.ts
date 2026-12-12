@@ -18,10 +18,16 @@ import { buildRims, buildTyres, buildWheelNuts } from "./running.ts";
  */
 export const wecLmgt3AssemblyModels: readonly AssemblyModel[] = [
   {
-    id: "wec/lmgt3-bodywork",
+    id: "wec/lmgt3-body-and-chassis",
     explode: [0, 1.3, 0],
     components: [
       { id: "body-shell", build: buildGt3BodyShell, open: [0, 0, 0] },
+    ],
+  },
+  {
+    id: "wec/lmgt3-aerodynamics",
+    explode: [0, 1.55, 0],
+    components: [
       { id: "splitter", build: buildGt3Splitter, open: [0.45, -0.04, 0] },
       { id: "rear-wing", build: buildGt3RearWing, open: [-0.35, 0.45, 0] },
     ],
