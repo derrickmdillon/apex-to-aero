@@ -1,0 +1,17 @@
+name: Powertrain and Hybrid
+responsibility: >-
+  Looks after the engine and the hybrid system, and keeps the car within its
+  power and energy limits. On a Hypercar that means using the hybrid's energy
+  well over each stint while staying under the energy allowed per stint,
+  which sensors on the driveshafts measure.
+sources:
+  - title: "LMDh Technical Regulations (revision of 16 October 2025)"
+    publisher: ACO / IMSA
+    url: https://www.fia.com/system/files/documents/lmdh-technical-regulations-2025.10.16-blackline.pdf
+  - title: "WEC_2026_D01_Hypercar_Technical_Information_Amended"
+    publisher: FIA (WEC Committee)
+    url: https://www.fia.com/sites/default/files/wec_2026_d01_hypercar_technical_information_amended_25032026.pdf
+  - title: "Upfront: The Hypercar pioneers"
+    publisher: Race Engine Technology
+    url: https://www.raceenginetechnology.com/Suppliers/upfront-the-hypercar-pioneers
+verified: false

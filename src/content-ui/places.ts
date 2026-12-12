@@ -47,7 +47,10 @@ export function placeOf(ref: ContentRef): Place {
       return {
         kind: "Component",
         name: `${assembly.name}: ${component.name}`,
-        href: componentHref(component),
+        href: componentHref(
+          { ...component, class: assembly.class },
+          catalogue.get("series", component.series)
+        ),
       };
     }
     case "location": {
@@ -73,7 +76,7 @@ export function placeOf(ref: ContentRef): Place {
       return {
         kind: "Assembly",
         name: assembly.name,
-        href: assemblyHref(assembly),
+        href: assemblyHref(assembly, catalogue.get("series", assembly.series)),
       };
     }
     case "deep-dive":

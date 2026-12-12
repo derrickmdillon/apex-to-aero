@@ -110,7 +110,7 @@ function SeriesEntries({ series }: { series: Series }) {
       </EntryCard>
       {seriesWithCars.includes(series.id) ? (
         <EntryCard
-          route={{ screen: "car-explorer", series: series.id }}
+          route={{ screen: "car-explorer", series: series.id, class: null }}
           tag={`${series.name} · Explore`}
           title={`${series.shortName} Car Explorer`}
         >
@@ -161,8 +161,9 @@ function ScreenView({ route, search }: { route: Route; search: string }) {
     case "car-explorer":
       return (
         <CarExplorer
-          key={route.series}
+          key={`${route.series}/${route.class ?? ""}`}
           series={route.series}
+          carClass={route.class}
           part={componentAsked(search) ?? assemblyAsked(search)}
         />
       );
@@ -182,10 +183,7 @@ export function App({
   pathname: string;
   search: string;
 }) {
-  const route = routeFor(
-    pathname,
-    catalogue.allSeries().map((series) => series.id)
-  );
+  const route = routeFor(pathname, catalogue.allSeries());
   return (
     <>
       <TopNav route={route} />

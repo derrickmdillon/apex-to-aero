@@ -1,0 +1,51 @@
+class: hypercar
+name: Hybrid system
+owner: powertrain-and-hybrid
+summary: |-
+  The electric half of the car's power. Every LMDh Hypercar uses the same
+  hybrid system: a sealed kit from the appointed hybrid suppliers, which the
+  team may not open and only those suppliers may service. Its motor
+  generator sits between the engine and the gearbox and drives the rear
+  wheels, and a standard model, the same for every LMDh car, governs how
+  much energy it stores and how much power it gives. Run outside its limits,
+  it cuts its own power.
+
+  An LMH Hypercar uses its Manufacturer's own hybrid system instead, which
+  drives the front wheels, and only above a speed set by the Balance of
+  Performance.
+sources: &hybrid
+  - title: "LMDh Technical Regulations (revision of 16 October 2025)"
+    publisher: ACO / IMSA
+    url: https://www.fia.com/system/files/documents/lmdh-technical-regulations-2025.10.16-blackline.pdf
+  - title: "2026 Le Mans Hypercar Technical Regulations"
+    publisher: FIA / ACO
+    url: https://www.fia.com/system/files/documents/2026_lmh_technical_regs_2025.10.16_published_2025.10.17_clean_version_0.pdf
+  - title: "Bosch Motorsport is exclusive hybrid powertrain supplier for the new LMDh category"
+    publisher: Bosch
+    url: https://www.bosch-presse.de/pressportal/de/en/bosch-motorsport-is-exclusive-hybrid-powertrain-supplier-for-the-new-lmdh-category-219264.html
+verified: false
+components:
+  - id: motor-generator
+    name: Motor generator
+    summary: >-
+      The electric motor, built into the bellhousing between the engine and
+      the gearbox. It drives the rear wheels to add power, and recovers
+      energy into the battery when it works as a generator.
+    sources: *hybrid
+    verified: false
+  - id: battery
+    name: Battery
+    summary: >-
+      The energy store that the motor generator draws from and charges.
+      Like the rest of the kit it is sealed, and serviced only by its
+      supplier.
+    sources: *hybrid
+    verified: false
+  - id: control-electronics
+    name: Control electronics
+    summary: >-
+      The inverter, the DC-DC converter and the vehicle control unit, which
+      turn the battery's power into what the motor needs and keep the
+      system within the limits the standard model sets.
+    sources: *hybrid
+    verified: false

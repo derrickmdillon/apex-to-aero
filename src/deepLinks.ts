@@ -12,14 +12,36 @@ const COMPONENT = "component";
 const DEPARTMENT = "department";
 const LOCATION = "location";
 
-/** The path that opens `screen` for an entity's Series, asking for the entity under `key`. */
-function hrefTo(
-  screen: "journey" | "car-explorer",
+/** `path` asking for an entity under `key`. */
+function asking(path: string, key: string, id: string): string {
+  return `${path}?${new URLSearchParams({ [key]: id }).toString()}`;
+}
+
+/** The path that opens a Series' Journey, asking for the entity under `key`. */
+function journeyHref(key: string, entity: InSeries): string {
+  return asking(
+    pathFor({ screen: "journey", series: entity.series }),
+    key,
+    entity.id
+  );
+}
+
+/**
+ * The path that opens the Car Explorer on a part's Class, asking for the
+ * part under `key`. The path names the Class only when the Series has more
+ * than one, so a single-Class Series keeps its `/car-explorer/<series>`.
+ */
+function carExplorerHref(
   key: string,
-  entity: InSeries
+  part: OnCar,
+  series: SeriesClasses
 ): string {
-  const path = pathFor({ screen, series: entity.series });
-  return `${path}?${new URLSearchParams({ [key]: entity.id }).toString()}`;
+  const path = pathFor({
+    screen: "car-explorer",
+    series: part.series,
+    class: series.classes.length > 1 ? part.class : null,
+  });
+  return asking(path, key, part.id);
 }
 
 function asked(search: string, key: string): string | null {
@@ -32,22 +54,36 @@ interface InSeries {
   readonly series: SeriesId;
 }
 
-/** Where a Series' Car Explorer opens with one of its Assemblies selected. */
-export function assemblyHref(assembly: InSeries): string {
-  return hrefTo("car-explorer", ASSEMBLY, assembly);
+/** A part a Car Explorer link points at, with the Class whose Reference Car has it. */
+interface OnCar extends InSeries {
+  /** For a Component, its Assembly's Class. */
+  readonly class: string;
+}
+
+/** The Classes of a part's Series. */
+interface SeriesClasses {
+  readonly classes: readonly { readonly id: string }[];
 }
 
 /**
- * Where a Series' Car Explorer opens with one of its Components selected,
- * its Assembly opened out.
+ * Where the Car Explorer opens on an Assembly's Class with the Assembly
+ * selected. `series` is the Assembly's Series.
  */
-export function componentHref(component: InSeries): string {
-  return hrefTo("car-explorer", COMPONENT, component);
+export function assemblyHref(assembly: OnCar, series: SeriesClasses): string {
+  return carExplorerHref(ASSEMBLY, assembly, series);
+}
+
+/**
+ * Where the Car Explorer opens on a Component's Class with the Component
+ * selected, its Assembly opened out. `series` is the Component's Series.
+ */
+export function componentHref(component: OnCar, series: SeriesClasses): string {
+  return carExplorerHref(COMPONENT, component, series);
 }
 
 /** Where a Series' Journey shows one of its Departments. */
 export function departmentHref(department: InSeries): string {
-  return hrefTo("journey", DEPARTMENT, department);
+  return journeyHref(DEPARTMENT, department);
 }
 
 /**
@@ -56,7 +92,7 @@ export function departmentHref(department: InSeries): string {
  * once the guided path is finished (free roam).
  */
 export function locationHref(location: InSeries): string {
-  return hrefTo("journey", LOCATION, location);
+  return journeyHref(LOCATION, location);
 }
 
 /** The Location ID a Journey URL's query asks to open, if any. */

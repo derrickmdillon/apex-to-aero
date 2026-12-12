@@ -61,6 +61,8 @@ const CAR_EXPLORER_ENTRIES: ReadonlySet<string> = new Set([
   "f1/garage",
   "nascar-cup/cockpit",
   "nascar-cup/garage",
+  "wec/cockpit",
+  "wec/garage",
 ]);
 
 function CarExplorerEntry({ location }: { location: Location }) {
@@ -70,7 +72,11 @@ function CarExplorerEntry({ location }: { location: Location }) {
     <p className="location-panel__entry">
       <a
         className="button"
-        href={pathFor({ screen: "car-explorer", series: location.series })}
+        href={pathFor({
+          screen: "car-explorer",
+          series: location.series,
+          class: null,
+        })}
       >
         Open the Car Explorer
       </a>

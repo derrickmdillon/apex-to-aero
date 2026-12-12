@@ -57,8 +57,13 @@ function HomeCar({ car: key }: { car: CarKey }) {
   );
 }
 
-/** The Reference Cars the landing hero shows: every one, in catalogue order. */
-const homeCars = referenceCarsIn(catalogue);
+/**
+ * The Reference Cars the landing hero shows, in catalogue order: every one
+ * with exterior Assemblies chosen for the hero.
+ */
+const homeCars = referenceCarsIn(catalogue).filter(
+  (car) => landingModelsOf(car).length > 0
+);
 
 /**
  * Every registered Reference Car side by side, the first nearest the camera

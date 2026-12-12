@@ -1,0 +1,17 @@
+name: Trackside Engineering
+responsibility: >-
+  Sets up and runs the cars at the track. Each car has its own Car Engineer,
+  and the Department also keeps track of the team's tyres: how many it has
+  been allocated, where they are stored, and the pressures and cambers the
+  tyre maker sets.
+sources:
+  - title: "24 Hours of Le Mans – Anatomy of a racing team"
+    publisher: ACO (24h-lemans.com)
+    url: https://www.24h-lemans.com/en/news/24-hours-of-le-mans-anatomy-of-a-racing-team-46920
+  - title: "Who does what at the 24 Hours of Le Mans?"
+    publisher: ACO (24h-lemans.com)
+    url: https://www.24h-lemans.com/en/news/who-does-what-at-the-24-hours-of-le-mans-49258
+  - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+verified: false
