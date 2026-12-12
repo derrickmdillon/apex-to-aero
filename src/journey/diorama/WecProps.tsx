@@ -308,3 +308,114 @@ export function WecEcosystem() {
     </group>
   );
 }
+
+/** One car's signalling area: a desk with screens, three seats, a pit board. */
+function SignallingArea({ x }: { x: number }) {
+  const { structure, carbon } = scenePalette;
+  return (
+    <group position={[x, 0.3, 0]}>
+      <Box p={[0, 0.25, 0.35]} s={[2, 0.06, 0.4]} c={structure} />
+      <Box p={[0, 0.12, 0.52]} s={[2, 0.24, 0.08]} c={structure} />
+      {[-0.5, 0.5].map((dx) => (
+        <Screen key={dx} p={[dx, 0.5, 0.42]} s={[0.6, 0.3, 0.04]} />
+      ))}
+      {[-0.6, 0, 0.6].map((dx) => (
+        <SmallFigure key={dx} p={[dx, 0, -0.15]} scale={0.75} />
+      ))}
+      <Box p={[0.88, 0.55, 0.62]} s={[0.05, 1.1, 0.05]} c={carbon} />
+      <Box p={[0.88, 1.15, 0.64]} s={[0.5, 0.3, 0.04]} c={carbon} />
+    </group>
+  );
+}
+
+/**
+ * The team's stretch of pit wall, facing the track: two signalling areas
+ * side by side, the Hypercar's and the LMGT3 car's, each with at most three
+ * people and its own pit board. Sunshades are banned, so there is no canopy.
+ */
+export function WecPitWall() {
+  const { structure, structureLight } = scenePalette;
+  return (
+    <group>
+      <Box p={[0, 0.15, 0]} s={[4.6, 0.3, 1.2]} c={structureLight} />
+      <Box p={[0, 0.6, 0]} s={[0.06, 0.6, 1.1]} c={structure} />
+      {[-1.15, 1.15].map((x) => (
+        <SignallingArea key={x} x={x} />
+      ))}
+    </group>
+  );
+}
+
+/**
+ * The engineers' office beside the garages: a team truck with its side
+ * opened, a row of engineers at screens inside, and two more desks on the
+ * floor in front of it.
+ */
+export function WecEngineeringOffice() {
+  const { structure, structureLight, carbon } = scenePalette;
+  return (
+    <group>
+      <Box p={[0, 0.02, 0.6]} s={[4.2, 0.04, 1.4]} c={structureLight} />
+      <group position={[0, 0, -0.6]}>
+        <Box p={[0, 0.45, 0]} s={[4.2, 0.1, 1.4]} c={structureLight} />
+        <Box p={[0, 1.2, -0.67]} s={[4.2, 1.5, 0.06]} c={structure} />
+        {[-2.07, 2.07].map((x) => (
+          <Box key={x} p={[x, 1.2, 0]} s={[0.06, 1.5, 1.4]} c={structure} />
+        ))}
+        <Box p={[0, 1.97, 0]} s={[4.2, 0.06, 1.4]} c={carbon} />
+        {[-1.5, 1.5].flatMap((x) =>
+          [-0.55, 0.55].map((z) => (
+            <Wheel key={`${x},${z}`} p={[x, 0.2, z]} radius={0.2} width={0.2} />
+          ))
+        )}
+        {[-1.3, 0, 1.3].map((x) => (
+          <Desk key={x} p={[x, 0.5, -0.35]} />
+        ))}
+      </group>
+      {[-0.9, 0.9].map((x) => (
+        <Desk key={x} p={[x, 0.04, 0.5]} />
+      ))}
+    </group>
+  );
+}
+
+/** A Driver lying down along x, on a surface at the height of `p`. */
+function LyingFigure({ p }: { p: Vec3 }) {
+  return (
+    <group position={p} rotation-z={-Math.PI / 2}>
+      <SmallFigure p={[0, -0.45, 0]} scale={0.75} />
+    </group>
+  );
+}
+
+/**
+ * The drivers' room, cut open so the camera sees in: one Driver resting on a
+ * bed, one on the physio's table with the physio beside it, and one at a
+ * desk going over the data from their last stint.
+ */
+export function WecDriverRoom() {
+  const { structure, carbon } = scenePalette;
+  return (
+    <group>
+      <Room
+        width={4.2}
+        depth={3}
+        height={2}
+        walls="back-and-sides"
+        quartered={false}
+      />
+      {/* A bed against the back wall, with a Driver resting on it. */}
+      <Box p={[-1.2, 0.3, -1]} s={[1.5, 0.4, 0.7]} c={carbon} />
+      <LyingFigure p={[-1.2, 0.6, -1]} />
+      {/* The physio's table, a Driver on it and the physio beside it. */}
+      <Box p={[0.9, 0.45, -0.7]} s={[1.4, 0.08, 0.6]} c={structure} />
+      {[0.35, 1.45].map((x) => (
+        <Box key={x} p={[x, 0.25, -0.7]} s={[0.08, 0.35, 0.5]} c={structure} />
+      ))}
+      <LyingFigure p={[0.9, 0.62, -0.7]} />
+      <Figure p={[0.9, 0.1, -0.1]} />
+      {/* A Driver at a desk, going over the data. */}
+      <Desk p={[-1.1, 0.1, 0.5]} />
+    </group>
+  );
+}

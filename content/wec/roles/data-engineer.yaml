@@ -1,6 +1,6 @@
 name: Data Engineer
 department: electronics
-locations: [remote-operations]
+locations: [engineering-office, remote-operations]
 comparableTo: []
 summary: >-
   Downloads and analyses the data each car records. A WEC car sends only a

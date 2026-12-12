@@ -34,6 +34,34 @@ test("the WEC Journey opens at its Series Overview and walks to the cockpit and 
   await expect(page.getByRole("alert")).toBeHidden();
 });
 
+test("the WEC Journey continues from the garage to the pit wall, the engineering office and the driver room", async ({
+  page,
+}) => {
+  await openJourneyAt(page, "wec", "Garage");
+
+  await walkToStage(page, "Pit wall");
+  await expect(
+    page.getByRole("heading", { name: "Car Engineer", exact: true })
+  ).toBeVisible();
+  await expectStageDrawn(page);
+
+  await walkToStage(page, "Engineering office");
+  await expect(
+    page.getByRole("heading", { name: "Hybrid / Energy Engineer", exact: true })
+  ).toBeVisible();
+  await expectStageDrawn(page);
+
+  await walkToStage(page, "Driver room");
+  await expect(
+    page.getByRole("heading", {
+      name: "Physio / Performance Coach",
+      exact: true,
+    })
+  ).toBeVisible();
+  await expectStageDrawn(page);
+  await expect(page.getByRole("alert")).toBeHidden();
+});
+
 test("the series chooser switches to WEC and back, keeping each Series' Journey where the Learner left it", async ({
   page,
 }) => {
