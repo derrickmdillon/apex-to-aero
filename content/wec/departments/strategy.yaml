@@ -1,0 +1,10 @@
+name: Strategy
+responsibility: >-
+  Plans how both cars run the race, stint by stint: fuel and energy, tyres
+  and which Driver drives when, within each Class's rules. It reacts when a
+  Full Course Yellow or a Safety Car changes the race.
+sources:
+  - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+verified: false

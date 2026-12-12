@@ -1,0 +1,28 @@
+class: lmgt3
+name: Aerodynamics
+owner: aerodynamics
+summary: |-
+  The parts added to the LMGT3 car's body to press it onto the track. The
+  car's aerodynamic configurations are homologated after tests in the FIA
+  and ACO's wind tunnel, so the team works within the shapes that have
+  been approved.
+sources: &aero
+  - title: "2026 LMGT3 Technical Regulations"
+    publisher: FIA / ACO
+    url: https://www.fia.com/system/files/documents/2026_lmgt3_technical_regulations_2025.10.16_published_2025.10.17_clean_version.pdf
+verified: false
+components:
+  - id: splitter
+    name: Splitter
+    summary: >-
+      The flat blade under the front bumper, part of the car's homologated
+      aerodynamic configuration.
+    sources: *aero
+    verified: false
+  - id: rear-wing
+    name: Rear wing
+    summary: >-
+      The wing above the boot lid. Its angle may only be set within the
+      range homologated for the car.
+    sources: *aero
+    verified: false

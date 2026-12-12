@@ -121,10 +121,68 @@ describe("the real content files", () => {
     );
   });
 
-  it("end the WEC Journey at remote operations, the factory and then the Ecosystem", () => {
+  it("meet the Car Controller and the Refueller of Race Operations at the WEC garage, where the pit stops happen", () => {
+    const catalogue = realCatalogue();
+    const departmentOf = (role: string) =>
+      catalogue.get("department", catalogue.get("role", role).department).name;
+
+    expect(catalogue.rolesAt("wec/garage").map((r) => r.name)).toEqual(
+      expect.arrayContaining(["Car Controller", "Refueller"])
+    );
+    expect(departmentOf("wec/car-controller")).toBe("Race Operations");
+    expect(departmentOf("wec/refueller")).toBe("Race Operations");
+  });
+
+  it("meet the Car Engineer of Trackside Engineering and the Strategist at the WEC pit wall", () => {
+    const catalogue = realCatalogue();
+    const departmentOf = (role: string) =>
+      catalogue.get("department", catalogue.get("role", role).department).name;
+
+    expect(catalogue.rolesAt("wec/pit-wall").map((r) => r.name)).toEqual(
+      expect.arrayContaining(["Car Engineer", "Strategist"])
+    );
+    expect(departmentOf("wec/car-engineer")).toBe("Trackside Engineering");
+    expect(departmentOf("wec/strategist")).toBe("Strategy");
+  });
+
+  it("meet the Strategist, the Tyre Engineer and the Hybrid / Energy Engineer at the WEC engineering office", () => {
+    const catalogue = realCatalogue();
+    const departmentOf = (role: string) =>
+      catalogue.get("department", catalogue.get("role", role).department).name;
+
+    expect(
+      catalogue.rolesAt("wec/engineering-office").map((r) => r.name)
+    ).toEqual(
+      expect.arrayContaining([
+        "Strategist",
+        "Tyre Engineer",
+        "Hybrid / Energy Engineer",
+      ])
+    );
+    expect(departmentOf("wec/tyre-engineer")).toBe("Trackside Engineering");
+    expect(departmentOf("wec/hybrid-engineer")).toBe("Powertrain and Hybrid");
+  });
+
+  it("meet the Driver and the Physio / Performance Coach of the Drivers Department at the WEC driver room", () => {
+    const catalogue = realCatalogue();
+    const departmentOf = (role: string) =>
+      catalogue.get("department", catalogue.get("role", role).department).name;
+
+    expect(catalogue.rolesAt("wec/driver-room").map((r) => r.name)).toEqual(
+      expect.arrayContaining(["Driver", "Physio / Performance Coach"])
+    );
+    expect(departmentOf("wec/physio")).toBe("Drivers");
+  });
+
+  it("walk the WEC Journey outward through its eight Locations, from the cockpit to the Ecosystem", () => {
     const locations = realCatalogue().list("location", "wec");
 
-    expect(locations.map((l) => l.id).slice(-3)).toEqual([
+    expect(locations.map((l) => l.id)).toEqual([
+      "wec/cockpit",
+      "wec/garage",
+      "wec/pit-wall",
+      "wec/engineering-office",
+      "wec/driver-room",
       "wec/remote-operations",
       "wec/factory",
       "wec/ecosystem",
@@ -872,12 +930,13 @@ describe("the real content files", () => {
         { series: "f1", class: "f1" },
         { series: "nascar-cup", class: "next-gen" },
         { series: "wec", class: "hypercar" },
+        { series: "wec", class: "lmgt3" },
       ])
     );
     expect(referenceCarProblems(catalogue, registeredCarParts())).toEqual([]);
   });
 
-  it("open the WEC Car Explorer on the Hypercar, with or without the Class in the address", () => {
+  it("open the WEC Car Explorer on the Hypercar without a Class in the address, and on the Class the address names", () => {
     const catalogue = realCatalogue();
     const shown = (path: string) => {
       const route = routeFor(path, catalogue.allSeries());
@@ -893,6 +952,10 @@ describe("the real content files", () => {
     expect(shown("/car-explorer/wec/hypercar")).toEqual({
       series: "wec",
       class: "hypercar",
+    });
+    expect(shown("/car-explorer/wec/lmgt3")).toEqual({
+      series: "wec",
+      class: "lmgt3",
     });
     expect(shown("/car-explorer/f1")).toEqual({ series: "f1", class: "f1" });
   });

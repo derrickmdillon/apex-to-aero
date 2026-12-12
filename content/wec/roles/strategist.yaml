@@ -1,0 +1,19 @@
+name: Strategist
+department: strategy
+locations: [pit-wall, engineering-office]
+comparableTo: []
+summary: >-
+  Plans how each car runs the race, stint by stint: when it refuels, when it
+  changes tyres and which Driver drives when. The plan has to fit each
+  Class's rules: a Hypercar's energy limit per stint, and the minimum drive
+  times of an LMGT3 car's Bronze and Silver drivers. A Full Course Yellow or
+  a Safety Car closes the pit entry, so the Strategist must decide quickly
+  whether to stop before it does.
+sources:
+  - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+  - title: "WEC_2026_D01_Hypercar_Technical_Information_Amended"
+    publisher: FIA (WEC Committee)
+    url: https://www.fia.com/sites/default/files/wec_2026_d01_hypercar_technical_information_amended_25032026.pdf
+verified: false

@@ -177,6 +177,14 @@ Inter Variable is self-hosted, so the app needs no font CDN.
 - **Buttons** (when needed): 48px tall, radius 0, `label` type, padding 16px
   by 32px. Primary is a 1px `ink` outline on transparent; it fills `ink` with
   `canvas` text when pressed.
+- **Class switcher:** in the Car Explorer header, under the h1, a row of
+  segments, one per Class of the Series that has a Reference Car, each a
+  link to that Class's address with the Class's name in `label` type. The
+  segments are 48px tall, radius 0, with a shared 1px `ink` outline
+  (neighbours overlap by 1px); the Class shown fills `ink` with `canvas`
+  text and is marked as the current page, and hover tints the others
+  `hairline-faint`. It is shown only when a Series has more than one Class
+  with a Reference Car, so F1 and the NASCAR Cup Series have none.
 - **Status and alert messages** on the stage are centred `body` text on
   canvas; the loading message uses `muted`.
 
