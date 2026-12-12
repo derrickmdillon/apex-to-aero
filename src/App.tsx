@@ -183,10 +183,7 @@ export function App({
   pathname: string;
   search: string;
 }) {
-  const route = routeFor(
-    pathname,
-    catalogue.allSeries().map((series) => series.id)
-  );
+  const route = routeFor(pathname, catalogue.allSeries());
   return (
     <>
       <TopNav route={route} />

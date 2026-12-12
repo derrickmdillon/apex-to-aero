@@ -55,39 +55,52 @@ export function seriesOf(route: Route): SeriesId | null {
   }
 }
 
+/** A Series the catalogue holds, with the IDs of its Classes. */
+export interface KnownSeries {
+  readonly id: SeriesId;
+  readonly classes: readonly { readonly id: string }[];
+}
+
 /**
  * The screen a path opens, given the Series in the catalogue. An unknown
- * path, or a Series the catalogue doesn't hold, opens the landing screen.
+ * path, a Series the catalogue doesn't hold, or a Class its Series doesn't
+ * have opens the landing screen.
  */
 export function routeFor(
   pathname: string,
-  knownSeries: readonly SeriesId[]
+  knownSeries: readonly KnownSeries[]
 ): Route {
-  const [first, series, ...extra] = pathname.split("/").filter(Boolean);
+  const [first, seriesId, ...extra] = pathname.split("/").filter(Boolean);
+  const series = knownSeries.find((s) => s.id === seriesId);
   if (first === "car-explorer") {
-    return carExplorerRoute(series, extra, knownSeries);
+    return seriesId === undefined
+      ? { screen: "car-explorer", series: V1_SERIES, class: null }
+      : carExplorerRoute(series, extra);
   }
   if (extra.length > 0) return LANDING;
-  if (first === "dictionary" && series === undefined) {
+  if (first === "dictionary" && seriesId === undefined) {
     return { screen: "dictionary" };
   }
-  if (series === undefined || !knownSeries.includes(series)) return LANDING;
-  if (first === "journey") return { screen: "journey", series };
+  if (first === "journey" && series !== undefined) {
+    return { screen: "journey", series: series.id };
+  }
   return LANDING;
 }
 
-/** The Car Explorer a `/car-explorer/...` path opens, from the segments after it. */
+/**
+ * The Car Explorer a `/car-explorer/<series>/...` path opens, from its
+ * Series (if the catalogue holds it) and the segments after it.
+ */
 function carExplorerRoute(
-  series: string | undefined,
-  rest: readonly string[],
-  knownSeries: readonly SeriesId[]
+  series: KnownSeries | undefined,
+  rest: readonly string[]
 ): Route {
   const [carClass = null, ...extra] = rest;
-  if (series === undefined) {
-    return { screen: "car-explorer", series: V1_SERIES, class: null };
+  if (series === undefined || extra.length > 0) return LANDING;
+  if (carClass !== null && !series.classes.some((c) => c.id === carClass)) {
+    return LANDING;
   }
-  if (extra.length > 0 || !knownSeries.includes(series)) return LANDING;
-  return { screen: "car-explorer", series, class: carClass };
+  return { screen: "car-explorer", series: series.id, class: carClass };
 }
 
 /**

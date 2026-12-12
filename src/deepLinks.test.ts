@@ -12,13 +12,14 @@ import {
 import { routeFor } from "./screens.ts";
 
 /** A Series with one Class, and one with two. */
-const F1 = { classes: [{ id: "f1" }] };
-const WEC = { classes: [{ id: "hypercar" }, { id: "lmgt3" }] };
+const F1 = { id: "f1", classes: [{ id: "f1" }] };
+const NASCAR_CUP = { id: "nascar-cup", classes: [{ id: "next-gen" }] };
+const WEC = { id: "wec", classes: [{ id: "hypercar" }, { id: "lmgt3" }] };
 
 function open(href: string) {
   const url = new URL(href, "https://apex-to-aero.test");
   return {
-    route: routeFor(url.pathname, ["f1", "nascar-cup", "wec"]),
+    route: routeFor(url.pathname, [F1, NASCAR_CUP, WEC]),
     search: url.search,
   };
 }
@@ -55,7 +56,7 @@ describe("deep links between the Journey and the Car Explorer", () => {
     const { route, search } = open(
       assemblyHref(
         { id: "nascar-cup/chassis", series: "nascar-cup", class: "next-gen" },
-        { classes: [{ id: "next-gen" }] }
+        NASCAR_CUP
       )
     );
 

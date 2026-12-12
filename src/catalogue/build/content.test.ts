@@ -821,9 +821,8 @@ describe("the real content files", () => {
 
   it("open the WEC Car Explorer on the Hypercar, with or without the Class in the address", () => {
     const catalogue = realCatalogue();
-    const series = catalogue.allSeries().map((s) => s.id);
     const shown = (path: string) => {
-      const route = routeFor(path, series);
+      const route = routeFor(path, catalogue.allSeries());
       if (route.screen !== "car-explorer")
         throw new Error(`${path} isn't a Car Explorer`);
       return referenceCarFor(catalogue, route.series, route.class);

@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { routeFor, switchSeries } from "./screens.ts";
 
-const SERIES = ["f1", "nascar-cup"];
+/** The Series the catalogue holds, with their Classes. */
+const SERIES = [
+  { id: "f1", classes: [{ id: "f1" }] },
+  { id: "nascar-cup", classes: [{ id: "next-gen" }] },
+  { id: "wec", classes: [{ id: "hypercar" }, { id: "lmgt3" }] },
+];
 /** The Series with a Reference Car to explore. */
 const WITH_CARS = ["f1", "nascar-cup"];
 
@@ -26,12 +31,12 @@ describe("routeFor", () => {
   });
 
   it("opens a Class's Car Explorer from the Class in the address, and the Series' first Class without one", () => {
-    expect(routeFor("/car-explorer/wec/hypercar", [...SERIES, "wec"])).toEqual({
+    expect(routeFor("/car-explorer/wec/hypercar", SERIES)).toEqual({
       screen: "car-explorer",
       series: "wec",
       class: "hypercar",
     });
-    expect(routeFor("/car-explorer/wec/", [...SERIES, "wec"])).toEqual({
+    expect(routeFor("/car-explorer/wec/", SERIES)).toEqual({
       screen: "car-explorer",
       series: "wec",
       class: null,
@@ -60,6 +65,15 @@ describe("routeFor", () => {
       screen: "landing",
     });
     expect(routeFor("/journey/f1/extra", SERIES)).toEqual({
+      screen: "landing",
+    });
+  });
+
+  it("opens the landing screen for a Car Explorer address naming a Class the Series doesn't have", () => {
+    expect(routeFor("/car-explorer/f1/xyz", SERIES)).toEqual({
+      screen: "landing",
+    });
+    expect(routeFor("/car-explorer/wec/xyz", SERIES)).toEqual({
       screen: "landing",
     });
   });
