@@ -1,0 +1,20 @@
+name: ACO (Automobile Club de l'Ouest)
+type: sanctioning-body
+summary: >-
+  The club that organises the 24 Hours of Le Mans, and WEC's other Sanctioning
+  Body: the championship is the result of cooperation between the FIA and the
+  ACO. The ACO writes the Supplementary Regulations for Le Mans, which take
+  precedence there, and co-writes the technical rules for both Classes with
+  the FIA. With the FIA it sits on the WEC Committee, which sets the Balance
+  of Performance.
+sources:
+  - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+  - title: "2026 Le Mans Hypercar Technical Regulations"
+    publisher: FIA / ACO
+    url: https://www.fia.com/system/files/documents/2026_lmh_technical_regs_2025.10.16_published_2025.10.17_clean_version_0.pdf
+  - title: "2026 LMGT3 Technical Regulations"
+    publisher: FIA / ACO
+    url: https://www.fia.com/system/files/documents/2026_lmgt3_technical_regulations_2025.10.16_published_2025.10.17_clean_version.pdf
+verified: false

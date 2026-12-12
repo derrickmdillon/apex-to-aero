@@ -1,0 +1,10 @@
+name: Drivers
+responsibility: >-
+  Drives the cars in every session and race. Each car has its own crew of
+  two or three drivers who share it in stints, so the Department builds
+  crews that meet each Class's rules on driver ratings and drive times.
+sources:
+  - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+verified: false

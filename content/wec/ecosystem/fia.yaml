@@ -1,0 +1,16 @@
+name: FIA (Fédération Internationale de l'Automobile)
+type: sanctioning-body
+summary: >-
+  The world governing body for motor sport, and one of WEC's two Sanctioning
+  Bodies. It publishes the Sporting Regulations, appoints the Stewards and its
+  own delegates for every race, accepts the entries, and rates every driver
+  Platinum, Gold, Silver or Bronze. With the ACO it sits on the WEC Committee,
+  which sets the Balance of Performance.
+sources:
+  - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+  - title: "FIA Driver Categorisation"
+    publisher: FIA
+    url: https://www.fia.com/fia-driver-categorisation
+verified: false
