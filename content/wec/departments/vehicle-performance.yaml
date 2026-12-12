@@ -1,0 +1,15 @@
+name: Vehicle Performance
+responsibility: >-
+  Works out how to make each car faster from its data and its setup: the
+  suspension, the brakes and how the car is balanced. On an LMDh Hypercar
+  the suspension comes with the chassis bought from a chassis maker, but
+  the team chooses its own dampers, brakes and wheels, so much of the setup
+  work is in those parts.
+sources:
+  - title: "LMDh Technical Regulations (revision of 16 October 2025)"
+    publisher: ACO / IMSA
+    url: https://www.fia.com/system/files/documents/lmdh-technical-regulations-2025.10.16-blackline.pdf
+  - title: "24 Hours of Le Mans – Anatomy of a racing team"
+    publisher: ACO (24h-lemans.com)
+    url: https://www.24h-lemans.com/en/news/24-hours-of-le-mans-anatomy-of-a-racing-team-46920
+verified: false

@@ -1,0 +1,53 @@
+class: hypercar
+name: Electronics
+owner: electronics
+summary: |-
+  The control units, sensors and data systems on the car. The engine's
+  control unit is the Manufacturer's own, but every car must also carry a
+  set of systems the FIA and the ACO make compulsory, from suppliers they
+  list, so the officials see the same data from every car: a data logger,
+  a telemetry and marshalling unit, timing transponders and an accident
+  data recorder.
+sources: &electronics
+  - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+  - title: "List of suppliers of mandatory equipments and systems for eligible cars in WEC (Technical List n°46)"
+    publisher: FIA
+    url: https://www.fia.com/sites/default/files/2026_tl_46-wec_mandatory_equipment_and_systems.pdf
+  - title: "LMDh Technical Regulations (revision of 16 October 2025)"
+    publisher: ACO / IMSA
+    url: https://www.fia.com/system/files/documents/lmdh-technical-regulations-2025.10.16-blackline.pdf
+verified: false
+components:
+  - id: ecu
+    name: Engine control unit
+    summary: >-
+      The Manufacturer's control unit that runs the engine. It works with
+      the hybrid system's own control unit, which is part of the common
+      kit.
+    sources: *electronics
+    verified: false
+  - id: data-logger
+    name: Data logger
+    summary: >-
+      The compulsory logger that records the car's sensors. Telemetry from
+      the car is limited, so most of the data is downloaded in the garage
+      after each run, and the team must send it to the officials.
+    sources: *electronics
+    verified: false
+  - id: telemetry-unit
+    name: Telemetry and marshalling unit
+    summary: >-
+      The compulsory unit that links the car to the officials, and shows
+      the driver the marshals' flags and messages on a display in the
+      cockpit.
+    sources: *electronics
+    verified: false
+  - id: accident-data-recorder
+    name: Accident data recorder
+    summary: >-
+      The compulsory recorder that measures the forces on the car in an
+      accident.
+    sources: *electronics
+    verified: false

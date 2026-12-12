@@ -14,6 +14,7 @@ import {
   loftSteps,
   plate,
   roundedOutline,
+  sectionAlong,
   station,
   stationLoft,
   type Station,
@@ -25,7 +26,7 @@ import { TYRE_RADIUS, type WheelLayout } from "./running.ts";
 const SEGS = 72;
 
 /** Where the axles sit along the car: a wheelbase of about 3.1 m. */
-const AXLES = { front: 1.6, rear: -1.5 } as const;
+export const AXLES = { front: 1.6, rear: -1.5 } as const;
 
 /**
  * The wheels: 18-inch wheels, the rear tyres wider than the fronts
@@ -74,19 +75,39 @@ const engineCover: Station[] = [
   station(-2.45, 0.2, 0.45, 0.66, { nTop: 2.4, nBottom: 4 }),
 ];
 
+const lowerBodyAt = sectionAlong(lowerBody);
+
+/** The height of the lower body's top surface at x, a distance z from the centre line. */
+export function bodyTopAt(x: number, z: number): number {
+  const s = lowerBodyAt(x);
+  const across = Math.min(Math.abs(z - s.cz) / s.hw, 1);
+  return s.mid + (s.top - s.mid) * (1 - across ** s.nTop) ** (1 / s.nTop);
+}
+
+/** Where each fender's crown sits across the car. */
+const FENDER_Z = 0.78;
+
 /**
- * A fender over one axle on `side`: a lip that rises out of the lower body
- * ahead of the wheel, arches over the tyre without covering it, and drops
- * back into the body behind it. Its outer face sits just proud of the tyre.
+ * A fender over one axle on `side`: a lip that grows out of the lower body
+ * ahead of the wheel, arches over the tyre without covering it, and sinks
+ * back into the body behind it. Its ends are thin and just under the body's
+ * surface, so the lip blends into the body instead of ending in a cap. Its
+ * outer face sits just proud of the tyre.
  */
 function fender(axleX: number, side: 1 | -1, height: number): Station[] {
-  const shape = { nTop: 2.4, nBottom: 3, cz: 0.78 * side };
+  const shape = { nTop: 2.4, nBottom: 3, cz: FENDER_Z * side };
+  const sunk = (x: number, hw: number) => {
+    const top = bodyTopAt(x, FENDER_Z) - 0.02;
+    return station(x, hw, top - 0.12, top, shape);
+  };
   return [
-    station(axleX + 0.66, 0.16, 0.3, 0.48, shape),
-    station(axleX + 0.42, 0.21, 0.52, height - 0.12, shape),
+    sunk(axleX + 0.72, 0.06),
+    sunk(axleX + 0.6, 0.16),
+    station(axleX + 0.4, 0.21, 0.5, height - 0.12, shape),
     station(axleX, 0.22, 0.75, height, shape),
-    station(axleX - 0.42, 0.21, 0.52, height - 0.12, shape),
-    station(axleX - 0.62, 0.17, 0.3, 0.5, shape),
+    station(axleX - 0.4, 0.21, 0.5, height - 0.12, shape),
+    sunk(axleX - 0.58, 0.16),
+    sunk(axleX - 0.7, 0.06),
   ];
 }
 
@@ -153,17 +174,18 @@ export function buildPrototypeBodyPanels(m: CarMaterials): Mesh[] {
     wheelArch("front", side, m),
     wheelArch("rear", side, m),
   ]);
-  // The glass overlaps the roof a little, and stands just proud of it.
-  const glass = canopy.map((s) => ({
-    ...s,
-    hw: s.hw + 0.006,
-    top: s.top + 0.006,
-  }));
+  // The roof runs forward under the glass. The glass stands just proud of
+  // it at the front and sinks just under it towards the back, so the two
+  // meet along a curve on the canopy, not at the glass's square end.
+  const glass = canopy.map((s) => {
+    const proud = s.x > 0.5 ? 0.006 : -0.012;
+    return { ...s, hw: s.hw + proud, top: s.top + proud };
+  });
   return [
     part("lower-body", lofted(lowerBody), m.paint),
     ...atWheels,
-    part("roof", loft(canopy, 0.3, -0.9), m.paint),
-    part("windscreen", loft(glass, 1.13, 0.22), m.glass),
+    part("roof", loft(canopy, 0.9, -0.9), m.paint),
+    part("windscreen", loft(glass, 1.13, 0.1), m.glass),
   ];
 }
 

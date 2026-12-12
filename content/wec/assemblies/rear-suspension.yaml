@@ -1,0 +1,27 @@
+class: hypercar
+name: Rear suspension
+owner: vehicle-performance
+summary: |-
+  The wishbones, dampers and springs that hold each rear wheel to the car.
+  As at the front, an LMDh car's rear suspension comes with the chassis,
+  and the team chooses its own dampers.
+sources: &rear
+  - title: "LMDh Technical Regulations (revision of 16 October 2025)"
+    publisher: ACO / IMSA
+    url: https://www.fia.com/system/files/documents/lmdh-technical-regulations-2025.10.16-blackline.pdf
+verified: false
+components:
+  - id: wishbones
+    name: Wishbones
+    summary: >-
+      The upper and lower arms that link each rear upright to the gearbox,
+      and the uprights the rear wheels turn on.
+    sources: *rear
+    verified: false
+  - id: dampers
+    name: Dampers and springs
+    summary: >-
+      The dampers and springs that control how each rear wheel moves, and
+      the anti-roll bar between the two sides.
+    sources: *rear
+    verified: false

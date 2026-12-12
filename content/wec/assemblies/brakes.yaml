@@ -1,0 +1,40 @@
+class: hypercar
+name: Brakes
+owner: vehicle-performance
+summary: |-
+  A disc and calliper at each wheel. On an LMDh Hypercar the team chooses
+  its own brakes, within a capped price for the discs and pads. The rear
+  brakes are controlled by wire: the brake-by-wire system, part of the
+  common hybrid kit, shares the braking at the rear between the friction
+  brakes and the hybrid's motor generator, which recovers energy as it
+  slows the car.
+sources: &brakes
+  - title: "LMDh Technical Regulations (revision of 16 October 2025)"
+    publisher: ACO / IMSA
+    url: https://www.fia.com/system/files/documents/lmdh-technical-regulations-2025.10.16-blackline.pdf
+  - title: "Bosch Motorsport is exclusive hybrid powertrain supplier for the new LMDh category"
+    publisher: Bosch
+    url: https://www.bosch-presse.de/pressportal/de/en/bosch-motorsport-is-exclusive-hybrid-powertrain-supplier-for-the-new-lmdh-category-219264.html
+verified: false
+components:
+  - id: discs
+    name: Brake discs
+    summary: >-
+      The discs inside each wheel that the pads squeeze. The discs and pads
+      wear through a race, and teams may change them in a pit stop.
+    sources: *brakes
+    verified: false
+  - id: callipers
+    name: Callipers
+    summary: >-
+      The calliper at each disc that holds the pads and squeezes them onto
+      the disc when the driver brakes.
+    sources: *brakes
+    verified: false
+  - id: brake-by-wire
+    name: Brake-by-wire
+    summary: >-
+      The control unit that works the rear brakes electronically, blending
+      the friction brakes with the motor generator's energy recovery.
+    sources: *brakes
+    verified: false

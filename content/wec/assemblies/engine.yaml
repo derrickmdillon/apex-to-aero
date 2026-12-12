@@ -1,0 +1,37 @@
+class: hypercar
+name: Engine
+owner: powertrain-and-hybrid
+summary: |-
+  The combustion engine behind the driver, which drives the rear wheels
+  through the gearbox. It is the Manufacturer's own: every LMDh car shares
+  the same hybrid system, but not the same engine, so the engine is one of
+  the main things that makes one Manufacturer's car different from
+  another's.
+
+  The engine is homologated with a power curve. Balance of Performance
+  shows up here as power: it sets how far above or below that curve a car
+  may run (see "Balance of Performance" in the Series Overview).
+sources: &engine
+  - title: "LMDh Technical Regulations (revision of 16 October 2025)"
+    publisher: ACO / IMSA
+    url: https://www.fia.com/system/files/documents/lmdh-technical-regulations-2025.10.16-blackline.pdf
+  - title: "2026 Le Mans Hypercar Technical Regulations"
+    publisher: FIA / ACO
+    url: https://www.fia.com/system/files/documents/2026_lmh_technical_regs_2025.10.16_published_2025.10.17_clean_version_0.pdf
+verified: false
+components:
+  - id: block
+    name: Engine block
+    summary: >-
+      The engine itself: its block, cylinder heads and the parts inside
+      them. Together with the hybrid system, the car may put at most about
+      500 kW through its rear wheels.
+    sources: *engine
+    verified: false
+  - id: exhaust
+    name: Exhaust
+    summary: >-
+      The pipes that carry the exhaust gas from the engine out of the back
+      of the car.
+    sources: *engine
+    verified: false

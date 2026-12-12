@@ -849,4 +849,22 @@ describe("the real content files", () => {
     expect(owners.length).toBeGreaterThanOrEqual(3);
     expect(new Set(owners)).toEqual(new Set(["wec"]));
   });
+
+  it("build the WEC Hypercar from about 16 Assemblies, each broken into Components, the suspension and brakes owned by Vehicle Performance", () => {
+    const catalogue = realCatalogue();
+    const hypercar = catalogue
+      .list("assembly", "wec")
+      .filter((a) => a.class === "hypercar");
+
+    expect(hypercar.length).toBeGreaterThanOrEqual(14);
+    expect(hypercar.length).toBeLessThanOrEqual(18);
+    expect(
+      hypercar.filter((a) => a.components.length === 0).map((a) => a.name)
+    ).toEqual([]);
+    expect(
+      catalogue.assembliesOwnedBy("wec/vehicle-performance").map((a) => a.name)
+    ).toEqual(
+      expect.arrayContaining(["Front suspension", "Rear suspension", "Brakes"])
+    );
+  });
 });

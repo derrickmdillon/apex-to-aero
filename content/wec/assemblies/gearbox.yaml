@@ -1,0 +1,43 @@
+class: hypercar
+name: Gearbox
+owner: powertrain-and-hybrid
+summary: |-
+  The sequential gearbox behind the engine, with the differential and the
+  driveshafts out to the rear wheels. Every LMDh Hypercar uses the same
+  gearbox, from one appointed supplier, as part of the common parts around
+  the hybrid system. An LMH Hypercar's gearbox is its Manufacturer's
+  choice.
+
+  Balance of Performance shows up here as energy: sensors on the
+  driveshafts measure the energy the car uses in each stint, which must
+  stay under the limit the Balance of Performance sets (see "Balance of
+  Performance" in the Series Overview).
+sources: &gearbox
+  - title: "LMDh Technical Regulations (revision of 16 October 2025)"
+    publisher: ACO / IMSA
+    url: https://www.fia.com/system/files/documents/lmdh-technical-regulations-2025.10.16-blackline.pdf
+  - title: "Bosch Motorsport is exclusive hybrid powertrain supplier for the new LMDh category"
+    publisher: Bosch
+    url: https://www.bosch-presse.de/pressportal/de/en/bosch-motorsport-is-exclusive-hybrid-powertrain-supplier-for-the-new-lmdh-category-219264.html
+  - title: "WEC_2026_D01_Hypercar_Technical_Information_Amended"
+    publisher: FIA (WEC Committee)
+    url: https://www.fia.com/sites/default/files/wec_2026_d01_hypercar_technical_information_amended_25032026.pdf
+verified: false
+components:
+  - id: case
+    name: Gearbox case
+    summary: >-
+      The gearbox's main housing, holding the gears, and the differential
+      housing behind it. The hybrid's motor generator sits in the
+      bellhousing at its front.
+    sources: *gearbox
+    verified: false
+  - id: driveshafts
+    name: Driveshafts and torque sensors
+    summary: >-
+      The shafts from the differential to each rear wheel. Each carries a
+      sensor that measures the torque through it, from which the car's
+      energy use in each stint is counted, pit exit to pit entry, as a
+      virtual energy tank.
+    sources: *gearbox
+    verified: false

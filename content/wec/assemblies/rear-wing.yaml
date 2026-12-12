@@ -1,0 +1,37 @@
+class: hypercar
+name: Rear wing
+owner: aerodynamics
+summary: |-
+  The wing across the tail of the car, which pushes the rear tyres onto the
+  track. It is the Manufacturer's design, within the homologated shape, and
+  it may not move to change the aerodynamics while the car is moving: the
+  team sets its angle in the garage for each track.
+sources: &wing
+  - title: "LMDh Technical Regulations (revision of 16 October 2025)"
+    publisher: ACO / IMSA
+    url: https://www.fia.com/system/files/documents/lmdh-technical-regulations-2025.10.16-blackline.pdf
+  - title: "WEC_2026_D01_Hypercar_Technical_Information_Amended"
+    publisher: FIA (WEC Committee)
+    url: https://www.fia.com/sites/default/files/wec_2026_d01_hypercar_technical_information_amended_25032026.pdf
+verified: false
+components:
+  - id: wing-elements
+    name: Wing elements
+    summary: >-
+      The main plane and the smaller flap above its trailing edge, with a
+      small lip, the gurney, along the back of the flap.
+    sources: *wing
+    verified: false
+  - id: endplates
+    name: Endplates
+    summary: >-
+      The upright plates at each end of the wing, which hold the elements
+      and stop air spilling round their tips.
+    sources: *wing
+    verified: false
+  - id: supports
+    name: Supports
+    summary: >-
+      The two pylons that carry the wing above the tail.
+    sources: *wing
+    verified: false
