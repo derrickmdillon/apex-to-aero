@@ -119,6 +119,34 @@ describe("the real content files", () => {
     );
   });
 
+  it("end the WEC Journey at remote operations, the factory and then the Ecosystem", () => {
+    const locations = realCatalogue().list("location", "wec");
+
+    expect(locations.map((l) => l.id).slice(-3)).toEqual([
+      "wec/remote-operations",
+      "wec/factory",
+      "wec/ecosystem",
+    ]);
+  });
+
+  it("show both Sanctioning Bodies, the Manufacturers, and the chassis, hybrid, tyre, fuel and timing Suppliers in the WEC Ecosystem", () => {
+    const ecosystem = realCatalogue().list("ecosystem", "wec");
+    const namesOf = (type: string) =>
+      ecosystem.filter((e) => e.type === type).map((e) => e.name);
+
+    expect(namesOf("sanctioning-body")).toHaveLength(2);
+    expect(namesOf("manufacturer")).toEqual(["Manufacturers"]);
+    expect(namesOf("supplier")).toEqual(
+      expect.arrayContaining([
+        "LMDh chassis makers",
+        "LMDh hybrid suppliers",
+        "Tyre suppliers",
+        "Fuel supplier",
+        "Timing supplier",
+      ])
+    );
+  });
+
   it("teach the stint in the WEC Overview's driver line-ups and at the cockpit", () => {
     const taught = realCatalogue().whereTaught("wec/stint");
 
