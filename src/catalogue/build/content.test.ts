@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { registeredCarParts } from "../../car-explorer/scene/referenceCars.ts";
 import {
+  referenceCarFor,
   referenceCarProblems,
   referenceCarsIn,
 } from "../../car-explorer/seriesWithCars.ts";
+import { routeFor } from "../../screens.ts";
 import { hasLocationProp } from "../../journey/diorama/locationProps.ts";
 import { createCatalogue, type Catalogue } from "../catalogue.ts";
 import { CONTENT_DIR, readContentFiles } from "./files.ts";
@@ -797,8 +799,41 @@ describe("the real content files", () => {
       expect.arrayContaining([
         { series: "f1", class: "f1" },
         { series: "nascar-cup", class: "next-gen" },
+        { series: "wec", class: "hypercar" },
       ])
     );
     expect(referenceCarProblems(catalogue, registeredCarParts())).toEqual([]);
+  });
+
+  it("open the WEC Car Explorer on the Hypercar, with or without the Class in the address", () => {
+    const catalogue = realCatalogue();
+    const series = catalogue.allSeries().map((s) => s.id);
+    const shown = (path: string) => {
+      const route = routeFor(path, series);
+      if (route.screen !== "car-explorer")
+        throw new Error(`${path} isn't a Car Explorer`);
+      return referenceCarFor(catalogue, route.series, route.class);
+    };
+
+    expect(shown("/car-explorer/wec")).toEqual({
+      series: "wec",
+      class: "hypercar",
+    });
+    expect(shown("/car-explorer/wec/hypercar")).toEqual({
+      series: "wec",
+      class: "hypercar",
+    });
+    expect(shown("/car-explorer/f1")).toEqual({ series: "f1", class: "f1" });
+  });
+
+  it("give every WEC Hypercar Assembly an owning WEC Department", () => {
+    const catalogue = realCatalogue();
+    const owners = catalogue
+      .list("assembly", "wec")
+      .filter((a) => a.class === "hypercar")
+      .map((a) => catalogue.get("department", a.owner).series);
+
+    expect(owners.length).toBeGreaterThanOrEqual(3);
+    expect(new Set(owners)).toEqual(new Set(["wec"]));
   });
 });

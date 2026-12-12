@@ -1,6 +1,8 @@
 /**
  * The app's screens and the paths that open them. The Journey and the Car
  * Explorer take a Series: `/journey/<series>` and `/car-explorer/<series>`.
+ * The Car Explorer may also name a Class: `/car-explorer/<series>/<class>`
+ * (ADR-0004); without one it opens the Series' first Class.
  */
 import type { SeriesId } from "./catalogue/model.ts";
 
@@ -9,7 +11,16 @@ export type Route =
   | { readonly screen: "landing" }
   | { readonly screen: "dictionary" }
   | { readonly screen: "journey"; readonly series: SeriesId }
-  | { readonly screen: "car-explorer"; readonly series: SeriesId };
+  | {
+      readonly screen: "car-explorer";
+      readonly series: SeriesId;
+      /**
+       * The Class the address names, or `null` for none: the Series' first
+       * Class. A Class with no Reference Car opens the first one too
+       * (`referenceCarFor`).
+       */
+      readonly class: string | null;
+    };
 
 /** The Series a v1 `/car-explorer` link opens. */
 const V1_SERIES: SeriesId = "f1";
@@ -26,7 +37,9 @@ export function pathFor(route: Route): string {
     case "journey":
       return `/journey/${route.series}`;
     case "car-explorer":
-      return `/car-explorer/${route.series}`;
+      return route.class === null
+        ? `/car-explorer/${route.series}`
+        : `/car-explorer/${route.series}/${route.class}`;
   }
 }
 
@@ -51,18 +64,30 @@ export function routeFor(
   knownSeries: readonly SeriesId[]
 ): Route {
   const [first, series, ...extra] = pathname.split("/").filter(Boolean);
+  if (first === "car-explorer") {
+    return carExplorerRoute(series, extra, knownSeries);
+  }
   if (extra.length > 0) return LANDING;
-  if (first === undefined) return LANDING;
   if (first === "dictionary" && series === undefined) {
     return { screen: "dictionary" };
   }
-  if (first === "car-explorer" && series === undefined) {
-    return { screen: "car-explorer", series: V1_SERIES };
-  }
   if (series === undefined || !knownSeries.includes(series)) return LANDING;
   if (first === "journey") return { screen: "journey", series };
-  if (first === "car-explorer") return { screen: "car-explorer", series };
   return LANDING;
+}
+
+/** The Car Explorer a `/car-explorer/...` path opens, from the segments after it. */
+function carExplorerRoute(
+  series: string | undefined,
+  rest: readonly string[],
+  knownSeries: readonly SeriesId[]
+): Route {
+  const [carClass = null, ...extra] = rest;
+  if (series === undefined) {
+    return { screen: "car-explorer", series: V1_SERIES, class: null };
+  }
+  if (extra.length > 0 || !knownSeries.includes(series)) return LANDING;
+  return { screen: "car-explorer", series, class: carClass };
 }
 
 /**
@@ -79,7 +104,7 @@ export function switchSeries(
   switch (route.screen) {
     case "car-explorer":
       return withCars.includes(series)
-        ? { screen: "car-explorer", series }
+        ? { screen: "car-explorer", series, class: null }
         : { screen: "journey", series };
     case "journey":
     case "landing":

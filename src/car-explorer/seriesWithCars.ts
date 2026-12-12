@@ -47,6 +47,24 @@ export function firstReferenceCarOf(
   return car;
 }
 
+/**
+ * The Reference Car the Car Explorer shows for a Series and the Class its
+ * address names: that Class's car, or the Series' first car when the
+ * address names no Class (`null`) or one without a Reference Car. Ask only
+ * for a Series with a Reference Car.
+ */
+export function referenceCarFor(
+  catalogue: Catalogue,
+  series: SeriesId,
+  carClass: string | null
+): CarKey {
+  return (
+    referenceCarsIn(catalogue).find(
+      (c) => c.series === series && c.class === carClass
+    ) ?? firstReferenceCarOf(catalogue, series)
+  );
+}
+
 /** A registered Reference Car and the IDs of every part it draws. */
 export interface RegisteredParts {
   readonly car: CarKey;

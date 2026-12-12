@@ -21,6 +21,20 @@ describe("routeFor", () => {
     expect(routeFor("/car-explorer/nascar-cup", SERIES)).toEqual({
       screen: "car-explorer",
       series: "nascar-cup",
+      class: null,
+    });
+  });
+
+  it("opens a Class's Car Explorer from the Class in the address, and the Series' first Class without one", () => {
+    expect(routeFor("/car-explorer/wec/hypercar", [...SERIES, "wec"])).toEqual({
+      screen: "car-explorer",
+      series: "wec",
+      class: "hypercar",
+    });
+    expect(routeFor("/car-explorer/wec/", [...SERIES, "wec"])).toEqual({
+      screen: "car-explorer",
+      series: "wec",
+      class: null,
     });
   });
 
@@ -28,10 +42,12 @@ describe("routeFor", () => {
     expect(routeFor("/car-explorer", SERIES)).toEqual({
       screen: "car-explorer",
       series: "f1",
+      class: null,
     });
     expect(routeFor("/car-explorer/", SERIES)).toEqual({
       screen: "car-explorer",
       series: "f1",
+      class: null,
     });
   });
 
@@ -53,11 +69,11 @@ describe("switching Series", () => {
   it("keeps the Learner in the Car Explorer or the Journey", () => {
     expect(
       switchSeries(
-        { screen: "car-explorer", series: "f1" },
+        { screen: "car-explorer", series: "f1", class: null },
         "nascar-cup",
         WITH_CARS
       )
-    ).toEqual({ screen: "car-explorer", series: "nascar-cup" });
+    ).toEqual({ screen: "car-explorer", series: "nascar-cup", class: null });
     expect(
       switchSeries({ screen: "journey", series: "nascar-cup" }, "f1", WITH_CARS)
     ).toEqual({ screen: "journey", series: "f1" });
@@ -65,9 +81,11 @@ describe("switching Series", () => {
 
   it("opens the Series' Journey from the Car Explorer when that Series has no Reference Car yet", () => {
     expect(
-      switchSeries({ screen: "car-explorer", series: "f1" }, "nascar-cup", [
-        "f1",
-      ])
+      switchSeries(
+        { screen: "car-explorer", series: "f1", class: null },
+        "nascar-cup",
+        ["f1"]
+      )
     ).toEqual({ screen: "journey", series: "nascar-cup" });
   });
 
