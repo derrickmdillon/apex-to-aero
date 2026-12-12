@@ -1,0 +1,21 @@
+name: Data Engineer
+department: electronics
+locations: [engineering-office, remote-operations]
+comparableTo: []
+summary: >-
+  Downloads and analyses the data each car records. A WEC car sends only a
+  few channels of live data, so most of it is downloaded from the car when
+  it comes in and run through automated analysis, at the track and by
+  engineers following the race from the factory. The team must also send
+  the recorded data to the officials at every refuelling stop.
+sources:
+  - title: "Upfront: The Hypercar pioneers"
+    publisher: Race Engine Technology
+    url: https://www.raceenginetechnology.com/Suppliers/upfront-the-hypercar-pioneers
+  - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+  - title: "24 Hours of Le Mans – Anatomy of a racing team"
+    publisher: ACO (24h-lemans.com)
+    url: https://www.24h-lemans.com/en/news/24-hours-of-le-mans-anatomy-of-a-racing-team-46920
+verified: false

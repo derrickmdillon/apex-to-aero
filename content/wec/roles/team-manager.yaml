@@ -1,0 +1,17 @@
+name: Team Manager
+department: team-management
+locations: [garage]
+comparableTo: []
+summary: >-
+  Organises the team at the track and speaks for it to the officials. The
+  Team Manager must attend the Race Director's briefing at every race,
+  receives Race Control's messages, and must tell timing and Race Control
+  at once if the Driver in the car isn't the one shown.
+sources:
+  - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+  - title: "Who does what at the 24 Hours of Le Mans?"
+    publisher: ACO (24h-lemans.com)
+    url: https://www.24h-lemans.com/en/news/who-does-what-at-the-24-hours-of-le-mans-49258
+verified: false

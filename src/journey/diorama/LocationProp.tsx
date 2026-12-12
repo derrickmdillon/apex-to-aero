@@ -24,9 +24,12 @@ import {
 import {
   WecCockpit,
   WecDriverRoom,
+  WecEcosystem,
   WecEngineeringOffice,
+  WecFactory,
   WecGarage,
   WecPitWall,
+  WecRemoteOperations,
 } from "./WecProps.tsx";
 
 const props: Readonly<Record<PropLocationId, ComponentType>> = {
@@ -48,6 +51,9 @@ const props: Readonly<Record<PropLocationId, ComponentType>> = {
   "wec/pit-wall": WecPitWall,
   "wec/engineering-office": WecEngineeringOffice,
   "wec/driver-room": WecDriverRoom,
+  "wec/remote-operations": WecRemoteOperations,
+  "wec/factory": WecFactory,
+  "wec/ecosystem": WecEcosystem,
 };
 
 /**

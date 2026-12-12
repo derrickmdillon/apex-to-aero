@@ -1,0 +1,18 @@
+name: Car Build
+responsibility: >-
+  Builds the cars and rebuilds them between races. An LMDh Hypercar is
+  built on the spine bought from a chassis maker, with the Manufacturer's
+  own engine, bodywork and electronics and the shared hybrid system added;
+  the LMGT3 car is a model built and homologated by its Manufacturer, which
+  the team prepares for racing.
+sources:
+  - title: "LMDh Technical Regulations (revision of 16 October 2025)"
+    publisher: ACO / IMSA
+    url: https://www.fia.com/system/files/documents/lmdh-technical-regulations-2025.10.16-blackline.pdf
+  - title: "2026 LMGT3 Technical Regulations"
+    publisher: FIA / ACO
+    url: https://www.fia.com/system/files/documents/2026_lmgt3_technical_regulations_2025.10.16_published_2025.10.17_clean_version.pdf
+  - title: "Upfront: The Hypercar pioneers"
+    publisher: Race Engine Technology
+    url: https://www.raceenginetechnology.com/Suppliers/upfront-the-hypercar-pioneers
+verified: false

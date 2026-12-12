@@ -133,16 +133,11 @@ describe("the real content files", () => {
     expect(departmentOf("wec/refueller")).toBe("Race Operations");
   });
 
-  it("continue the WEC Journey from the garage to the pit wall, meeting the Car Engineer of Trackside Engineering and the Strategist there", () => {
+  it("meet the Car Engineer of Trackside Engineering and the Strategist at the WEC pit wall", () => {
     const catalogue = realCatalogue();
-    const locations = catalogue.list("location", "wec");
     const departmentOf = (role: string) =>
       catalogue.get("department", catalogue.get("role", role).department).name;
 
-    expect(locations.slice(1, 3).map((l) => l.id)).toEqual([
-      "wec/garage",
-      "wec/pit-wall",
-    ]);
     expect(catalogue.rolesAt("wec/pit-wall").map((r) => r.name)).toEqual(
       expect.arrayContaining(["Car Engineer", "Strategist"])
     );
@@ -150,16 +145,11 @@ describe("the real content files", () => {
     expect(departmentOf("wec/strategist")).toBe("Strategy");
   });
 
-  it("continue the WEC Journey from the pit wall to the engineering office, meeting the Strategist, the Tyre Engineer and the Hybrid / Energy Engineer there", () => {
+  it("meet the Strategist, the Tyre Engineer and the Hybrid / Energy Engineer at the WEC engineering office", () => {
     const catalogue = realCatalogue();
-    const locations = catalogue.list("location", "wec");
     const departmentOf = (role: string) =>
       catalogue.get("department", catalogue.get("role", role).department).name;
 
-    expect(locations.slice(2, 4).map((l) => l.id)).toEqual([
-      "wec/pit-wall",
-      "wec/engineering-office",
-    ]);
     expect(
       catalogue.rolesAt("wec/engineering-office").map((r) => r.name)
     ).toEqual(
@@ -173,20 +163,78 @@ describe("the real content files", () => {
     expect(departmentOf("wec/hybrid-engineer")).toBe("Powertrain and Hybrid");
   });
 
-  it("continue the WEC Journey from the engineering office to the driver room, meeting the Driver and the Physio / Performance Coach of the Drivers Department there", () => {
+  it("meet the Driver and the Physio / Performance Coach of the Drivers Department at the WEC driver room", () => {
     const catalogue = realCatalogue();
-    const locations = catalogue.list("location", "wec");
     const departmentOf = (role: string) =>
       catalogue.get("department", catalogue.get("role", role).department).name;
 
-    expect(locations.slice(3, 5).map((l) => l.id)).toEqual([
-      "wec/engineering-office",
-      "wec/driver-room",
-    ]);
     expect(catalogue.rolesAt("wec/driver-room").map((r) => r.name)).toEqual(
       expect.arrayContaining(["Driver", "Physio / Performance Coach"])
     );
     expect(departmentOf("wec/physio")).toBe("Drivers");
+  });
+
+  it("walk the WEC Journey outward through its eight Locations, from the cockpit to the Ecosystem", () => {
+    const locations = realCatalogue().list("location", "wec");
+
+    expect(locations.map((l) => l.id)).toEqual([
+      "wec/cockpit",
+      "wec/garage",
+      "wec/pit-wall",
+      "wec/engineering-office",
+      "wec/driver-room",
+      "wec/remote-operations",
+      "wec/factory",
+      "wec/ecosystem",
+    ]);
+  });
+
+  it("meet the team's leaders and the car's designers and builders at the WEC factory, and engineers following the data from remote operations", () => {
+    const catalogue = realCatalogue();
+    const namesAt = (location: string) =>
+      catalogue.rolesAt(location).map((role) => role.name);
+    const departmentsAt = (location: string) =>
+      catalogue
+        .rolesAt(location)
+        .map((role) => catalogue.get("department", role.department).name);
+
+    expect(namesAt("wec/factory")).toEqual(
+      expect.arrayContaining([
+        "Team Principal",
+        "Technical Director",
+        "Aerodynamicist",
+        "Powertrain Engineer",
+        "Build Technician",
+      ])
+    );
+    expect(departmentsAt("wec/factory")).toEqual(
+      expect.arrayContaining([
+        "Team Management",
+        "Aerodynamics",
+        "Powertrain and Hybrid",
+        "Car Build",
+      ])
+    );
+    expect(namesAt("wec/remote-operations")).toContain("Data Engineer");
+    expect(departmentsAt("wec/remote-operations")).toContain("Electronics");
+  });
+
+  it("show both Sanctioning Bodies, the Manufacturers, and the chassis, hybrid, tyre, fuel and timing Suppliers in the WEC Ecosystem", () => {
+    const ecosystem = realCatalogue().list("ecosystem", "wec");
+    const namesOf = (type: string) =>
+      ecosystem.filter((e) => e.type === type).map((e) => e.name);
+
+    expect(namesOf("sanctioning-body")).toHaveLength(2);
+    expect(namesOf("manufacturer")).toEqual(["Manufacturers"]);
+    expect(namesOf("supplier")).toEqual(
+      expect.arrayContaining([
+        "LMDh chassis makers",
+        "LMDh hybrid suppliers",
+        "Tyre suppliers",
+        "Fuel supplier",
+        "Timing supplier",
+      ])
+    );
   });
 
   it("teach the stint in the WEC Overview's driver line-ups and at the cockpit", () => {

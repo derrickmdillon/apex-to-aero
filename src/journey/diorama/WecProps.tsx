@@ -3,8 +3,11 @@ import { scenePalette } from "../../scenePalette.ts";
 import type { Vec3 } from "./board.ts";
 import {
   Box,
+  DataHall,
   Desk,
   Figure,
+  FuelTank,
+  Headquarters,
   Room,
   Screen,
   SmallFigure,
@@ -166,6 +169,142 @@ export function WecGarage() {
       {[-1.1, 1.1].map((x) => (
         <Screen key={x} p={[x, 1.4, -1.53]} s={[1.1, 0.5, 0.04]} />
       ))}
+    </group>
+  );
+}
+
+/**
+ * The operations room at the factory: one row of desks, a few engineers
+ * following each car's data, before a screen per car, in a room opened up at
+ * the front so the camera can see in.
+ */
+export function WecRemoteOperations() {
+  return (
+    <group>
+      <Room
+        width={4.2}
+        depth={3}
+        height={2.2}
+        walls="back-and-sides"
+        quartered={false}
+      />
+      {[-1, 1].map((x) => (
+        <Screen key={x} p={[x, 1.4, -1.37]} s={[1.7, 0.9, 0.04]} />
+      ))}
+      {[-1.4, -0.5, 0.5, 1.4].map((x) => (
+        <Desk key={x} p={[x, 0.1, -0.2]} staffed={x !== 1.4} />
+      ))}
+    </group>
+  );
+}
+
+/**
+ * The factory, cut open into its four areas: the design office, the wind
+ * tunnel with a prototype in it, the build floor with a bare chassis on
+ * stands, and the GT car being prepared.
+ */
+export function WecFactory() {
+  const { structureLight, carbon } = scenePalette;
+  return (
+    <group>
+      <Room
+        width={5.4}
+        depth={4.2}
+        height={2.8}
+        walls="back-and-left"
+        quartered
+      />
+
+      {/* Design office (back left): desks with screens. */}
+      {[-1.9, -0.7].map((x) => (
+        <Desk key={x} p={[x, 0.1, -1.3]} />
+      ))}
+
+      {/* Build floor (front left): a bare chassis on stands. */}
+      <group position={[-1.35, 0.1, 1.05]}>
+        {[-0.7, 0.7].map((x) => (
+          <Box
+            key={x}
+            p={[x, 0.2, 0]}
+            s={[0.15, 0.4, 0.9]}
+            c={structureLight}
+          />
+        ))}
+        <Box p={[0, 0.55, 0]} s={[1.9, 0.3, 0.8]} c={carbon} />
+        <Box p={[0.2, 0.8, 0]} s={[0.7, 0.25, 0.55]} c={carbon} />
+        <Figure p={[0.4, 0, 0.75]} />
+      </group>
+
+      {/* Wind tunnel (back right): a closed loop of duct. */}
+      <group position={[1.35, 0.1, -1.05]}>
+        <Box p={[0, 0.35, -0.5]} s={[2.2, 0.5, 0.45]} c={structureLight} />
+        <Box p={[0, 0.35, 0.5]} s={[2.2, 0.5, 0.45]} c={structureLight} />
+        <Box p={[-1.1, 0.35, 0]} s={[0.45, 0.5, 1.45]} c={structureLight} />
+        <Box p={[1.1, 0.35, 0]} s={[0.45, 0.5, 1.45]} c={structureLight} />
+        <Prototype p={[0, 0.6, 0.5]} scale={0.3} />
+      </group>
+
+      {/* The GT car (front right), being prepared. */}
+      <GtCar p={[1.35, 0.1, 1.05]} scale={0.5} />
+      <Figure p={[2.3, 0.1, 1.5]} />
+    </group>
+  );
+}
+
+/**
+ * The organisations around the team: the two Sanctioning Bodies'
+ * headquarters side by side, a Manufacturer's works, a chassis maker's hall
+ * with a bare chassis outside, two tyre stores, one per Class, fuel tanks
+ * and a timing hall with a mast.
+ */
+export function WecEcosystem() {
+  const { structure, structureLight, carbon } = scenePalette;
+  return (
+    <group>
+      <Box p={[0, 0.05, 0]} s={[5.4, 0.1, 4.2]} c={structureLight} />
+
+      {/* Sanctioning Bodies: two headquarters side by side. */}
+      {[-0.8, 0.8].map((x) => (
+        <Headquarters key={x} p={[x, 0.1, -1.3]} />
+      ))}
+
+      {/* Manufacturer: a long works hall with roof lights. */}
+      <group position={[-1.9, 0.1, 0.1]}>
+        <Box p={[0, 0.45, 0]} s={[1.2, 0.9, 1.2]} c={carbon} />
+        {[-0.3, 0.3].map((x) => (
+          <Box
+            key={x}
+            p={[x, 0.98, 0]}
+            s={[0.3, 0.16, 1.1]}
+            c={structureLight}
+          />
+        ))}
+      </group>
+
+      {/* Chassis and hybrid suppliers: a low hall and a bare chassis. */}
+      <group position={[0, 0.1, 0.4]}>
+        <Box p={[0, 0.3, -0.2]} s={[1.1, 0.6, 0.7]} c={structure} />
+        <Box p={[0, 0.15, 0.5]} s={[0.9, 0.15, 0.4]} c={carbon} />
+      </group>
+
+      {/* Tyre suppliers: a stack of tyres for each Class. */}
+      {[-1.9, -1.2].map((x) => (
+        <group key={x} position={[x, 0.1, 1.5]}>
+          <Tyre p={[0, 0.15, 0]} />
+          <Tyre p={[0, 0.43, 0]} />
+        </group>
+      ))}
+
+      {/* Fuel supplier: two upright tanks. */}
+      {[1.7, 2.3].map((x) => (
+        <FuelTank key={x} p={[x, 0.1, -1.2]} />
+      ))}
+
+      {/* Timing and the compulsory equipment: a hall and a mast. */}
+      <DataHall p={[1.7, 0.1, 0.9]} />
+
+      <Figure p={[0.4, 0.1, 1.5]} />
+      <Figure p={[-0.4, 0.1, 1.2]} />
     </group>
   );
 }

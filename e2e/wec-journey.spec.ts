@@ -84,3 +84,41 @@ test("the series chooser switches to WEC and back, keeping each Series' Journey 
     page.getByRole("heading", { level: 1, name: "Garage" })
   ).toBeVisible();
 });
+
+test("the WEC Journey ends in its Ecosystem, with both Sanctioning Bodies, and then unlocks free roam of every Location", async ({
+  page,
+}) => {
+  await openJourneyAt(page, "wec", "Factory");
+  await expect(
+    page.getByRole("heading", { name: "Technical Director", exact: true })
+  ).toBeVisible();
+  await walkToStage(page, "Ecosystem");
+  for (const heading of ["Sanctioning Bodies", "Manufacturers", "Suppliers"]) {
+    await expect(
+      page.getByRole("heading", { level: 2, name: heading })
+    ).toBeVisible();
+  }
+  await expect(
+    page.getByRole("heading", { name: "LMDh chassis makers" })
+  ).toBeVisible();
+  await expectStageDrawn(page);
+
+  await page.getByRole("button", { name: /Finish the Journey/ }).click();
+  await expect(page.getByText(/Free roam/)).toBeVisible();
+  const progress = page.getByRole("navigation", { name: "Journey progress" });
+  for (const stage of await progress.getByRole("button").all()) {
+    await expect(stage).toBeEnabled();
+  }
+  await progress
+    .getByRole("button", { name: /^\d+\. Remote operations room$/ })
+    .click();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Remote operations room" })
+  ).toBeVisible();
+
+  await page.goto("/journey/wec?location=wec%2Ffactory");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Factory" })
+  ).toBeVisible();
+  await expect(page.getByRole("alert")).toBeHidden();
+});
