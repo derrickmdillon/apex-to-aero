@@ -9,3 +9,7 @@ shape: paddock
 locations:
   cockpit: [-7, 0.35, 7]
   garage: [-7, 0.3, -0.5]
+  # The team's home base and the Ecosystem, towards the back (-z).
+  remote-operations: [3, 0.3, -6.5]
+  factory: [10, 0.3, -6.5]
+  ecosystem: [-8, 0.3, -8]
