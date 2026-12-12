@@ -1,0 +1,18 @@
+name: Team Principal
+department: team-management
+locations: [factory]
+comparableTo: []
+summary: >-
+  Leads the team and carries the responsibility for both of its car
+  programmes, often heading the company that runs a Manufacturer's factory
+  effort. The rules treat the Team Principal as non-operational staff, so
+  they don't count against the team's personnel cap at a race, but they may
+  take no part in running the cars.
+sources:
+  - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+  - title: "Upfront: The Hypercar pioneers"
+    publisher: Race Engine Technology
+    url: https://www.raceenginetechnology.com/Suppliers/upfront-the-hypercar-pioneers
+verified: false

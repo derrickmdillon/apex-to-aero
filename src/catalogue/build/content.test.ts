@@ -131,6 +131,36 @@ describe("the real content files", () => {
     ]);
   });
 
+  it("meet the team's leaders and the car's designers and builders at the WEC factory, and engineers following the data from remote operations", () => {
+    const catalogue = realCatalogue();
+    const namesAt = (location: string) =>
+      catalogue.rolesAt(location).map((role) => role.name);
+    const departmentsAt = (location: string) =>
+      catalogue
+        .rolesAt(location)
+        .map((role) => catalogue.get("department", role.department).name);
+
+    expect(namesAt("wec/factory")).toEqual(
+      expect.arrayContaining([
+        "Team Principal",
+        "Technical Director",
+        "Aerodynamicist",
+        "Powertrain Engineer",
+        "Build Technician",
+      ])
+    );
+    expect(departmentsAt("wec/factory")).toEqual(
+      expect.arrayContaining([
+        "Team Management",
+        "Aerodynamics",
+        "Powertrain and Hybrid",
+        "Car Build",
+      ])
+    );
+    expect(namesAt("wec/remote-operations")).toContain("Data Engineer");
+    expect(departmentsAt("wec/remote-operations")).toContain("Electronics");
+  });
+
   it("show both Sanctioning Bodies, the Manufacturers, and the chassis, hybrid, tyre, fuel and timing Suppliers in the WEC Ecosystem", () => {
     const ecosystem = realCatalogue().list("ecosystem", "wec");
     const namesOf = (type: string) =>

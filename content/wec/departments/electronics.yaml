@@ -1,0 +1,15 @@
+name: Electronics
+responsibility: >-
+  Looks after each car's electronics and the data they record. Every car
+  must carry the data recorder and other systems the FIA and the ACO make
+  compulsory, and the team must keep them working and send the recorded
+  data to the officials through each session and at every refuelling stop
+  in the race.
+sources:
+  - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+  - title: "List of suppliers of mandatory equipments and systems for eligible cars in WEC (Technical List n°46)"
+    publisher: FIA
+    url: https://www.fia.com/sites/default/files/2026_tl_46-wec_mandatory_equipment_and_systems.pdf
+verified: false
