@@ -8,9 +8,6 @@ sources:
   - title: "Upfront: The Hypercar pioneers"
     publisher: Race Engine Technology
     url: https://www.raceenginetechnology.com/Suppliers/upfront-the-hypercar-pioneers
-  - title: "24 Hours of Le Mans – Anatomy of a racing team"
-    publisher: 24h-lemans.com (ACO)
-    url: https://www.24h-lemans.com/en/news/24-hours-of-le-mans-anatomy-of-a-racing-team-46920
   - title: "WEC_2026_D01_Hypercar_Technical_Information_Amended"
     publisher: FIA (WEC Committee)
     url: https://www.fia.com/sites/default/files/wec_2026_d01_hypercar_technical_information_amended_25032026.pdf
@@ -20,8 +17,8 @@ verified: false
 Beside and behind the garages the team keeps its offices and trucks. The regulations
 count them, with the garages, as the team's technical areas, so outside Le
 Mans the people who work here come under the same cap on operational staff
-as the garage. Here, in the trucks and at the back of the garage, engineers
-work through every session, often at two computers each.
+as the garage. Here, in the offices and trucks, engineers work through
+every session.
 
 A WEC car sends back only a few channels of live data, so after each run
 the engineers download its full data and go through it. The officials want

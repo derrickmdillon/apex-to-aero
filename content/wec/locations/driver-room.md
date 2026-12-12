@@ -8,9 +8,6 @@ sources:
   - title: "Malthe Jakobsen Le Mans, Part 3: A Quiet Race"
     publisher: DailySportscar
     url: https://www.dailysportscar.com/2026/07/03/malthe-jakobsen-le-mans-part-3-a-quiet-race.html
-  - title: "24 Hours of Le Mans – Anatomy of a racing team"
-    publisher: 24h-lemans.com (ACO)
-    url: https://www.24h-lemans.com/en/news/24-hours-of-le-mans-anatomy-of-a-racing-team-46920
 verified: false
 ---
 
