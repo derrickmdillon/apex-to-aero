@@ -1,0 +1,18 @@
+name: Build Technician
+department: car-build
+locations: [factory]
+comparableTo: []
+summary: >-
+  Builds the cars and rebuilds them between races. On an LMDh Hypercar that
+  means assembling the Manufacturer's own parts on a spine bought from a
+  chassis maker, without modifying any of the shared parts. Major parts are
+  rebuilt by distance: one Hypercar team targets 8,000 km between engine
+  rebuilds.
+sources:
+  - title: "LMDh Technical Regulations (revision of 16 October 2025)"
+    publisher: ACO / IMSA
+    url: https://www.fia.com/system/files/documents/lmdh-technical-regulations-2025.10.16-blackline.pdf
+  - title: "Upfront: The Hypercar pioneers"
+    publisher: Race Engine Technology
+    url: https://www.raceenginetechnology.com/Suppliers/upfront-the-hypercar-pioneers
+verified: false
