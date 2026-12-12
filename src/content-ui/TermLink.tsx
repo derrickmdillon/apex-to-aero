@@ -108,10 +108,21 @@ function TermButton({ entry, children }: { entry: Term; children: ReactNode }) {
     const place = () => {
       const anchor = trigger.current?.getBoundingClientRect();
       const width = popover.current?.offsetWidth ?? 0;
+      const height = popover.current?.offsetHeight ?? 0;
       if (anchor === undefined) return;
       const maxLeft = window.innerWidth - width - EDGE_PX;
+      // Open above the Term when there's no room below it but there is above.
+      // Below the fold, the Learner would scroll to reach the popover, which
+      // moves the Term out from under the pointer and closes it.
+      const fitsBelow =
+        anchor.bottom + GAP_PX + height <= window.innerHeight - EDGE_PX;
+      const fitsAbove = anchor.top - GAP_PX - height >= EDGE_PX;
+      const top =
+        !fitsBelow && fitsAbove
+          ? anchor.top - GAP_PX - height
+          : anchor.bottom + GAP_PX;
       setPosition({
-        top: anchor.bottom + window.scrollY + GAP_PX,
+        top: top + window.scrollY,
         left:
           Math.max(EDGE_PX, Math.min(anchor.left, maxLeft)) + window.scrollX,
       });
