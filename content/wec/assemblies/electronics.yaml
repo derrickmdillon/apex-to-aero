@@ -18,6 +18,9 @@ sources: &electronics
   - title: "LMDh Technical Regulations (revision of 16 October 2025)"
     publisher: ACO / IMSA
     url: https://www.fia.com/system/files/documents/lmdh-technical-regulations-2025.10.16-blackline.pdf
+  - title: "Upfront: The Hypercar pioneers"
+    publisher: Race Engine Technology
+    url: https://www.raceenginetechnology.com/Suppliers/upfront-the-hypercar-pioneers
 verified: false
 components:
   - id: ecu

@@ -4,7 +4,7 @@ owner: vehicle-performance
 summary: |-
   The wishbones, dampers and springs that hold each rear wheel to the car.
   As at the front, an LMDh car's rear suspension comes with the chassis,
-  and the team chooses its own dampers.
+  and the Manufacturer chooses its own dampers.
 sources: &rear
   - title: "LMDh Technical Regulations (revision of 16 October 2025)"
     publisher: ACO / IMSA

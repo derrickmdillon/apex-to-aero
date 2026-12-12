@@ -2,8 +2,8 @@ class: hypercar
 name: Brakes
 owner: vehicle-performance
 summary: |-
-  A disc and calliper at each wheel. On an LMDh Hypercar the team chooses
-  its own brakes, within a capped price for the discs and pads. The rear
+  A disc and calliper at each wheel. On an LMDh Hypercar the Manufacturer
+  chooses its own brakes, within a capped price for the discs and pads. The rear
   brakes are controlled by wire: the brake-by-wire system, part of the
   common hybrid kit, shares the braking at the rear between the friction
   brakes and the hybrid's motor generator, which recovers energy as it
@@ -12,9 +12,6 @@ sources: &brakes
   - title: "LMDh Technical Regulations (revision of 16 October 2025)"
     publisher: ACO / IMSA
     url: https://www.fia.com/system/files/documents/lmdh-technical-regulations-2025.10.16-blackline.pdf
-  - title: "Bosch Motorsport is exclusive hybrid powertrain supplier for the new LMDh category"
-    publisher: Bosch
-    url: https://www.bosch-presse.de/pressportal/de/en/bosch-motorsport-is-exclusive-hybrid-powertrain-supplier-for-the-new-lmdh-category-219264.html
 verified: false
 components:
   - id: discs
