@@ -39,6 +39,15 @@ components:
       The energy store that the motor generator draws from and charges.
       Like the rest of the kit it is sealed, and serviced only by its
       supplier.
+    lifing:
+      summary: |-
+        The team may not open or service any part of the LMDh hybrid kit:
+        it is sealed, and only the hybrid suppliers may service it. If it is
+        run outside its limits, it cuts its own power.
+      sources:
+        - title: "LMDh Technical Regulations (revision of 16 October 2025)"
+          publisher: ACO / IMSA
+          url: https://www.fia.com/system/files/documents/lmdh-technical-regulations-2025.10.16-blackline.pdf
     sources: *hybrid
     verified: false
   - id: control-electronics

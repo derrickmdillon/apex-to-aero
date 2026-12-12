@@ -1,0 +1,44 @@
+class: hypercar
+name: Cockpit
+owner: drivers
+summary: |-
+  Where the driver sits and drives. Two or three drivers share each car
+  through a race, so the cockpit must fit all of them: each driver has a
+  seat insert of their own that goes in at a driver change. If a crew's
+  drivers weigh less on average than a reference weight, the car carries
+  ballast to make up the difference (see "Balance of Performance" in the
+  Series Overview).
+sources: &cockpit
+  - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+  - title: "WEC_2026_D06_All_Compensation_ballast_amended"
+    publisher: FIA (WEC Committee)
+    url: https://www.fia.com/sites/default/files/wec_2026_d06_all_compensation_ballast_amended_02072026.pdf
+  - title: "LMDh Technical Regulations (revision of 16 October 2025)"
+    publisher: ACO / IMSA
+    url: https://www.fia.com/system/files/documents/lmdh-technical-regulations-2025.10.16-blackline.pdf
+verified: false
+components:
+  - id: seat
+    name: Seat
+    summary: >-
+      The seat shell in the monocoque, with the harness. Each driver's own
+      insert sits inside it and is swapped at every driver change.
+    sources: *cockpit
+    verified: false
+  - id: steering-wheel
+    name: Steering wheel
+    summary: >-
+      The steering wheel, with the buttons and switches the driver uses to
+      change settings, such as how the hybrid deploys its energy, and to
+      talk on the radio.
+    sources: *cockpit
+    verified: false
+  - id: display
+    name: Display
+    summary: >-
+      The screen in front of the driver, which shows the car's information
+      and the marshals' flags and messages from the marshalling system.
+    sources: *cockpit
+    verified: false

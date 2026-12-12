@@ -1,0 +1,37 @@
+class: hypercar
+name: Lights and signals
+owner: electronics
+summary: |-
+  The lights every car must carry. Endurance races run through the night,
+  so a Hypercar has headlights as well as rear and rain lights, and a
+  hybrid car also shows a safety light that tells marshals and the crew
+  whether its high-voltage system is safe to touch.
+sources: &lights
+  - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+  - title: "List of suppliers of mandatory equipments and systems for eligible cars in WEC (Technical List n°46)"
+    publisher: FIA
+    url: https://www.fia.com/sites/default/files/2026_tl_46-wec_mandatory_equipment_and_systems.pdf
+verified: false
+components:
+  - id: headlights
+    name: Headlights
+    summary: >-
+      The two headlights in the nose, which the driver must have on at
+      night.
+    sources: *lights
+    verified: false
+  - id: rear-lights
+    name: Rear and rain lights
+    summary: >-
+      The red lights across the tail, and the rain light that the driver
+      switches on in poor visibility so the car behind can see it.
+    sources: *lights
+    verified: false
+  - id: safety-light
+    name: Safety light
+    summary: >-
+      The light that shows whether the hybrid system is safe. Green means marshals and crew may touch the car.
+    sources: *lights
+    verified: false

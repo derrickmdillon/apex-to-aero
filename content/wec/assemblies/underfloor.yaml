@@ -1,0 +1,41 @@
+class: hypercar
+name: Underfloor
+owner: aerodynamics
+summary: |-
+  The flat floor under the car, the splitter at its front and the diffuser
+  at its rear. Air flowing fast under the floor sucks the car down onto the
+  track, which gives grip in corners. Like the bodywork, the floor's shape
+  is homologated, and it is load-tested at scrutineering to check that it
+  doesn't bend more than the rules allow.
+sources: &floor
+  - title: "LMDh Technical Regulations (revision of 16 October 2025)"
+    publisher: ACO / IMSA
+    url: https://www.fia.com/system/files/documents/lmdh-technical-regulations-2025.10.16-blackline.pdf
+  - title: "WEC_2026_D01_Hypercar_Technical_Information_Amended"
+    publisher: FIA (WEC Committee)
+    url: https://www.fia.com/sites/default/files/wec_2026_d01_hypercar_technical_information_amended_25032026.pdf
+verified: false
+components:
+  - id: floor
+    name: Floor
+    summary: >-
+      The flat panel under the car from the front wheels to the rear, with
+      skid blocks under it at the front and rear that take the wear when
+      the car touches the track.
+    sources: *floor
+    verified: false
+  - id: splitter
+    name: Splitter
+    summary: >-
+      The flat blade that sticks out under the nose. It splits the air
+      between the floor and the top of the car, and makes downforce at the
+      front.
+    sources: *floor
+    verified: false
+  - id: diffuser
+    name: Diffuser
+    summary: >-
+      The upswept tail of the floor behind the rear wheels, which slows the
+      air leaving the floor so more of it can flow underneath.
+    sources: *floor
+    verified: false
