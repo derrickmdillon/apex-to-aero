@@ -1,0 +1,22 @@
+name: Hybrid / Energy Engineer
+department: powertrain-and-hybrid
+locations: [garage, engineering-office]
+comparableTo: []
+summary: >-
+  Looks after the Hypercar's hybrid system and how much energy the car uses.
+  Each stint has an energy limit set in the Balance of Performance, counted
+  from sensors on the driveshafts, and a car that uses too much pays it back
+  at its next stop. A hybrid car keeps a dedicated line to the officials for
+  its electrical safety. On an LMDh car the hybrid parts are the same for
+  every team, and the hybrid suppliers' own staff may help at any time.
+sources:
+  - title: "WEC_2026_D01_Hypercar_Technical_Information_Amended"
+    publisher: FIA (WEC Committee)
+    url: https://www.fia.com/sites/default/files/wec_2026_d01_hypercar_technical_information_amended_25032026.pdf
+  - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+  - title: "LMDh Technical Regulations (revision of 16 October 2025)"
+    publisher: ACO / IMSA
+    url: https://www.fia.com/system/files/documents/lmdh-technical-regulations-2025.10.16-blackline.pdf
+verified: false

@@ -1,0 +1,18 @@
+name: Car Engineer
+department: trackside-engineering
+locations: [garage, pit-wall]
+comparableTo: []
+summary: >-
+  Runs one car and is the person its Drivers talk to most. Also called the
+  race engineer or track engineer, they work closely with the car's crew of
+  drivers to get the most from it, and make the calls on strategy, fuel and
+  tyres. Each of the team's two cars, the Hypercar and the LMGT3 car, has
+  its own.
+sources:
+  - title: "The Woman Behind the Data: A Race Engineer's Journey to the WEC"
+    publisher: Ford
+    url: https://www.fromtheroad.ford.com/us/en/articles/2026/leena-gade-ford-racing-wec
+  - title: "24 Hours of Le Mans – Anatomy of a racing team"
+    publisher: 24h-lemans.com (ACO)
+    url: https://www.24h-lemans.com/en/news/24-hours-of-le-mans-anatomy-of-a-racing-team-46920
+verified: false

@@ -119,6 +119,46 @@ describe("the real content files", () => {
     );
   });
 
+  it("continue the WEC Journey from the garage to the pit wall, meeting the Car Engineer of Trackside Engineering and the Strategist there", () => {
+    const catalogue = realCatalogue();
+    const locations = catalogue.list("location", "wec");
+    const departmentOf = (role: string) =>
+      catalogue.get("department", catalogue.get("role", role).department).name;
+
+    expect(locations.slice(1, 3).map((l) => l.id)).toEqual([
+      "wec/garage",
+      "wec/pit-wall",
+    ]);
+    expect(catalogue.rolesAt("wec/pit-wall").map((r) => r.name)).toEqual(
+      expect.arrayContaining(["Car Engineer", "Strategist"])
+    );
+    expect(departmentOf("wec/car-engineer")).toBe("Trackside Engineering");
+    expect(departmentOf("wec/strategist")).toBe("Strategy");
+  });
+
+  it("continue the WEC Journey from the pit wall to the engineering office, meeting the Strategist, the Tyre Engineer and the Hybrid / Energy Engineer there", () => {
+    const catalogue = realCatalogue();
+    const locations = catalogue.list("location", "wec");
+    const departmentOf = (role: string) =>
+      catalogue.get("department", catalogue.get("role", role).department).name;
+
+    expect(locations.slice(2, 4).map((l) => l.id)).toEqual([
+      "wec/pit-wall",
+      "wec/engineering-office",
+    ]);
+    expect(
+      catalogue.rolesAt("wec/engineering-office").map((r) => r.name)
+    ).toEqual(
+      expect.arrayContaining([
+        "Strategist",
+        "Tyre Engineer",
+        "Hybrid / Energy Engineer",
+      ])
+    );
+    expect(departmentOf("wec/tyre-engineer")).toBe("Trackside Engineering");
+    expect(departmentOf("wec/hybrid-engineer")).toBe("Powertrain and Hybrid");
+  });
+
   it("teach the stint in the WEC Overview's driver line-ups and at the cockpit", () => {
     const taught = realCatalogue().whereTaught("wec/stint");
 
