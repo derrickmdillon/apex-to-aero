@@ -1,0 +1,41 @@
+class: hypercar
+name: Bodywork
+owner: aerodynamics
+summary: |-
+  The outer skin of the car, which gives it its shape and much of its
+  aerodynamics. On an LMDh Hypercar the bodywork is the Manufacturer's own
+  design: it is fitted around a chassis bought from one of four approved
+  chassis constructors, so the car looks like its Manufacturer's even
+  though the structure underneath is shared with other cars. An LMH
+  Hypercar is different: its Manufacturer designs the whole car, chassis
+  included.
+
+  The bodywork is homologated, and no part of it may move to change the
+  aerodynamics while the car is moving.
+sources: &body
+  - title: "LMDh Technical Regulations (revision of 16 October 2025)"
+    publisher: ACO / IMSA
+    url: https://www.fia.com/system/files/documents/lmdh-technical-regulations-2025.10.16-blackline.pdf
+  - title: "2026 Le Mans Hypercar Technical Regulations"
+    publisher: FIA / ACO
+    url: https://www.fia.com/system/files/documents/2026_lmh_technical_regs_2025.10.16_published_2025.10.17_clean_version_0.pdf
+  - title: "WEC_2026_D01_Hypercar_Technical_Information_Amended"
+    publisher: FIA (WEC Committee)
+    url: https://www.fia.com/sites/default/files/wec_2026_d01_hypercar_technical_information_amended_25032026.pdf
+verified: false
+components:
+  - id: panels
+    name: Body panels
+    summary: >-
+      The Manufacturer-styled panels around the chassis, from the nose to
+      the tail, including the wheel arches over each tyre. The wheel arches
+      may carry a low-friction coating.
+    sources: *body
+    verified: false
+  - id: engine-cover
+    name: Engine cover and fin
+    summary: >-
+      The long panel over the engine behind the cockpit, with an upright
+      fin along its top.
+    sources: *body
+    verified: false

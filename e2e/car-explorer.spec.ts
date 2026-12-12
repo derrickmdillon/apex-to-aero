@@ -121,3 +121,47 @@ test("a Learner opens an Assembly into its Components and reads a Component's Li
     })
   ).toBeHidden();
 });
+
+test("a Learner opens the WEC Car Explorer on the Hypercar and selects an Assembly", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: /WEC Car Explorer/ }).click();
+
+  await expect(page).toHaveURL(/\/car-explorer\/wec$/);
+  await expect(
+    page.getByText(
+      "FIA World Endurance Championship · Hypercar · Reference Car"
+    )
+  ).toBeVisible();
+  await expectStageDrawn(page);
+  await expect(page.getByRole("alert")).toBeHidden();
+
+  const parts = page.getByRole("navigation", { name: "Parts" });
+  const hybrid = parts.getByRole("button", { name: "Hybrid system" });
+  await hybrid.click();
+  await expect(hybrid).toHaveAttribute("aria-pressed", "true");
+
+  const panel = page.getByRole("region", { name: "Hybrid system" });
+  await expect(panel).toContainText("Owned by Powertrain and Hybrid");
+  await expect(panel).toContainText("sealed kit");
+});
+
+test("a Learner follows a WEC Assembly link to the Hypercar with that Assembly selected", async ({
+  page,
+}) => {
+  await page.goto("/car-explorer/wec/hypercar?assembly=wec/bodywork");
+
+  await expect(
+    page.getByText(
+      "FIA World Endurance Championship · Hypercar · Reference Car"
+    )
+  ).toBeVisible();
+  const bodywork = page
+    .getByRole("navigation", { name: "Parts" })
+    .getByRole("button", { name: "Bodywork" });
+  await expect(bodywork).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("region", { name: "Bodywork" })).toContainText(
+    "Owned by Aerodynamics"
+  );
+});
