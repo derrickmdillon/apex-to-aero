@@ -1,7 +1,7 @@
 name: Car Engineer
 department: trackside-engineering
 locations: [garage, pit-wall]
-comparableTo: []
+comparableTo: [f1/race-engineer, nascar-cup/crew-chief]
 summary: >-
   Runs one car. Also called the race engineer, they work hand in hand with
   the car's crew of drivers to get the most from it, and make the calls on

@@ -1,7 +1,7 @@
 name: Team Manager
 department: team-management
 locations: [garage]
-comparableTo: []
+comparableTo: [f1/sporting-director]
 summary: >-
   Organises the team at the track and speaks for it to the officials. The
   Team Manager must attend the Race Director's briefing at every race,

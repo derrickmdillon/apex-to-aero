@@ -1,7 +1,7 @@
 name: Aerodynamicist
 department: aerodynamics
 locations: [factory]
-comparableTo: []
+comparableTo: [f1/aerodynamicist]
 summary: >-
   Develops the Hypercar's bodywork and the aerodynamic configurations it
   races in. Every configuration must meet the rules' targets in the official

@@ -1,7 +1,7 @@
 name: Strategist
 department: strategy
 locations: [pit-wall, engineering-office]
-comparableTo: []
+comparableTo: [f1/strategy-engineer, nascar-cup/strategist]
 summary: >-
   Plans how each car runs the race, stint by stint: when it refuels, when it
   changes tyres and which Driver drives when. The plan has to fit each

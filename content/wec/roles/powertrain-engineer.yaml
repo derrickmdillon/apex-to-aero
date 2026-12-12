@@ -1,7 +1,7 @@
 name: Powertrain Engineer
 department: powertrain-and-hybrid
 locations: [garage, factory]
-comparableTo: []
+comparableTo: [nascar-cup/engine-tuner]
 summary: >-
   Develops and calibrates the engine. Most of the calibration is done at
   the factory before a race, so at the track the work is mainly fine tuning

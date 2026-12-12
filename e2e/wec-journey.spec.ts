@@ -62,6 +62,27 @@ test("the WEC Journey continues from the garage to the pit wall, the engineering
   await expect(page.getByRole("alert")).toBeHidden();
 });
 
+test("a WEC Role links to a comparable Formula 1 Role, which links back", async ({
+  page,
+}) => {
+  await openJourneyAt(page, "wec", "Pit wall");
+
+  await page
+    .getByRole("article", { name: "Car Engineer", exact: true })
+    .getByRole("link", { name: "Race Engineer, Formula 1" })
+    .click();
+
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Trackside Engineering" })
+  ).toBeVisible();
+  await expect(page.getByText("Formula 1 Journey · Department")).toBeVisible();
+  await expect(
+    page.getByRole("link", {
+      name: "Car Engineer, FIA World Endurance Championship",
+    })
+  ).toBeVisible();
+});
+
 test("the series chooser switches to WEC and back, keeping each Series' Journey where the Learner left it", async ({
   page,
 }) => {

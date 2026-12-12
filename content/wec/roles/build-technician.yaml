@@ -1,7 +1,7 @@
 name: Build Technician
 department: car-build
 locations: [factory]
-comparableTo: []
+comparableTo: [nascar-cup/car-builder]
 summary: >-
   Builds the cars and rebuilds them between races. On an LMDh Hypercar that
   means assembling the Manufacturer's own parts on a spine bought from a

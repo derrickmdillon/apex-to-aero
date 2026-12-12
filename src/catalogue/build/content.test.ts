@@ -970,4 +970,41 @@ describe("the real content files", () => {
     expect(owners.length).toBeGreaterThanOrEqual(3);
     expect(new Set(owners)).toEqual(new Set(["wec"]));
   });
+
+  it("link each WEC Role that has a fair equivalent in F1 or the NASCAR Cup Series to it, and leave the endurance-only Roles unlinked", () => {
+    const catalogue = realCatalogue();
+    const comparable = (role: string) =>
+      catalogue
+        .comparableRoles(role)
+        .map((r) => r.id)
+        .sort();
+
+    const expected: Record<string, string[]> = {
+      "wec/aerodynamicist": ["f1/aerodynamicist"],
+      "wec/build-technician": ["nascar-cup/car-builder"],
+      "wec/car-engineer": ["f1/race-engineer", "nascar-cup/crew-chief"],
+      "wec/data-engineer": ["f1/race-support-engineer"],
+      "wec/driver": ["f1/driver", "nascar-cup/driver"],
+      "wec/mechanic": ["f1/mechanic", "nascar-cup/mechanic"],
+      "wec/powertrain-engineer": ["nascar-cup/engine-tuner"],
+      "wec/refueller": ["nascar-cup/fueler"],
+      "wec/strategist": ["f1/strategy-engineer", "nascar-cup/strategist"],
+      "wec/team-manager": ["f1/sporting-director"],
+      "wec/team-principal": ["f1/team-principal"],
+      "wec/technical-director": [
+        "f1/technical-director",
+        "nascar-cup/competition-director",
+      ],
+      "wec/tyre-engineer": ["nascar-cup/tire-technician"],
+      "wec/car-controller": [],
+      "wec/hybrid-engineer": [],
+      "wec/physio": [],
+    };
+    for (const [role, others] of Object.entries(expected)) {
+      expect(comparable(role), role).toEqual(others);
+      for (const other of others) {
+        expect(comparable(other), other).toContain(role);
+      }
+    }
+  });
 });
