@@ -1,0 +1,10 @@
+name: Race Operations
+responsibility: >-
+  Prepares and runs both cars at the track. Each car has its own crew of
+  mechanics, who prepare and repair it in its garage and work on it in the
+  pit stops.
+sources:
+  - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+verified: false
