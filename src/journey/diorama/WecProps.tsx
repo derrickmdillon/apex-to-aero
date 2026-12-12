@@ -138,22 +138,22 @@ export function WecGarage() {
         <Prototype p={[0, 0.04, 0.15]} turn={NOSE_TO_PIT_LANE} scale={0.55} />
         <Figure p={[-0.8, 0.04, 1.1]} />
         <Figure p={[0.8, 0.04, 0.3]} />
-        <Tyre p={[0.78, 0.19, -1.25]} />
-        <Tyre p={[0.78, 0.47, -1.25]} />
+        <Tyre p={[0.74, 0.19, -1.25]} />
+        <Tyre p={[0.74, 0.47, -1.25]} />
       </Bay>
       <Bay x={1.1}>
         <GtCar p={[0, 0.04, 0.15]} turn={NOSE_TO_PIT_LANE} scale={0.55} />
         <Figure p={[0.8, 0.04, 1.1]} />
         <Figure p={[-0.8, 0.04, 0.3]} />
-        <Tyre p={[-0.78, 0.19, -1.25]} />
-        <Tyre p={[-0.78, 0.47, -1.25]} />
+        <Tyre p={[-0.74, 0.19, -1.25]} />
+        <Tyre p={[-0.74, 0.47, -1.25]} />
       </Bay>
       <Box p={[0, 1, -1.6]} s={[4.4, 2, 0.1]} c={structure} />
       {[-2.2, 0, 2.2].map((x) => (
         <Box key={x} p={[x, 1, 0]} s={[0.1, 2, 3.2]} c={structure} />
       ))}
-      {/* The roof covers only the back of the bays, so light reaches the cars. */}
-      <Box p={[0, 2.05, -0.6]} s={[4.5, 0.1, 2.1]} c={carbon} />
+      {/* A canopy over the back wall only, so the cars and screens show. */}
+      <Box p={[0, 2.05, -1.3]} s={[4.5, 0.1, 0.6]} c={carbon} />
       {[-1.1, 1.1].map((x) => (
         <Screen key={x} p={[x, 1.4, -1.53]} s={[1.1, 0.5, 0.04]} />
       ))}
