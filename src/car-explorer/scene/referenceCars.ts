@@ -9,6 +9,8 @@ import { nascarCupAssemblyModels } from "./nascarCupCar.ts";
 import { stockCarWheels } from "./stockCarRunning.ts";
 import { prototypeWheels } from "./prototypeCar.ts";
 import { wecHypercarAssemblyModels } from "./wecHypercar.ts";
+import { gt3Wheels } from "./gt3Car.ts";
+import { wecLmgt3AssemblyModels } from "./wecLmgt3.ts";
 import { componentId, type AssemblyModel } from "./referenceCar.ts";
 import type { ShadowFootprint } from "./studio.ts";
 
@@ -100,6 +102,16 @@ const referenceCars: Readonly<
         body: { x: 0, halfLength: 2.5, halfWidth: 0.98 },
         nose: null,
         tyres: tyrePairs(prototypeWheels.front, prototypeWheels.rear),
+      },
+    },
+    lmgt3: {
+      assemblies: wecLmgt3AssemblyModels,
+      // Never on the landing hero: the hero shows one car per Series.
+      landing: new Set(),
+      shadow: {
+        body: { x: 0, halfLength: 2.3, halfWidth: 0.92 },
+        nose: null,
+        tyres: tyrePairs(gt3Wheels.front, gt3Wheels.rear),
       },
     },
   },

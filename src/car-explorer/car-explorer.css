@@ -219,3 +219,34 @@
     order: 2;
   }
 }
+
+/* The class switcher: one outlined segment per Class, the shown one filled. */
+.car-explorer__classes ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.car-explorer__classes li + li {
+  margin-left: -1px;
+}
+
+.car-explorer__class {
+  display: inline-flex;
+  align-items: center;
+  height: var(--control-height);
+  padding: 0 var(--space-lg);
+  border: 1px solid var(--color-ink);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.car-explorer__class:hover {
+  background: var(--color-hairline-faint);
+}
+
+.car-explorer__class[aria-current="page"] {
+  background: var(--color-ink);
+  color: var(--color-canvas);
+}
