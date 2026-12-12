@@ -1,7 +1,7 @@
 name: Refueller
 department: race-operations
 locations: [garage]
-comparableTo: []
+comparableTo: [nascar-cup/fueler]
 summary: >-
   Refuels the car at the start of each pit stop, with the car on its wheels,
   grounded and its engine off. Beside the Refueller stand two more of the

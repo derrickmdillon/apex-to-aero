@@ -1,7 +1,7 @@
 name: Tyre Engineer
 department: trackside-engineering
 locations: [garage, engineering-office]
-comparableTo: []
+comparableTo: [nascar-cup/tire-technician]
 summary: >-
   Looks after a car's tyres through the event. Each Class has a fixed
   allowance of dry tyres per event, so the Tyre Engineer keeps track of

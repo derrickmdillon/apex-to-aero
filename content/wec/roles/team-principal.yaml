@@ -1,7 +1,7 @@
 name: Team Principal
 department: team-management
 locations: [factory]
-comparableTo: []
+comparableTo: [f1/team-principal]
 summary: >-
   Leads the team and carries the responsibility for both of its car
   programmes, often heading the company that runs a Manufacturer's factory

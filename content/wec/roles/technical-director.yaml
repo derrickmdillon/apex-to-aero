@@ -1,7 +1,7 @@
 name: Technical Director
 department: team-management
 locations: [factory]
-comparableTo: []
+comparableTo: [f1/technical-director, nascar-cup/competition-director]
 summary: >-
   Oversees the team's engineering, from the chassis to the powertrain, and
   the engineers who work on it. A Hypercar team that builds on a bought
