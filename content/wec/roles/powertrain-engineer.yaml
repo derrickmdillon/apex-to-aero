@@ -1,6 +1,6 @@
 name: Powertrain Engineer
 department: powertrain-and-hybrid
-locations: [factory]
+locations: [garage, factory]
 comparableTo: []
 summary: >-
   Develops and calibrates the engine. Most of the calibration is done at

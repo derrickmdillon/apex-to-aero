@@ -15,8 +15,8 @@ verified: false
 ---
 
 Four approved chassis makers supply the backbone of every LMDh Hypercar,
-called the spine: the whole car except the engine, the bodywork and the
-hybrid system. The rules cap the price a Manufacturer pays for it, and the
+called the spine: the base car without the engine, electronics, bodywork,
+hybrid system, dampers, wheels and brakes. The rules cap the price a Manufacturer pays for it, and the
 Manufacturer builds its own car on it. That makes the chassis makers
 Suppliers, not Manufacturers.
 

@@ -26,7 +26,8 @@ on its Class.
 
 A Hypercar is homologated by its **Manufacturer**. An LMH is the
 Manufacturer's own design from end to end. An LMDh starts from a "spine",
-the whole car except the engine, the bodywork and the hybrid system, bought
+the base car without the engine, electronics, bodywork, hybrid system,
+dampers, wheels and brakes, bought
 from one of four chassis makers at a capped price. The Manufacturer adds its
 own engine and electronics, bodywork, dampers, wheels and brakes, and fits
 the hybrid system that every LMDh shares. The shared parts may not be
