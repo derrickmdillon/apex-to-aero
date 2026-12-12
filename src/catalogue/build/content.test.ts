@@ -105,6 +105,20 @@ describe("the real content files", () => {
     expect(catalogue.get("department", driver.department).name).toBe("Drivers");
   });
 
+  it("take the WEC Journey from the cockpit to the garage, meeting the Mechanic of Race Operations there", () => {
+    const catalogue = realCatalogue();
+    const [first, second] = catalogue.list("location", "wec");
+    const mechanic = catalogue.get("role", "wec/mechanic");
+
+    expect([first?.id, second?.id]).toEqual(["wec/cockpit", "wec/garage"]);
+    expect(catalogue.rolesAt("wec/garage").map((r) => r.name)).toContain(
+      "Mechanic"
+    );
+    expect(catalogue.get("department", mechanic.department).name).toBe(
+      "Race Operations"
+    );
+  });
+
   it("teach the stint in the WEC Overview's driver line-ups and at the cockpit", () => {
     const taught = realCatalogue().whereTaught("wec/stint");
 

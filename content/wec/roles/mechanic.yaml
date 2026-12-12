@@ -1,0 +1,14 @@
+name: Mechanic
+department: race-operations
+locations: [garage]
+comparableTo: []
+summary: >-
+  Prepares and repairs one car in its garage, and works on it in the pit
+  stops, where at most four people may work on the car once refuelling is
+  done. A Mechanic who works on both the Hypercar and the LMGT3 car is
+  declared on each car's staff list.
+sources:
+  - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+verified: false

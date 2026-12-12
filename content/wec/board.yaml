@@ -1,7 +1,11 @@
 # The WEC Journey diorama (ADR-0003, DESIGN.md "Journey world"): a paddock
-# board like Formula 1's, with the track and pit lane at the front (+z).
-# Only the cockpit is placed so far; the WEC Journey tracer (#48) lays out
-# the rest. Points are [x, y, z] in scene units.
+# board like Formula 1's, with the track and pit lane at the front (+z) and
+# the team's two garages, Hypercar and LMGT3 side by side, behind the pit
+# lane. The pit wall, engineering office and driver room go beside the
+# garages, and remote operations, the factory and the Ecosystem towards the
+# back (-z), as their Locations are added. Points are [x, y, z] in scene
+# units.
 shape: paddock
 locations:
   cockpit: [-7, 0.35, 7]
+  garage: [-7, 0.3, -0.5]

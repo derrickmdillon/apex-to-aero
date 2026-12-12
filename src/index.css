@@ -378,7 +378,8 @@ h3 {
 
   .top-nav__series ul {
     justify-content: flex-start;
-    gap: var(--space-xxs) var(--space-lg);
+    /* sm, not lg: three Series' short names fit one row at 320px. */
+    gap: var(--space-xxs) var(--space-sm);
     padding: 0;
     border-right: 0;
   }
