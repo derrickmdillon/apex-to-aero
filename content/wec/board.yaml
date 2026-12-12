@@ -1,0 +1,7 @@
+# The WEC Journey diorama (ADR-0003, DESIGN.md "Journey world"): a paddock
+# board like Formula 1's, with the track and pit lane at the front (+z).
+# Only the cockpit is placed so far; the WEC Journey tracer (#48) lays out
+# the rest. Points are [x, y, z] in scene units.
+shape: paddock
+locations:
+  cockpit: [-7, 0.35, 7]

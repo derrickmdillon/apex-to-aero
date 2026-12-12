@@ -58,6 +58,63 @@ describe("the real content files", () => {
     ).toEqual(["NASCAR"]);
   });
 
+  it("describe WEC as of the 2026 Regulation Era, with the FIA and the ACO as its Sanctioning Bodies and Hypercar and LMGT3 as its Classes", () => {
+    const catalogue = realCatalogue();
+    const wec = catalogue.get("series", "wec");
+
+    expect(wec.name).toBe("FIA World Endurance Championship");
+    expect(wec.shortName).toBe("WEC");
+    expect(wec.regulationEra).toBe(2026);
+    expect(wec.classes.map((c) => c.name)).toEqual(["Hypercar", "LMGT3"]);
+    expect(
+      wec.sanctioningBodies.map((id) => {
+        const { name, type } = catalogue.get("ecosystem", id);
+        return { name, type };
+      })
+    ).toEqual([
+      {
+        name: "FIA (Fédération Internationale de l'Automobile)",
+        type: "sanctioning-body",
+      },
+      { name: "ACO (Automobile Club de l'Ouest)", type: "sanctioning-body" },
+    ]);
+  });
+
+  it("give the WEC Overview its weekend, points, pit stop, multi-class, Balance of Performance and driver line-up sections, in order", () => {
+    const sections = realCatalogue().overview("wec").sections;
+
+    expect(sections.map((s) => s.title)).toEqual([
+      "The race weekend",
+      "Points and the titles",
+      "Pit stops",
+      "Multi-class racing",
+      "Balance of Performance",
+      "Driver line-ups and ratings",
+    ]);
+  });
+
+  it("start the WEC Journey at the cockpit, meeting the Driver of the Drivers Department", () => {
+    const catalogue = realCatalogue();
+    const [first] = catalogue.list("location", "wec");
+    const driver = catalogue.get("role", "wec/driver");
+
+    expect(first?.id).toBe("wec/cockpit");
+    expect(catalogue.rolesAt("wec/cockpit").map((r) => r.name)).toContain(
+      "Driver"
+    );
+    expect(catalogue.get("department", driver.department).name).toBe("Drivers");
+  });
+
+  it("teach the stint in the WEC Overview's driver line-ups and at the cockpit", () => {
+    const taught = realCatalogue().whereTaught("wec/stint");
+
+    expect(taught).toContainEqual({
+      kind: "overview-section",
+      id: "wec/driver-line-ups",
+    });
+    expect(taught).toContainEqual({ kind: "location", id: "wec/cockpit" });
+  });
+
   it("give the NASCAR Cup Series Overview its rules, weekend, stages, points, charters, cautions, pit stop, tyre and rules package sections, in order", () => {
     const sections = realCatalogue().overview("nascar-cup").sections;
 

@@ -1,0 +1,17 @@
+name: Driver
+department: drivers
+locations: [cockpit]
+comparableTo: []
+summary: >-
+  Races the car as one of a crew of two or three who share it, taking turns
+  in stints. Each Driver carries an FIA rating from Platinum to Bronze, which
+  decides which Class's crew they can join and, in LMGT3, how long they must
+  drive.
+sources:
+  - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+  - title: "FIA Driver Categorisation"
+    publisher: FIA
+    url: https://www.fia.com/fia-driver-categorisation
+verified: false

@@ -20,6 +20,7 @@ const LOCATIONS_WITH_PROPS = [
   "nascar-cup/remote-operations",
   "nascar-cup/race-shop",
   "nascar-cup/ecosystem",
+  "wec/cockpit",
 ] as const;
 
 /** The ID of a Location that has a diorama prop. */

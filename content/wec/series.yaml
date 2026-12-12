@@ -1,0 +1,17 @@
+# The FIA World Endurance Championship, described as of the 2026 Regulation
+# Era: two Classes racing together, and two Sanctioning Bodies (ADR-0004).
+name: FIA World Endurance Championship
+# The name the UI uses where space is short, such as the series chooser.
+shortName: WEC
+regulationEra: 2026
+sanctioningBodies: [fia, aco]
+classes:
+  - id: hypercar
+    name: Hypercar
+  - id: lmgt3
+    name: LMGT3
+sources:
+  - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+verified: false
