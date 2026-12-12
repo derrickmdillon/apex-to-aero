@@ -1,0 +1,55 @@
+class: hypercar
+name: Wheels and tyres
+owner: trackside-engineering
+summary: |-
+  Four 18-inch wheels with tyres from the Hypercar Class's single tyre
+  supplier, wider at the rear than at the front. The tyre maker, not the
+  team, sets the tyre pressures and cambers, and a tyre pressure monitoring
+  system watches them. No tyre may be warmed before it goes on the car:
+  tyre blankets and heated wheels are banned.
+sources: &wheels
+  - title: "LMDh Technical Regulations (revision of 16 October 2025)"
+    publisher: ACO / IMSA
+    url: https://www.fia.com/system/files/documents/lmdh-technical-regulations-2025.10.16-blackline.pdf
+  - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+verified: false
+components:
+  - id: tyres
+    name: Tyres
+    summary: >-
+      Slick tyres for the dry, 29/71-18 at the front and 34/71-18 at the
+      rear, and a wet tyre for the rain. The tyre maker chooses which of its
+      dry specifications to bring to each event.
+    lifing:
+      summary: |-
+        Dry tyres are allocated per car for each event, counted one tyre at
+        a time: 12 for free practice, 4 for Hyperpole and 18 for a 6-hour
+        race, rising with the race's length to 56 for the race at Le Mans.
+        Wet tyres are unlimited once the track has been declared wet.
+
+        At most three sets per car may be kept in the garage, in sight of
+        the pit lane; the rest wait in an approved area behind it.
+      sources:
+        - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+          publisher: FIA
+          url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+        - title: "2026 - 24 Hours of Le Mans - Supplementary Regulations"
+          publisher: ACO
+          url: https://www.endurance-info.com/sites/default/files/2026-01/R%C3%A8glement%20sportif%20Le%20Mans%202026.pdf
+    sources: *wheels
+    verified: false
+  - id: wheels
+    name: Wheels
+    summary: >-
+      The 18-inch wheels the tyres are mounted on.
+    sources: *wheels
+    verified: false
+  - id: wheel-nuts
+    name: Wheel nuts
+    summary: >-
+      The nut that holds each wheel on, which the crew spins off and on with
+      a wheel gun at a pit stop.
+    sources: *wheels
+    verified: false

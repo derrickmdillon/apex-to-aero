@@ -7,6 +7,8 @@ import type { CarKey, RegisteredParts } from "../seriesWithCars.ts";
 import { f1AssemblyModels } from "./f1Car.ts";
 import { nascarCupAssemblyModels } from "./nascarCupCar.ts";
 import { stockCarWheels } from "./stockCarRunning.ts";
+import { prototypeWheels } from "./prototypeCar.ts";
+import { wecHypercarAssemblyModels } from "./wecHypercar.ts";
 import { componentId, type AssemblyModel } from "./referenceCar.ts";
 import type { ShadowFootprint } from "./studio.ts";
 
@@ -20,7 +22,8 @@ export interface RegisteredCar {
   /**
    * The exterior Assemblies that make the car recognisable on the landing
    * hero. The hidden systems stay in the Car Explorer, so the landing page
-   * doesn't spend GPU and setup time on geometry nobody can see.
+   * doesn't spend GPU and setup time on geometry nobody can see. A car with
+   * none isn't on the landing hero.
    */
   readonly landing: ReadonlySet<string>;
   /** Where the car meets the floor, for its painted contact shadow. */
@@ -85,6 +88,18 @@ const referenceCars: Readonly<
         body: { x: 0, halfLength: 2.4, halfWidth: 0.92 },
         nose: null,
         tyres: tyrePairs(stockCarWheels.front, stockCarWheels.rear),
+      },
+    },
+  },
+  wec: {
+    hypercar: {
+      assemblies: wecHypercarAssemblyModels,
+      // Not on the landing hero yet: the hero spec (#59) adds it.
+      landing: new Set(),
+      shadow: {
+        body: { x: 0, halfLength: 2.5, halfWidth: 0.98 },
+        nose: null,
+        tyres: tyrePairs(prototypeWheels.front, prototypeWheels.rear),
       },
     },
   },
