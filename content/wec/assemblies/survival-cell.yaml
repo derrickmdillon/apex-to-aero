@@ -1,0 +1,66 @@
+class: hypercar
+name: Survival cell
+owner: car-build
+summary: |-
+  The carbon-fibre monocoque the driver sits in, with its doors, the roll
+  structures above it and the crash structures at each end. On an LMDh
+  Hypercar this is the heart of the "spine" that a team buys from one of
+  four approved chassis constructors, at a capped price, and every LMDh car
+  in the Class is built on one of them. The Manufacturer adds its own
+  engine and bodywork around it. An LMH Hypercar's survival cell is its
+  Manufacturer's own design.
+
+  Balance of Performance shows up here as weight: an LMDh car must be able
+  to carry extra ballast between its axles when the Balance of Performance
+  asks for it (see "Balance of Performance" in the Series Overview).
+sources: &cell
+  - title: "LMDh Technical Regulations (revision of 16 October 2025)"
+    publisher: ACO / IMSA
+    url: https://www.fia.com/system/files/documents/lmdh-technical-regulations-2025.10.16-blackline.pdf
+  - title: "2026 Le Mans Hypercar Technical Regulations"
+    publisher: FIA / ACO
+    url: https://www.fia.com/system/files/documents/2026_lmh_technical_regs_2025.10.16_published_2025.10.17_clean_version_0.pdf
+  - title: "24 Hours of Le Mans: the 2026 Hypercar class preview"
+    publisher: ACO (24h-lemans.com)
+    url: https://www.24h-lemans.com/en/news/24-hours-of-le-mans-the-2026-hypercar-class-preview-60632
+verified: false
+components:
+  - id: monocoque
+    name: Monocoque
+    summary: >-
+      The closed carbon-fibre tub around the driver, which must weigh at
+      least 95 kg, with a door on each side for getting in and out at a
+      driver change.
+    lifing:
+      summary: |-
+        The survival cell may not be replaced during a race. The car may go
+        into its garage for repairs, but it must finish the race on the
+        survival cell it started with.
+      sources:
+        - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+          publisher: FIA
+          url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+    sources: *cell
+    verified: false
+  - id: roll-structures
+    name: Roll structures
+    summary: >-
+      The hoop behind the driver's head and the structure at the front of
+      the cockpit, which protect the driver if the car turns over.
+    sources: *cell
+    verified: false
+  - id: crash-structures
+    name: Crash structures
+    summary: >-
+      The front and rear impact structures that crush in an accident to
+      absorb its energy before it reaches the monocoque.
+    sources: *cell
+    verified: false
+  - id: ballast
+    name: Ballast
+    summary: >-
+      Weight bolted low in the car between the axles. An LMDh car must have
+      room for up to 70 kg of it, which is how the Balance of Performance
+      makes a car heavier.
+    sources: *cell
+    verified: false

@@ -1,0 +1,15 @@
+name: Vehicle Performance
+responsibility: >-
+  Works out how to make each car faster from its data and its setup: the
+  suspension, the brakes and how the car is balanced. On an LMDh Hypercar
+  the suspension comes with the chassis bought from a chassis maker, but
+  the Manufacturer chooses its own dampers, brakes and wheels, so much of
+  the setup work is in those parts.
+sources:
+  - title: "LMDh Technical Regulations (revision of 16 October 2025)"
+    publisher: ACO / IMSA
+    url: https://www.fia.com/system/files/documents/lmdh-technical-regulations-2025.10.16-blackline.pdf
+  - title: "Upfront: The Hypercar pioneers"
+    publisher: Race Engine Technology
+    url: https://www.raceenginetechnology.com/Suppliers/upfront-the-hypercar-pioneers
+verified: false

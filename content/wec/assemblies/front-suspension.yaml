@@ -1,0 +1,35 @@
+class: hypercar
+name: Front suspension
+owner: vehicle-performance
+summary: |-
+  The wishbones, dampers and springs that hold each front wheel to the car,
+  and the steering rack between them. On an LMDh Hypercar the suspension
+  comes with the chassis bought from the chassis constructor, but the
+  Manufacturer chooses its own dampers.
+sources: &front
+  - title: "LMDh Technical Regulations (revision of 16 October 2025)"
+    publisher: ACO / IMSA
+    url: https://www.fia.com/system/files/documents/lmdh-technical-regulations-2025.10.16-blackline.pdf
+verified: false
+components:
+  - id: wishbones
+    name: Wishbones
+    summary: >-
+      The upper and lower arms that link each front upright to the
+      monocoque, and the uprights the wheels turn on.
+    sources: *front
+    verified: false
+  - id: dampers
+    name: Dampers and springs
+    summary: >-
+      The dampers and springs that control how each front wheel moves over
+      bumps and kerbs, and the anti-roll bar between the two sides.
+    sources: *front
+    verified: false
+  - id: steering-rack
+    name: Steering rack
+    summary: >-
+      The rack across the front of the car, which turns both front wheels
+      when the driver turns the steering wheel.
+    sources: *front
+    verified: false
