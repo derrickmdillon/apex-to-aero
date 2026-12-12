@@ -5,6 +5,7 @@ import {
   Box,
   Desk,
   Figure,
+  Room,
   Screen,
   SmallFigure,
   Tyre,
@@ -235,6 +236,47 @@ export function WecEngineeringOffice() {
       {[-0.9, 0.9].map((x) => (
         <Desk key={x} p={[x, 0.04, 0.5]} />
       ))}
+    </group>
+  );
+}
+
+/** A Driver lying down along x, on a surface at the height of `p`. */
+function LyingFigure({ p }: { p: Vec3 }) {
+  return (
+    <group position={p} rotation-z={-Math.PI / 2}>
+      <SmallFigure p={[0, -0.45, 0]} scale={0.75} />
+    </group>
+  );
+}
+
+/**
+ * The drivers' room, cut open so the camera sees in: one Driver resting on a
+ * bed, one on the physio's table with the physio beside it, and one at a
+ * desk going over the data from their last stint.
+ */
+export function WecDriverRoom() {
+  const { structure, carbon } = scenePalette;
+  return (
+    <group>
+      <Room
+        width={4.2}
+        depth={3}
+        height={2}
+        walls="back-and-sides"
+        quartered={false}
+      />
+      {/* A bed against the back wall, with a Driver resting on it. */}
+      <Box p={[-1.2, 0.3, -1]} s={[1.5, 0.4, 0.7]} c={carbon} />
+      <LyingFigure p={[-1.2, 0.6, -1]} />
+      {/* The physio's table, a Driver on it and the physio beside it. */}
+      <Box p={[0.9, 0.45, -0.7]} s={[1.4, 0.08, 0.6]} c={structure} />
+      {[0.35, 1.45].map((x) => (
+        <Box key={x} p={[x, 0.25, -0.7]} s={[0.08, 0.35, 0.5]} c={structure} />
+      ))}
+      <LyingFigure p={[0.9, 0.62, -0.7]} />
+      <Figure p={[0.9, 0.1, -0.1]} />
+      {/* A Driver at a desk, going over the data. */}
+      <Desk p={[-1.1, 0.1, 0.5]} />
     </group>
   );
 }

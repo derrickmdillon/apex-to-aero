@@ -23,6 +23,7 @@ import {
 } from "./NascarCupProps.tsx";
 import {
   WecCockpit,
+  WecDriverRoom,
   WecEngineeringOffice,
   WecGarage,
   WecPitWall,
@@ -46,6 +47,7 @@ const props: Readonly<Record<PropLocationId, ComponentType>> = {
   "wec/garage": WecGarage,
   "wec/pit-wall": WecPitWall,
   "wec/engineering-office": WecEngineeringOffice,
+  "wec/driver-room": WecDriverRoom,
 };
 
 /**

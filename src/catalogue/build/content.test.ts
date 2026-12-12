@@ -121,6 +121,18 @@ describe("the real content files", () => {
     );
   });
 
+  it("meet the Car Controller and the Refueller of Race Operations at the WEC garage, where the pit stops happen", () => {
+    const catalogue = realCatalogue();
+    const departmentOf = (role: string) =>
+      catalogue.get("department", catalogue.get("role", role).department).name;
+
+    expect(catalogue.rolesAt("wec/garage").map((r) => r.name)).toEqual(
+      expect.arrayContaining(["Car Controller", "Refueller"])
+    );
+    expect(departmentOf("wec/car-controller")).toBe("Race Operations");
+    expect(departmentOf("wec/refueller")).toBe("Race Operations");
+  });
+
   it("continue the WEC Journey from the garage to the pit wall, meeting the Car Engineer of Trackside Engineering and the Strategist there", () => {
     const catalogue = realCatalogue();
     const locations = catalogue.list("location", "wec");
@@ -159,6 +171,22 @@ describe("the real content files", () => {
     );
     expect(departmentOf("wec/tyre-engineer")).toBe("Trackside Engineering");
     expect(departmentOf("wec/hybrid-engineer")).toBe("Powertrain and Hybrid");
+  });
+
+  it("continue the WEC Journey from the engineering office to the driver room, meeting the Driver and the Physio / Performance Coach of the Drivers Department there", () => {
+    const catalogue = realCatalogue();
+    const locations = catalogue.list("location", "wec");
+    const departmentOf = (role: string) =>
+      catalogue.get("department", catalogue.get("role", role).department).name;
+
+    expect(locations.slice(3, 5).map((l) => l.id)).toEqual([
+      "wec/engineering-office",
+      "wec/driver-room",
+    ]);
+    expect(catalogue.rolesAt("wec/driver-room").map((r) => r.name)).toEqual(
+      expect.arrayContaining(["Driver", "Physio / Performance Coach"])
+    );
+    expect(departmentOf("wec/physio")).toBe("Drivers");
   });
 
   it("teach the stint in the WEC Overview's driver line-ups and at the cockpit", () => {

@@ -11,3 +11,4 @@ locations:
   garage: [-7, 0.3, -0.5]
   pit-wall: [-7, 0.3, 4.4]
   engineering-office: [-2.5, 0.3, -0.5]
+  driver-room: [2.5, 0.3, -0.5]

@@ -24,6 +24,7 @@ const LOCATIONS_WITH_PROPS = [
   "wec/garage",
   "wec/pit-wall",
   "wec/engineering-office",
+  "wec/driver-room",
 ] as const;
 
 /** The ID of a Location that has a diorama prop. */

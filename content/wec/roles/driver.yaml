@@ -1,6 +1,6 @@
 name: Driver
 department: drivers
-locations: [cockpit]
+locations: [cockpit, driver-room]
 comparableTo: []
 summary: >-
   Races the car as one of a crew of two or three who share it, taking turns
