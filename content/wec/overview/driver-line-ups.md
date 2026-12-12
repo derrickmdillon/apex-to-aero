@@ -31,8 +31,8 @@ The two Classes build their crews differently:
 - **LMGT3**: the crew must include at least one Bronze driver, plus another
   Bronze or a Silver. Only a Bronze driver may drive in the first
   qualifying session, and only a Silver driver in Hyperpole. In a 6-hour
-  race the Bronze and Silver drivers must each drive for at least 1 hour 45
-  minutes.
+  race each Bronze driver, and at least one Silver, must drive for at least
+  1 hour 45 minutes.
 
 At the 24 Hours of Le Mans, no driver may drive for more than 4 hours in any
 6 hours.
