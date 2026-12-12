@@ -61,6 +61,8 @@ const CAR_EXPLORER_ENTRIES: ReadonlySet<string> = new Set([
   "f1/garage",
   "nascar-cup/cockpit",
   "nascar-cup/garage",
+  "wec/cockpit",
+  "wec/garage",
 ]);
 
 function CarExplorerEntry({ location }: { location: Location }) {
