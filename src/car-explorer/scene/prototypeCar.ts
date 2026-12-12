@@ -4,7 +4,12 @@
 // that races a prototype (WEC's Hypercar, IMSA's GTP) can draw its own
 // Assemblies from them (ADR-0004).
 // Car axes: x forward, y up, z to the right. Units are metres.
-import { BoxGeometry, CylinderGeometry, type Mesh } from "three";
+import {
+  BoxGeometry,
+  CircleGeometry,
+  CylinderGeometry,
+  type Mesh,
+} from "three";
 import {
   loftSteps,
   plate,
@@ -15,7 +20,7 @@ import {
 } from "./geometry.ts";
 import type { CarMaterials } from "./materials.ts";
 import { part, sideName, sides } from "./parts.ts";
-import type { WheelLayout } from "./running.ts";
+import { TYRE_RADIUS, type WheelLayout } from "./running.ts";
 
 const SEGS = 72;
 
@@ -32,20 +37,24 @@ export const prototypeWheels: WheelLayout = {
 };
 
 /**
- * The centre body, nose to tail: a low, flat nose, the full-width floor
- * between the wheels, and a wide tail.
+ * The half width of the body's flat sides: inside the wheels' outer faces,
+ * so the wheels stand proud of the body in their arches.
  */
-const centreBody: Station[] = [
-  station(2.5, 0.5, 0.09, 0.2, { nTop: 2.4, nBottom: 5 }),
-  station(2.25, 0.62, 0.06, 0.3, { nTop: 2.6, nBottom: 6 }),
-  station(1.6, 0.6, 0.05, 0.42, { nTop: 3, nBottom: 6 }),
-  station(1.0, 0.82, 0.05, 0.5, { nTop: 4, nBottom: 7 }),
-  station(0.3, 0.98, 0.05, 0.52, { nTop: 5, nBottom: 8 }),
-  station(-0.6, 0.98, 0.05, 0.54, { nTop: 5, nBottom: 8 }),
-  station(-1.0, 0.72, 0.06, 0.56, { nTop: 4, nBottom: 7 }),
-  station(-1.6, 0.62, 0.08, 0.58, { nTop: 3, nBottom: 6 }),
-  station(-2.2, 0.86, 0.18, 0.6, { nTop: 4, nBottom: 6 }),
-  station(-2.5, 0.96, 0.24, 0.6, { nTop: 5, nBottom: 6 }),
+const BODY_HALF_WIDTH = 0.9;
+
+/**
+ * The lower body, nose to tail: full width all the way, so it wraps the
+ * wheels; a low, wide nose, the sidepods between the wheels, a wide tail.
+ */
+const lowerBody: Station[] = [
+  station(2.5, 0.86, 0.08, 0.2, { nTop: 3, nBottom: 6 }),
+  station(2.25, 0.94, 0.06, 0.32, { nTop: 5, nBottom: 7 }),
+  station(1.6, BODY_HALF_WIDTH, 0.05, 0.44, { nTop: 7, nBottom: 8 }),
+  station(0.6, BODY_HALF_WIDTH, 0.05, 0.52, { nTop: 7, nBottom: 8 }),
+  station(-0.6, BODY_HALF_WIDTH, 0.05, 0.54, { nTop: 7, nBottom: 8 }),
+  station(-1.5, BODY_HALF_WIDTH, 0.07, 0.56, { nTop: 7, nBottom: 8 }),
+  station(-2.2, BODY_HALF_WIDTH, 0.16, 0.6, { nTop: 6, nBottom: 7 }),
+  station(-2.5, 0.94, 0.24, 0.6, { nTop: 5, nBottom: 6 }),
 ];
 
 /** The cockpit canopy, from the base of the windscreen to the roll hoop. */
@@ -65,15 +74,45 @@ const engineCover: Station[] = [
   station(-2.45, 0.2, 0.45, 0.66, { nTop: 2.4, nBottom: 4 }),
 ];
 
-/** A fender over one axle, on the centre line of that side's wheel. */
-function fender(axleX: number, z: number, height: number): Station[] {
-  const shape = { nTop: 2.4, nBottom: 3, cz: z };
+/**
+ * A fender over one axle on `side`: a lip that rises out of the lower body
+ * ahead of the wheel, arches over the tyre without covering it, and drops
+ * back into the body behind it. Its outer face sits just proud of the tyre.
+ */
+function fender(axleX: number, side: 1 | -1, height: number): Station[] {
+  const shape = { nTop: 2.4, nBottom: 3, cz: 0.78 * side };
   return [
-    station(axleX + 0.62, 0.14, 0.4, 0.5, shape),
-    station(axleX + 0.3, 0.2, 0.38, height - 0.04, shape),
-    station(axleX - 0.1, 0.21, 0.38, height, shape),
-    station(axleX - 0.6, 0.15, 0.4, 0.58, shape),
+    station(axleX + 0.66, 0.16, 0.3, 0.48, shape),
+    station(axleX + 0.42, 0.21, 0.52, height - 0.12, shape),
+    station(axleX, 0.22, 0.75, height, shape),
+    station(axleX - 0.42, 0.21, 0.52, height - 0.12, shape),
+    station(axleX - 0.62, 0.17, 0.3, 0.5, shape),
   ];
+}
+
+/**
+ * How high the dark arch reaches behind the wheel: from the body's bottom
+ * edge up under the fender's lip.
+ */
+const ARCH_SPAN = { bottom: 0.06, top: 0.8 } as const;
+
+/**
+ * The dark opening of one wheel arch on the body side, behind the wheel:
+ * a disc around the wheel, trimmed to the body side below the fender.
+ */
+function wheelArch(axle: "front" | "rear", side: 1 | -1, m: CarMaterials) {
+  const centreY = TYRE_RADIUS;
+  const geometry = new CircleGeometry(0.385, 48);
+  const positions = geometry.getAttribute("position");
+  for (let i = 0; i < positions.count; i++) {
+    const y = positions.getY(i) + centreY;
+    const trimmed = Math.min(Math.max(y, ARCH_SPAN.bottom), ARCH_SPAN.top);
+    positions.setY(i, trimmed - centreY);
+  }
+  geometry.computeVertexNormals();
+  if (side < 0) geometry.rotateY(Math.PI);
+  geometry.translate(AXLES[axle], centreY, (BODY_HALF_WIDTH + 0.003) * side);
+  return part(`wheel-arch-${axle}-${sideName(side)}`, geometry, m.void);
 }
 
 function loft(stations: readonly Station[], from: number, to: number) {
@@ -95,28 +134,36 @@ function lofted(stations: readonly Station[]) {
 }
 
 /**
- * The body panels: the centre body from nose to tail, a fender over each
- * wheel, and the closed cockpit with its dark windscreen and side glass.
+ * The body panels: the lower body from nose to tail, a fender and a wheel
+ * arch at each wheel, and the closed cockpit: a dark windscreen ahead of a
+ * painted roof.
  */
 export function buildPrototypeBodyPanels(m: CarMaterials): Mesh[] {
-  const fenders = sides.flatMap((side) => [
+  const atWheels = sides.flatMap((side) => [
     part(
       `front-fender-${sideName(side)}`,
-      lofted(fender(AXLES.front, prototypeWheels.front.z * side, 0.8)),
+      lofted(fender(AXLES.front, side, 0.8)),
       m.paint
     ),
     part(
       `rear-fender-${sideName(side)}`,
-      lofted(fender(AXLES.rear, prototypeWheels.rear.z * side, 0.84)),
+      lofted(fender(AXLES.rear, side, 0.84)),
       m.paint
     ),
+    wheelArch("front", side, m),
+    wheelArch("rear", side, m),
   ]);
-  const glass = canopy.map((s) => ({ ...s, hw: s.hw + 0.006 }));
+  // The glass overlaps the roof a little, and stands just proud of it.
+  const glass = canopy.map((s) => ({
+    ...s,
+    hw: s.hw + 0.006,
+    top: s.top + 0.006,
+  }));
   return [
-    part("centre-body", lofted(centreBody), m.paint),
-    ...fenders,
-    part("canopy", lofted(canopy), m.paint),
-    part("windscreen", loft(glass, 1.13, 0.25), m.glass),
+    part("lower-body", lofted(lowerBody), m.paint),
+    ...atWheels,
+    part("roof", loft(canopy, 0.3, -0.9), m.paint),
+    part("windscreen", loft(glass, 1.13, 0.22), m.glass),
   ];
 }
 
@@ -127,18 +174,18 @@ export function buildPrototypeBodyPanels(m: CarMaterials): Mesh[] {
 export function buildPrototypeEngineCover(m: CarMaterials): Mesh[] {
   const fin = plate(
     roundedOutline([
-      [-0.45, 0.96, 0.05],
-      [-0.7, 1.22, 0.08],
-      [-2.3, 1.12, 0.06],
+      [-0.5, 0.97, 0.04],
+      [-0.85, 1.13, 0.06],
+      [-2.3, 1.07, 0.05],
       [-2.4, 0.66, 0.02],
-      [-1.2, 0.82, 0.02],
+      [-1.3, 0.84, 0.02],
     ]),
     0.012,
     0.003
   );
-  const stripe = new BoxGeometry(1.62, 0.008, 0.014);
-  stripe.rotateZ(Math.atan2(1.22 - 1.12, -0.7 + 2.3));
-  stripe.translate(-1.5, 1.172, 0);
+  const stripe = new BoxGeometry(1.4, 0.008, 0.014);
+  stripe.rotateZ(Math.atan2(1.13 - 1.07, 2.3 - 0.85));
+  stripe.translate(-1.57, 1.104, 0);
   return [
     part("engine-cover", lofted(engineCover), m.paint),
     part("fin", fin, m.carbon),
