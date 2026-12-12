@@ -867,4 +867,25 @@ describe("the real content files", () => {
       expect.arrayContaining(["Front suspension", "Rear suspension", "Brakes"])
     );
   });
+
+  it("give the Hypercar's survival cell, engine, gearbox, sealed hybrid battery, fuel flow meter and tyres their Lifing, cited to the FIA and ACO regulations", () => {
+    const catalogue = realCatalogue();
+    const lifed = [
+      "wec/survival-cell/monocoque",
+      "wec/engine/block",
+      "wec/gearbox/case",
+      "wec/hybrid-system/battery",
+      "wec/fuel-system/fuel-flow-meter",
+      "wec/wheels-and-tyres/tyres",
+    ];
+
+    for (const id of lifed) {
+      const publishers = catalogue
+        .get("component", id)
+        .lifing?.sources.map((s) => s.publisher);
+      expect(publishers, id).toEqual(
+        expect.arrayContaining([expect.stringMatching(/FIA|ACO/)])
+      );
+    }
+  });
 });

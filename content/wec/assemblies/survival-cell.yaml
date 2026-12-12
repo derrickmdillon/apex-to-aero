@@ -31,6 +31,15 @@ components:
       The closed carbon-fibre tub around the driver, which must weigh at
       least 95 kg, with a door on each side for getting in and out at a
       driver change.
+    lifing:
+      summary: |-
+        The survival cell may not be replaced during a race. The car may go
+        into its garage for repairs, but it must finish the race on the
+        survival cell it started with.
+      sources:
+        - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+          publisher: FIA
+          url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
     sources: *cell
     verified: false
   - id: roll-structures

@@ -30,6 +30,14 @@ components:
       The gearbox's main housing, holding the gears, and the differential
       housing behind it. The hybrid's motor generator sits in the
       bellhousing at its front.
+    lifing:
+      summary: |-
+        The gearbox's main housing and differential housing may not be
+        replaced during a race.
+      sources:
+        - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+          publisher: FIA
+          url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
     sources: *gearbox
     verified: false
   - id: driveshafts
