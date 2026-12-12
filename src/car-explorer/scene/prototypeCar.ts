@@ -95,19 +95,30 @@ const FENDER_Z = 0.78;
  * outer face sits just proud of the tyre.
  */
 function fender(axleX: number, side: 1 | -1, height: number): Station[] {
-  const shape = { nTop: 2.4, nBottom: 3, cz: FENDER_Z * side };
+  const shape = { nTop: 2.4, nBottom: 3 };
+  // Inside the body's side and under its top surface, so nothing shows.
   const sunk = (x: number, hw: number) => {
-    const top = bodyTopAt(x, FENDER_Z) - 0.02;
-    return station(x, hw, top - 0.12, top, shape);
+    const outer = BODY_HALF_WIDTH - 0.04;
+    const top = bodyTopAt(x, outer) - 0.015;
+    const cz = (outer - hw) * side;
+    return station(x, hw, top - 0.1, top, { ...shape, cz });
+  };
+  // Rising out of the body: its underside is below the body's top.
+  const rising = (x: number) => {
+    const bottom = bodyTopAt(x, FENDER_Z) - 0.08;
+    return station(x, 0.21, bottom, height - 0.12, {
+      ...shape,
+      cz: FENDER_Z * side,
+    });
   };
   return [
-    sunk(axleX + 0.72, 0.06),
-    sunk(axleX + 0.6, 0.16),
-    station(axleX + 0.4, 0.21, 0.5, height - 0.12, shape),
-    station(axleX, 0.22, 0.75, height, shape),
-    station(axleX - 0.4, 0.21, 0.5, height - 0.12, shape),
-    sunk(axleX - 0.58, 0.16),
-    sunk(axleX - 0.7, 0.06),
+    sunk(axleX + 0.74, 0.05),
+    sunk(axleX + 0.6, 0.14),
+    rising(axleX + 0.4),
+    station(axleX, 0.22, 0.75, height, { ...shape, cz: FENDER_Z * side }),
+    rising(axleX - 0.4),
+    sunk(axleX - 0.58, 0.14),
+    sunk(axleX - 0.72, 0.05),
   ];
 }
 
