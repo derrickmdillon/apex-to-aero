@@ -21,7 +21,7 @@ import {
   NascarCupRemoteOperations,
   NascarCupSpotterStand,
 } from "./NascarCupProps.tsx";
-import { WecCockpit } from "./WecProps.tsx";
+import { WecCockpit, WecGarage } from "./WecProps.tsx";
 
 const props: Readonly<Record<PropLocationId, ComponentType>> = {
   "f1/cockpit": F1Cockpit,
@@ -38,6 +38,7 @@ const props: Readonly<Record<PropLocationId, ComponentType>> = {
   "nascar-cup/race-shop": NascarCupRaceShop,
   "nascar-cup/ecosystem": NascarCupEcosystem,
   "wec/cockpit": WecCockpit,
+  "wec/garage": WecGarage,
 };
 
 /**

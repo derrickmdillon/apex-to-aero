@@ -58,6 +58,7 @@ const markerHeights: Readonly<Record<string, number>> = {
   "nascar-cup/cockpit": 1.8,
   "nascar-cup/pit-box": 2.7,
   "nascar-cup/spotter-stand": 1.05,
+  "wec/cockpit": 1.8,
 };
 
 /** How high above a Location's place the "you are here" marker floats. */

@@ -149,11 +149,16 @@ test("on the smallest phones, the series chooser shows every Series and switches
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("/journey/f1");
   const chooser = page.getByRole("navigation", { name: "Series" });
-  for (const series of ["F1", "NASCAR Cup Series"]) {
+  for (const series of ["F1", "NASCAR Cup Series", "WEC"]) {
     await expect(chooser.getByRole("link", { name: series })).toBeInViewport({
       ratio: 1,
     });
   }
+  await expect(
+    page
+      .getByRole("navigation", { name: "Main" })
+      .getByRole("link", { name: "Dictionary" })
+  ).toBeInViewport({ ratio: 1 });
 
   await chooser.getByRole("link", { name: "NASCAR Cup Series" }).tap();
   await expect(
@@ -161,6 +166,12 @@ test("on the smallest phones, the series chooser shows every Series and switches
       level: 1,
       name: "How the NASCAR Cup Series works",
     })
+  ).toBeVisible();
+  await expectNoSideScroll(page);
+
+  await chooser.getByRole("link", { name: "WEC" }).tap();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "How WEC works" })
   ).toBeVisible();
   await expectNoSideScroll(page);
 });
@@ -177,6 +188,7 @@ test("the smallest phones (320px) don't scroll sideways on any screen", async ({
     "/journey/nascar-cup",
     "/journey/nascar-cup?department=nascar-cup/pit-crew",
     "/car-explorer/nascar-cup?component=nascar-cup/electronics/ecu",
+    "/journey/wec",
     "/dictionary",
   ]) {
     await page.goto(path);
