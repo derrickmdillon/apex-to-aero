@@ -1,10 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { componentId } from "../../car-explorer/scene/referenceCar.ts";
+import { registeredCarParts } from "../../car-explorer/scene/referenceCars.ts";
 import {
-  assemblyModelsOf,
-  registeredSeries,
-} from "../../car-explorer/scene/referenceCars.ts";
-import { seriesWithReferenceCars } from "../../car-explorer/seriesWithCars.ts";
+  referenceCarProblems,
+  referenceCarsIn,
+} from "../../car-explorer/seriesWithCars.ts";
 import { hasLocationProp } from "../../journey/diorama/locationProps.ts";
 import { createCatalogue, type Catalogue } from "../catalogue.ts";
 import { CONTENT_DIR, readContentFiles } from "./files.ts";
@@ -34,21 +33,29 @@ describe("the real content files", () => {
 
     expect(f1.name).toBe("Formula 1");
     expect(f1.regulationEra).toBe(2026);
-    expect(catalogue.get("ecosystem", f1.sanctioningBody).type).toBe(
-      "sanctioning-body"
-    );
+    expect(
+      f1.sanctioningBodies.map((id) => {
+        const { name, type } = catalogue.get("ecosystem", id);
+        return { name, type };
+      })
+    ).toEqual([
+      {
+        name: "FIA (Fédération Internationale de l'Automobile)",
+        type: "sanctioning-body",
+      },
+    ]);
   });
 
   it("describe the NASCAR Cup Series, by its full name, as of the 2026 Regulation Era, with NASCAR as its Sanctioning Body and the Next Gen car as its one Class", () => {
     const catalogue = realCatalogue();
     const cup = catalogue.get("series", "nascar-cup");
-    const body = catalogue.get("ecosystem", cup.sanctioningBody);
 
     expect(cup.name).toBe("NASCAR Cup Series");
     expect(cup.regulationEra).toBe(2026);
     expect(cup.classes.map((c) => c.name)).toEqual(["Next Gen"]);
-    expect(body.name).toBe("NASCAR");
-    expect(body.type).toBe("sanctioning-body");
+    expect(
+      cup.sanctioningBodies.map((id) => catalogue.get("ecosystem", id).name)
+    ).toEqual(["NASCAR"]);
   });
 
   it("give the NASCAR Cup Series Overview its rules, weekend, stages, points, charters, cautions, pit stop, tyre and rules package sections, in order", () => {
@@ -726,25 +733,15 @@ describe("the real content files", () => {
     expect(unbuilt).toEqual([]);
   });
 
-  it("draw every Assembly and Component of each Series' Reference Car in 3D, and nothing that isn't one", () => {
+  it("draw every Assembly and Component of each Class's Reference Car in 3D, and nothing that isn't one", () => {
     const catalogue = realCatalogue();
-    const series = seriesWithReferenceCars(catalogue);
 
-    expect(series).toContain("f1");
-    expect([...registeredSeries()].sort()).toEqual([...series].sort());
-    for (const id of series) {
-      const assemblies = catalogue.list("assembly", id);
-      const models = assemblyModelsOf(id);
-      const inContent = [
-        ...assemblies.map((a) => a.id),
-        ...assemblies.flatMap((a) => a.components.map((c) => c.id)),
-      ];
-      const modelled = [
-        ...models.map((m) => m.id),
-        ...models.flatMap((m) => m.components.map((c) => componentId(m, c))),
-      ];
-
-      expect([...modelled].sort()).toEqual([...inContent].sort());
-    }
+    expect(referenceCarsIn(catalogue)).toEqual(
+      expect.arrayContaining([
+        { series: "f1", class: "f1" },
+        { series: "nascar-cup", class: "next-gen" },
+      ])
+    );
+    expect(referenceCarProblems(catalogue, registeredCarParts())).toEqual([]);
   });
 });

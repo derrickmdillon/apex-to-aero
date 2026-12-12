@@ -206,11 +206,15 @@ export function LocationPanel({
 
 const ECOSYSTEM_GROUPS: readonly {
   readonly type: EcosystemType;
-  readonly heading: string;
+  /** The heading over one entity of this type, and over several. */
+  readonly heading: readonly [one: string, several: string];
 }[] = [
-  { type: "sanctioning-body", heading: "Sanctioning Body" },
-  { type: "manufacturer", heading: "Manufacturers" },
-  { type: "supplier", heading: "Suppliers" },
+  {
+    type: "sanctioning-body",
+    heading: ["Sanctioning Body", "Sanctioning Bodies"],
+  },
+  { type: "manufacturer", heading: ["Manufacturers", "Manufacturers"] },
+  { type: "supplier", heading: ["Suppliers", "Suppliers"] },
 ];
 
 function EcosystemCard({ entity }: { entity: EcosystemEntity }) {
@@ -229,7 +233,7 @@ function EcosystemCard({ entity }: { entity: EcosystemEntity }) {
   );
 }
 
-/** The organisations outside the team, grouped as Sanctioning Body, Manufacturers and Suppliers. */
+/** The organisations outside the team, grouped as Sanctioning Bodies, Manufacturers and Suppliers. */
 function Ecosystem({ series }: { series: string }) {
   const entities = catalogue.list("ecosystem", series);
   return (
@@ -243,7 +247,7 @@ function Ecosystem({ series }: { series: string }) {
               id={`ecosystem-${type}`}
               className="label location-panel__heading"
             >
-              {heading}
+              {group.length === 1 ? heading[0] : heading[1]}
             </h2>
             {group.map((entity) => (
               <EcosystemCard key={entity.id} entity={entity} />

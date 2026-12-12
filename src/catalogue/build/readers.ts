@@ -95,7 +95,12 @@ export function readSeries(fields: Fields, context: FileContext): Series {
     name: fields.string("name"),
     shortName: fields.string("shortName"),
     regulationEra: fields.integer("regulationEra"),
-    sanctioningBody: reference(fields, context, "ecosystem", "sanctioningBody"),
+    sanctioningBodies: references(
+      fields,
+      context,
+      "ecosystem",
+      "sanctioningBodies"
+    ),
     classes: fields.list("classes", readClass),
     ...fields.sourced(),
   };

@@ -86,10 +86,12 @@ describe("Content Catalogue queries", () => {
     expect(penalties?.components).toEqual(["f1/floor/plank"]);
   });
 
-  it("gives a Series' Sanctioning Body from its Ecosystem", () => {
+  it("gives a Series' Sanctioning Bodies from its Ecosystem", () => {
     const series = catalogue.get("series", "f1");
 
-    expect(catalogue.get("ecosystem", series.sanctioningBody).name).toBe("FIA");
+    expect(
+      series.sanctioningBodies.map((id) => catalogue.get("ecosystem", id).name)
+    ).toEqual(["FIA"]);
   });
 
   it("says where each Term is taught", () => {
@@ -116,7 +118,7 @@ describe("Content Catalogue queries", () => {
 name: NASCAR Cup Series
 shortName: NASCAR Cup Series
 regulationEra: 2026
-sanctioningBody: nascar
+sanctioningBodies: [nascar]
 classes: [{ id: cup, name: Cup }]
 sources: [{ title: Rule Book, publisher: NASCAR, url: "https://www.nascar.com/" }]
 verified: false

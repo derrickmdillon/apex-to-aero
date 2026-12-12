@@ -381,17 +381,28 @@ function index(parser: Parser, file: (entity: Entity) => string): Index {
   return result;
 }
 
-/** Checks that need the Series: Sanctioning Body type, Classes, Overview. */
+/** Checks that a Series names at least one Sanctioning Body, and only those. */
+function checkSanctioningBodies(parser: Parser, idx: Index, series: Series) {
+  const file = `${series.id}/series.yaml`;
+  if (series.sanctioningBodies.length === 0) {
+    parser.report(file, `"sanctioningBodies" must name at least one`);
+  }
+  for (const id of series.sanctioningBodies) {
+    const body = idx.get("ecosystem", id);
+    if (body?.kind === "ecosystem" && body.type !== "sanctioning-body") {
+      parser.report(
+        file,
+        `"sanctioningBodies" names ${body.id}, which is a ${body.type}, not a sanctioning-body`
+      );
+    }
+  }
+}
+
+/** Checks that need the Series: Sanctioning Bodies, Classes, Overview. */
 function checkSeries(parser: Parser, idx: Index) {
   const d = parser.drafts;
   for (const series of d.series) {
-    const body = idx.get("ecosystem", series.sanctioningBody);
-    if (body?.kind === "ecosystem" && body.type !== "sanctioning-body") {
-      parser.report(
-        `${series.id}/series.yaml`,
-        `"sanctioningBody" names ${body.id}, which is a ${body.type}, not a sanctioning-body`
-      );
-    }
+    checkSanctioningBodies(parser, idx, series);
     if (!d.overviews.some((o) => o.series === series.id)) {
       parser.report(`${series.id}/series.yaml`, `has no overview.md`);
     }
