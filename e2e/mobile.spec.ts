@@ -3,13 +3,17 @@ import { expectStageDrawn } from "./stage.ts";
 
 // Runs in the "mobile" project only: a phone-width screen with touch.
 
-/** The page doesn't scroll sideways: nothing is wider than the screen. */
+/**
+ * The page doesn't scroll sideways: nothing is wider than the screen. Content
+ * wider than the screen makes a phone browser widen its layout viewport (and
+ * `innerWidth` with it), so compare with the screen width the test set.
+ */
 async function expectNoSideScroll(page: Page) {
-  const { scrollWidth, width } = await page.evaluate(() => ({
-    scrollWidth: document.documentElement.scrollWidth,
-    width: window.innerWidth,
-  }));
-  expect(scrollWidth).toBeLessThanOrEqual(width);
+  const screenWidth = page.viewportSize()?.width;
+  const scrollWidth = await page.evaluate(
+    () => document.documentElement.scrollWidth
+  );
+  expect(scrollWidth).toBeLessThanOrEqual(screenWidth ?? 0);
 }
 
 test("on a phone, a Learner walks the Journey into a Deep Dive and reads a Term by tapping it", async ({
@@ -189,10 +193,83 @@ test("the smallest phones (320px) don't scroll sideways on any screen", async ({
     "/journey/nascar-cup?department=nascar-cup/pit-crew",
     "/car-explorer/nascar-cup?component=nascar-cup/electronics/ecu",
     "/journey/wec",
+    "/journey/wec?department=wec/trackside-engineering",
+    "/car-explorer/wec?component=wec/hybrid-system/battery",
+    "/car-explorer/wec/lmgt3?assembly=wec/lmgt3-driver-aids",
     "/dictionary",
   ]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expectNoSideScroll(page);
   }
+});
+
+test("on a phone, a Learner walks the WEC Journey to the engineering office, opens its strategy Deep Dive and reads a Term by tapping it", async ({
+  page,
+}) => {
+  await page.goto("/journey/wec");
+  await expectNoSideScroll(page);
+
+  for (const stage of [
+    "Car and cockpit",
+    "Garage",
+    "Pit wall",
+    "Engineering office",
+  ]) {
+    await page.getByRole("button", { name: `Next: ${stage}` }).tap();
+  }
+  await expect(
+    page.getByRole("img", {
+      name: /Map of the FIA World Endurance Championship race weekend, at the Engineering office/,
+    })
+  ).toBeInViewport();
+  await expectStageDrawn(page);
+  await expectNoSideScroll(page);
+
+  await page.getByRole("button", { name: "Start: Strategy" }).tap();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Strategy" })
+  ).toBeInViewport();
+  await expectNoSideScroll(page);
+
+  await page
+    .getByRole("button", { name: "Balance of Performance", exact: true })
+    .first()
+    .tap();
+  await expect(
+    page.getByRole("dialog", { name: "Balance of Performance" })
+  ).toBeInViewport({ ratio: 1 });
+  await expectNoSideScroll(page);
+});
+
+test("on a phone, a Learner switches the WEC Car Explorer to the LMGT3 car and picks an Assembly with the car still in view", async ({
+  page,
+}) => {
+  await page.goto("/car-explorer/wec");
+  await expectStageDrawn(page);
+  await expectNoSideScroll(page);
+
+  await page
+    .getByRole("navigation", { name: "Classes" })
+    .getByRole("link", { name: "LMGT3" })
+    .tap();
+  await expect(
+    page.getByText("FIA World Endurance Championship · LMGT3 · Reference Car")
+  ).toBeVisible();
+  await expectStageDrawn(page);
+  await expectNoSideScroll(page);
+
+  await page
+    .getByRole("navigation", { name: "Parts" })
+    .getByRole("button", { name: "Driver aids" })
+    .tap();
+  await expect(
+    page
+      .getByRole("region", { name: "Driver aids" })
+      .getByRole("heading", { name: "Driver aids" })
+  ).toBeInViewport();
+  await expect(
+    page.getByRole("img", { name: /The Reference Car in 3D/ })
+  ).toBeInViewport();
+  await expectNoSideScroll(page);
 });

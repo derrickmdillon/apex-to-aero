@@ -96,8 +96,15 @@ const referenceCars: Readonly<
   wec: {
     hypercar: {
       assemblies: wecHypercarAssemblyModels,
-      // Not on the landing hero yet: the hero spec (#59) adds it.
-      landing: new Set(),
+      landing: new Set([
+        "wec/survival-cell",
+        "wec/bodywork",
+        "wec/underfloor",
+        "wec/rear-wing",
+        "wec/brakes",
+        "wec/wheels-and-tyres",
+        "wec/lights",
+      ]),
       shadow: {
         body: { x: 0, halfLength: 2.5, halfWidth: 0.98 },
         nose: null,

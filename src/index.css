@@ -262,6 +262,12 @@ h3 {
   list-style: none;
 }
 
+/* A source titled with a long file name wraps instead of widening the page */
+.sourcing__list > li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .badge {
   display: inline-block;
   padding: var(--space-xxs) var(--space-xs);

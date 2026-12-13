@@ -27,7 +27,10 @@ export function contentCatalogue(dir: string): Plugin {
       if (id !== RESOLVED_ID) return undefined;
       const result = parseContent(readContentFiles(dir));
       if (!result.ok) return this.error(formatProblems(result.problems));
-      return `export default ${JSON.stringify(result.content)};`;
+      // A JSON string parses faster than the same data as an object
+      // literal, which matters for the ~900 kB of content on a phone.
+      const json = JSON.stringify(JSON.stringify(result.content));
+      return `export default JSON.parse(${json});`;
     },
     configureServer(server) {
       server.watcher.add(dir);
