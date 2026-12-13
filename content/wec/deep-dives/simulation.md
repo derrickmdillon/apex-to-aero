@@ -14,7 +14,7 @@ sections:
       - **Manufacturer collective test days:** two days for each
         Manufacturer in each championship it enters, open to every team
         that runs its car.
-      - **Team test days:** two car-days for each car a team enters.
+      - **Team test days:** two car-days for each team.
 
       Testing is also limited by tyres: each Manufacturer and team has a
       yearly number of dry tyres it may use for testing. And no one may
@@ -45,9 +45,9 @@ sections:
       In July 2026 a Manufacturer preparing its Hypercar for its first WEC
       season in 2027 put a simulator into its factory. Its maker said it
       would be used for developing the car, preparing the drivers and
-      evaluating engineering ideas. The team's technical lead said it would
-      help the team get the most out of its on-track testing, and one of
-      its drivers said it let drivers and engineers prepare and make
+      evaluating engineering ideas. The team's principal said it would help it
+      prepare for its on-track testing programme, and one of its drivers
+      said it let drivers and engineers prepare and make
       progress before they reach the circuit.
 
       A WEC car has three drivers, and each of them needs time in it. In
@@ -64,8 +64,7 @@ sections:
       A simulator only helps if the virtual car behaves like the real one.
       Checking that it does is called **correlation**. The Manufacturer
       that installed its simulator in 2026 said good correlation would give
-      it confidence in what the simulator shows, which matters most when
-      there are so few days to check against the real car.
+      it confidence in what the simulator shows.
 
       Drivers are frank about the limits. One Hypercar driver said of the
       other cars in the simulator: "We use ghost cars, so of course it's
@@ -89,9 +88,9 @@ sections:
 
       The organiser of Le Mans runs a simulator of its own. A visit to the
       ACO's simulator is mandatory for every driver new to the race. One
-      driver said the most useful part was learning the rules special to
-      Le Mans, such as how the Slow Zones work and where their lights and
-      boards are, which a consumer simulator can't teach.
+      driver said he learned how the Slow Zones work and where their lights
+      and boards are. A report on the visit noted that a consumer simulator
+      can't teach these rules.
 
       Some races run into the night, and the rules make sure every driver
       has seen the track in the dark: before a race held partly at night,
@@ -111,8 +110,8 @@ sections:
       while a computer simulation plays the part of the track.
 
       In 2026 a Manufacturer preparing for its Hypercar debut in 2027
-      simulated full laps of the Le Mans circuit on its engine dyno in real
-      time: from full throttle down the Mulsanne Straight to hard braking for
+      simulated a full lap of the Le Mans circuit on its engine dyno in
+      real time: from full throttle down the Mulsanne Straight to hard braking for
       the corner at its end.
       The aim was to improve the engine's reliability and performance
       before it ever reaches the track, both of which a 24-hour race tests.

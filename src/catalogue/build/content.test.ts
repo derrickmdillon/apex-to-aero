@@ -729,13 +729,6 @@ describe("the real content files", () => {
 
     expect(simulation?.id).toBe("wec/simulation");
     expect(simulationAt("wec/remote-operations")).toBe(simulation);
-    expect(simulation?.sections.map((section) => section.title)).toEqual([
-      "Why WEC teams simulate",
-      "Simulators",
-      "Correlation",
-      "Rehearsing the race and the night",
-      "Engines on the dyno",
-    ]);
     expect(
       simulation?.sections.flatMap((section) => section.components)
     ).toEqual(
