@@ -560,6 +560,30 @@ describe("the real content files", () => {
     expect(silent).toEqual([]);
   });
 
+  it("say, in a WEC Term that overlaps an F1 or NASCAR Cup Series Term under another name, how they differ, citing a source for the other Series", () => {
+    const catalogue = realCatalogue();
+    const overlaps = [
+      ["wec/factory-team", "f1/works-team"],
+      ["wec/wet-tyre", "nascar-cup/wet-weather-tyre"],
+      ["wec/manufacturers-world-championship", "f1/constructors-championship"],
+    ] as const;
+    const silent = overlaps
+      .filter(([id, otherId]) => {
+        const term = catalogue.get("term", id);
+        const other = catalogue.get("term", otherId);
+        const named = plainText(term.definition).includes(
+          catalogue.get("series", other.series).name
+        );
+        const cited = term.sources.some((source) =>
+          other.sources.some((otherSource) => otherSource.url === source.url)
+        );
+        return !(named && cited);
+      })
+      .map(([id, otherId]) => `${id} vs ${otherId}`);
+
+    expect(silent).toEqual([]);
+  });
+
   it("highlight Terms in the F1 Series Overview where they are taught", () => {
     const catalogue = realCatalogue();
 

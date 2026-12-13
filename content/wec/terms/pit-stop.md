@@ -15,4 +15,4 @@ verified: false
 
 When a car stops in its working area in the pit lane, with its engine off. Refuelling comes first, with no tools allowed, and only then may up to four crew members work on the car, changing the tyres with no more than two wheel guns. The drivers may swap at any time during the stop.
 
-Unlike a Formula 1 car, a WEC car takes on fuel at every stop. A NASCAR Cup Series stop refuels too, but six crew members go over the wall, and the team may change only the two tyres on one side.
+Unlike a Formula 1 car, a WEC car takes on fuel at every stop. A NASCAR Cup Series stop refuels too, but six crew members go over the wall, and the team may change all four tyres or only the two on one side.
