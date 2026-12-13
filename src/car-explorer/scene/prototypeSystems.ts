@@ -587,7 +587,8 @@ export function buildPrototypeHeadlights(m: CarMaterials): Mesh[] {
     const lens = new SphereGeometry(0.1, 24, 12);
     lens.scale(1.4, 0.22, 0.75);
     lens.translate(x, y, z);
-    return [part(`headlight-${sideName(side)}`, lens, m.glass)];
+    // A silver reflector, so the lamp reads as a light, not a hole.
+    return [part(`headlight-${sideName(side)}`, lens, m.metal)];
   });
 }
 
