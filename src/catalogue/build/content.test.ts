@@ -1108,4 +1108,40 @@ describe("the real content files", () => {
       );
     }
   });
+
+  it("build the WEC LMGT3 car from about 10 Assemblies, each broken into Components, with its driver aids owned by Electronics and its brakes and suspension by Vehicle Performance", () => {
+    const catalogue = realCatalogue();
+    const lmgt3 = catalogue
+      .list("assembly", "wec")
+      .filter((a) => a.class === "lmgt3");
+    const ownerOf = (name: string) => lmgt3.find((a) => a.name === name)?.owner;
+
+    expect(lmgt3.length).toBeGreaterThanOrEqual(9);
+    expect(lmgt3.length).toBeLessThanOrEqual(11);
+    expect(
+      lmgt3.filter((a) => a.components.length === 0).map((a) => a.name)
+    ).toEqual([]);
+    expect(ownerOf("Driver aids")).toBe("wec/electronics");
+    expect(ownerOf("Brakes")).toBe("wec/vehicle-performance");
+    expect(ownerOf("Suspension and steering")).toBe("wec/vehicle-performance");
+  });
+
+  it("give the LMGT3 car's chassis, engine, gearbox and tyres their Lifing, cited to the FIA and ACO regulations", () => {
+    const catalogue = realCatalogue();
+    const lifed = [
+      "wec/lmgt3-body-and-chassis/body-shell",
+      "wec/lmgt3-engine/engine-block",
+      "wec/lmgt3-transmission/gearbox",
+      "wec/lmgt3-wheels-and-tyres/tyres",
+    ];
+
+    for (const id of lifed) {
+      const publishers = catalogue
+        .get("component", id)
+        .lifing?.sources.map((s) => s.publisher);
+      expect(publishers, id).toEqual(
+        expect.arrayContaining([expect.stringMatching(/FIA|ACO/)])
+      );
+    }
+  });
 });

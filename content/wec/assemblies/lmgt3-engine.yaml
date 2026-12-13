@@ -8,8 +8,9 @@ summary: |-
   Its power is one of the levers of Balance of Performance: the car races
   at a power step, from full power down in steps of one per cent, and
   torquemeters on the driveshafts check the power the car really makes.
-  The Series Overview's Balance of Performance section explains who sets
-  it and when.
+  The team may use any engine settings it likes, as long as the power
+  stays under its step. The Series Overview's Balance of Performance
+  section explains who sets it and when.
 sources: &engine
   - title: "2026 LMGT3 Technical Regulations"
     publisher: FIA / ACO
@@ -23,10 +24,19 @@ components:
       homologated for the car.
     lifing:
       summary: >-
-        The engine block may not be replaced during a race.
+        The engine's block, cylinder heads and the parts inside them may not
+        be replaced during a race.
       sources:
         - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
           publisher: FIA
           url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+    sources: *engine
+    verified: false
+  - id: exhaust
+    name: Exhaust
+    summary: >-
+      The pipes that carry the exhaust gas away from the engine. The car
+      must stay under 100 dB(A), measured no more than 15 metres from the
+      edge of the track.
     sources: *engine
     verified: false

@@ -1,0 +1,50 @@
+class: lmgt3
+name: Transmission
+owner: powertrain-and-hybrid
+summary: |-
+  The gearbox, the differential and the driveshafts that carry the
+  engine's power to the rear wheels. The driver changes gear: automatic
+  gear changes count as a driver aid and are banned, and so are
+  instantaneous gearshifts.
+
+  Balance of Performance shows up here twice. Sensors on the driveshafts
+  check the car's power against its power step, and count the energy it
+  uses in each stint (see the Fuel and energy Assembly, and "Balance of
+  Performance" in the Series Overview).
+sources: &transmission
+  - title: "2026 LMGT3 Technical Regulations"
+    publisher: FIA / ACO
+    url: https://www.fia.com/system/files/documents/2026_lmgt3_technical_regulations_2025.10.16_published_2025.10.17_clean_version.pdf
+verified: false
+components:
+  - id: gearbox
+    name: Gearbox
+    summary: >-
+      The gearbox and the differential. A car may have a set of gear ratios
+      homologated for Le Mans, which it may use only at Le Mans.
+    lifing:
+      summary: >-
+        The gearbox's main housing and differential housing may not be
+        replaced during a race.
+      sources:
+        - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+          publisher: FIA
+          url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+    sources: *transmission
+    verified: false
+  - id: propshaft
+    name: Propshaft
+    summary: >-
+      The shaft that carries the drive from the engine at the front back
+      along the car towards the rear wheels.
+    sources: *transmission
+    verified: false
+  - id: driveshafts
+    name: Driveshafts and torquemeters
+    summary: >-
+      The shafts from the differential to each rear wheel. Each carries a
+      homologated torquemeter, which measures the torque through it. From
+      these readings the officials check the car's power and count the
+      energy it uses.
+    sources: *transmission
+    verified: false

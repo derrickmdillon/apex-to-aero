@@ -1,0 +1,56 @@
+class: lmgt3
+name: Cockpit and electronics
+owner: electronics
+summary: |-
+  The cockpit the two or three drivers share, and the electronics that
+  record and report what the car is doing. Everything fitted in the
+  cockpit must withstand a deceleration of 25 g in any direction, and the
+  car may not move under power unless a driver is properly in the seat.
+
+  The car's data is limited to sensors the rules permit. Its telemetry to
+  the pits and the radio between the driver and the team must be open to
+  the FIA and ACO.
+sources: &cockpit
+  - title: "2026 LMGT3 Technical Regulations"
+    publisher: FIA / ACO
+    url: https://www.fia.com/system/files/documents/2026_lmgt3_technical_regulations_2025.10.16_published_2025.10.17_clean_version.pdf
+  - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+  - title: "WEC_2026_D06_All_Compensation_ballast_amended"
+    publisher: FIA (WEC Committee)
+    url: https://www.fia.com/sites/default/files/wec_2026_d06_all_compensation_ballast_amended_02072026.pdf
+verified: false
+components:
+  - id: ballast-box
+    name: Ballast box
+    summary: >-
+      The one homologated place, in the passenger side of the cockpit, where
+      the car carries its ballast, fixed so that tools are needed to remove
+      it, and sealed. Balance of Performance sets the car's minimum weight,
+      and the ballast here brings the car up to it. If the crew's drivers
+      weigh less on average than the reference crew weight, the extra
+      ballast that makes up the difference goes in this box too.
+    sources: *cockpit
+    verified: false
+  - id: data-logger
+    name: Data logger
+    summary: >-
+      The officials' data logger and the team's own data system. The
+      logger's sensors come from an approved supplier, and the team may log
+      only from the sensors the rules permit.
+    sources: *cockpit
+    verified: false
+  - id: display-panels
+    name: Door display panels
+    summary: >-
+      Two lit display panels that every car must carry, one on each door.
+    sources: *cockpit
+    verified: false
+  - id: air-conditioning
+    name: Air conditioning
+    summary: >-
+      The cockpit air conditioning, as homologated for the car's GT3
+      version, which every LMGT3 car must fit and use.
+    sources: *cockpit
+    verified: false

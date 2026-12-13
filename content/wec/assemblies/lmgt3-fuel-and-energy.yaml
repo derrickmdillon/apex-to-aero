@@ -1,0 +1,44 @@
+class: lmgt3
+name: Fuel and energy
+owner: race-operations
+summary: |-
+  The fuel tank, the couplings the refueller connects to at a pit stop,
+  and the meter that measures the fuel flowing to the engine. Every LMGT3
+  car runs on the one fuel the organiser supplies, unchanged.
+
+  What limits a stint is energy, not only fuel. Balance of Performance
+  sets the most energy, in megajoules, that each car may use in a stint.
+  The energy is counted from the torquemeters on the driveshafts (see the
+  Transmission Assembly), from pit exit to pit entry. A car that uses more
+  is penalised, and must make up the deficit at its next pit stop. Balance
+  of Performance can also set how long a car's refuelling takes.
+sources: &fuel
+  - title: "2026 LMGT3 Technical Regulations"
+    publisher: FIA / ACO
+    url: https://www.fia.com/system/files/documents/2026_lmgt3_technical_regulations_2025.10.16_published_2025.10.17_clean_version.pdf
+verified: false
+components:
+  - id: fuel-tank
+    name: Fuel tank
+    summary: >-
+      The tank that holds the car's fuel. Nothing on the car may add to how
+      much fuel it can store, or cool the fuel, and the fuel must be kept
+      no more than ten degrees below the air temperature.
+    sources: *fuel
+    verified: false
+  - id: refuelling-couplings
+    name: Refuelling couplings
+    summary: >-
+      The standard couplings the refueller connects the fuel hose to. At
+      least one proximity sensor stops the engine from starting while a
+      coupling is connected.
+    sources: *fuel
+    verified: false
+  - id: fuel-flow-meter
+    name: Fuel flow meter
+    summary: >-
+      The homologated meter on the feed line, ahead of the high-pressure
+      fuel pump. All the fuel to the pump must pass through it, and it is
+      calibrated by a certified laboratory.
+    sources: *fuel
+    verified: false
