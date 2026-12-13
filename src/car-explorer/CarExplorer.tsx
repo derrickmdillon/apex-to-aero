@@ -11,6 +11,7 @@ import {
   catalogue,
   type Assembly,
   type Component,
+  type ClassId,
   type SeriesId,
 } from "../catalogue/index.ts";
 import { Prose } from "../content-ui/Prose.tsx";
@@ -29,6 +30,7 @@ import {
 } from "./explorer.ts";
 import { prefersReducedMotion } from "./scene/quality.ts";
 import {
+  hasSeveralReferenceCars,
   referenceCarFor,
   referenceCarsIn,
   type CarKey,
@@ -299,11 +301,11 @@ function SelectedPanel({
  * the shown one marked current. Nothing for a Series with only one.
  */
 function ClassSwitcher({ car }: { car: CarKey }) {
+  if (!hasSeveralReferenceCars(catalogue, car.series)) return null;
   const { classes } = catalogue.get("series", car.series);
   const withCars = referenceCarsIn(catalogue).filter(
     (c) => c.series === car.series
   );
-  if (withCars.length < 2) return null;
   return (
     <nav className="car-explorer__classes" aria-label="Classes">
       <ul>
@@ -381,7 +383,7 @@ export function CarExplorer({
   part,
 }: {
   series: SeriesId;
-  carClass: string | null;
+  carClass: ClassId | null;
   part: string | null;
 }) {
   const car = useMemo(
@@ -397,8 +399,10 @@ export function CarExplorer({
     .list("assembly", series)
     .filter((assembly) => assembly.class === car.class);
   const panel = useRevealOnPhone(state.selected);
-  // A Series with several Classes names the one shown.
-  const named = classes.length > 1 ? shownClass?.name : undefined;
+  // A Series with several Reference Cars names the Class shown.
+  const named = hasSeveralReferenceCars(catalogue, series)
+    ? shownClass?.name
+    : undefined;
   const setup = shownClass?.setup ?? null;
 
   return (

@@ -4,7 +4,7 @@
  * The Car Explorer may also name a Class: `/car-explorer/<series>/<class>`
  * (ADR-0004); without one it opens the Series' first Class.
  */
-import type { SeriesId } from "./catalogue/model.ts";
+import type { ClassId, SeriesId } from "./catalogue/model.ts";
 
 /** A screen of the app, with the Series it shows where it has one. */
 export type Route =
@@ -19,7 +19,7 @@ export type Route =
        * Class. A Class with no Reference Car opens the first one too
        * (`referenceCarFor`).
        */
-      readonly class: string | null;
+      readonly class: ClassId | null;
     };
 
 /** The Series a v1 `/car-explorer` link opens. */
@@ -55,10 +55,13 @@ export function seriesOf(route: Route): SeriesId | null {
   }
 }
 
-/** A Series the catalogue holds, with the IDs of its Classes. */
+/**
+ * A Series the catalogue holds, with the IDs of its Classes: the shape the
+ * router needs. A catalogue `Series` is one.
+ */
 export interface KnownSeries {
   readonly id: SeriesId;
-  readonly classes: readonly { readonly id: string }[];
+  readonly classes: readonly { readonly id: ClassId }[];
 }
 
 /**

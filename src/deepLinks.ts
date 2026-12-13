@@ -4,7 +4,9 @@
  * Location. Each screen reads back what its URL asks for and checks it
  * against the Content Catalogue.
  */
-import type { SeriesId } from "./catalogue/model.ts";
+import type { Catalogue } from "./catalogue/catalogue.ts";
+import type { Assembly, Component, SeriesId } from "./catalogue/model.ts";
+import { hasSeveralReferenceCars } from "./car-explorer/seriesWithCars.ts";
 import { pathFor } from "./screens.ts";
 
 const ASSEMBLY = "assembly";
@@ -28,18 +30,22 @@ function journeyHref(key: string, entity: InSeries): string {
 
 /**
  * The path that opens the Car Explorer on a part's Class, asking for the
- * part under `key`. The path names the Class only when the Series has more
- * than one, so a single-Class Series keeps its `/car-explorer/<series>`.
+ * part under `key`. The path names the Class only when the Series has
+ * several Reference Cars (`hasSeveralReferenceCars`), so a single-Class
+ * Series keeps its `/car-explorer/<series>`.
  */
 function carExplorerHref(
+  catalogue: Catalogue,
   key: string,
-  part: OnCar,
-  series: SeriesClasses
+  part: InSeries,
+  assembly: Assembly
 ): string {
   const path = pathFor({
     screen: "car-explorer",
     series: part.series,
-    class: series.classes.length > 1 ? part.class : null,
+    class: hasSeveralReferenceCars(catalogue, part.series)
+      ? assembly.class
+      : null,
   });
   return asking(path, key, part.id);
 }
@@ -54,31 +60,25 @@ interface InSeries {
   readonly series: SeriesId;
 }
 
-/** A part a Car Explorer link points at, with the Class whose Reference Car has it. */
-interface OnCar extends InSeries {
-  /** For a Component, its Assembly's Class. */
-  readonly class: string;
-}
-
-/** The Classes of a part's Series. */
-interface SeriesClasses {
-  readonly classes: readonly { readonly id: string }[];
+/** Where the Car Explorer opens on an Assembly's Class with the Assembly selected. */
+export function assemblyHref(catalogue: Catalogue, assembly: Assembly): string {
+  return carExplorerHref(catalogue, ASSEMBLY, assembly, assembly);
 }
 
 /**
- * Where the Car Explorer opens on an Assembly's Class with the Assembly
- * selected. `series` is the Assembly's Series.
+ * Where the Car Explorer opens on a Component's Class (its Assembly's)
+ * with the Component selected, its Assembly opened out.
  */
-export function assemblyHref(assembly: OnCar, series: SeriesClasses): string {
-  return carExplorerHref(ASSEMBLY, assembly, series);
-}
-
-/**
- * Where the Car Explorer opens on a Component's Class with the Component
- * selected, its Assembly opened out. `series` is the Component's Series.
- */
-export function componentHref(component: OnCar, series: SeriesClasses): string {
-  return carExplorerHref(COMPONENT, component, series);
+export function componentHref(
+  catalogue: Catalogue,
+  component: Component
+): string {
+  return carExplorerHref(
+    catalogue,
+    COMPONENT,
+    component,
+    catalogue.get("assembly", component.assembly)
+  );
 }
 
 /** Where a Series' Journey shows one of its Departments. */
