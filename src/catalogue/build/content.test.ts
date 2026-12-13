@@ -5,6 +5,12 @@ import {
   referenceCarProblems,
   referenceCarsIn,
 } from "../../car-explorer/seriesWithCars.ts";
+import {
+  assemblyAsked,
+  assemblyHref,
+  componentAsked,
+  componentHref,
+} from "../../deepLinks.ts";
 import { routeFor } from "../../screens.ts";
 import { hasLocationProp } from "../../journey/diorama/locationProps.ts";
 import { createCatalogue, type Catalogue } from "../catalogue.ts";
@@ -41,6 +47,13 @@ function realCatalogue(): Catalogue {
     );
   }
   return createCatalogue(result.content);
+}
+
+/** The name of the Department a Role of the real content belongs to. */
+function departmentOf(role: string): string {
+  const catalogue = realCatalogue();
+  return catalogue.get("department", catalogue.get("role", role).department)
+    .name;
 }
 
 describe("the real content files", () => {
@@ -142,9 +155,6 @@ describe("the real content files", () => {
 
   it("meet the Car Controller and the Refueller of Race Operations at the WEC garage, where the pit stops happen", () => {
     const catalogue = realCatalogue();
-    const departmentOf = (role: string) =>
-      catalogue.get("department", catalogue.get("role", role).department).name;
-
     expect(catalogue.rolesAt("wec/garage").map((r) => r.name)).toEqual(
       expect.arrayContaining(["Car Controller", "Refueller"])
     );
@@ -154,9 +164,6 @@ describe("the real content files", () => {
 
   it("meet the Car Engineer of Trackside Engineering and the Strategist at the WEC pit wall", () => {
     const catalogue = realCatalogue();
-    const departmentOf = (role: string) =>
-      catalogue.get("department", catalogue.get("role", role).department).name;
-
     expect(catalogue.rolesAt("wec/pit-wall").map((r) => r.name)).toEqual(
       expect.arrayContaining(["Car Engineer", "Strategist"])
     );
@@ -166,9 +173,6 @@ describe("the real content files", () => {
 
   it("meet the Strategist, the Tyre Engineer and the Hybrid / Energy Engineer at the WEC engineering office", () => {
     const catalogue = realCatalogue();
-    const departmentOf = (role: string) =>
-      catalogue.get("department", catalogue.get("role", role).department).name;
-
     expect(
       catalogue.rolesAt("wec/engineering-office").map((r) => r.name)
     ).toEqual(
@@ -184,9 +188,6 @@ describe("the real content files", () => {
 
   it("meet the Driver and the Physio / Performance Coach of the Drivers Department at the WEC driver room", () => {
     const catalogue = realCatalogue();
-    const departmentOf = (role: string) =>
-      catalogue.get("department", catalogue.get("role", role).department).name;
-
     expect(catalogue.rolesAt("wec/driver-room").map((r) => r.name)).toEqual(
       expect.arrayContaining(["Driver", "Physio / Performance Coach"])
     );
@@ -361,9 +362,6 @@ describe("the real content files", () => {
     const catalogue = realCatalogue();
     const namesAt = (location: string) =>
       catalogue.rolesAt(location).map((role) => role.name);
-    const departmentOf = (role: string) =>
-      catalogue.get("department", catalogue.get("role", role).department).name;
-
     expect(namesAt("nascar-cup/cockpit")).toContain("Driver");
     expect(namesAt("nascar-cup/garage")).toEqual(
       expect.arrayContaining([
@@ -412,9 +410,6 @@ describe("the real content files", () => {
     const catalogue = realCatalogue();
     const namesAt = (location: string) =>
       catalogue.rolesAt(location).map((role) => role.name);
-    const departmentOf = (role: string) =>
-      catalogue.get("department", catalogue.get("role", role).department).name;
-
     expect(namesAt("nascar-cup/pit-box")).toEqual(
       expect.arrayContaining([
         "Crew Chief",
@@ -1124,6 +1119,65 @@ describe("the real content files", () => {
       class: "lmgt3",
     });
     expect(shown("/car-explorer/f1")).toEqual({ series: "f1", class: "f1" });
+  });
+
+  it("link an F1 or NASCAR Cup Series part to its Series' Car Explorer, with the part selected", () => {
+    const catalogue = realCatalogue();
+    const opened = (href: string) => {
+      const url = new URL(href, "https://apex-to-aero.test");
+      return {
+        route: routeFor(url.pathname, catalogue.allSeries()),
+        assembly: assemblyAsked(url.search),
+        component: componentAsked(url.search),
+      };
+    };
+
+    expect(
+      opened(assemblyHref(catalogue, catalogue.get("assembly", "f1/floor")))
+    ).toEqual({
+      route: { screen: "car-explorer", series: "f1", class: null },
+      assembly: "f1/floor",
+      component: null,
+    });
+    expect(
+      opened(
+        componentHref(
+          catalogue,
+          catalogue.get("component", "f1/power-unit/ice")
+        )
+      )
+    ).toEqual({
+      route: { screen: "car-explorer", series: "f1", class: null },
+      assembly: null,
+      component: "f1/power-unit/ice",
+    });
+    expect(
+      opened(
+        assemblyHref(catalogue, catalogue.get("assembly", "nascar-cup/chassis"))
+      )
+    ).toEqual({
+      route: { screen: "car-explorer", series: "nascar-cup", class: null },
+      assembly: "nascar-cup/chassis",
+      component: null,
+    });
+  });
+
+  it("link a WEC part to the Car Explorer of its own Class", () => {
+    const catalogue = realCatalogue();
+    const url = new URL(
+      componentHref(
+        catalogue,
+        catalogue.get("component", "wec/lmgt3-aerodynamics/rear-wing")
+      ),
+      "https://apex-to-aero.test"
+    );
+
+    expect(routeFor(url.pathname, catalogue.allSeries())).toEqual({
+      screen: "car-explorer",
+      series: "wec",
+      class: "lmgt3",
+    });
+    expect(componentAsked(url.search)).toBe("wec/lmgt3-aerodynamics/rear-wing");
   });
 
   it("give every WEC Hypercar Assembly an owning WEC Department", () => {

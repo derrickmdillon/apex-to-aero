@@ -70,9 +70,6 @@ describe("routeFor", () => {
   });
 
   it("opens the landing screen for a Car Explorer address naming a Class the Series doesn't have", () => {
-    expect(routeFor("/car-explorer/f1/xyz", SERIES)).toEqual({
-      screen: "landing",
-    });
     expect(routeFor("/car-explorer/wec/xyz", SERIES)).toEqual({
       screen: "landing",
     });

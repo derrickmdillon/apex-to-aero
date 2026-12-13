@@ -8,6 +8,7 @@ import {
   BoxGeometry,
   CircleGeometry,
   CylinderGeometry,
+  Shape,
   type Mesh,
 } from "three";
 import {
@@ -87,6 +88,9 @@ export function bodyTopAt(x: number, z: number): number {
 /** Where each fender's crown sits across the car. */
 const FENDER_Z = 0.78;
 
+/** How high the front fenders' crowns stand. */
+const FRONT_FENDER_HEIGHT = 0.8;
+
 /**
  * A fender over one axle on `side`: a lip that grows out of the lower body
  * ahead of the wheel, arches over the tyre without covering it, and sinks
@@ -138,13 +142,49 @@ function wheelArch(axle: "front" | "rear", side: 1 | -1, m: CarMaterials) {
   const positions = geometry.getAttribute("position");
   for (let i = 0; i < positions.count; i++) {
     const y = positions.getY(i) + centreY;
-    const trimmed = Math.min(Math.max(y, ARCH_SPAN.bottom), ARCH_SPAN.top);
+    // Never above the body: ahead of the wheel the nose is lower than the
+    // arch, and a disc standing above it shows as dark slits under the lip.
+    const top = Math.min(
+      ARCH_SPAN.top,
+      bodyTopAt(AXLES[axle] + positions.getX(i) * side, 0) - 0.02
+    );
+    const trimmed = Math.min(Math.max(y, ARCH_SPAN.bottom), top);
     positions.setY(i, trimmed - centreY);
   }
   geometry.computeVertexNormals();
   if (side < 0) geometry.rotateY(Math.PI);
   geometry.translate(AXLES[axle], centreY, (BODY_HALF_WIDTH + 0.003) * side);
   return part(`wheel-arch-${axle}-${sideName(side)}`, geometry, m.void);
+}
+
+/** How far inboard of the fender's crown a front wheel well's inner wall stands. */
+const WELL_INSET = 0.16;
+
+/**
+ * The inner wall of a front wheel well on `side`: a dark panel from the
+ * nose up to the fender's underside, so the arch reads as a closed well
+ * instead of a gap between the fender and the nose.
+ */
+function frontWheelWell(side: 1 | -1, m: CarMaterials) {
+  const fenderAt = sectionAlong(fender(AXLES.front, side, FRONT_FENDER_HEIGHT));
+  const z = FENDER_Z - WELL_INSET;
+  const underside = (x: number) => {
+    const s = fenderAt(x);
+    const across = Math.min(Math.abs(z * side - s.cz) / s.hw, 1);
+    const fall = (1 - across ** s.nBottom) ** (1 / s.nBottom);
+    return s.mid - (s.mid - s.bottom) * fall;
+  };
+  const floor = (x: number) => bodyTopAt(x, z) - 0.02;
+  const xs = Array.from({ length: 17 }, (_, i) => AXLES.front - 0.4 + i * 0.05);
+  const outline = new Shape();
+  outline.moveTo(AXLES.front - 0.4, floor(AXLES.front - 0.4));
+  for (const x of xs) outline.lineTo(x, floor(x));
+  for (const x of [...xs].reverse()) {
+    outline.lineTo(x, Math.max(underside(x) + 0.01, floor(x)));
+  }
+  const wall = plate(outline, 0.02, 0);
+  wall.translate(0, 0, z * side);
+  return part(`front-wheel-well-${sideName(side)}`, wall, m.void);
 }
 
 function loft(stations: readonly Station[], from: number, to: number) {
@@ -174,7 +214,7 @@ export function buildPrototypeBodyPanels(m: CarMaterials): Mesh[] {
   const atWheels = sides.flatMap((side) => [
     part(
       `front-fender-${sideName(side)}`,
-      lofted(fender(AXLES.front, side, 0.8)),
+      lofted(fender(AXLES.front, side, FRONT_FENDER_HEIGHT)),
       m.paint
     ),
     part(
@@ -184,6 +224,7 @@ export function buildPrototypeBodyPanels(m: CarMaterials): Mesh[] {
     ),
     wheelArch("front", side, m),
     wheelArch("rear", side, m),
+    frontWheelWell(side, m),
   ]);
   // The roof runs forward under the glass. The glass stands just proud of
   // it at the front and sinks just under it towards the back, so the two

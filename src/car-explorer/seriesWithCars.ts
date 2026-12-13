@@ -1,5 +1,5 @@
 import type { Catalogue } from "../catalogue/catalogue.ts";
-import type { SeriesId } from "../catalogue/model.ts";
+import type { ClassId, SeriesId } from "../catalogue/model.ts";
 
 /**
  * Which Reference Car: a Class of a Series (ADR-0004). A Series may have a
@@ -8,7 +8,7 @@ import type { SeriesId } from "../catalogue/model.ts";
 export interface CarKey {
   readonly series: SeriesId;
   /** The Class's ID within its Series, such as `next-gen`. */
-  readonly class: string;
+  readonly class: ClassId;
 }
 
 /**
@@ -30,6 +30,23 @@ export function referenceCarsIn(catalogue: Catalogue): CarKey[] {
 /** The Series that have at least one Reference Car, in catalogue order. */
 export function seriesWithReferenceCars(catalogue: Catalogue): SeriesId[] {
   return [...new Set(referenceCarsIn(catalogue).map((car) => car.series))];
+}
+
+/**
+ * The one answer to "does this Series have several Classes?" for the Car
+ * Explorer: whether more than one of its Classes has a Reference Car. Only
+ * then do its Car Explorer addresses, links and header name a Class, so F1
+ * and the NASCAR Cup Series keep `/car-explorer/<series>`. A Class without a
+ * Reference Car isn't counted, because an address naming it opens the
+ * Series' first car anyway.
+ */
+export function hasSeveralReferenceCars(
+  catalogue: Catalogue,
+  series: SeriesId
+): boolean {
+  return (
+    referenceCarsIn(catalogue).filter((c) => c.series === series).length > 1
+  );
 }
 
 /**
@@ -56,7 +73,7 @@ export function firstReferenceCarOf(
 export function referenceCarFor(
   catalogue: Catalogue,
   series: SeriesId,
-  carClass: string | null
+  carClass: ClassId | null
 ): CarKey {
   return (
     referenceCarsIn(catalogue).find(
@@ -76,7 +93,7 @@ function sameCar(a: CarKey, b: CarKey) {
   return a.series === b.series && a.class === b.class;
 }
 
-function label(car: CarKey) {
+function describeCar(car: CarKey) {
   return `Class ${car.class} of ${car.series}`;
 }
 
@@ -94,12 +111,14 @@ function partProblems(catalogue: Catalogue, registered: RegisteredParts) {
   return [
     ...[...inContent]
       .filter((id) => !drawn.has(id))
-      .map((id) => `${id} has no model on the Reference Car of ${label(car)}`),
+      .map(
+        (id) => `${id} has no model on the Reference Car of ${describeCar(car)}`
+      ),
     ...[...drawn]
       .filter((id) => !inContent.has(id))
       .map(
         (id) =>
-          `the Reference Car of ${label(car)} draws ${id}, which isn't one of that Class's Assemblies or Components`
+          `the Reference Car of ${describeCar(car)} draws ${id}, which isn't one of that Class's Assemblies or Components`
       ),
   ];
 }
@@ -123,13 +142,13 @@ export function referenceCarProblems(
       catalogue
         .list("assembly", car.series)
         .filter((a) => a.class === car.class)
-        .map((a) => `${a.id}'s ${label(car)} has no Reference Car`)
+        .map((a) => `${a.id}'s ${describeCar(car)} has no Reference Car`)
     ),
     ...registered
       .filter((r) => !inCatalogue.some((car) => sameCar(r.car, car)))
       .map(
         (r) =>
-          `a Reference Car is registered for ${label(r.car)}, which has no Assemblies`
+          `a Reference Car is registered for ${describeCar(r.car)}, which has no Assemblies`
       ),
     ...registered
       .filter((r) => inCatalogue.some((car) => sameCar(r.car, car)))

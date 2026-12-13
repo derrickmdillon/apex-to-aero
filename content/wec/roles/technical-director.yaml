@@ -3,15 +3,13 @@ department: team-management
 locations: [factory]
 comparableTo: [f1/technical-director, nascar-cup/competition-director]
 summary: >-
-  Oversees the team's engineering, from the chassis to the powertrain, and
-  the engineers who work on it. A Hypercar team that builds on a bought
-  spine still takes full responsibility for engineering the car, and the
-  Technical Director leads that work.
+  One of the team's engineering leads, alongside the Chief Engineer. A
+  Hypercar team that builds on a chassis maker's spine still engineers the
+  car itself: when one such team first tested its car in 2025, the chassis
+  maker lent engineers and mechanics, but the chassis and powertrain
+  engineering and the test plan stayed with the team.
 sources:
   - title: "Q&A with FX Demaison and Justin Taylor"
     publisher: Hyundai Motorsport
     url: https://motorsport.hyundai.com/media-center/news/2025/articles/endurance/wec/q-a-with-fx-demaison-and-justin-taylor
-  - title: "24 Hours of Le Mans – Anatomy of a racing team"
-    publisher: ACO (24h-lemans.com)
-    url: https://www.24h-lemans.com/en/news/24-hours-of-le-mans-anatomy-of-a-racing-team-46920
 verified: false

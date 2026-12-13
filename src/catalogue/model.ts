@@ -10,6 +10,9 @@
 /** A Series' ID, such as `f1`. */
 export type SeriesId = string;
 
+/** A Class's ID within its Series, such as `hypercar`. */
+export type ClassId = string;
+
 /** A public source an item's claims can be checked against. */
 export interface Citation {
   readonly title: string;
@@ -55,7 +58,7 @@ export type ProseInline =
 
 /** A category of car racing within a Series under its own technical rules. */
 export interface SeriesClass {
-  readonly id: string;
+  readonly id: ClassId;
   readonly name: string;
   /**
    * The setup the Class's Reference Car is shown in, as a sentence for the
@@ -187,7 +190,7 @@ export interface Assembly extends Sourced {
   readonly id: string;
   readonly series: SeriesId;
   /** The ID of the Class whose Reference Car this Assembly belongs to. */
-  readonly class: string;
+  readonly class: ClassId;
   readonly name: string;
   /** The ID of the one Department that owns this Assembly. */
   readonly owner: string;

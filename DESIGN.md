@@ -80,6 +80,7 @@ spacing:
 sizes:
   nav-height: 64px
   control-height: 48px
+  tap-min: 44px
   rule-height: 2px
   focus-width: 2px
   stage-height: "max(70vh, 420px)"
@@ -166,7 +167,8 @@ Inter Variable is self-hosted, so the app needs no font CDN.
   `hairline` divider and the Dictionary link. Below 768px the bar grows to
   two rows: the wordmark and the Dictionary link, then the series chooser
   on its own row under a `hairline-faint` rule, so every full short name
-  fits a 320px screen.
+  fits a 320px screen. On phones each of these links is at least
+  `tap-min` (44px) tall, the minimum tap height on phones.
 - **Hero band:** full-width 3D stage (70vh, minimum 420px) with the h1 in
   `display-xl` and a `title-md` lead overlaid bottom-left. Overlaid copy
   doesn't take pointer events, so the scene stays interactive.
@@ -287,7 +289,8 @@ one-lime-part rule.
   the same stage list and Next close it, and the diorama first appears when
   the Learner reaches the first Location.
 - **Ecosystem stage and free roam:** the last stage, the Ecosystem, shows its
-  organisations as `surface-card` panels grouped under "Sanctioning Body",
+  organisations as `surface-card` panels grouped under "Sanctioning Body"
+  ("Sanctioning Bodies" for a Series with more than one, such as WEC),
   "Manufacturers" and "Suppliers" instead of Roles. Its prop is a cluster of
   unmarked buildings (headquarters, works hall, tyre store, fuel tanks, a
   server hall with a mast). In place of Next, a primary "Finish" button ends
@@ -313,7 +316,9 @@ one-lime-part rule.
 - **Camera:** a narrow, lens-like field of view (about 30°) with orbit, zoom
   and pan.
 - **Accent:** lime marks only the selected Assembly or Component (or, with
-  nothing selected, one small detail such as an endplate pinstripe).
+  nothing selected, one small detail such as an endplate pinstripe). Its
+  openings, such as inlets and wheel arches, stay dark, so the lime covers
+  only its surfaces.
 - **Opening an Assembly:** selecting an Assembly, or one of its
   Components, opens it: its Components glide apart around it, and the rest
   of the car fades to a faint ghost that the pointer passes through. Clicking

@@ -34,9 +34,8 @@ sections:
       leaders. The eventual winner made its first stop after only 50
       minutes and came out in the lead.
 
-      _Where Formula 1 differs:_ a Formula 1 car may not take on fuel once
-      the race has started, so it starts with all the fuel it needs and its
-      stops are for tyres only.
+      _Where Formula 1 differs:_ the pit stop Term in the Dictionary
+      compares a WEC stop, which always refuels, with a Formula 1 stop.
     components:
       - gearbox/driveshafts
       - fuel-system/refuelling-coupling
@@ -204,9 +203,9 @@ sections:
       that year said that with so many Safety Cars and FCYs, a car can go
       from completely out of it to a winning position.
 
-      _Where Formula 1 differs:_ under a Formula 1 Safety Car a stop is for
-      tyres only, as there is no refuelling. A WEC car can come in for
-      energy, tyres and a driver change at the same time.
+      _Where Formula 1 differs:_ the Safety Car Term in the Dictionary
+      compares the WEC Safety Car with Formula 1's, including what a stop
+      behind it can be for.
 
   - title: Who decides
     body: |
