@@ -287,7 +287,8 @@ one-lime-part rule.
   the same stage list and Next close it, and the diorama first appears when
   the Learner reaches the first Location.
 - **Ecosystem stage and free roam:** the last stage, the Ecosystem, shows its
-  organisations as `surface-card` panels grouped under "Sanctioning Body",
+  organisations as `surface-card` panels grouped under "Sanctioning Body"
+  ("Sanctioning Bodies" for a Series with more than one, such as WEC),
   "Manufacturers" and "Suppliers" instead of Roles. Its prop is a cluster of
   unmarked buildings (headquarters, works hall, tyre store, fuel tanks, a
   server hall with a mast). In place of Next, a primary "Finish" button ends
