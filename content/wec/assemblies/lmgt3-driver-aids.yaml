@@ -6,8 +6,7 @@ summary: |-
   traction control. The rules ban closed-loop electronic
   controls (systems that measure what the car is doing and correct it on
   their own) except for a short list, and ABS is on that list. Traction
-  control is allowed in its own article. Other aids, such as automatic
-  gear changes, are banned.
+  control is allowed in its own article.
 sources: &aids
   - title: "2026 LMGT3 Technical Regulations"
     publisher: FIA / ACO
@@ -18,8 +17,7 @@ components:
     name: ABS
     summary: >-
       The anti-lock braking system, which eases the brakes on a wheel that
-      is about to lock. The FIA and ACO may test any of the car's compulsory
-      electronic safety systems at any time during an event.
+      is about to lock.
     sources: *aids
     verified: false
   - id: traction-control

@@ -11,8 +11,7 @@ summary: |-
   The energy is counted from the torquemeters on the driveshafts (see the
   Transmission Assembly), from pit exit to pit entry. A car that uses more
   is penalised, and must make up the deficit at its next pit stop. Balance
-  of Performance can also set how long a car's refuelling takes (see
-  "Balance of Performance" in the Series Overview).
+  of Performance can also set how long a car's refuelling takes.
 sources: &fuel
   - title: "2026 LMGT3 Technical Regulations"
     publisher: FIA / ACO
