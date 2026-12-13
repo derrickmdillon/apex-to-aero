@@ -1,15 +1,22 @@
 name: Team Management
 responsibility: >-
-  Leads the team and both of its car programmes: the Team Principal runs
-  the organisation, and the Technical Director oversees the engineering of
-  the cars. The team's senior management and its Team Principal are not
-  counted against the cap on how many operational staff it may bring to a
-  race, as long as they take no part in running the cars.
+  Leads the team and both of its car programmes. The Team Principal heads
+  the organisation, often the company that runs a Manufacturer's factory
+  effort, with the Technical Director and the Team Manager beside them.
+  The team's senior management and its Team Principal are not counted
+  against the cap on how many operational staff it may bring to a race, as
+  long as they take no part in running the cars.
 sources:
   - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
     publisher: FIA
     url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
-  - title: "24 Hours of Le Mans – Anatomy of a racing team"
-    publisher: ACO (24h-lemans.com)
-    url: https://www.24h-lemans.com/en/news/24-hours-of-le-mans-anatomy-of-a-racing-team-46920
+  - title: "Upfront: The Hypercar pioneers"
+    publisher: Race Engine Technology
+    url: https://www.raceenginetechnology.com/Suppliers/upfront-the-hypercar-pioneers
+  - title: "Q&A with FX Demaison and Justin Taylor"
+    publisher: Hyundai Motorsport
+    url: https://motorsport.hyundai.com/media-center/news/2025/articles/endurance/wec/q-a-with-fx-demaison-and-justin-taylor
+  - title: "Q&A with Cyril Abiteboul, Genesis Magma Racing Team Principal and Hyundai Motorsport President"
+    publisher: Hyundai Motorsport
+    url: https://motorsport.hyundai.com/media-center/news/2025/articles/endurance/wec/q-a-with-cyril-abiteboul-genesis-magma-racing-team-principal-and-hyundai-motorsport-president
 verified: false

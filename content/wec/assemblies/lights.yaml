@@ -18,8 +18,8 @@ components:
   - id: headlights
     name: Headlights
     summary: >-
-      The two headlights in the nose, which the driver must have on at
-      night.
+      The two headlights in the nose, which must be on whenever the car is
+      moving, by day as well as at night.
     sources: *lights
     verified: false
   - id: rear-lights
