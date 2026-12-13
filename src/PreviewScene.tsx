@@ -28,7 +28,7 @@ function FirstFrame({ onFirstFrame }: { onFirstFrame: () => void }) {
 }
 
 /** Metres between neighbouring cars' centre lines on the grid. */
-const LANE = 2.7;
+const LANE = 3.4;
 /** How far each car sits behind the one before it, like a staggered grid. */
 const STAGGER = 1.4;
 
@@ -104,16 +104,16 @@ interface View {
 
 /** With the hero copy over the stage: the cars sit right of centre. */
 const BESIDE_COPY: View = {
-  position: new Vector3(8.6, 3.0, 8.4),
-  target: new Vector3(-2.6, 0.3, 0.6),
+  position: new Vector3(9.6, 3.6, 10.4),
+  target: new Vector3(-4.2, 0.3, 2.2),
   aspect: 1.6,
 };
 
 /** With the hero copy under the stage (phones): the cars are centred. */
 const ABOVE_COPY: View = {
-  position: new Vector3(8.4, 3.6, 8.2),
-  target: new Vector3(0, 0.1, 0),
-  aspect: 0.95,
+  position: new Vector3(8.4, 3.8, 8.2),
+  target: new Vector3(0, 0.8, 0),
+  aspect: 1.4,
 };
 
 /** The stage width below which the hero copy moves under the stage. */
@@ -122,7 +122,7 @@ const COPY_UNDER_STAGE_BELOW = 768;
 /**
  * Frames the cars for the stage's shape: right of centre where the hero copy
  * overlays the stage, centred where it sits underneath, and pulled back on a
- * stage narrower than the view was set for, so both cars always fit.
+ * stage narrower than the view was set for, so every car always fits.
  */
 function Framing() {
   const camera = useThree((state) => state.camera);
@@ -146,9 +146,9 @@ function Framing() {
 }
 
 /**
- * A studio-lite landing scene: the F1 and NASCAR Cup Series Reference Cars
- * side by side, with refined materials and geometry but a static 1x render
- * with no shadow map, reflection or post-processing.
+ * A studio-lite landing scene: the F1, NASCAR Cup Series and WEC Hypercar
+ * Reference Cars side by side, with refined materials and geometry but a
+ * static 1x render with no shadow map, reflection or post-processing.
  */
 export default function PreviewScene({
   onFirstFrame,
@@ -159,7 +159,7 @@ export default function PreviewScene({
     <Canvas
       dpr={1}
       frameloop="demand"
-      camera={{ position: [8.6, 3.0, 8.4], fov: 32, near: 0.1, far: 50 }}
+      camera={{ position: [9.6, 3.6, 10.4], fov: 32, near: 0.1, far: 50 }}
     >
       <color attach="background" args={[scenePalette.background]} />
       <hemisphereLight
