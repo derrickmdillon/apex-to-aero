@@ -363,7 +363,7 @@ h3 {
   .top-nav__inner {
     display: grid;
     grid-template-columns: auto auto;
-    padding-block: var(--space-sm);
+    padding-block: var(--space-xxs);
     row-gap: var(--space-sm);
   }
 
@@ -378,7 +378,7 @@ h3 {
   .top-nav__series {
     grid-column: 1 / -1;
     grid-row: 2;
-    padding-top: var(--space-sm);
+    padding-top: 0;
     border-top: 1px solid var(--color-hairline-faint);
   }
 
@@ -390,9 +390,12 @@ h3 {
     border-right: 0;
   }
 
-  .top-nav__series a {
-    display: inline-block;
-    padding-block: var(--space-xs);
+  /* Tap targets: at least 44px tall, without widening the one-row chooser. */
+  .top-nav__series a,
+  .top-nav__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
   }
 }
 

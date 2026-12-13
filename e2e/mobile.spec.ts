@@ -180,6 +180,28 @@ test("on the smallest phones, the series chooser shows every Series and switches
   await expectNoSideScroll(page);
 });
 
+test("on the smallest phones, every top nav link is at least 44px tall, and the Series fit on one row", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/journey/f1");
+  const links = [
+    ...(await page
+      .getByRole("navigation", { name: "Series" })
+      .getByRole("link")
+      .all()),
+    page
+      .getByRole("navigation", { name: "Main" })
+      .getByRole("link", { name: "Dictionary" }),
+  ];
+  const boxes = await Promise.all(links.map((link) => link.boundingBox()));
+  for (const box of boxes) {
+    expect(box?.height).toBeGreaterThanOrEqual(44);
+  }
+  const seriesRows = new Set(boxes.slice(0, -1).map((box) => box?.y));
+  expect(seriesRows.size).toBe(1);
+});
+
 test("the smallest phones (320px) don't scroll sideways on any screen", async ({
   page,
 }) => {
