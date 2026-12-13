@@ -247,6 +247,32 @@ describe("the real content files", () => {
     expect(taught).toContainEqual({ kind: "location", id: "wec/cockpit" });
   });
 
+  it("offer the WEC data and performance engineering Deep Dive at the garage, the engineering office and the remote operations room, pointing to the data logger and the torque sensors", () => {
+    const catalogue = realCatalogue();
+    const dataAt = (location: string) =>
+      catalogue
+        .deepDivesAt(location)
+        .find(
+          (deepDive) => deepDive.subject === "data-performance-engineering"
+        );
+
+    for (const location of [
+      "wec/garage",
+      "wec/engineering-office",
+      "wec/remote-operations",
+    ]) {
+      expect(dataAt(location)?.id).toBe("wec/data-performance-engineering");
+    }
+    expect(
+      dataAt("wec/garage")?.sections.flatMap((section) => section.components)
+    ).toEqual(
+      expect.arrayContaining([
+        "wec/electronics/data-logger",
+        "wec/gearbox/driveshafts",
+      ])
+    );
+  });
+
   it("offer the WEC strategy Deep Dive at the pit wall and the engineering office, covering Full Course Yellow, Slow Zones and the Safety Car, and pointing to both cars' tyres", () => {
     const catalogue = realCatalogue();
     const strategyAt = (location: string) =>

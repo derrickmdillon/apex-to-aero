@@ -38,7 +38,8 @@ sections:
       the race has started, so it starts with all the fuel it needs and its
       stops are for tyres only.
     components:
-      - hybrid-system/battery
+      - gearbox/driveshafts
+      - fuel-system/refuelling-coupling
       - lmgt3-engine/engine-block
 
   - title: Fuel only, or tyres too
@@ -58,6 +59,10 @@ sections:
       held off a faster car on fresher tyres to the finish. One of its
       drivers said that on average pace it had been only the fifth-fastest
       car in the race.
+    components:
+      - fuel-system/refuelling-coupling
+      - wheels-and-tyres/wheel-nuts
+      - lmgt3-wheels-and-tyres/wheel-nuts
 
   - title: Tyres and double stints
     body: |
