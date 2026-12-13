@@ -33,17 +33,17 @@ const LANE = 3.4;
 const STAGGER = 1.4;
 
 /** One Reference Car: its exterior Assemblies and contact shadow. */
-function HomeCar({ car: key }: { car: CarKey }) {
+function HomeCar({ car }: { car: CarKey }) {
   const materials = useMemo(() => createMaterials(), []);
-  const car = useMemo(
-    () => buildReferenceCar(landingModelsOf(key), materials),
-    [key, materials]
+  const model = useMemo(
+    () => buildReferenceCar(landingModelsOf(car), materials),
+    [car, materials]
   );
-  const shadow = useMemo(() => contactShadow(shadowOf(key)), [key]);
+  const shadow = useMemo(() => contactShadow(shadowOf(car)), [car]);
 
   return (
     <group>
-      <primitive object={car.root} />
+      <primitive object={model.root} />
       <mesh rotation-x={-Math.PI / 2} position-y={0.004}>
         <planeGeometry args={[SHADOW_SIZE.length, SHADOW_SIZE.width]} />
         <meshBasicMaterial

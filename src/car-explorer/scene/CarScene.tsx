@@ -220,33 +220,34 @@ function moveParts(
 }
 
 function Car({
-  car: key,
+  car,
   state,
   dispatch,
   onPointerAt,
   onFirstFrame,
 }: CarSceneProps) {
   const materials = useMemo(() => createMaterials(), []);
-  const car = useMemo(
-    () => buildReferenceCar(assemblyModelsOf(key), materials),
-    [key, materials]
+  const model = useMemo(
+    () => buildReferenceCar(assemblyModelsOf(car), materials),
+    [car, materials]
   );
   const drawn = useRef(false);
   const invalidate = useThree((s) => s.invalidate);
 
-  useEffect(() => () => disposeTree(car.root), [car]);
+  useEffect(() => () => disposeTree(model.root), [model]);
   const open = openAssembly(state);
   useEffect(() => {
-    highlight(car, state);
+    highlight(model, state);
     invalidate();
-  }, [car, state, invalidate]);
+  }, [model, state, invalidate]);
   useEffect(() => {
-    for (const part of car.parts) setPickable(part.group, isSolid(part, open));
-  }, [car, open]);
+    for (const part of model.parts)
+      setPickable(part.group, isSolid(part, open));
+  }, [model, open]);
 
   useFrame((_, delta) => {
     const t = 1 - Math.exp(-EXPLODE_RATE * Math.min(delta, MAX_STEP_S));
-    if (moveParts(car, state.exploded, open, t)) invalidate();
+    if (moveParts(model, state.exploded, open, t)) invalidate();
     if (!drawn.current) {
       drawn.current = true;
       onFirstFrame();
@@ -255,7 +256,7 @@ function Car({
 
   function onPointerMove(e: ThreeEvent<PointerEvent>) {
     e.stopPropagation();
-    const id = partIdOf(car, e.object, open);
+    const id = partIdOf(model, e.object, open);
     if (id === null) {
       if (state.hovered !== null)
         dispatch({ type: "hover-ended", id: state.hovered });
@@ -275,7 +276,7 @@ function Car({
   function onClick(e: ThreeEvent<MouseEvent>) {
     if (e.delta > 4) return;
     e.stopPropagation();
-    const id = partIdOf(car, e.object, open);
+    const id = partIdOf(model, e.object, open);
     dispatch(
       id === null ? { type: "background-clicked" } : { type: "part-picked", id }
     );
@@ -283,7 +284,7 @@ function Car({
 
   return (
     <primitive
-      object={car.root}
+      object={model.root}
       onPointerMove={onPointerMove}
       onPointerOut={onPointerOut}
       onClick={onClick}
