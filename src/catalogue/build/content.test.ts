@@ -247,6 +247,60 @@ describe("the real content files", () => {
     expect(taught).toContainEqual({ kind: "location", id: "wec/cockpit" });
   });
 
+  it("offer the WEC data and performance engineering Deep Dive at the garage, the engineering office and the remote operations room, pointing to the data logger and the torque sensors", () => {
+    const catalogue = realCatalogue();
+    const dataAt = (location: string) =>
+      catalogue
+        .deepDivesAt(location)
+        .find(
+          (deepDive) => deepDive.subject === "data-performance-engineering"
+        );
+
+    for (const location of [
+      "wec/garage",
+      "wec/engineering-office",
+      "wec/remote-operations",
+    ]) {
+      expect(dataAt(location)?.id).toBe("wec/data-performance-engineering");
+    }
+    expect(
+      dataAt("wec/garage")?.sections.flatMap((section) => section.components)
+    ).toEqual(
+      expect.arrayContaining([
+        "wec/electronics/data-logger",
+        "wec/gearbox/driveshafts",
+      ])
+    );
+  });
+
+  it("offer the WEC strategy Deep Dive at the pit wall and the engineering office, covering Full Course Yellow, Slow Zones and the Safety Car, and pointing to both cars' tyres", () => {
+    const catalogue = realCatalogue();
+    const strategyAt = (location: string) =>
+      catalogue
+        .deepDivesAt(location)
+        .find((deepDive) => deepDive.subject === "strategy");
+    const strategy = strategyAt("wec/pit-wall");
+
+    expect(strategy?.id).toBe("wec/strategy");
+    expect(strategyAt("wec/engineering-office")?.id).toBe("wec/strategy");
+    expect(strategy?.sections.map((section) => section.title)).toEqual(
+      expect.arrayContaining([
+        "Full Course Yellow and Slow Zones",
+        "The Safety Car",
+      ])
+    );
+    expect(strategy?.sections.flatMap((section) => section.components)).toEqual(
+      expect.arrayContaining([
+        "wec/wheels-and-tyres/tyres",
+        "wec/lmgt3-wheels-and-tyres/tyres",
+      ])
+    );
+    expect(catalogue.whereTaught("wec/stint")).toContainEqual({
+      kind: "deep-dive",
+      id: "wec/strategy",
+    });
+  });
+
   it("give the NASCAR Cup Series Overview its rules, weekend, stages, points, charters, cautions, pit stop, tyre and rules package sections, in order", () => {
     const sections = realCatalogue().overview("nascar-cup").sections;
 
@@ -715,6 +769,51 @@ describe("the real content files", () => {
         "nascar-cup/front-suspension/coil-overs",
         "nascar-cup/wheels-and-tyres/tyres",
         "nascar-cup/rear-spoiler/blade",
+      ])
+    );
+  });
+
+  it("offer the WEC simulation Deep Dive at the factory and the remote operations room, from limited testing to the night, showing Components on the Hypercar", () => {
+    const catalogue = realCatalogue();
+    const simulationAt = (location: string) =>
+      catalogue
+        .deepDivesAt(location)
+        .find((deepDive) => deepDive.subject === "simulation");
+    const simulation = simulationAt("wec/factory");
+
+    expect(simulation?.id).toBe("wec/simulation");
+    expect(simulationAt("wec/remote-operations")).toBe(simulation);
+    expect(
+      simulation?.sections.flatMap((section) => section.components)
+    ).toEqual(
+      expect.arrayContaining([
+        "wec/cockpit/steering-wheel",
+        "wec/lights/headlights",
+        "wec/engine/block",
+      ])
+    );
+  });
+
+  it("offer the WEC lifing Deep Dive at the garage and the factory, pointing to the lifed Components on both WEC cars", () => {
+    const catalogue = realCatalogue();
+    const lifingAt = (location: string) =>
+      catalogue
+        .deepDivesAt(location)
+        .find((deepDive) => deepDive.subject === "lifing");
+    const lifing = lifingAt("wec/garage");
+
+    expect(lifing?.id).toBe("wec/lifing");
+    expect(lifingAt("wec/factory")).toBe(lifing);
+    expect(lifing?.sections.flatMap((section) => section.components)).toEqual(
+      expect.arrayContaining([
+        "wec/survival-cell/monocoque",
+        "wec/engine/block",
+        "wec/gearbox/case",
+        "wec/hybrid-system/battery",
+        "wec/fuel-system/fuel-flow-meter",
+        "wec/wheels-and-tyres/tyres",
+        "wec/lmgt3-wheels-and-tyres/tyres",
+        "wec/lmgt3-engine/engine-block",
       ])
     );
   });
