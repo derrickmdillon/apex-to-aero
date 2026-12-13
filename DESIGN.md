@@ -316,7 +316,9 @@ one-lime-part rule.
 - **Camera:** a narrow, lens-like field of view (about 30°) with orbit, zoom
   and pan.
 - **Accent:** lime marks only the selected Assembly or Component (or, with
-  nothing selected, one small detail such as an endplate pinstripe).
+  nothing selected, one small detail such as an endplate pinstripe). Its
+  openings, such as inlets and wheel arches, stay dark, so the lime covers
+  only its surfaces.
 - **Opening an Assembly:** selecting an Assembly, or one of its
   Components, opens it: its Components glide apart around it, and the rest
   of the car fades to a faint ghost that the pointer passes through. Clicking

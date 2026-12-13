@@ -16,7 +16,7 @@ import {
   type ExplorerEvent,
   type ExplorerState,
 } from "../explorer.ts";
-import { createMaterials } from "./materials.ts";
+import { createMaterials, HOLE_MATERIAL } from "./materials.ts";
 import {
   detectQuality,
   prefersReducedMotion,
@@ -137,6 +137,7 @@ function highlight(car: ReferenceCar, state: ExplorerState) {
       const glow = selected ? SELECTED_GLOW : hovered ? HOVER_GLOW : NO_GLOW;
       const intensity = selected ? 0.16 : hovered ? 0.12 : 0;
       for (const material of component.materials) {
+        if (material.name === HOLE_MATERIAL) continue;
         material.emissive.copy(glow);
         material.emissiveIntensity = intensity;
       }
