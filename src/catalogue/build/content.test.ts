@@ -773,6 +773,51 @@ describe("the real content files", () => {
     );
   });
 
+  it("offer the WEC simulation Deep Dive at the factory and the remote operations room, from limited testing to the night, showing Components on the Hypercar", () => {
+    const catalogue = realCatalogue();
+    const simulationAt = (location: string) =>
+      catalogue
+        .deepDivesAt(location)
+        .find((deepDive) => deepDive.subject === "simulation");
+    const simulation = simulationAt("wec/factory");
+
+    expect(simulation?.id).toBe("wec/simulation");
+    expect(simulationAt("wec/remote-operations")).toBe(simulation);
+    expect(
+      simulation?.sections.flatMap((section) => section.components)
+    ).toEqual(
+      expect.arrayContaining([
+        "wec/cockpit/steering-wheel",
+        "wec/lights/headlights",
+        "wec/engine/block",
+      ])
+    );
+  });
+
+  it("offer the WEC lifing Deep Dive at the garage and the factory, pointing to the lifed Components on both WEC cars", () => {
+    const catalogue = realCatalogue();
+    const lifingAt = (location: string) =>
+      catalogue
+        .deepDivesAt(location)
+        .find((deepDive) => deepDive.subject === "lifing");
+    const lifing = lifingAt("wec/garage");
+
+    expect(lifing?.id).toBe("wec/lifing");
+    expect(lifingAt("wec/factory")).toBe(lifing);
+    expect(lifing?.sections.flatMap((section) => section.components)).toEqual(
+      expect.arrayContaining([
+        "wec/survival-cell/monocoque",
+        "wec/engine/block",
+        "wec/gearbox/case",
+        "wec/hybrid-system/battery",
+        "wec/fuel-system/fuel-flow-meter",
+        "wec/wheels-and-tyres/tyres",
+        "wec/lmgt3-wheels-and-tyres/tyres",
+        "wec/lmgt3-engine/engine-block",
+      ])
+    );
+  });
+
   it("offer the strategy Deep Dive at the pit wall and the remote operations room", () => {
     const catalogue = realCatalogue();
     const subjectsAt = (location: string) =>
