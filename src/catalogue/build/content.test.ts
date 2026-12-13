@@ -247,6 +247,34 @@ describe("the real content files", () => {
     expect(taught).toContainEqual({ kind: "location", id: "wec/cockpit" });
   });
 
+  it("offer the WEC strategy Deep Dive at the pit wall and the engineering office, covering Full Course Yellow, Slow Zones and the Safety Car, and pointing to both cars' tyres", () => {
+    const catalogue = realCatalogue();
+    const strategyAt = (location: string) =>
+      catalogue
+        .deepDivesAt(location)
+        .find((deepDive) => deepDive.subject === "strategy");
+    const strategy = strategyAt("wec/pit-wall");
+
+    expect(strategy?.id).toBe("wec/strategy");
+    expect(strategyAt("wec/engineering-office")?.id).toBe("wec/strategy");
+    expect(strategy?.sections.map((section) => section.title)).toEqual(
+      expect.arrayContaining([
+        "Full Course Yellow and Slow Zones",
+        "The Safety Car",
+      ])
+    );
+    expect(strategy?.sections.flatMap((section) => section.components)).toEqual(
+      expect.arrayContaining([
+        "wec/wheels-and-tyres/tyres",
+        "wec/lmgt3-wheels-and-tyres/tyres",
+      ])
+    );
+    expect(catalogue.whereTaught("wec/stint")).toContainEqual({
+      kind: "deep-dive",
+      id: "wec/strategy",
+    });
+  });
+
   it("give the NASCAR Cup Series Overview its rules, weekend, stages, points, charters, cautions, pit stop, tyre and rules package sections, in order", () => {
     const sections = realCatalogue().overview("nascar-cup").sections;
 
