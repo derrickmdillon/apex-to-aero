@@ -95,18 +95,24 @@ function HomeFloor() {
   );
 }
 
-/** A camera view, and the narrowest stage shape it fits without pulling back. */
+/**
+ * A camera view: where it looks from and at, the narrowest stage shape it
+ * fits without pulling back, and how far right of centre (as a share of the
+ * stage width) the cars are moved to clear the hero copy.
+ */
 interface View {
   readonly position: Vector3;
   readonly target: Vector3;
   readonly aspect: number;
+  readonly shift: number;
 }
 
 /** With the hero copy over the stage: the cars sit right of centre. */
 const BESIDE_COPY: View = {
-  position: new Vector3(9.6, 3.6, 10.4),
-  target: new Vector3(-4.2, 0.3, 2.2),
-  aspect: 1.6,
+  position: new Vector3(10.2, 4.0, 11.0),
+  target: new Vector3(0, 0.6, 0),
+  aspect: 3.0,
+  shift: 0.25,
 };
 
 /** With the hero copy under the stage (phones): the cars are centred. */
@@ -114,6 +120,7 @@ const ABOVE_COPY: View = {
   position: new Vector3(8.4, 3.8, 8.2),
   target: new Vector3(0, 0.8, 0),
   aspect: 1.4,
+  shift: 0,
 };
 
 /** The stage width below which the hero copy moves under the stage. */
@@ -139,6 +146,9 @@ function Framing() {
       .multiplyScalar(pullBack)
       .add(view.target);
     camera.lookAt(view.target);
+    // Moving the view window left moves the picture, and the cars, right.
+    camera.setViewOffset(width, height, -view.shift * width, 0, width, height);
+    camera.updateProjectionMatrix();
     invalidate();
   }, [width, height, camera, invalidate]);
 
@@ -159,7 +169,7 @@ export default function PreviewScene({
     <Canvas
       dpr={1}
       frameloop="demand"
-      camera={{ position: [9.6, 3.6, 10.4], fov: 32, near: 0.1, far: 50 }}
+      camera={{ position: [10.2, 4.0, 11.0], fov: 32, near: 0.1, far: 50 }}
     >
       <color attach="background" args={[scenePalette.background]} />
       <hemisphereLight
