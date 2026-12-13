@@ -1,17 +1,43 @@
 import { describe, expect, it } from "vitest";
-import { componentId } from "../../car-explorer/scene/referenceCar.ts";
+import { registeredCarParts } from "../../car-explorer/scene/referenceCars.ts";
 import {
-  assemblyModelsOf,
-  registeredSeries,
-} from "../../car-explorer/scene/referenceCars.ts";
-import { seriesWithReferenceCars } from "../../car-explorer/seriesWithCars.ts";
+  referenceCarFor,
+  referenceCarProblems,
+  referenceCarsIn,
+} from "../../car-explorer/seriesWithCars.ts";
+import {
+  assemblyAsked,
+  assemblyHref,
+  componentAsked,
+  componentHref,
+} from "../../deepLinks.ts";
+import { routeFor } from "../../screens.ts";
 import { hasLocationProp } from "../../journey/diorama/locationProps.ts";
 import { createCatalogue, type Catalogue } from "../catalogue.ts";
+import type { Prose, ProseInline } from "../model.ts";
 import { CONTENT_DIR, readContentFiles } from "./files.ts";
 import { parseContent } from "./parse.ts";
 import { formatProblems } from "./vitePlugin.ts";
 
 const result = parseContent(readContentFiles(CONTENT_DIR));
+
+/** The text a Learner reads in some prose, with line breaks as spaces. */
+function plainText(prose: Prose): string {
+  const inline = (nodes: readonly ProseInline[]): string =>
+    nodes
+      .map((node) =>
+        node.type === "text" ? node.value : inline(node.children)
+      )
+      .join("");
+  return prose
+    .map((block) =>
+      block.type === "paragraph"
+        ? inline(block.children)
+        : block.items.map(inline).join(" ")
+    )
+    .join(" ")
+    .replace(/\s+/g, " ");
+}
 
 /** The catalogue of the real content files; fails the test if they don't load. */
 function realCatalogue(): Catalogue {
@@ -21,6 +47,13 @@ function realCatalogue(): Catalogue {
     );
   }
   return createCatalogue(result.content);
+}
+
+/** The name of the Department a Role of the real content belongs to. */
+function departmentOf(role: string): string {
+  const catalogue = realCatalogue();
+  return catalogue.get("department", catalogue.get("role", role).department)
+    .name;
 }
 
 describe("the real content files", () => {
@@ -34,21 +67,258 @@ describe("the real content files", () => {
 
     expect(f1.name).toBe("Formula 1");
     expect(f1.regulationEra).toBe(2026);
-    expect(catalogue.get("ecosystem", f1.sanctioningBody).type).toBe(
-      "sanctioning-body"
-    );
+    expect(
+      f1.sanctioningBodies.map((id) => {
+        const { name, type } = catalogue.get("ecosystem", id);
+        return { name, type };
+      })
+    ).toEqual([
+      {
+        name: "FIA (Fédération Internationale de l'Automobile)",
+        type: "sanctioning-body",
+      },
+    ]);
   });
 
   it("describe the NASCAR Cup Series, by its full name, as of the 2026 Regulation Era, with NASCAR as its Sanctioning Body and the Next Gen car as its one Class", () => {
     const catalogue = realCatalogue();
     const cup = catalogue.get("series", "nascar-cup");
-    const body = catalogue.get("ecosystem", cup.sanctioningBody);
 
     expect(cup.name).toBe("NASCAR Cup Series");
     expect(cup.regulationEra).toBe(2026);
     expect(cup.classes.map((c) => c.name)).toEqual(["Next Gen"]);
-    expect(body.name).toBe("NASCAR");
-    expect(body.type).toBe("sanctioning-body");
+    expect(
+      cup.sanctioningBodies.map((id) => catalogue.get("ecosystem", id).name)
+    ).toEqual(["NASCAR"]);
+  });
+
+  it("describe WEC as of the 2026 Regulation Era, with the FIA and the ACO as its Sanctioning Bodies and Hypercar and LMGT3 as its Classes", () => {
+    const catalogue = realCatalogue();
+    const wec = catalogue.get("series", "wec");
+
+    expect(wec.name).toBe("FIA World Endurance Championship");
+    expect(wec.shortName).toBe("WEC");
+    expect(wec.regulationEra).toBe(2026);
+    expect(wec.classes.map((c) => c.name)).toEqual(["Hypercar", "LMGT3"]);
+    expect(
+      wec.sanctioningBodies.map((id) => {
+        const { name, type } = catalogue.get("ecosystem", id);
+        return { name, type };
+      })
+    ).toEqual([
+      {
+        name: "FIA (Fédération Internationale de l'Automobile)",
+        type: "sanctioning-body",
+      },
+      { name: "ACO (Automobile Club de l'Ouest)", type: "sanctioning-body" },
+    ]);
+  });
+
+  it("give the WEC Overview its weekend, points, pit stop, multi-class, Balance of Performance and driver line-up sections, in order", () => {
+    const sections = realCatalogue().overview("wec").sections;
+
+    expect(sections.map((s) => s.title)).toEqual([
+      "The race weekend",
+      "Points and the titles",
+      "Pit stops",
+      "Multi-class racing",
+      "Balance of Performance",
+      "Driver line-ups and ratings",
+    ]);
+  });
+
+  it("start the WEC Journey at the cockpit, meeting the Driver of the Drivers Department", () => {
+    const catalogue = realCatalogue();
+    const [first] = catalogue.list("location", "wec");
+    const driver = catalogue.get("role", "wec/driver");
+
+    expect(first?.id).toBe("wec/cockpit");
+    expect(catalogue.rolesAt("wec/cockpit").map((r) => r.name)).toContain(
+      "Driver"
+    );
+    expect(catalogue.get("department", driver.department).name).toBe("Drivers");
+  });
+
+  it("take the WEC Journey from the cockpit to the garage, meeting the Mechanic of Race Operations there", () => {
+    const catalogue = realCatalogue();
+    const [first, second] = catalogue.list("location", "wec");
+    const mechanic = catalogue.get("role", "wec/mechanic");
+
+    expect([first?.id, second?.id]).toEqual(["wec/cockpit", "wec/garage"]);
+    expect(catalogue.rolesAt("wec/garage").map((r) => r.name)).toContain(
+      "Mechanic"
+    );
+    expect(catalogue.get("department", mechanic.department).name).toBe(
+      "Race Operations"
+    );
+  });
+
+  it("meet the Car Controller and the Refueller of Race Operations at the WEC garage, where the pit stops happen", () => {
+    const catalogue = realCatalogue();
+    expect(catalogue.rolesAt("wec/garage").map((r) => r.name)).toEqual(
+      expect.arrayContaining(["Car Controller", "Refueller"])
+    );
+    expect(departmentOf("wec/car-controller")).toBe("Race Operations");
+    expect(departmentOf("wec/refueller")).toBe("Race Operations");
+  });
+
+  it("meet the Car Engineer of Trackside Engineering and the Strategist at the WEC pit wall", () => {
+    const catalogue = realCatalogue();
+    expect(catalogue.rolesAt("wec/pit-wall").map((r) => r.name)).toEqual(
+      expect.arrayContaining(["Car Engineer", "Strategist"])
+    );
+    expect(departmentOf("wec/car-engineer")).toBe("Trackside Engineering");
+    expect(departmentOf("wec/strategist")).toBe("Strategy");
+  });
+
+  it("meet the Strategist, the Tyre Engineer and the Hybrid / Energy Engineer at the WEC engineering office", () => {
+    const catalogue = realCatalogue();
+    expect(
+      catalogue.rolesAt("wec/engineering-office").map((r) => r.name)
+    ).toEqual(
+      expect.arrayContaining([
+        "Strategist",
+        "Tyre Engineer",
+        "Hybrid / Energy Engineer",
+      ])
+    );
+    expect(departmentOf("wec/tyre-engineer")).toBe("Trackside Engineering");
+    expect(departmentOf("wec/hybrid-engineer")).toBe("Powertrain and Hybrid");
+  });
+
+  it("meet the Driver and the Physio / Performance Coach of the Drivers Department at the WEC driver room", () => {
+    const catalogue = realCatalogue();
+    expect(catalogue.rolesAt("wec/driver-room").map((r) => r.name)).toEqual(
+      expect.arrayContaining(["Driver", "Physio / Performance Coach"])
+    );
+    expect(departmentOf("wec/physio")).toBe("Drivers");
+  });
+
+  it("walk the WEC Journey outward through its eight Locations, from the cockpit to the Ecosystem", () => {
+    const locations = realCatalogue().list("location", "wec");
+
+    expect(locations.map((l) => l.id)).toEqual([
+      "wec/cockpit",
+      "wec/garage",
+      "wec/pit-wall",
+      "wec/engineering-office",
+      "wec/driver-room",
+      "wec/remote-operations",
+      "wec/factory",
+      "wec/ecosystem",
+    ]);
+  });
+
+  it("meet the team's leaders and the car's designers and builders at the WEC factory, and engineers following the data from remote operations", () => {
+    const catalogue = realCatalogue();
+    const namesAt = (location: string) =>
+      catalogue.rolesAt(location).map((role) => role.name);
+    const departmentsAt = (location: string) =>
+      catalogue
+        .rolesAt(location)
+        .map((role) => catalogue.get("department", role.department).name);
+
+    expect(namesAt("wec/factory")).toEqual(
+      expect.arrayContaining([
+        "Team Principal",
+        "Technical Director",
+        "Aerodynamicist",
+        "Powertrain Engineer",
+        "Build Technician",
+      ])
+    );
+    expect(departmentsAt("wec/factory")).toEqual(
+      expect.arrayContaining([
+        "Team Management",
+        "Aerodynamics",
+        "Powertrain and Hybrid",
+        "Car Build",
+      ])
+    );
+    expect(namesAt("wec/remote-operations")).toContain("Data Engineer");
+    expect(departmentsAt("wec/remote-operations")).toContain("Electronics");
+  });
+
+  it("show both Sanctioning Bodies, the Manufacturers, and the chassis, hybrid, tyre, fuel and timing Suppliers in the WEC Ecosystem", () => {
+    const ecosystem = realCatalogue().list("ecosystem", "wec");
+    const namesOf = (type: string) =>
+      ecosystem.filter((e) => e.type === type).map((e) => e.name);
+
+    expect(namesOf("sanctioning-body")).toHaveLength(2);
+    expect(namesOf("manufacturer")).toEqual(["Manufacturers"]);
+    expect(namesOf("supplier")).toEqual(
+      expect.arrayContaining([
+        "LMDh chassis makers",
+        "LMDh hybrid suppliers",
+        "Tyre suppliers",
+        "Fuel supplier",
+        "Timing supplier",
+      ])
+    );
+  });
+
+  it("teach the stint in the WEC Overview's driver line-ups and at the cockpit", () => {
+    const taught = realCatalogue().whereTaught("wec/stint");
+
+    expect(taught).toContainEqual({
+      kind: "overview-section",
+      id: "wec/driver-line-ups",
+    });
+    expect(taught).toContainEqual({ kind: "location", id: "wec/cockpit" });
+  });
+
+  it("offer the WEC data and performance engineering Deep Dive at the garage, the engineering office and the remote operations room, pointing to the data logger and the torque sensors", () => {
+    const catalogue = realCatalogue();
+    const dataAt = (location: string) =>
+      catalogue
+        .deepDivesAt(location)
+        .find(
+          (deepDive) => deepDive.subject === "data-performance-engineering"
+        );
+
+    for (const location of [
+      "wec/garage",
+      "wec/engineering-office",
+      "wec/remote-operations",
+    ]) {
+      expect(dataAt(location)?.id).toBe("wec/data-performance-engineering");
+    }
+    expect(
+      dataAt("wec/garage")?.sections.flatMap((section) => section.components)
+    ).toEqual(
+      expect.arrayContaining([
+        "wec/electronics/data-logger",
+        "wec/gearbox/driveshafts",
+      ])
+    );
+  });
+
+  it("offer the WEC strategy Deep Dive at the pit wall and the engineering office, covering Full Course Yellow, Slow Zones and the Safety Car, and pointing to both cars' tyres", () => {
+    const catalogue = realCatalogue();
+    const strategyAt = (location: string) =>
+      catalogue
+        .deepDivesAt(location)
+        .find((deepDive) => deepDive.subject === "strategy");
+    const strategy = strategyAt("wec/pit-wall");
+
+    expect(strategy?.id).toBe("wec/strategy");
+    expect(strategyAt("wec/engineering-office")?.id).toBe("wec/strategy");
+    expect(strategy?.sections.map((section) => section.title)).toEqual(
+      expect.arrayContaining([
+        "Full Course Yellow and Slow Zones",
+        "The Safety Car",
+      ])
+    );
+    expect(strategy?.sections.flatMap((section) => section.components)).toEqual(
+      expect.arrayContaining([
+        "wec/wheels-and-tyres/tyres",
+        "wec/lmgt3-wheels-and-tyres/tyres",
+      ])
+    );
+    expect(catalogue.whereTaught("wec/stint")).toContainEqual({
+      kind: "deep-dive",
+      id: "wec/strategy",
+    });
   });
 
   it("give the NASCAR Cup Series Overview its rules, weekend, stages, points, charters, cautions, pit stop, tyre and rules package sections, in order", () => {
@@ -92,9 +362,6 @@ describe("the real content files", () => {
     const catalogue = realCatalogue();
     const namesAt = (location: string) =>
       catalogue.rolesAt(location).map((role) => role.name);
-    const departmentOf = (role: string) =>
-      catalogue.get("department", catalogue.get("role", role).department).name;
-
     expect(namesAt("nascar-cup/cockpit")).toContain("Driver");
     expect(namesAt("nascar-cup/garage")).toEqual(
       expect.arrayContaining([
@@ -143,9 +410,6 @@ describe("the real content files", () => {
     const catalogue = realCatalogue();
     const namesAt = (location: string) =>
       catalogue.rolesAt(location).map((role) => role.name);
-    const departmentOf = (role: string) =>
-      catalogue.get("department", catalogue.get("role", role).department).name;
-
     expect(namesAt("nascar-cup/pit-box")).toEqual(
       expect.arrayContaining([
         "Crew Chief",
@@ -263,6 +527,54 @@ describe("the real content files", () => {
         );
       })
       .map(([id]) => id);
+
+    expect(silent).toEqual([]);
+  });
+
+  it("say, in a WEC Term that shares its name with an F1 or NASCAR Cup Series Term, how they differ, citing a source for the other Series", () => {
+    const catalogue = realCatalogue();
+    const silent = catalogue.list("term", "wec").flatMap((term) =>
+      ["f1", "nascar-cup"].flatMap((other) => {
+        const twin = catalogue
+          .list("term", other)
+          .find(
+            (candidate) =>
+              candidate.name.toLowerCase() === term.name.toLowerCase()
+          );
+        if (twin === undefined) return [];
+        const named = plainText(term.definition).includes(
+          catalogue.get("series", other).name
+        );
+        const cited = term.sources.some((source) =>
+          twin.sources.some((twinSource) => twinSource.url === source.url)
+        );
+        return named && cited ? [] : [`${term.id} vs ${twin.id}`];
+      })
+    );
+
+    expect(silent).toEqual([]);
+  });
+
+  it("say, in a WEC Term that overlaps an F1 or NASCAR Cup Series Term under another name, how they differ, citing a source for the other Series", () => {
+    const catalogue = realCatalogue();
+    const overlaps = [
+      ["wec/factory-team", "f1/works-team"],
+      ["wec/wet-tyre", "nascar-cup/wet-weather-tyre"],
+      ["wec/manufacturers-world-championship", "f1/constructors-championship"],
+    ] as const;
+    const silent = overlaps
+      .filter(([id, otherId]) => {
+        const term = catalogue.get("term", id);
+        const other = catalogue.get("term", otherId);
+        const named = plainText(term.definition).includes(
+          catalogue.get("series", other.series).name
+        );
+        const cited = term.sources.some((source) =>
+          other.sources.some((otherSource) => otherSource.url === source.url)
+        );
+        return !(named && cited);
+      })
+      .map(([id, otherId]) => `${id} vs ${otherId}`);
 
     expect(silent).toEqual([]);
   });
@@ -523,6 +835,51 @@ describe("the real content files", () => {
     );
   });
 
+  it("offer the WEC simulation Deep Dive at the factory and the remote operations room, from limited testing to the night, showing Components on the Hypercar", () => {
+    const catalogue = realCatalogue();
+    const simulationAt = (location: string) =>
+      catalogue
+        .deepDivesAt(location)
+        .find((deepDive) => deepDive.subject === "simulation");
+    const simulation = simulationAt("wec/factory");
+
+    expect(simulation?.id).toBe("wec/simulation");
+    expect(simulationAt("wec/remote-operations")).toBe(simulation);
+    expect(
+      simulation?.sections.flatMap((section) => section.components)
+    ).toEqual(
+      expect.arrayContaining([
+        "wec/cockpit/steering-wheel",
+        "wec/lights/headlights",
+        "wec/engine/block",
+      ])
+    );
+  });
+
+  it("offer the WEC lifing Deep Dive at the garage and the factory, pointing to the lifed Components on both WEC cars", () => {
+    const catalogue = realCatalogue();
+    const lifingAt = (location: string) =>
+      catalogue
+        .deepDivesAt(location)
+        .find((deepDive) => deepDive.subject === "lifing");
+    const lifing = lifingAt("wec/garage");
+
+    expect(lifing?.id).toBe("wec/lifing");
+    expect(lifingAt("wec/factory")).toBe(lifing);
+    expect(lifing?.sections.flatMap((section) => section.components)).toEqual(
+      expect.arrayContaining([
+        "wec/survival-cell/monocoque",
+        "wec/engine/block",
+        "wec/gearbox/case",
+        "wec/hybrid-system/battery",
+        "wec/fuel-system/fuel-flow-meter",
+        "wec/wheels-and-tyres/tyres",
+        "wec/lmgt3-wheels-and-tyres/tyres",
+        "wec/lmgt3-engine/engine-block",
+      ])
+    );
+  });
+
   it("offer the strategy Deep Dive at the pit wall and the remote operations room", () => {
     const catalogue = realCatalogue();
     const subjectsAt = (location: string) =>
@@ -726,25 +1083,186 @@ describe("the real content files", () => {
     expect(unbuilt).toEqual([]);
   });
 
-  it("draw every Assembly and Component of each Series' Reference Car in 3D, and nothing that isn't one", () => {
+  it("draw every Assembly and Component of each Class's Reference Car in 3D, and nothing that isn't one", () => {
     const catalogue = realCatalogue();
-    const series = seriesWithReferenceCars(catalogue);
 
-    expect(series).toContain("f1");
-    expect([...registeredSeries()].sort()).toEqual([...series].sort());
-    for (const id of series) {
-      const assemblies = catalogue.list("assembly", id);
-      const models = assemblyModelsOf(id);
-      const inContent = [
-        ...assemblies.map((a) => a.id),
-        ...assemblies.flatMap((a) => a.components.map((c) => c.id)),
-      ];
-      const modelled = [
-        ...models.map((m) => m.id),
-        ...models.flatMap((m) => m.components.map((c) => componentId(m, c))),
-      ];
+    expect(referenceCarsIn(catalogue)).toEqual(
+      expect.arrayContaining([
+        { series: "f1", class: "f1" },
+        { series: "nascar-cup", class: "next-gen" },
+        { series: "wec", class: "hypercar" },
+        { series: "wec", class: "lmgt3" },
+      ])
+    );
+    expect(referenceCarProblems(catalogue, registeredCarParts())).toEqual([]);
+  });
 
-      expect([...modelled].sort()).toEqual([...inContent].sort());
+  it("open the WEC Car Explorer on the Hypercar without a Class in the address, and on the Class the address names", () => {
+    const catalogue = realCatalogue();
+    const shown = (path: string) => {
+      const route = routeFor(path, catalogue.allSeries());
+      if (route.screen !== "car-explorer")
+        throw new Error(`${path} isn't a Car Explorer`);
+      return referenceCarFor(catalogue, route.series, route.class);
+    };
+
+    expect(shown("/car-explorer/wec")).toEqual({
+      series: "wec",
+      class: "hypercar",
+    });
+    expect(shown("/car-explorer/wec/hypercar")).toEqual({
+      series: "wec",
+      class: "hypercar",
+    });
+    expect(shown("/car-explorer/wec/lmgt3")).toEqual({
+      series: "wec",
+      class: "lmgt3",
+    });
+    expect(shown("/car-explorer/f1")).toEqual({ series: "f1", class: "f1" });
+  });
+
+  it("link an F1 or NASCAR Cup Series part to its Series' Car Explorer, with the part selected", () => {
+    const catalogue = realCatalogue();
+    const opened = (href: string) => {
+      const url = new URL(href, "https://apex-to-aero.test");
+      return {
+        route: routeFor(url.pathname, catalogue.allSeries()),
+        assembly: assemblyAsked(url.search),
+        component: componentAsked(url.search),
+      };
+    };
+
+    expect(
+      opened(assemblyHref(catalogue, catalogue.get("assembly", "f1/floor")))
+    ).toEqual({
+      route: { screen: "car-explorer", series: "f1", class: null },
+      assembly: "f1/floor",
+      component: null,
+    });
+    expect(
+      opened(
+        componentHref(
+          catalogue,
+          catalogue.get("component", "f1/power-unit/ice")
+        )
+      )
+    ).toEqual({
+      route: { screen: "car-explorer", series: "f1", class: null },
+      assembly: null,
+      component: "f1/power-unit/ice",
+    });
+    expect(
+      opened(
+        assemblyHref(catalogue, catalogue.get("assembly", "nascar-cup/chassis"))
+      )
+    ).toEqual({
+      route: { screen: "car-explorer", series: "nascar-cup", class: null },
+      assembly: "nascar-cup/chassis",
+      component: null,
+    });
+  });
+
+  it("link a WEC part to the Car Explorer of its own Class", () => {
+    const catalogue = realCatalogue();
+    const url = new URL(
+      componentHref(
+        catalogue,
+        catalogue.get("component", "wec/lmgt3-aerodynamics/rear-wing")
+      ),
+      "https://apex-to-aero.test"
+    );
+
+    expect(routeFor(url.pathname, catalogue.allSeries())).toEqual({
+      screen: "car-explorer",
+      series: "wec",
+      class: "lmgt3",
+    });
+    expect(componentAsked(url.search)).toBe("wec/lmgt3-aerodynamics/rear-wing");
+  });
+
+  it("give every WEC Hypercar Assembly an owning WEC Department", () => {
+    const catalogue = realCatalogue();
+    const owners = catalogue
+      .list("assembly", "wec")
+      .filter((a) => a.class === "hypercar")
+      .map((a) => catalogue.get("department", a.owner).series);
+
+    expect(owners.length).toBeGreaterThanOrEqual(3);
+    expect(new Set(owners)).toEqual(new Set(["wec"]));
+  });
+
+  it("build the WEC Hypercar from about 16 Assemblies, each broken into Components, the suspension and brakes owned by Vehicle Performance", () => {
+    const catalogue = realCatalogue();
+    const hypercar = catalogue
+      .list("assembly", "wec")
+      .filter((a) => a.class === "hypercar");
+
+    expect(hypercar.length).toBeGreaterThanOrEqual(14);
+    expect(hypercar.length).toBeLessThanOrEqual(18);
+    expect(
+      hypercar.filter((a) => a.components.length === 0).map((a) => a.name)
+    ).toEqual([]);
+    expect(
+      catalogue.assembliesOwnedBy("wec/vehicle-performance").map((a) => a.name)
+    ).toEqual(
+      expect.arrayContaining(["Front suspension", "Rear suspension", "Brakes"])
+    );
+  });
+
+  it("give the Hypercar's survival cell, engine, gearbox, sealed hybrid battery, fuel flow meter and tyres their Lifing, cited to the FIA and ACO regulations", () => {
+    const catalogue = realCatalogue();
+    const lifed = [
+      "wec/survival-cell/monocoque",
+      "wec/engine/block",
+      "wec/gearbox/case",
+      "wec/hybrid-system/battery",
+      "wec/fuel-system/fuel-flow-meter",
+      "wec/wheels-and-tyres/tyres",
+    ];
+
+    for (const id of lifed) {
+      const publishers = catalogue
+        .get("component", id)
+        .lifing?.sources.map((s) => s.publisher);
+      expect(publishers, id).toEqual(
+        expect.arrayContaining([expect.stringMatching(/FIA|ACO/)])
+      );
+    }
+  });
+
+  it("build the WEC LMGT3 car from about 10 Assemblies, each broken into Components, with its driver aids owned by Electronics and its brakes and suspension by Vehicle Performance", () => {
+    const catalogue = realCatalogue();
+    const lmgt3 = catalogue
+      .list("assembly", "wec")
+      .filter((a) => a.class === "lmgt3");
+    const ownerOf = (name: string) => lmgt3.find((a) => a.name === name)?.owner;
+
+    expect(lmgt3.length).toBeGreaterThanOrEqual(9);
+    expect(lmgt3.length).toBeLessThanOrEqual(11);
+    expect(
+      lmgt3.filter((a) => a.components.length === 0).map((a) => a.name)
+    ).toEqual([]);
+    expect(ownerOf("Driver aids")).toBe("wec/electronics");
+    expect(ownerOf("Brakes")).toBe("wec/vehicle-performance");
+    expect(ownerOf("Suspension and steering")).toBe("wec/vehicle-performance");
+  });
+
+  it("give the LMGT3 car's chassis, engine, gearbox and tyres their Lifing, cited to the FIA and ACO regulations", () => {
+    const catalogue = realCatalogue();
+    const lifed = [
+      "wec/lmgt3-body-and-chassis/body-shell",
+      "wec/lmgt3-engine/engine-block",
+      "wec/lmgt3-transmission/gearbox",
+      "wec/lmgt3-wheels-and-tyres/tyres",
+    ];
+
+    for (const id of lifed) {
+      const publishers = catalogue
+        .get("component", id)
+        .lifing?.sources.map((s) => s.publisher);
+      expect(publishers, id).toEqual(
+        expect.arrayContaining([expect.stringMatching(/FIA|ACO/)])
+      );
     }
   });
 });

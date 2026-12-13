@@ -1,0 +1,14 @@
+name: Tyre Engineer
+department: trackside-engineering
+locations: [garage, engineering-office]
+comparableTo: [nascar-cup/tire-technician]
+summary: >-
+  Looks after a car's tyres through the event. Each Class has a fixed
+  allowance of dry tyres per event, so the Tyre Engineer keeps track of
+  every set. The tyre supplier sets the same pressures and cambers for every
+  team, and no tyre may be warmed in any way before it goes on. The Hypercar and the LMGT3 car have different tyre suppliers.
+sources:
+  - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+verified: false

@@ -1,0 +1,61 @@
+class: lmgt3
+name: Wheels and tyres
+owner: trackside-engineering
+summary: |-
+  Four wheels with tyres from the LMGT3 Class's single tyre supplier, a
+  different supplier from the Hypercar's. The tyres may be filled only
+  with air or nitrogen, and no tyre may be warmed before it goes on the
+  car: tyre blankets and heated wheels are banned.
+sources: &wheels
+  - title: "2026 LMGT3 Technical Regulations"
+    publisher: FIA / ACO
+    url: https://www.fia.com/system/files/documents/2026_lmgt3_technical_regulations_2025.10.16_published_2025.10.17_clean_version.pdf
+  - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+verified: false
+components:
+  - id: tyres
+    name: Tyres
+    summary: >-
+      Slick tyres for the dry and a wet tyre for the rain. The tyre maker
+      has two dry specifications and one wet specification for the season,
+      and chooses which to bring to each event.
+    lifing:
+      summary: |-
+        Dry tyres are allocated per car for each event, counted one tyre at
+        a time, and an LMGT3 car gets more than a Hypercar: 16 for free
+        practice, 4 for Hyperpole and 24 for a 6-hour race, rising with the
+        race's length to 60 for the race at Le Mans. Wet tyres are
+        unlimited once the track has been declared wet.
+      sources:
+        - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+          publisher: FIA
+          url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+        - title: "2026 - 24 Hours of Le Mans - Supplementary Regulations"
+          publisher: ACO
+          url: https://www.endurance-info.com/sites/default/files/2026-01/R%C3%A8glement%20sportif%20Le%20Mans%202026.pdf
+    sources: *wheels
+    verified: false
+  - id: wheels
+    name: Wheels
+    summary: >-
+      The wheels the tyres are mounted on.
+    sources: *wheels
+    verified: false
+  - id: wheel-nuts
+    name: Wheel nuts
+    summary: >-
+      The nut that holds each wheel on, which the crew spins off and on with
+      a wheel gun at a pit stop.
+    sources: *wheels
+    verified: false
+  - id: air-jacks
+    name: Air jacks
+    summary: >-
+      The pneumatic jacks built into the car, which lift it off the ground
+      when the crew plugs in an air hose at a pit stop. The car may not
+      carry its own bottle of compressed air to work them, and on the
+      starting grid they must hold the car up after the hose is pulled out.
+    sources: *wheels
+    verified: false

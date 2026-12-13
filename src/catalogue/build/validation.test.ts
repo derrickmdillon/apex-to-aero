@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { referenceCarProblems } from "../../car-explorer/seriesWithCars.ts";
+import { createCatalogue } from "../catalogue.ts";
 import { fixtureWith, validFixture } from "./fixture.ts";
 import { parseContent, type ContentProblem } from "./parse.ts";
 
@@ -236,6 +238,35 @@ verified: false
     ]);
   });
 
+  it("rejects a Series with no Sanctioning Body", () => {
+    expectProblems(
+      edited(
+        "f1/series.yaml",
+        "sanctioningBodies: [fia]",
+        "sanctioningBodies: []"
+      ),
+      [["f1/series.yaml", /"sanctioningBodies".*at least one/]]
+    );
+  });
+
+  it("rejects a Series that names a Sanctioning Body that isn't one", () => {
+    expectProblems(
+      fixtureWith({
+        "f1/series.yaml": (validFixture["f1/series.yaml"] ?? "").replace(
+          "sanctioningBodies: [fia]",
+          "sanctioningBodies: [fia, pirelli]"
+        ),
+        "f1/ecosystem/pirelli.yaml": `
+name: Pirelli
+type: supplier
+summary: Makes the tyres.
+${SOURCES_BLOCK}verified: false
+`,
+      }),
+      [["f1/series.yaml", /f1\/pirelli.*supplier, not a sanctioning-body/]]
+    );
+  });
+
   it("rejects a Series with no Series Overview", () => {
     expectProblems(fixtureWith({ "f1/overview.md": null }), [
       ["f1/series.yaml", /overview/],
@@ -310,5 +341,17 @@ verified: false
 
     const inFile = problems.filter((p) => p.file === "f1/terms/plank.yaml");
     expect(inFile.map((p) => p.message).join("\n")).toMatch(/YAML/);
+  });
+});
+
+describe("the Reference Car check", () => {
+  const result = parseContent(validFixture);
+  if (!result.ok) throw new Error("The fixture doesn't load");
+  const catalogue = createCatalogue(result.content);
+
+  it("rejects an Assembly whose Class has no Reference Car", () => {
+    expect(referenceCarProblems(catalogue, [])).toEqual([
+      expect.stringMatching(/f1\/floor.*Class f1 of f1 has no Reference Car/),
+    ]);
   });
 });

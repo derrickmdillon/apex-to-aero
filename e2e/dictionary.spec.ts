@@ -30,6 +30,32 @@ test("a Learner hovers a highlighted Term in a lesson and follows it to the Dict
   ).toHaveAttribute("href", "/journey/f1#f1/points");
 });
 
+test("a Learner hovers a Term at the foot of the window and reaches its Dictionary link without scrolling", async ({
+  page,
+}) => {
+  // Issue #60: the popover opened below the fold, and scrolling to reach it
+  // moved the Term out from under the pointer, which closed the popover.
+  await page.goto("/journey/f1");
+  const term = page
+    .getByRole("region", { name: "Points and the two championships" })
+    .getByRole("button", { name: "Constructors' Championship" })
+    .first();
+  await term.scrollIntoViewIfNeeded();
+  await term.evaluate((button) => {
+    const { bottom } = button.getBoundingClientRect();
+    window.scrollBy(0, bottom - window.innerHeight + 16);
+  });
+
+  await term.hover();
+  const link = page
+    .getByRole("dialog", { name: "Constructors' Championship" })
+    .getByRole("link", { name: "Open in the Dictionary" });
+  await expect(link).toBeInViewport({ ratio: 1 });
+  await link.click();
+
+  await expect(page).toHaveURL(/\/dictionary#f1\/constructors-championship$/);
+});
+
 test("a Learner clicks a Term to keep its definition open, and Escape closes it", async ({
   page,
 }) => {
@@ -47,7 +73,7 @@ test("a Learner clicks a Term to keep its definition open, and Escape closes it"
   await expect(popover).toBeHidden();
 });
 
-test("a Learner searches for a word both series use and finds each series' Term under its own heading", async ({
+test("a Learner searches for a word every series uses and finds each series' Term under its own heading", async ({
   page,
 }) => {
   await page.goto("/dictionary");
@@ -62,6 +88,9 @@ test("a Learner searches for a word both series use and finds each series' Term 
   await expect(pitStopIn("Formula 1")).toBeVisible();
   await expect(pitStopIn("NASCAR Cup Series")).toBeVisible();
   await expect(pitStopIn("NASCAR Cup Series")).toContainText("Formula 1");
+  await expect(pitStopIn("FIA World Endurance Championship")).toContainText(
+    "NASCAR Cup Series"
+  );
 });
 
 test("a Learner searches the Dictionary by a Term's other name", async ({

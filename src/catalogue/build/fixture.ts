@@ -7,7 +7,7 @@ export const validFixture: Readonly<Record<string, string>> = {
 name: Formula 1
 shortName: F1
 regulationEra: 2026
-sanctioningBody: fia
+sanctioningBodies: [fia]
 classes:
   - id: f1
     name: Formula 1

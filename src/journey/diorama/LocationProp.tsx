@@ -21,6 +21,16 @@ import {
   NascarCupRemoteOperations,
   NascarCupSpotterStand,
 } from "./NascarCupProps.tsx";
+import {
+  WecCockpit,
+  WecDriverRoom,
+  WecEcosystem,
+  WecEngineeringOffice,
+  WecFactory,
+  WecGarage,
+  WecPitWall,
+  WecRemoteOperations,
+} from "./WecProps.tsx";
 
 const props: Readonly<Record<PropLocationId, ComponentType>> = {
   "f1/cockpit": F1Cockpit,
@@ -36,6 +46,14 @@ const props: Readonly<Record<PropLocationId, ComponentType>> = {
   "nascar-cup/remote-operations": NascarCupRemoteOperations,
   "nascar-cup/race-shop": NascarCupRaceShop,
   "nascar-cup/ecosystem": NascarCupEcosystem,
+  "wec/cockpit": WecCockpit,
+  "wec/garage": WecGarage,
+  "wec/pit-wall": WecPitWall,
+  "wec/engineering-office": WecEngineeringOffice,
+  "wec/driver-room": WecDriverRoom,
+  "wec/remote-operations": WecRemoteOperations,
+  "wec/factory": WecFactory,
+  "wec/ecosystem": WecEcosystem,
 };
 
 /**

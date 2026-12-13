@@ -80,6 +80,7 @@ spacing:
 sizes:
   nav-height: 64px
   control-height: 48px
+  tap-min: 44px
   rule-height: 2px
   focus-width: 2px
   stage-height: "max(70vh, 420px)"
@@ -166,7 +167,8 @@ Inter Variable is self-hosted, so the app needs no font CDN.
   `hairline` divider and the Dictionary link. Below 768px the bar grows to
   two rows: the wordmark and the Dictionary link, then the series chooser
   on its own row under a `hairline-faint` rule, so every full short name
-  fits a 320px screen.
+  fits a 320px screen. On phones each of these links is at least
+  `tap-min` (44px) tall, the minimum tap height on phones.
 - **Hero band:** full-width 3D stage (70vh, minimum 420px) with the h1 in
   `display-xl` and a `title-md` lead overlaid bottom-left. Overlaid copy
   doesn't take pointer events, so the scene stays interactive.
@@ -177,6 +179,14 @@ Inter Variable is self-hosted, so the app needs no font CDN.
 - **Buttons** (when needed): 48px tall, radius 0, `label` type, padding 16px
   by 32px. Primary is a 1px `ink` outline on transparent; it fills `ink` with
   `canvas` text when pressed.
+- **Class switcher:** in the Car Explorer header, under the h1, a row of
+  segments, one per Class of the Series that has a Reference Car, each a
+  link to that Class's address with the Class's name in `label` type. The
+  segments are 48px tall, radius 0, with a shared 1px `ink` outline
+  (neighbours overlap by 1px); the Class shown fills `ink` with `canvas`
+  text and is marked as the current page, and hover tints the others
+  `hairline-faint`. It is shown only when a Series has more than one Class
+  with a Reference Car, so F1 and the NASCAR Cup Series have none.
 - **Status and alert messages** on the stage are centred `body` text on
   canvas; the loading message uses `muted`.
 
@@ -201,15 +211,16 @@ one-lime-part rule.
 ### Landing hero
 
 - **Studio-lite Reference Cars.** The landing hero shows every registered
-  Reference Car (F1 nearest, the NASCAR Cup Series car beside it, staggered
-  back like a grid) with the same procedural, unbranded materials as the Car
+  Reference Car (F1 nearest, then the NASCAR Cup Series car, then the WEC
+  Hypercar, staggered back like a grid; one car per Series, so the LMGT3 car
+  stays in the Car Explorer) with the same procedural, unbranded materials as the Car
   Explorer, but only their exterior, recognisable Assemblies, each on its own
   contact shadow. It is a static three-quarter view, not an interactive
   explorer.
 - **Framing:** where the hero copy overlays the stage, the cars sit right of
   centre to clear it; below 768px, where the copy moves under the stage, they
   are centred. A stage narrower than its view was framed for pulls the camera
-  back so both cars always fit.
+  back so every car always fits, down to a 320px phone.
 - **Budget:** render at 1x pixel density and on demand. Use direct studio
   lighting and a painted contact shadow; omit shadow maps, reflections,
   post-processing and the hidden power-unit/electronic Assemblies. The Car
@@ -239,8 +250,11 @@ one-lime-part rule.
   back. The NASCAR Cup Series board is an oval: the front stretch and pit
   road towards the viewer, a grandstand beyond the front stretch with the
   spotter stand on its roof, the garage stalls and haulers in the infield,
-  and the team's home base past the back stretch. Every Location is always
-  visible in its place, so the Learner sees how they relate.
+  and the team's home base past the back stretch. The WEC board is a
+  paddock like F1's; its garage is two bays side by side, the Hypercar in
+  one and the LMGT3 car in the other, because the team races both. Every
+  Location is always visible in its place, so the Learner sees how they
+  relate.
 - **Locations are simple block props,** about 4 units across, built from
   boxes and low-segment cylinders in `structure` and `structure-light`
   greys. Screens use `screen` with a faint glow. Location props don't use
@@ -275,7 +289,8 @@ one-lime-part rule.
   the same stage list and Next close it, and the diorama first appears when
   the Learner reaches the first Location.
 - **Ecosystem stage and free roam:** the last stage, the Ecosystem, shows its
-  organisations as `surface-card` panels grouped under "Sanctioning Body",
+  organisations as `surface-card` panels grouped under "Sanctioning Body"
+  ("Sanctioning Bodies" for a Series with more than one, such as WEC),
   "Manufacturers" and "Suppliers" instead of Roles. Its prop is a cluster of
   unmarked buildings (headquarters, works hall, tyre store, fuel tanks, a
   server hall with a mast). In place of Next, a primary "Finish" button ends
@@ -301,7 +316,9 @@ one-lime-part rule.
 - **Camera:** a narrow, lens-like field of view (about 30°) with orbit, zoom
   and pan.
 - **Accent:** lime marks only the selected Assembly or Component (or, with
-  nothing selected, one small detail such as an endplate pinstripe).
+  nothing selected, one small detail such as an endplate pinstripe). Its
+  openings, such as inlets and wheel arches, stay dark, so the lime covers
+  only its surfaces.
 - **Opening an Assembly:** selecting an Assembly, or one of its
   Components, opens it: its Components glide apart around it, and the rest
   of the car fades to a faint ghost that the pointer passes through. Clicking

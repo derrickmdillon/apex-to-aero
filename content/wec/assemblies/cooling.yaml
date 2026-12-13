@@ -1,0 +1,27 @@
+class: hypercar
+name: Cooling
+owner: powertrain-and-hybrid
+summary: |-
+  The radiators and the oil system that keep the engine and the hybrid
+  system at their working temperatures, from the start of an
+  endurance race to its finish. They are the Manufacturer's design.
+sources: &cooling
+  - title: "LMDh Technical Regulations (revision of 16 October 2025)"
+    publisher: ACO / IMSA
+    url: https://www.fia.com/system/files/documents/lmdh-technical-regulations-2025.10.16-blackline.pdf
+verified: false
+components:
+  - id: radiators
+    name: Radiators
+    summary: >-
+      The radiators that cool the engine's water and the charge air going
+      into the engine. The hybrid system has its own cooling circuit.
+    sources: *cooling
+    verified: false
+  - id: oil-system
+    name: Oil system
+    summary: >-
+      The oil tank and pipes that feed the engine, with a catch tank so
+      that no oil escapes onto the track.
+    sources: *cooling
+    verified: false

@@ -9,14 +9,14 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Color, Vector3 } from "three";
 import type { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import type { SeriesId } from "../../catalogue/model.ts";
+import type { CarKey } from "../seriesWithCars.ts";
 import { scenePalette } from "../../scenePalette.ts";
 import {
   openAssembly,
   type ExplorerEvent,
   type ExplorerState,
 } from "../explorer.ts";
-import { createMaterials } from "./materials.ts";
+import { createMaterials, HOLE_MATERIAL } from "./materials.ts";
 import {
   detectQuality,
   prefersReducedMotion,
@@ -51,8 +51,8 @@ export interface PointerAt {
 
 /** What the scene needs from the Car Explorer screen. */
 export interface CarSceneProps {
-  /** The Series whose Reference Car to show. */
-  readonly series: SeriesId;
+  /** Which Reference Car to show. */
+  readonly car: CarKey;
   readonly state: ExplorerState;
   readonly dispatch: (event: ExplorerEvent) => void;
   /** Called as the pointer moves over a part, and with null when it leaves. */
@@ -137,6 +137,7 @@ function highlight(car: ReferenceCar, state: ExplorerState) {
       const glow = selected ? SELECTED_GLOW : hovered ? HOVER_GLOW : NO_GLOW;
       const intensity = selected ? 0.16 : hovered ? 0.12 : 0;
       for (const material of component.materials) {
+        if (material.name === HOLE_MATERIAL) continue;
         material.emissive.copy(glow);
         material.emissiveIntensity = intensity;
       }
@@ -220,33 +221,34 @@ function moveParts(
 }
 
 function Car({
-  series,
+  car,
   state,
   dispatch,
   onPointerAt,
   onFirstFrame,
 }: CarSceneProps) {
   const materials = useMemo(() => createMaterials(), []);
-  const car = useMemo(
-    () => buildReferenceCar(assemblyModelsOf(series), materials),
-    [series, materials]
+  const model = useMemo(
+    () => buildReferenceCar(assemblyModelsOf(car), materials),
+    [car, materials]
   );
   const drawn = useRef(false);
   const invalidate = useThree((s) => s.invalidate);
 
-  useEffect(() => () => disposeTree(car.root), [car]);
+  useEffect(() => () => disposeTree(model.root), [model]);
   const open = openAssembly(state);
   useEffect(() => {
-    highlight(car, state);
+    highlight(model, state);
     invalidate();
-  }, [car, state, invalidate]);
+  }, [model, state, invalidate]);
   useEffect(() => {
-    for (const part of car.parts) setPickable(part.group, isSolid(part, open));
-  }, [car, open]);
+    for (const part of model.parts)
+      setPickable(part.group, isSolid(part, open));
+  }, [model, open]);
 
   useFrame((_, delta) => {
     const t = 1 - Math.exp(-EXPLODE_RATE * Math.min(delta, MAX_STEP_S));
-    if (moveParts(car, state.exploded, open, t)) invalidate();
+    if (moveParts(model, state.exploded, open, t)) invalidate();
     if (!drawn.current) {
       drawn.current = true;
       onFirstFrame();
@@ -255,7 +257,7 @@ function Car({
 
   function onPointerMove(e: ThreeEvent<PointerEvent>) {
     e.stopPropagation();
-    const id = partIdOf(car, e.object, open);
+    const id = partIdOf(model, e.object, open);
     if (id === null) {
       if (state.hovered !== null)
         dispatch({ type: "hover-ended", id: state.hovered });
@@ -275,7 +277,7 @@ function Car({
   function onClick(e: ThreeEvent<MouseEvent>) {
     if (e.delta > 4) return;
     e.stopPropagation();
-    const id = partIdOf(car, e.object, open);
+    const id = partIdOf(model, e.object, open);
     dispatch(
       id === null ? { type: "background-clicked" } : { type: "part-picked", id }
     );
@@ -283,7 +285,7 @@ function Car({
 
   return (
     <primitive
-      object={car.root}
+      object={model.root}
       onPointerMove={onPointerMove}
       onPointerOut={onPointerOut}
       onClick={onClick}
@@ -309,8 +311,8 @@ function Effects() {
   return null;
 }
 
-function Floor({ quality, series }: { quality: Quality; series: SeriesId }) {
-  const shadow = useMemo(() => contactShadow(shadowOf(series)), [series]);
+function Floor({ quality, car }: { quality: Quality; car: CarKey }) {
+  const shadow = useMemo(() => contactShadow(shadowOf(car)), [car]);
   const grid = useMemo(() => createGrid(), []);
   const mirror = useMemo(
     () => (quality === "high" ? createMirror() : null),
@@ -389,7 +391,7 @@ export default function CarScene(props: CarSceneProps) {
       <color attach="background" args={[scenePalette.background]} />
       {quality === "software" ? <FlatEnvironment /> : <StudioEnvironment />}
       <Lights quality={quality} />
-      <Floor quality={quality} series={props.series} />
+      <Floor quality={quality} car={props.car} />
       <Car {...props} />
       <Controls />
       {quality === "high" ? <Effects /> : null}

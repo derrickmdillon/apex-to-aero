@@ -31,7 +31,7 @@ export function OwnedAssemblies({
       links={catalogue.assembliesOwnedBy(department.id).map((assembly) => ({
         key: assembly.id,
         label: assembly.name,
-        href: assemblyHref(assembly),
+        href: assemblyHref(catalogue, assembly),
       }))}
     />
   );

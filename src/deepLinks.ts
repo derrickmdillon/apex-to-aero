@@ -4,7 +4,9 @@
  * Location. Each screen reads back what its URL asks for and checks it
  * against the Content Catalogue.
  */
-import type { SeriesId } from "./catalogue/model.ts";
+import type { Catalogue } from "./catalogue/catalogue.ts";
+import type { Assembly, Component, SeriesId } from "./catalogue/model.ts";
+import { hasSeveralReferenceCars } from "./car-explorer/seriesWithCars.ts";
 import { pathFor } from "./screens.ts";
 
 const ASSEMBLY = "assembly";
@@ -12,14 +14,40 @@ const COMPONENT = "component";
 const DEPARTMENT = "department";
 const LOCATION = "location";
 
-/** The path that opens `screen` for an entity's Series, asking for the entity under `key`. */
-function hrefTo(
-  screen: "journey" | "car-explorer",
+/** `path` asking for an entity under `key`. */
+function asking(path: string, key: string, id: string): string {
+  return `${path}?${new URLSearchParams({ [key]: id }).toString()}`;
+}
+
+/** The path that opens a Series' Journey, asking for the entity under `key`. */
+function journeyHref(key: string, entity: InSeries): string {
+  return asking(
+    pathFor({ screen: "journey", series: entity.series }),
+    key,
+    entity.id
+  );
+}
+
+/**
+ * The path that opens the Car Explorer on a part's Class, asking for the
+ * part under `key`. The path names the Class only when the Series has
+ * several Reference Cars (`hasSeveralReferenceCars`), so a single-Class
+ * Series keeps its `/car-explorer/<series>`.
+ */
+function carExplorerHref(
+  catalogue: Catalogue,
   key: string,
-  entity: InSeries
+  part: InSeries,
+  assembly: Assembly
 ): string {
-  const path = pathFor({ screen, series: entity.series });
-  return `${path}?${new URLSearchParams({ [key]: entity.id }).toString()}`;
+  const path = pathFor({
+    screen: "car-explorer",
+    series: part.series,
+    class: hasSeveralReferenceCars(catalogue, part.series)
+      ? assembly.class
+      : null,
+  });
+  return asking(path, key, part.id);
 }
 
 function asked(search: string, key: string): string | null {
@@ -32,22 +60,30 @@ interface InSeries {
   readonly series: SeriesId;
 }
 
-/** Where a Series' Car Explorer opens with one of its Assemblies selected. */
-export function assemblyHref(assembly: InSeries): string {
-  return hrefTo("car-explorer", ASSEMBLY, assembly);
+/** Where the Car Explorer opens on an Assembly's Class with the Assembly selected. */
+export function assemblyHref(catalogue: Catalogue, assembly: Assembly): string {
+  return carExplorerHref(catalogue, ASSEMBLY, assembly, assembly);
 }
 
 /**
- * Where a Series' Car Explorer opens with one of its Components selected,
- * its Assembly opened out.
+ * Where the Car Explorer opens on a Component's Class (its Assembly's)
+ * with the Component selected, its Assembly opened out.
  */
-export function componentHref(component: InSeries): string {
-  return hrefTo("car-explorer", COMPONENT, component);
+export function componentHref(
+  catalogue: Catalogue,
+  component: Component
+): string {
+  return carExplorerHref(
+    catalogue,
+    COMPONENT,
+    component,
+    catalogue.get("assembly", component.assembly)
+  );
 }
 
 /** Where a Series' Journey shows one of its Departments. */
 export function departmentHref(department: InSeries): string {
-  return hrefTo("journey", DEPARTMENT, department);
+  return journeyHref(DEPARTMENT, department);
 }
 
 /**
@@ -56,7 +92,7 @@ export function departmentHref(department: InSeries): string {
  * once the guided path is finished (free roam).
  */
 export function locationHref(location: InSeries): string {
-  return hrefTo("journey", LOCATION, location);
+  return journeyHref(LOCATION, location);
 }
 
 /** The Location ID a Journey URL's query asks to open, if any. */

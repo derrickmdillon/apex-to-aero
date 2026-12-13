@@ -1,0 +1,14 @@
+name: Trackside Engineering
+responsibility: >-
+  Sets up and runs the cars at the track. Each car has its own Car Engineer,
+  and the Department also keeps track of the team's tyres: how many it has
+  been allocated, where they are stored, and the pressures and cambers the
+  tyre maker sets.
+sources:
+  - title: "The Woman Behind the Data: A Race Engineer's Journey to the WEC"
+    publisher: Ford
+    url: https://www.fromtheroad.ford.com/us/en/articles/2026/leena-gade-ford-racing-wec
+  - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+verified: false

@@ -1,0 +1,14 @@
+name: Car Engineer
+department: trackside-engineering
+locations: [garage, pit-wall]
+comparableTo: [f1/race-engineer, nascar-cup/crew-chief]
+summary: >-
+  Runs one car. Also called the race engineer, they work hand in hand with
+  the car's crew of drivers to get the most from it, and make the calls on
+  strategy, fuel and tyres. In the Archetypal Team, each of the two cars,
+  the Hypercar and the LMGT3 car, has its own.
+sources:
+  - title: "The Woman Behind the Data: A Race Engineer's Journey to the WEC"
+    publisher: Ford
+    url: https://www.fromtheroad.ford.com/us/en/articles/2026/leena-gade-ford-racing-wec
+verified: false

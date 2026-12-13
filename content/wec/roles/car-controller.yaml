@@ -1,0 +1,15 @@
+name: Car Controller
+department: race-operations
+locations: [garage]
+comparableTo: []
+summary: >-
+  Runs each pit stop for one car. They stop the car safely in its working
+  area in front of the garage, watch over the whole stop and release the car
+  back into the pit lane, and do nothing else. A team may put a mark on the
+  pit wall's rear handrail to help the Car Controller release the car
+  safely.
+sources:
+  - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+verified: false

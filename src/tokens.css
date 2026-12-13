@@ -78,6 +78,7 @@
   --stage-height-pinned: 40vh;
   --nav-height: 64px;
   --control-height: 48px;
+  --tap-min: 44px;
   --content-max: 1440px;
 }
 

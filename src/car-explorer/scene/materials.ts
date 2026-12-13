@@ -23,12 +23,18 @@ const finish = {
   rim: "#2a2b2e",
   metal: "#b8bbbf",
   mirror: "#ffffff",
-  glass: "#0b0d10",
+  glass: "#262d36",
   void: "#050505",
   duct: "#1c1d1f",
   marking: "#8e8e8e",
   seam: "#0b0b0c",
 } as const;
+
+/**
+ * The name of the material for openings (an inlet, a wheel arch): a hole,
+ * not a surface, so it stays dark when its part is highlighted.
+ */
+export const HOLE_MATERIAL = "hole";
 
 /** Every material the car uses, shared across meshes. */
 export interface CarMaterials {
@@ -97,6 +103,8 @@ export function createMaterials(): CarMaterials {
     clearcoat: 1,
     clearcoatRoughness: 0.04,
   });
+  const hole = standard(finish.void, 0, 0.9);
+  hole.name = HOLE_MATERIAL;
   const paintShaded = paint.clone();
   paintShaded.vertexColors = true;
   return {
@@ -123,7 +131,7 @@ export function createMaterials(): CarMaterials {
     metal: standard(finish.metal, 1, 0.22),
     mirror: standard(finish.mirror, 1, 0.02),
     glass: standard(finish.glass, 0.1, 0.06),
-    void: standard(finish.void, 0, 0.9),
+    void: hole,
     duct: standard(finish.duct, 0.2, 0.55),
     marking: standard(finish.marking, 0, 0.7),
     seam: standard(finish.seam, 0, 0.8),

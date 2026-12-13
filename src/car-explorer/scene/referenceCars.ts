@@ -1,25 +1,31 @@
-// Every Series' Reference Car (ADR-0001, ADR-0002), registered in one place:
-// a Series' car is added here and nowhere else. Which Series have a car is
-// read from the catalogue (`seriesWithReferenceCars`); the content check
-// keeps this registry equal to it.
+// Every Reference Car (ADR-0001, ADR-0002, ADR-0004), registered in one
+// place by Series and Class: a car is added here and nowhere else. Which
+// Series and Classes have a car is read from the catalogue
+// (`referenceCarsIn`); the content check keeps this registry equal to it.
 import type { SeriesId } from "../../catalogue/model.ts";
+import type { CarKey, RegisteredParts } from "../seriesWithCars.ts";
 import { f1AssemblyModels } from "./f1Car.ts";
 import { nascarCupAssemblyModels } from "./nascarCupCar.ts";
 import { stockCarWheels } from "./stockCarRunning.ts";
-import type { AssemblyModel } from "./referenceCar.ts";
+import { prototypeWheels } from "./prototypeCar.ts";
+import { wecHypercarAssemblyModels } from "./wecHypercar.ts";
+import { gt3Wheels } from "./gt3Car.ts";
+import { wecLmgt3AssemblyModels } from "./wecLmgt3.ts";
+import { componentId, type AssemblyModel } from "./referenceCar.ts";
 import type { ShadowFootprint } from "./studio.ts";
 
-/** How a Series' Reference Car is built and shown. */
+/** How a Class's Reference Car is built and shown. */
 export interface RegisteredCar {
   /**
    * Every Assembly, keyed by Content Catalogue ID. `content.test.ts` checks
-   * these match the Series' Assemblies and Components exactly.
+   * these match the Class's Assemblies and Components exactly.
    */
   readonly assemblies: readonly AssemblyModel[];
   /**
    * The exterior Assemblies that make the car recognisable on the landing
    * hero. The hidden systems stay in the Car Explorer, so the landing page
-   * doesn't spend GPU and setup time on geometry nobody can see.
+   * doesn't spend GPU and setup time on geometry nobody can see. A car with
+   * none isn't on the landing hero.
    */
   readonly landing: ReadonlySet<string>;
   /** Where the car meets the floor, for its painted contact shadow. */
@@ -46,81 +52,126 @@ const f1Shadow: ShadowFootprint = {
   ),
 };
 
-const referenceCars: Readonly<Record<SeriesId, RegisteredCar>> = {
+/** The registered cars, by Series and then by Class ID. */
+const referenceCars: Readonly<
+  Record<SeriesId, Readonly<Record<string, RegisteredCar>>>
+> = {
   f1: {
-    assemblies: f1AssemblyModels,
-    landing: new Set([
-      "f1/survival-cell",
-      "f1/halo",
-      "f1/front-wing",
-      "f1/floor",
-      "f1/bodywork",
-      "f1/mirrors",
-      "f1/rear-wing",
-      "f1/front-suspension",
-      "f1/rear-suspension",
-      "f1/steering",
-      "f1/brakes",
-      "f1/wheels-and-tyres",
-    ]),
-    shadow: f1Shadow,
+    f1: {
+      assemblies: f1AssemblyModels,
+      landing: new Set([
+        "f1/survival-cell",
+        "f1/halo",
+        "f1/front-wing",
+        "f1/floor",
+        "f1/bodywork",
+        "f1/mirrors",
+        "f1/rear-wing",
+        "f1/front-suspension",
+        "f1/rear-suspension",
+        "f1/steering",
+        "f1/brakes",
+        "f1/wheels-and-tyres",
+      ]),
+      shadow: f1Shadow,
+    },
   },
   "nascar-cup": {
-    assemblies: nascarCupAssemblyModels,
-    landing: new Set([
-      "nascar-cup/body",
-      "nascar-cup/rear-spoiler",
-      "nascar-cup/underwing",
-      "nascar-cup/safety-flaps",
-      "nascar-cup/wheels-and-tyres",
-    ]),
-    shadow: {
-      body: { x: 0, halfLength: 2.4, halfWidth: 0.92 },
-      nose: null,
-      tyres: tyrePairs(stockCarWheels.front, stockCarWheels.rear),
+    "next-gen": {
+      assemblies: nascarCupAssemblyModels,
+      landing: new Set([
+        "nascar-cup/body",
+        "nascar-cup/rear-spoiler",
+        "nascar-cup/underwing",
+        "nascar-cup/safety-flaps",
+        "nascar-cup/wheels-and-tyres",
+      ]),
+      shadow: {
+        body: { x: 0, halfLength: 2.4, halfWidth: 0.92 },
+        nose: null,
+        tyres: tyrePairs(stockCarWheels.front, stockCarWheels.rear),
+      },
+    },
+  },
+  wec: {
+    hypercar: {
+      assemblies: wecHypercarAssemblyModels,
+      landing: new Set([
+        "wec/survival-cell",
+        "wec/bodywork",
+        "wec/underfloor",
+        "wec/rear-wing",
+        "wec/brakes",
+        "wec/wheels-and-tyres",
+        "wec/lights",
+      ]),
+      shadow: {
+        body: { x: 0, halfLength: 2.5, halfWidth: 0.98 },
+        nose: null,
+        tyres: tyrePairs(prototypeWheels.front, prototypeWheels.rear),
+      },
+    },
+    lmgt3: {
+      assemblies: wecLmgt3AssemblyModels,
+      // Never on the landing hero: the hero shows one car per Series.
+      landing: new Set(),
+      shadow: {
+        body: { x: 0, halfLength: 2.3, halfWidth: 0.92 },
+        nose: null,
+        tyres: tyrePairs(gt3Wheels.front, gt3Wheels.rear),
+      },
     },
   },
 };
 
 /**
- * The Series registered here. Only the content check reads this, to keep it
- * equal to `seriesWithReferenceCars`, which the app asks instead.
+ * Every registered car with the ID of each part it draws. Only the content
+ * check reads this, to keep it equal to `referenceCarsIn`, which the app asks
+ * instead.
  */
-export function registeredSeries(): readonly SeriesId[] {
-  return Object.keys(referenceCars);
+export function registeredCarParts(): RegisteredParts[] {
+  return Object.entries(referenceCars).flatMap(([series, classes]) =>
+    Object.entries(classes).map(([carClass, car]) => ({
+      car: { series, class: carClass },
+      parts: car.assemblies.flatMap((model) => [
+        model.id,
+        ...model.components.map((c) => componentId(model, c)),
+      ]),
+    }))
+  );
 }
 
-/** Thrown when asked for the Reference Car of a Series that has none. */
+/** Thrown when asked for the Reference Car of a Class that has none. */
 export class UnregisteredCarError extends Error {
-  constructor(series: SeriesId) {
-    super(`No Reference Car is registered for ${series}`);
+  constructor(car: CarKey) {
+    super(`No Reference Car is registered for ${car.series}/${car.class}`);
     this.name = "UnregisteredCarError";
   }
 }
 
 /**
- * A Series' registered Reference Car. Callers ask only for Series with a
+ * A Class's registered Reference Car. Callers ask only for Classes with a
  * Reference Car, and the content check registers each of those, so a miss
  * is a bug.
  */
-function carOf(series: SeriesId): RegisteredCar {
-  const car = referenceCars[series];
-  if (car === undefined) throw new UnregisteredCarError(series);
+function carOf(key: CarKey): RegisteredCar {
+  const car = referenceCars[key.series]?.[key.class];
+  if (car === undefined) throw new UnregisteredCarError(key);
   return car;
 }
 
-/** A Series' Reference Car Assemblies. */
-export function assemblyModelsOf(series: SeriesId): readonly AssemblyModel[] {
-  return carOf(series).assemblies;
+/** A Class's Reference Car Assemblies. */
+export function assemblyModelsOf(car: CarKey): readonly AssemblyModel[] {
+  return carOf(car).assemblies;
 }
 
-/** Where a Series' Reference Car meets the floor. */
-export function shadowOf(series: SeriesId): ShadowFootprint {
-  return carOf(series).shadow;
+/** Where a Class's Reference Car meets the floor. */
+export function shadowOf(car: CarKey): ShadowFootprint {
+  return carOf(car).shadow;
 }
 
-/** The Assemblies the landing hero draws for a Series' Reference Car. */
-export function landingModelsOf(series: SeriesId): readonly AssemblyModel[] {
-  const car = carOf(series);
+/** The Assemblies the landing hero draws for a Class's Reference Car. */
+export function landingModelsOf(key: CarKey): readonly AssemblyModel[] {
+  const car = carOf(key);
   return car.assemblies.filter((model) => car.landing.has(model.id));
 }

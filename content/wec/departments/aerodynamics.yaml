@@ -1,0 +1,15 @@
+name: Aerodynamics
+responsibility: >-
+  Develops the bodywork and the aerodynamic configurations each car races
+  in. A Hypercar's bodywork and aero configurations are homologated, so the
+  Department works within the shape the FIA and the ACO have approved, and
+  an LMGT3 car's aerodynamics are tested in the FIA and ACO's wind tunnel
+  before it races.
+sources:
+  - title: "LMDh Technical Regulations (revision of 16 October 2025)"
+    publisher: ACO / IMSA
+    url: https://www.fia.com/system/files/documents/lmdh-technical-regulations-2025.10.16-blackline.pdf
+  - title: "2026 LMGT3 Technical Regulations"
+    publisher: FIA / ACO
+    url: https://www.fia.com/system/files/documents/2026_lmgt3_technical_regulations_2025.10.16_published_2025.10.17_clean_version.pdf
+verified: false

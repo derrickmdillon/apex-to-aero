@@ -1,0 +1,15 @@
+name: Refueller
+department: race-operations
+locations: [garage]
+comparableTo: [nascar-cup/fueler]
+summary: >-
+  Refuels the car at the start of each pit stop, with the car on its wheels,
+  grounded and its engine off. Beside the Refueller stand two more of the
+  crew: one holding the deadman valve and one with a fire extinguisher. No
+  tools may be used while the fuel goes in, so the tyres are changed only
+  after it.
+sources:
+  - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+verified: false

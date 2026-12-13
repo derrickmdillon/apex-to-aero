@@ -1,13 +1,23 @@
-import { lazy, Suspense, useEffect, useReducer, useRef, useState } from "react";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+} from "react";
 import {
   catalogue,
   type Assembly,
   type Component,
+  type ClassId,
   type SeriesId,
 } from "../catalogue/index.ts";
 import { Prose } from "../content-ui/Prose.tsx";
 import { Sourcing } from "../content-ui/Sourcing.tsx";
 import { departmentHref } from "../deepLinks.ts";
+import { pathFor } from "../screens.ts";
 import { NoWebGL, RendererBoundary } from "../Stage.tsx";
 import { isWebGLAvailable } from "../webgl.ts";
 import "./car-explorer.css";
@@ -19,6 +29,12 @@ import {
   type ExplorerState,
 } from "./explorer.ts";
 import { prefersReducedMotion } from "./scene/quality.ts";
+import {
+  hasSeveralReferenceCars,
+  referenceCarFor,
+  referenceCarsIn,
+  type CarKey,
+} from "./seriesWithCars.ts";
 import type { PointerAt } from "./scene/CarScene.tsx";
 
 const CarScene = lazy(() => import("./scene/CarScene.tsx"));
@@ -32,11 +48,11 @@ function partName(id: string): string | undefined {
 }
 
 function CarStage({
-  series,
+  car,
   state,
   dispatch,
 }: {
-  series: SeriesId;
+  car: CarKey;
   state: ExplorerState;
   dispatch: Dispatch;
 }) {
@@ -60,7 +76,7 @@ function CarStage({
         >
           <Suspense fallback={null}>
             <CarScene
-              series={series}
+              car={car}
               state={state}
               dispatch={dispatch}
               onPointerAt={setPointer}
@@ -280,6 +296,39 @@ function SelectedPanel({
   );
 }
 
+/**
+ * Links to each Class of the shown car's Series that has a Reference Car,
+ * the shown one marked current. Nothing for a Series with only one.
+ */
+function ClassSwitcher({ car }: { car: CarKey }) {
+  if (!hasSeveralReferenceCars(catalogue, car.series)) return null;
+  const { classes } = catalogue.get("series", car.series);
+  const withCars = referenceCarsIn(catalogue).filter(
+    (c) => c.series === car.series
+  );
+  return (
+    <nav className="car-explorer__classes" aria-label="Classes">
+      <ul>
+        {withCars.map((c) => (
+          <li key={c.class}>
+            <a
+              className="car-explorer__class label"
+              href={pathFor({
+                screen: "car-explorer",
+                series: c.series,
+                class: c.class,
+              })}
+              aria-current={c.class === car.class ? "page" : undefined}
+            >
+              {classes.find((k) => k.id === c.class)?.name ?? c.class}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 /** Where the panel sits above the parts tree, under the pinned car. */
 const PHONE = "(max-width: 767px)";
 
@@ -302,58 +351,81 @@ function useRevealOnPhone(selected: string | null) {
   return panel;
 }
 
+/** The Assembly an Assembly or Component belongs to, by the part's ID. */
+function assemblyOf(part: string): Assembly | undefined {
+  const component = catalogue.find("component", part);
+  return catalogue.find("assembly", component?.assembly ?? part);
+}
+
 /**
  * The Car Explorer as a link opens it: with the linked Assembly or Component
- * selected (a Component's Assembly opened out), if it is in the Series.
+ * selected (a Component's Assembly opened out), if it is on the car shown.
  */
-function openedAt(series: SeriesId, part: string | null): ExplorerState {
-  const linked =
-    part === null
-      ? undefined
-      : (catalogue.find("assembly", part) ?? catalogue.find("component", part));
-  return linked?.series === series
-    ? { ...initialExplorer, selected: linked.id }
+function openedAt(car: CarKey, part: string | null): ExplorerState {
+  const assembly = part === null ? undefined : assemblyOf(part);
+  return part !== null &&
+    assembly?.series === car.series &&
+    assembly.class === car.class
+    ? { ...initialExplorer, selected: part }
     : initialExplorer;
 }
 
 /**
- * The Car Explorer: a Series' Reference Car in 3D beside its parts tree and
- * the info panel of the selected Assembly or Component. `part` is the ID of
- * the Assembly or Component a link asked to open selected, or `null`.
+ * The Car Explorer: a Class's Reference Car in 3D beside its parts tree and
+ * the info panel of the selected Assembly or Component. `carClass` is the
+ * Class the address names (`null` for the Series' first Class), and `part`
+ * the ID of the Assembly or Component a link asked to open selected, or
+ * `null`.
  */
 export function CarExplorer({
   series,
+  carClass,
   part,
 }: {
   series: SeriesId;
+  carClass: ClassId | null;
   part: string | null;
 }) {
+  const car = useMemo(
+    () => referenceCarFor(catalogue, series, carClass),
+    [series, carClass]
+  );
   const [state, dispatch] = useReducer(explorerReducer, part, (linked) =>
-    openedAt(series, linked)
+    openedAt(car, linked)
   );
   const { name, classes } = catalogue.get("series", series);
-  const assemblies = catalogue.list("assembly", series);
+  const shownClass = classes.find((c) => c.id === car.class);
+  const assemblies = catalogue
+    .list("assembly", series)
+    .filter((assembly) => assembly.class === car.class);
   const panel = useRevealOnPhone(state.selected);
+  // A Series with several Reference Cars names the Class shown.
+  const named = hasSeveralReferenceCars(catalogue, series)
+    ? shownClass?.name
+    : undefined;
+  const setup = shownClass?.setup ?? null;
 
   return (
     <main className="car-explorer">
-      <CarStage series={series} state={state} dispatch={dispatch} />
+      <CarStage car={car} state={state} dispatch={dispatch} />
       <aside className="car-explorer__sidebar" aria-label="Car Explorer">
         <header className="car-explorer__header">
-          <p className="label car-explorer__tag">{name} · Reference Car</p>
-          <h1 className="car-explorer__h1">Car Explorer</h1>
-          <p className="car-explorer__note">
-            A stylised, unbranded Reference Car built to teach the parts of a{" "}
-            {name} car. It is not any real team's car.
+          <p className="label car-explorer__tag">
+            {[name, named, "Reference Car"]
+              .filter((s) => s !== undefined)
+              .join(" · ")}
           </p>
-          {classes.flatMap(({ id, setup }) =>
-            setup === null
-              ? []
-              : [
-                  <p key={id} className="car-explorer__note">
-                    {setup}
-                  </p>,
-                ]
+          <h1 className="car-explorer__h1">Car Explorer</h1>
+          <ClassSwitcher car={car} />
+          <p className="car-explorer__note">
+            A stylised, unbranded Reference Car built to teach the parts of{" "}
+            {named === undefined
+              ? `a ${name} car`
+              : `a car in the ${named} Class of the ${name}`}
+            . It is not any real team's car.
+          </p>
+          {setup === null ? null : (
+            <p className="car-explorer__note">{setup}</p>
           )}
           <button
             type="button"
