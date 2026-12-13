@@ -68,8 +68,7 @@ sections:
     body: |
       Each car gets a set number of dry tyres for each event, counted one
       tyre at a time. The tyres' Lifing in the Car Explorer gives the
-      figures. For a Hypercar in a 6-hour race it comes to 18 tyres, four and
-      a half sets, so the car can't have new tyres at every stop. Running a
+      figures. For a Hypercar it is not enough for new tyres at every stop. Running a
       set for two stints, a **double stint**, is part of the plan.
 
       The tyres are built for it. The Hypercar tyre supplier developed its
@@ -77,8 +76,8 @@ sections:
       could run three or four stints, with two stints on a set the target
       for a 6-hour race.
 
-      LMGT3 changed for 2026. Its allowance went up from 18 to 24 dry tyres
-      for a 6-hour race, enough for a new set at every stop. Some teams
+      LMGT3 changed for 2026. Its allowance of dry tyres went up, enough for a
+      new set at every stop. Some teams
       worried this would take the strategy out of the Class, but the
       LMGT3 tyre supplier said its tyre was still designed to last a double
       stint of about two hours, and expected strategies to split: some teams
@@ -117,13 +116,16 @@ sections:
         faster drivers' stints around them.
       - At Le Mans no driver may drive for more than 4 hours in any 6 hours,
         and LMGT3 Bronze and Silver drivers also have a maximum over the
-        whole race. The Hypercar crew has no minimums, only that limit.
+        whole race. The Hypercar crew has no Class minimum drive
+        times beyond the 45 minutes (60 at Le Mans) each driver needs to
+        score, only that limit.
 
       The Stewards may change the minimum and maximum drive times during an
       event if the circumstances call for it.
 
-      Hypercar crews have more freedom. With no Bronze driver and no minimum
-      drive times, the stints can go to whichever driver is fastest or
+      Hypercar crews have more freedom. With no Bronze driver and no Class
+      minimum drive times, once each driver has the time they need to score,
+      the rest of the stints can go to whichever driver is fastest or
       freshest.
 
   - title: Full Course Yellow and Slow Zones
