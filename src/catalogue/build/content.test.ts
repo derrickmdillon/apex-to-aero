@@ -8,11 +8,30 @@ import {
 import { routeFor } from "../../screens.ts";
 import { hasLocationProp } from "../../journey/diorama/locationProps.ts";
 import { createCatalogue, type Catalogue } from "../catalogue.ts";
+import type { Prose, ProseInline } from "../model.ts";
 import { CONTENT_DIR, readContentFiles } from "./files.ts";
 import { parseContent } from "./parse.ts";
 import { formatProblems } from "./vitePlugin.ts";
 
 const result = parseContent(readContentFiles(CONTENT_DIR));
+
+/** The text a Learner reads in some prose, with line breaks as spaces. */
+function plainText(prose: Prose): string {
+  const inline = (nodes: readonly ProseInline[]): string =>
+    nodes
+      .map((node) =>
+        node.type === "text" ? node.value : inline(node.children)
+      )
+      .join("");
+  return prose
+    .map((block) =>
+      block.type === "paragraph"
+        ? inline(block.children)
+        : block.items.map(inline).join(" ")
+    )
+    .join(" ")
+    .replace(/\s+/g, " ");
+}
 
 /** The catalogue of the real content files; fails the test if they don't load. */
 function realCatalogue(): Catalogue {
@@ -513,6 +532,54 @@ describe("the real content files", () => {
         );
       })
       .map(([id]) => id);
+
+    expect(silent).toEqual([]);
+  });
+
+  it("say, in a WEC Term that shares its name with an F1 or NASCAR Cup Series Term, how they differ, citing a source for the other Series", () => {
+    const catalogue = realCatalogue();
+    const silent = catalogue.list("term", "wec").flatMap((term) =>
+      ["f1", "nascar-cup"].flatMap((other) => {
+        const twin = catalogue
+          .list("term", other)
+          .find(
+            (candidate) =>
+              candidate.name.toLowerCase() === term.name.toLowerCase()
+          );
+        if (twin === undefined) return [];
+        const named = plainText(term.definition).includes(
+          catalogue.get("series", other).name
+        );
+        const cited = term.sources.some((source) =>
+          twin.sources.some((twinSource) => twinSource.url === source.url)
+        );
+        return named && cited ? [] : [`${term.id} vs ${twin.id}`];
+      })
+    );
+
+    expect(silent).toEqual([]);
+  });
+
+  it("say, in a WEC Term that overlaps an F1 or NASCAR Cup Series Term under another name, how they differ, citing a source for the other Series", () => {
+    const catalogue = realCatalogue();
+    const overlaps = [
+      ["wec/factory-team", "f1/works-team"],
+      ["wec/wet-tyre", "nascar-cup/wet-weather-tyre"],
+      ["wec/manufacturers-world-championship", "f1/constructors-championship"],
+    ] as const;
+    const silent = overlaps
+      .filter(([id, otherId]) => {
+        const term = catalogue.get("term", id);
+        const other = catalogue.get("term", otherId);
+        const named = plainText(term.definition).includes(
+          catalogue.get("series", other.series).name
+        );
+        const cited = term.sources.some((source) =>
+          other.sources.some((otherSource) => otherSource.url === source.url)
+        );
+        return !(named && cited);
+      })
+      .map(([id, otherId]) => `${id} vs ${otherId}`);
 
     expect(silent).toEqual([]);
   });

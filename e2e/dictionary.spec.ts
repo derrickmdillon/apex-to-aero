@@ -73,7 +73,7 @@ test("a Learner clicks a Term to keep its definition open, and Escape closes it"
   await expect(popover).toBeHidden();
 });
 
-test("a Learner searches for a word both series use and finds each series' Term under its own heading", async ({
+test("a Learner searches for a word every series uses and finds each series' Term under its own heading", async ({
   page,
 }) => {
   await page.goto("/dictionary");
@@ -88,6 +88,9 @@ test("a Learner searches for a word both series use and finds each series' Term 
   await expect(pitStopIn("Formula 1")).toBeVisible();
   await expect(pitStopIn("NASCAR Cup Series")).toBeVisible();
   await expect(pitStopIn("NASCAR Cup Series")).toContainText("Formula 1");
+  await expect(pitStopIn("FIA World Endurance Championship")).toContainText(
+    "NASCAR Cup Series"
+  );
 });
 
 test("a Learner searches the Dictionary by a Term's other name", async ({
