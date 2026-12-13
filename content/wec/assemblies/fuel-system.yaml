@@ -1,0 +1,48 @@
+class: hypercar
+name: Fuel system
+owner: race-operations
+summary: |-
+  The fuel cell inside the car, the coupling the Refueller plugs the hose
+  into at a pit stop, and the fuel flow meter the FIA and the ACO require.
+  Every car in the Class uses the same fuel, supplied by the organiser (see
+  "Pit stops" in the Series Overview for how refuelling works).
+sources: &fuel
+  - title: "LMDh Technical Regulations (revision of 16 October 2025)"
+    publisher: ACO / IMSA
+    url: https://www.fia.com/system/files/documents/lmdh-technical-regulations-2025.10.16-blackline.pdf
+  - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+    publisher: FIA
+    url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+verified: false
+components:
+  - id: fuel-cell
+    name: Fuel cell
+    summary: >-
+      The safety fuel tank inside the car, which holds the fuel for a
+      stint.
+    sources: *fuel
+    verified: false
+  - id: refuelling-coupling
+    name: Refuelling coupling
+    summary: >-
+      The valve on the side of the car that the refuelling hose locks onto.
+      A sensor beside it tells the car when the hose is connected.
+    sources: *fuel
+    verified: false
+  - id: fuel-flow-meter
+    name: Fuel flow meter
+    summary: >-
+      The FIA-homologated meter that measures the fuel flowing to the
+      engine. Its readings, and the torque sensors', are the only ones the
+      officials accept.
+    lifing:
+      summary: |-
+        The fuel flow meter, like the driveshaft torque sensors, must be
+        homologated by the FIA, calibrated and carry the FIA's sticker. A
+        car that runs with a faulty sensor can be penalised.
+      sources:
+        - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+          publisher: FIA
+          url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+    sources: *fuel
+    verified: false

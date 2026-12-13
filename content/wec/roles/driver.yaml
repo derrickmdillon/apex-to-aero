@@ -1,7 +1,7 @@
 name: Driver
 department: drivers
 locations: [cockpit, driver-room]
-comparableTo: []
+comparableTo: [f1/driver, nascar-cup/driver]
 summary: >-
   Races the car as one of a crew of two or three who share it, taking turns
   in stints. Each Driver carries an FIA rating from Platinum to Bronze, which

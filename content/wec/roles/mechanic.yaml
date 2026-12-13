@@ -1,7 +1,7 @@
 name: Mechanic
 department: race-operations
 locations: [garage]
-comparableTo: []
+comparableTo: [f1/mechanic, nascar-cup/mechanic]
 summary: >-
   Prepares and repairs one car in its garage, and works on it in the pit
   stops, where at most four people may work on the car once refuelling is
