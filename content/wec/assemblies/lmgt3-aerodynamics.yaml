@@ -5,7 +5,13 @@ summary: |-
   The parts added to the LMGT3 car's body to press it onto the track. The
   car's aerodynamic configurations are homologated after tests in the FIA
   and ACO's wind tunnel, so the team works within the shapes that have
-  been approved.
+  been approved. A configuration is the whole bodywork, the rear wing's
+  range of angles and any small extra parts such as gurneys and louvres.
+
+  The rear wing is the only adjustable aerodynamic part, and nothing may
+  move while the car is driving. Balance of Performance may change or
+  limit a car's aerodynamic configuration (see "Balance of Performance" in
+  the Series Overview).
 sources: &aero
   - title: "2026 LMGT3 Technical Regulations"
     publisher: FIA / ACO
@@ -16,13 +22,21 @@ components:
     name: Splitter
     summary: >-
       The flat blade under the front bumper, part of the car's homologated
-      aerodynamic configuration.
+      aerodynamic configuration. Its height is checked to within 3 mm.
+    sources: *aero
+    verified: false
+  - id: diffuser
+    name: Diffuser
+    summary: >-
+      The ramp under the tail, where the air from under the car rises and
+      slows. Like the splitter, its height is checked to within 3 mm.
     sources: *aero
     verified: false
   - id: rear-wing
     name: Rear wing
     summary: >-
-      The wing above the boot lid. Its angle may only be set within the
-      range homologated for the car.
+      The wing above the boot lid, with the gurney strip along its trailing
+      edge. Its angle may only be set within the range homologated for the
+      car, checked to half a degree.
     sources: *aero
     verified: false

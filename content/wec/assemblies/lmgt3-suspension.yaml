@@ -1,0 +1,38 @@
+class: lmgt3
+name: Suspension and steering
+owner: vehicle-performance
+summary: |-
+  The suspension that holds each wheel and sets how high the car sits,
+  and the steering that turns the front wheels. The rules hold the ride
+  height firmly: no sprung part of the car may be less than 50 mm from the
+  ground, and no system, worked by the driver or not, may change the ride
+  height while the car is stopped or moving.
+
+  The team may not change the car's static ride height during qualifying,
+  except at Le Mans, or during the race, except in exceptional
+  circumstances.
+sources: &suspension
+  - title: "2026 LMGT3 Technical Regulations"
+    publisher: FIA / ACO
+    url: https://www.fia.com/system/files/documents/2026_lmgt3_technical_regulations_2025.10.16_published_2025.10.17_clean_version.pdf
+verified: false
+components:
+  - id: front-suspension
+    name: Front suspension
+    summary: >-
+      The arms, uprights and coil-over dampers that hold the front wheels.
+    sources: *suspension
+    verified: false
+  - id: rear-suspension
+    name: Rear suspension
+    summary: >-
+      The arms, uprights and coil-over dampers that hold the rear wheels.
+    sources: *suspension
+    verified: false
+  - id: steering
+    name: Steering
+    summary: >-
+      The steering wheel, the column down to the rack across the front of
+      the car, and the rods from the rack to each front wheel.
+    sources: *suspension
+    verified: false

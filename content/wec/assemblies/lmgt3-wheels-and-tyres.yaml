@@ -50,3 +50,12 @@ components:
       a wheel gun at a pit stop.
     sources: *wheels
     verified: false
+  - id: air-jacks
+    name: Air jacks
+    summary: >-
+      The pneumatic jacks built into the car, which lift it off the ground
+      when the crew plugs in an air hose at a pit stop. The car may not
+      carry its own bottle of compressed air to work them, and on the
+      starting grid they must hold the car up after the hose is pulled out.
+    sources: *wheels
+    verified: false

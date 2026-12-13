@@ -7,6 +7,11 @@ summary: |-
   rules, with an extra FIA and ACO homologation that lets it race in WEC.
   A Manufacturer sells the car to a customer team, which prepares and
   races it.
+
+  The homologation fixes the car as the Manufacturer built it. A team may
+  change only a few small parts, such as the pedal pads, footrest and heel
+  rest, without new paperwork, and the Manufacturer and the team must be
+  able to show at any time that the car matches its homologation file.
 sources: &body
   - title: "2026 LMGT3 Technical Regulations"
     publisher: FIA / ACO
@@ -21,6 +26,32 @@ components:
     summary: >-
       The shell of the road car the LMGT3 car is based on: the bonnet over
       the engine at the front, the roof, the doors and the wings over the
-      wheels.
+      wheels. With the structure inside it, it forms the car's chassis,
+      which the rules call its survival cell.
+    lifing:
+      summary: >-
+        The survival cell may not be replaced, in whole or in part, during a
+        race. A car that is badly damaged is repaired in its garage, not
+        given a new chassis.
+      sources:
+        - title: "2026 FIA World Endurance Championship Sporting Regulations (v1.2)"
+          publisher: FIA
+          url: https://www.fia.com/system/files/documents/2026_fia_world_endurance_championship_sporting_regulations_clean_v1.2wmsc.pdf
+    sources: *body
+    verified: false
+  - id: mirrors
+    name: Mirrors
+    summary: >-
+      The door mirrors the driver uses to see the faster Hypercars coming up
+      behind. They must have a day and a night mode, which may be as simple
+      as a film, so that headlights behind don't dazzle the driver.
+    sources: *body
+    verified: false
+  - id: lifting-points
+    name: Lifting points
+    summary: >-
+      The marked sockets on each side where marshals insert an approved
+      lifting pin to lift the car off the track if it stops. They must be
+      easy to reach and ringed in a reflective colour.
     sources: *body
     verified: false

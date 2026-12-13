@@ -1,0 +1,36 @@
+class: lmgt3
+name: Brakes
+owner: vehicle-performance
+summary: |-
+  A disc and calliper at each wheel, with the ABS from the Driver aids
+  Assembly working on them. The brakes are cooled only by air: liquid
+  brake cooling is banned.
+sources: &brakes
+  - title: "2026 LMGT3 Technical Regulations"
+    publisher: FIA / ACO
+    url: https://www.fia.com/system/files/documents/2026_lmgt3_technical_regulations_2025.10.16_published_2025.10.17_clean_version.pdf
+verified: false
+components:
+  - id: discs
+    name: Brake discs
+    summary: >-
+      The discs inside each wheel that the pads squeeze.
+    sources: *brakes
+    verified: false
+  - id: callipers
+    name: Callipers
+    summary: >-
+      The calliper at each disc that holds the pads and squeezes them onto
+      the disc when the driver brakes.
+    sources: *brakes
+    verified: false
+  - id: brake-ducts
+    name: Brake ducts
+    summary: >-
+      The openings, channels and adapters that bring cooling air to the
+      discs, pads, callipers and wheels. They are homologated, and so is
+      how much of each opening the team may blank off with a plate: the
+      blanking plates are tested in the wind tunnel, because they change
+      the car's aerodynamics too.
+    sources: *brakes
+    verified: false
