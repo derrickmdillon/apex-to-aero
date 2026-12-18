@@ -57,7 +57,24 @@ test("a completed Location stays completed after reload", () => {
 test("pathFor returns the journey path", () => {
   expect(pathFor("f1-journey")).toBe("/journey/f1");
 });
+
+// GOOD: a content rule, true of every file, that a bad edit breaks
+test("every comparable-to link points to a Role in another series", () => {
+  /* … */
+});
+
+// BAD: a second copy of the content files. Editing a pairing means editing
+// both places, and the test catches nothing. Reviews in v3 sent this back
+// three times (#46, #56, #58).
+test("links each WEC Role to its fair equivalent", () => {
+  expect(pairings()).toEqual({
+    "wec/car-engineer": "f1/race-engineer" /* … */,
+  });
+});
 ```
+
+The test for real content: would it fail on a plausible bug a Learner sees,
+without copying the content to say so?
 
 Red flags: mocking your own modules, testing private functions, a test that
 breaks on a refactor with no behaviour change, a name that describes how

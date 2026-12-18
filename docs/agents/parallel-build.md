@@ -24,7 +24,13 @@ and refined after the v2 build (spec #23, 16 tickets).
    ticket; the two reviews overlap almost entirely there. Every reviewer
    prompt says: read the ticket with
    `git diff <merge-base>...origin/<ticket branch>` and `git show`, and
-   stay on the current branch of the main checkout. A sub-agent cannot start
+   stay on the current branch of the main checkout. It also carries the
+   ticket agent's report block, and asks the reviewer to judge that evidence:
+   does it name the head commit under review, and does the visual check
+   cover the screens the diff changes? In v3, 9 of 14 reviewers wrote that
+   the visual check or `npm run check` was unconfirmed while the agent's
+   report already held it. The reviewer leaves `npm run check` to step 5.
+   A sub-agent cannot start
    reviewers of its own, so this step belongs to the main session. Send real
    findings back to the ticket's agent (`SendMessage`) and merge once they
    are fixed.
@@ -34,7 +40,10 @@ and refined after the v2 build (spec #23, 16 tickets).
    ticket into the integration branch, run
    `E2E_PORT=4300 npm run check`, and push. Conflicts in code one agent knows
    best go back to that agent.
-6. **Clean up the ticket.** Once it is merged: remove its worktree
+6. **Close out the ticket.** Once it is merged, post the agent's final
+   report block on the ticket (`gh issue comment <n>`), so its sources left
+   out and its checks stay with the ticket (in v3, none reached it). Then
+   remove its worktree
    (`git worktree remove`) and delete its branch, including the
    `worktree-agent-*` branch the worktree tool creates.
 7. **Repeat** from step 3 until every ticket is merged, then mark the draft
@@ -94,6 +103,19 @@ branch filled in.
 >   `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
 > - Stop every dev server you start before you finish.
 >
-> **Report back** briefly: branch, head commit, check result, anything left
-> undone or left out for lack of a source, and any module, interface,
-> required content field or renamed export later tickets build on.
+> **Report back** briefly, with this block first. Each line is about the head
+> commit you name; a reviewer reads it instead of re-running your checks.
+>
+> - **Commit:** branch and head SHA.
+> - **Check:** the `npm run check` result on that commit (unit and e2e
+>   counts, any flake), or why it could not run.
+> - **Visual check:** the screens and widths looked at, what was found and
+>   what was fixed; or "no visible change".
+> - **DESIGN.md:** the section you updated for a new or changed control,
+>   prop or scene; or "no new UI".
+> - **Sources** (content): facts left out for lack of a source, and any
+>   source used under the date exception.
+> - **Builds on:** any module, interface, required content field or renamed
+>   export later tickets build on.
+>
+> Then anything left undone.

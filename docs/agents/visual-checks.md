@@ -12,6 +12,9 @@ the biggest reason the main session ran out of context.
 - **Show the user, don't read it.** When the user wants to judge a look, run
   the dev server and give them the URL. Their eyes are the check
   (`docs/TESTING_STANDARDS.md`: the look is checked by a person).
+- **Own a browser in a parallel build.** Drive a headless Playwright script
+  against your own port. The Playwright MCP browser is shared between
+  sessions: in v3 one agent's check landed on another's page mid-check.
 - **Keep files out of the main checkout.** Screenshots and browser snapshots
   go in your own worktree or `.playwright-mcp/` (gitignored), never in a
   tracked folder.
