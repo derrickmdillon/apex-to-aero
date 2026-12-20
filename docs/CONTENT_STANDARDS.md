@@ -31,6 +31,21 @@ Era (2026). A rule announced for a later season is labelled with its year
 a 2024–25 source is accepted for those when nothing newer exists; say so in
 the ticket report.
 
+### Check each claim against the source's own words, before hand-in
+
+Most v3 review findings were claims the writer could have caught alone. For
+every claim, before reporting done:
+
+1. Find the sentence in the source that says it. Match who is counted (per
+   team or per car), who said it (the driver, or the reporter), and how
+   much (a lap, or laps). A step of your own reasoning stays out of the text.
+2. Check the source's date against the Regulation Era rule below.
+3. Search the Series' other content files for the same subject
+   (`rg -i <subject> content/<series>`), and agree with what they say, or
+   point to it (see "One place for each fact").
+
+A reviewer runs the same three checks.
+
 ### Leave out what no source supports, and say so
 
 When a fact the spec or research asks for has no source that qualifies, leave
