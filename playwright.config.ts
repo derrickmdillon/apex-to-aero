@@ -37,7 +37,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `npm run build && npm run preview -- --port ${port} --strictPort`,
+    command: `pnpm run build && pnpm run preview --port ${port} --strictPort`,
     port,
     reuseExistingServer: false,
     timeout: 120_000,

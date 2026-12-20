@@ -6,7 +6,7 @@ code here. Adapted from
 keeping the rules that apply to a static React + React Three Fiber app. Use the
 words in [`GLOSSARY.md`](./GLOSSARY.md) for names in code too.
 
-`npm run check` runs every check below. The pre-commit hook formats and lints
+`pnpm run check` runs every check below. The pre-commit hook formats and lints
 staged files and typechecks; CI runs the rest on every pull request.
 
 ## Control flow

@@ -8,22 +8,23 @@ Production: https://apex-to-aero.vercel.app
 
 ## Run
 
-Requires Node 22 or later.
+Requires Node 22 or later and [pnpm](https://pnpm.io/installation). The exact
+pnpm version is pinned in `package.json`; pnpm switches to it by itself.
 
 ```sh
-npm install
-npm run dev        # http://localhost:5173
+pnpm install
+pnpm run dev       # http://localhost:5173
 ```
 
 ## Test
 
 ```sh
-npm test           # unit tests (Vitest)
-npm run test:e2e   # Playwright smoke tests against a production build
-npm run check      # everything CI runs: typecheck, lint, format, unit, e2e
+pnpm test          # unit tests (Vitest)
+pnpm run test:e2e  # Playwright smoke tests against a production build
+pnpm run check     # everything CI runs: typecheck, lint, format, unit, e2e
 ```
 
-The first `test:e2e` run needs a browser: `npx playwright install chromium`.
+The first `test:e2e` run needs a browser: `pnpm exec playwright install chromium`.
 
 A pre-commit hook (Husky + lint-staged) formats and lints staged files and
 typechecks. Coding and testing rules: [`CODING_STANDARDS.md`](./CODING_STANDARDS.md)
