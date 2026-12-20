@@ -6,7 +6,7 @@ writer follows them; a reviewer checks every rule against the diff. Written
 after the v2 build (spec #23), where reviews sent the same content findings
 back to ticket after ticket.
 
-`npm run check` enforces the rules marked **Checked**, in
+`pnpm run check` enforces the rules marked **Checked**, in
 `src/catalogue/build/content.test.ts` and
 `src/catalogue/build/contentStandards.test.ts`. The rest are for review.
 

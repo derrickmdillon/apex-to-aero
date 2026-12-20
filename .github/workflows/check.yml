@@ -16,6 +16,8 @@ concurrency:
 permissions:
   contents: read
 
+# `pnpm/setup` installs the pnpm version pinned in package.json, then Node, then
+# the dependencies.
 jobs:
   static:
     name: static (typecheck, lint, format)
@@ -23,14 +25,14 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: pnpm/setup@fa36a5ef7dcdefc3a7cb25655c122e00cf6e636e # v3.1.2
         with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm run lint
-      - run: npm run format:check
+          runtime: node@22
+          cache: true
+          require-lockfile: true
+      - run: pnpm run typecheck
+      - run: pnpm run lint
+      - run: pnpm run format:check
 
   test:
     name: unit tests
@@ -38,12 +40,12 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: pnpm/setup@fa36a5ef7dcdefc3a7cb25655c122e00cf6e636e # v3.1.2
         with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm test
+          runtime: node@22
+          cache: true
+          require-lockfile: true
+      - run: pnpm test
 
   e2e:
     name: Playwright smoke test
@@ -51,13 +53,13 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: pnpm/setup@fa36a5ef7dcdefc3a7cb25655c122e00cf6e636e # v3.1.2
         with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
+          runtime: node@22
+          cache: true
+          require-lockfile: true
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm run test:e2e
 
   check:
     needs: [static, test, e2e]

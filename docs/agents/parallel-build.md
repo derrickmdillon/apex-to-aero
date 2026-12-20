@@ -28,8 +28,8 @@ and refined after the v2 build (spec #23, 16 tickets).
    ticket agent's report block, and asks the reviewer to judge that evidence:
    does it name the head commit under review, and does the visual check
    cover the screens the diff changes? In v3, 9 of 14 reviewers wrote that
-   the visual check or `npm run check` was unconfirmed while the agent's
-   report already held it. The reviewer leaves `npm run check` to step 5.
+   the visual check or `pnpm run check` was unconfirmed while the agent's
+   report already held it. The reviewer leaves `pnpm run check` to step 5.
    A sub-agent cannot start
    reviewers of its own, so this step belongs to the main session. Send real
    findings back to the ticket's agent (`SendMessage`) and merge once they
@@ -38,7 +38,7 @@ and refined after the v2 build (spec #23, 16 tickets).
    integration branch: in v2 a reviewer left the main checkout on a ticket
    branch, and a merge silently landed unreviewed work. Then merge the
    ticket into the integration branch, run
-   `E2E_PORT=4300 npm run check`, and push. Conflicts in code one agent knows
+   `E2E_PORT=4300 pnpm run check`, and push. Conflicts in code one agent knows
    best go back to that agent.
 6. **Close out the ticket.** Once it is merged, post the agent's final
    report block on the ticket (`gh issue comment <n>`), so its sources left
@@ -94,8 +94,8 @@ branch filled in.
 >   (`git log --stat`) for changes you build on: required content fields,
 >   renamed exports, Term IDs.
 > - Use the `tdd` skill, at the seams in `docs/TESTING_STANDARDS.md`.
-> - `npm run check` passes before you finish. Run it on your own port so
->   parallel agents don't collide: `E2E_PORT=<4200 + ticket number> npm run check`.
+> - `pnpm run check` passes before you finish. Run it on your own port so
+>   parallel agents don't collide: `E2E_PORT=<4200 + ticket number> pnpm run check`.
 > - A flaky test is a bug: report it, don't re-run past it.
 > - Content follows `docs/CONTENT_STANDARDS.md`.
 > - `.env.local` holds a token; it stays out of every commit.
@@ -107,7 +107,7 @@ branch filled in.
 > commit you name; a reviewer reads it instead of re-running your checks.
 >
 > - **Commit:** branch and head SHA.
-> - **Check:** the `npm run check` result on that commit (unit and e2e
+> - **Check:** the `pnpm run check` result on that commit (unit and e2e
 >   counts, any flake), or why it could not run.
 > - **Visual check:** the screens and widths looked at, what was found and
 >   what was fixed; or "no visible change".
