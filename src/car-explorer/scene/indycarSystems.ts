@@ -568,8 +568,7 @@ export function buildIndycarBattery(m: CarMaterials): Mesh[] {
 }
 
 /**
- * Some of the car's sensors: a damper-side accelerometer box ahead of the
- * pedals, a wheel speed sensor at each corner, and the rear laser that reads
+ * Some of the car's sensors: an accelerometer ahead of the pedals, a wheel speed sensor at each corner, and the rear laser that reads
  * the ride height.
  */
 export function buildIndycarSensors(m: CarMaterials): Mesh[] {
