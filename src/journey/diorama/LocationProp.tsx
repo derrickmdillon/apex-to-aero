@@ -13,6 +13,7 @@ import {
   IndycarRemoteOperations,
 } from "./IndycarHomeProps.tsx";
 import { IndycarCockpit, IndycarGarage } from "./IndycarProps.tsx";
+import { IndycarSpotterStand, IndycarTimingStand } from "./IndycarStands.tsx";
 import {
   hasLocationProp,
   MissingLocationPropError,
@@ -47,6 +48,8 @@ const props: Readonly<Record<PropLocationId, ComponentType>> = {
   "f1/ecosystem": F1Ecosystem,
   "indycar/cockpit": IndycarCockpit,
   "indycar/garage": IndycarGarage,
+  "indycar/timing-stand": IndycarTimingStand,
+  "indycar/spotter-stand": IndycarSpotterStand,
   "indycar/remote-operations": IndycarRemoteOperations,
   "indycar/race-shop": IndycarRaceShop,
   "indycar/ecosystem": IndycarEcosystem,

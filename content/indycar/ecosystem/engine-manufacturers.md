@@ -8,9 +8,6 @@ sources:
   - title: "Inside INDYCAR Racing: What Makes the NTT INDYCAR SERIES Race Car Unique?"
     publisher: INDYCAR
     url: https://www.indycar.com/Fan-Info/INDYCAR-101/Cars
-  - title: "An inside look at the control center behind Honda's IndyCar racing effort"
-    publisher: Los Angeles Times (via Yahoo Sports)
-    url: https://ca.sports.yahoo.com/news/inside-look-control-center-behind-100000217.html
   - title: "IndyCar Trackside Engineer"
     publisher: General Motors (via Built In)
     url: https://builtin.com/job/indycar-trackside-engineer/9657142
@@ -37,11 +34,9 @@ The rulebook then says how the leased engines are handled:
 - **The Manufacturer plans its use.** It sets the mileage at which an engine
   may be changed. A full-season car gets four fresh engines for the season.
 
-The Manufacturer's own engineers follow the engines in use. They work beside
-the teams but not for them. In 2025 Honda's engineers mostly followed the cars'
-live data from California, though most were at the track for the Indianapolis 500. In 2026 General Motors, Chevrolet's parent, advertised for a trackside
-engineer to travel to every race and give the teams' engineers feedback as it
-happened.
+The Manufacturers have engineers of their own, who work with the teams but not
+for them. The timing stand, earlier in the Journey, explains where they work
+and what they do.
 
 The Manufacturers also help their teams prepare, for example with simulators
 that the teams' drivers can use.

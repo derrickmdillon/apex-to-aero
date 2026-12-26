@@ -21,7 +21,8 @@ verified: false
 ---
 
 Some of the people working on a race are not at the track. How many, and what
-they do, varies from team to team.
+they do, varies from team to team. In the Archetypal Team it is work for the
+**Data Engineer**, the **Performance Engineer** and the **Simulation Engineer**.
 
 One real team, Rahal Letterman Lanigan Racing, had a control room at its race
 shop in 2024. On race day its engineers sat there in front of a wall of
@@ -36,7 +37,7 @@ and follow the engineers' run sheet live, but the team didn't usually have
 people working at its base while the cars ran.
 
 A Manufacturer can have remote engineers too, following the cars that use its
-engines. The Ecosystem, at the end of the Journey, explains their part.
+engines. The timing stand, earlier in the Journey, explains their part.
 
 Whatever the people away from the track suggest, the final call on strategy is
 made on the timing stand.

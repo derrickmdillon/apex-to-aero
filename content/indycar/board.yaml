@@ -9,9 +9,11 @@ locations:
 
   garage: [-3.4, 0.02, -0.4]
 
-  # Kept clear behind the pit wall for timing-stand: [2.5, 0.02, 2]
+  # Just behind the pit wall, its pit box on pit road in front of it.
+  timing-stand: [2.5, 0.02, 2]
 
-  # On the grandstand's roof, for spotter-stand: [3.5, 1.64, 9.1]
+  # On the grandstand's roof.
+  spotter-stand: [3.5, 1.64, 9.1]
 
   remote-operations: [0.5, 0.02, -12.4]
 

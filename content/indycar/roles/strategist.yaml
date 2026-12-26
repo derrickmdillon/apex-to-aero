@@ -1,0 +1,18 @@
+name: Strategist
+department: strategy
+locations: [timing-stand]
+comparableTo: []
+summary: >-
+  Runs one car's race from the timing stand and makes the final call on its
+  strategy, such as when to stop. One real Strategist says the people on his
+  stand talk about strategy constantly and nearly always agree; when they
+  don't, he decides. Some combine it with another job: at the same team, the
+  managing director has also been the Strategist for one of the cars.
+sources:
+  - title: "Barry Wanser Weaves Even More Magic With Tight-Knit Palou Team"
+    publisher: INDYCAR
+    url: https://www.indycar.com/news/2026/09/09-11-wanser-feature
+  - title: "An inside look at the control center behind Honda's IndyCar racing effort"
+    publisher: Los Angeles Times (via Yahoo Sports)
+    url: https://ca.sports.yahoo.com/news/inside-look-control-center-behind-100000217.html
+verified: false

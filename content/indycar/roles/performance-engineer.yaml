@@ -1,6 +1,6 @@
 name: Performance Engineer
 department: vehicle-performance
-locations: [garage, remote-operations, race-shop]
+locations: [timing-stand, garage, remote-operations, race-shop]
 comparableTo: []
 summary: >-
   Works beside one car's Race Engineer to find more speed. The Performance

@@ -15,6 +15,8 @@ const LOCATIONS_WITH_PROPS = [
   "f1/ecosystem",
   "indycar/cockpit",
   "indycar/garage",
+  "indycar/timing-stand",
+  "indycar/spotter-stand",
   "indycar/remote-operations",
   "indycar/race-shop",
   "indycar/ecosystem",

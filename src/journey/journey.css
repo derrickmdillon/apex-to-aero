@@ -186,7 +186,11 @@
   line-height: var(--leading-snug);
 }
 
-.info-card .prose p {
+.info-card .prose > * {
+  margin-bottom: var(--space-sm);
+}
+
+.info-card .prose > :last-child {
   margin-bottom: 0;
 }
 
