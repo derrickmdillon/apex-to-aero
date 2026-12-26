@@ -190,6 +190,15 @@ Inter Variable is self-hosted, so the app needs no font CDN.
   text and is marked as the current page, and hover tints the others
   `hairline-faint`. It is shown only when a Series has more than one Class
   with a Reference Car, so F1, IndyCar and the NASCAR Cup Series have none.
+- **Term popover:** `surface-elevated` with a `hairline` edge, up to 360px
+  wide and 16px clear of the window's edges. It opens whole below its Term, or
+  whole above it; when neither side has room it is shortened to the roomier
+  one, and only the definition scrolls, between the Term's name and the
+  Dictionary link. On a window too low for a readable height (a phone on its
+  side) it covers its Term. Opened from the keyboard, a definition that
+  scrolls takes the focus, so the arrow keys read it.
+- **Terms in prose:** punctuation touching a Term (a comma, a possessive 's,
+  an opening bracket) stays on the Term's line.
 - **Status and alert messages** on the stage are centred `body` text on
   canvas; the loading message uses `muted`.
 
@@ -214,16 +223,19 @@ one-lime-part rule.
 ### Landing hero
 
 - **Studio-lite Reference Cars.** The landing hero shows every registered
-  Reference Car (F1 nearest, then the NASCAR Cup Series car, then the WEC
-  Hypercar, staggered back like a grid; one car per Series, so the LMGT3 car
-  stays in the Car Explorer, as the IndyCar does until the hero is reframed
-  for four) with the same procedural, unbranded materials as the Car
+  Reference Car (F1 nearest, then the IndyCar, the NASCAR Cup Series car and
+  the WEC Hypercar; one car per Series, so the LMGT3 car stays in the Car
+  Explorer) with the same procedural, unbranded materials as the Car
   Explorer, but only their exterior, recognisable Assemblies, each on its own
   contact shadow. It is a static three-quarter view, not an interactive
   explorer.
-- **Framing:** where the hero copy overlays the stage, the cars sit right of
-  centre to clear it; below 768px, where the copy moves under the stage, they
-  are centred. A stage narrower than its view was framed for pulls the camera
+- **Framing:** where the hero copy overlays the stage, the cars stand in one
+  line, staggered back like a grid, right of centre to clear the copy. Below
+  768px, where the copy moves under the stage, they are centred, and stand in
+  two rows of two seen from higher up: an upright phone's stage is about as
+  tall as it is wide, and four cars in one line are tiny there. A stage more
+  than twice as wide as it is tall (a phone on its side) keeps the one line.
+  Every width shows all four cars. A stage narrower than its view was framed for pulls the camera
   back so every car always fits, down to a 320px phone.
 - **Budget:** render at 1x pixel density and on demand. Use direct studio
   lighting and a painted contact shadow; omit shadow maps, reflections,

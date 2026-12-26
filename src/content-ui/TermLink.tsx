@@ -8,6 +8,7 @@ import {
   useState,
   type MouseEvent,
   type ReactNode,
+  type Ref,
 } from "react";
 import { createPortal } from "react-dom";
 import { catalogue, type Term } from "../catalogue/index.ts";
@@ -30,6 +31,46 @@ export function PlainTerms({ children }: { children: ReactNode }) {
 const HOVER_GRACE_MS = 150;
 const GAP_PX = 8;
 const EDGE_PX = 16;
+/** The least height a popover is squeezed to before it covers its Term. */
+const MIN_HEIGHT_PX = 240;
+
+/** Where a popover sits on the page, and its height when it is shortened. */
+interface Position {
+  readonly top: number;
+  readonly left: number;
+  readonly maxHeight: number | undefined;
+}
+
+/**
+ * The top (in the window) and height for a popover that wants
+ * `naturalHeight`: whole below its Term, or whole above it, or shortened on
+ * the roomier side. Where neither side leaves a readable height, such as a
+ * phone on its side, it covers the Term instead.
+ */
+function popoverPlace(
+  anchor: { readonly top: number; readonly bottom: number },
+  naturalHeight: number,
+  windowHeight: number
+): { top: number; height: number } {
+  const below = windowHeight - EDGE_PX - (anchor.bottom + GAP_PX);
+  const above = anchor.top - GAP_PX - EDGE_PX;
+  const room =
+    naturalHeight <= below || (naturalHeight > above && below >= above)
+      ? below
+      : above;
+  if (room < Math.min(naturalHeight, MIN_HEIGHT_PX)) {
+    const height = Math.min(naturalHeight, windowHeight - 2 * EDGE_PX);
+    const lowest = windowHeight - EDGE_PX - height;
+    return {
+      top: Math.max(EDGE_PX, Math.min(anchor.bottom + GAP_PX, lowest)),
+      height,
+    };
+  }
+  const height = Math.min(naturalHeight, room);
+  const top =
+    room === below ? anchor.bottom + GAP_PX : anchor.top - GAP_PX - height;
+  return { top, height };
+}
 
 /**
  * Closes the Term popover that is open now, if any. Only one shows at a time:
@@ -66,9 +107,11 @@ export function TermLink({
 
 function TermButton({ entry, children }: { entry: Term; children: ReactNode }) {
   const [openness, setOpenness] = useState<Openness>("closed");
-  const [position, setPosition] = useState({ top: 0, left: 0 });
+  const [position, setPosition] = useState<Position | null>(null);
+  const scrolls = position?.maxHeight !== undefined;
   const trigger = useRef<HTMLButtonElement>(null);
   const popover = useRef<HTMLDivElement>(null);
+  const definition = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<number | undefined>(undefined);
   const focusOnOpen = useRef(false);
   const id = useId();
@@ -107,38 +150,45 @@ function TermButton({ entry, children }: { entry: Term; children: ReactNode }) {
     if (!open) return undefined;
     const place = () => {
       const anchor = trigger.current?.getBoundingClientRect();
-      const width = popover.current?.offsetWidth ?? 0;
-      const height = popover.current?.offsetHeight ?? 0;
-      if (anchor === undefined) return;
-      const maxLeft = window.innerWidth - width - EDGE_PX;
-      // Open above the Term when there's no room below it but there is above.
-      // Below the fold, the Learner would scroll to reach the popover, which
-      // moves the Term out from under the pointer and closes it.
-      const fitsBelow =
-        anchor.bottom + GAP_PX + height <= window.innerHeight - EDGE_PX;
-      const fitsAbove = anchor.top - GAP_PX - height >= EDGE_PX;
-      const top =
-        !fitsBelow && fitsAbove
-          ? anchor.top - GAP_PX - height
-          : anchor.bottom + GAP_PX;
+      const box = popover.current;
+      const text = definition.current;
+      if (anchor === undefined || box === null || text === null) return;
+      const naturalHeight =
+        box.offsetHeight - text.clientHeight + text.scrollHeight;
+      const { top, height } = popoverPlace(
+        anchor,
+        naturalHeight,
+        window.innerHeight
+      );
+      const maxLeft = window.innerWidth - box.offsetWidth - EDGE_PX;
       setPosition({
         top: top + window.scrollY,
         left:
           Math.max(EDGE_PX, Math.min(anchor.left, maxLeft)) + window.scrollX,
+        // Set only when needed: rounding could otherwise add a scroll bar.
+        maxHeight: height < naturalHeight ? height : undefined,
       });
     };
     place();
-    if (focusOnOpen.current) {
-      focusOnOpen.current = false;
-      popover.current?.querySelector("a")?.focus();
-    }
     window.addEventListener("resize", place);
     window.addEventListener("scroll", place, true);
     return () => {
       window.removeEventListener("resize", place);
       window.removeEventListener("scroll", place, true);
+      setPosition(null);
     };
   }, [open]);
+
+  // After placing, which decides whether the definition scrolls. One that
+  // does takes the focus, so the arrow keys scroll it from its start.
+  useLayoutEffect(() => {
+    if (position === null || !focusOnOpen.current) return;
+    focusOnOpen.current = false;
+    const target = scrolls
+      ? definition.current
+      : popover.current?.querySelector("a");
+    target?.focus({ preventScroll: true });
+  }, [openness, position, scrolls]);
 
   useEffect(() => {
     if (openness !== "pinned") return undefined;
@@ -192,7 +242,7 @@ function TermButton({ entry, children }: { entry: Term; children: ReactNode }) {
             role="dialog"
             aria-label={entry.name}
             className="term-popover"
-            style={position}
+            style={position ?? undefined}
             onMouseEnter={cancelClose}
             onMouseLeave={closeSoon}
             onKeyDown={onKeyDown}
@@ -205,7 +255,7 @@ function TermButton({ entry, children }: { entry: Term; children: ReactNode }) {
               if (openness === "pinned" && next !== null) close(false);
             }}
           >
-            <TermCard entry={entry} />
+            <TermCard entry={entry} definition={definition} scrolls={scrolls} />
           </div>,
           document.body
         )}
@@ -213,7 +263,20 @@ function TermButton({ entry, children }: { entry: Term; children: ReactNode }) {
   );
 }
 
-function TermCard({ entry }: { entry: Term }) {
+/**
+ * A Term's name, definition and Dictionary link. When the popover is too
+ * short for the definition (`scrolls`), only the definition scrolls, and the
+ * keyboard can reach it.
+ */
+function TermCard({
+  entry,
+  definition,
+  scrolls,
+}: {
+  entry: Term;
+  definition: Ref<HTMLDivElement>;
+  scrolls: boolean;
+}) {
   return (
     <>
       <span className="accent-rule term-popover__rule" aria-hidden="true" />
@@ -223,9 +286,19 @@ function TermCard({ entry }: { entry: Term }) {
           Also called {entry.alternativeNames.join(", ")}
         </p>
       )}
-      <PlainTerms>
-        <Prose prose={entry.definition} />
-      </PlainTerms>
+      <div
+        ref={definition}
+        className="term-popover__definition"
+        {...(scrolls && {
+          role: "group",
+          "aria-label": `Definition of ${entry.name}`,
+          tabIndex: 0,
+        })}
+      >
+        <PlainTerms>
+          <Prose prose={entry.definition} />
+        </PlainTerms>
+      </div>
       <div className="term-popover__foot">
         <a className="label text-link" href={dictionaryHref(entry.id)}>
           Open in the Dictionary

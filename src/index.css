@@ -430,6 +430,23 @@ button.term {
   cursor: help;
 }
 
+/*
+ * Punctuation beside a Term stays on its line: a browser may otherwise break
+ * the line on either side of a button. The Term itself still wraps, and
+ * leaves room for the punctuation when it fills the line.
+ */
+.term-line {
+  white-space: nowrap;
+}
+
+.term-line > * {
+  white-space: normal;
+}
+
+.term-line button.term {
+  max-width: calc(100% - 1em);
+}
+
 button.term:hover,
 button.term[aria-expanded="true"] {
   text-decoration-color: var(--color-ink);
@@ -439,6 +456,8 @@ button.term[aria-expanded="true"] {
 .term-popover {
   position: absolute;
   z-index: 10;
+  display: flex;
+  flex-direction: column;
   width: min(360px, calc(100vw - 2 * var(--space-md)));
   padding: var(--space-md);
   background: var(--color-surface-elevated);
@@ -450,7 +469,21 @@ button.term[aria-expanded="true"] {
   text-align: left;
 }
 
+/* The definition scrolls when the window is too short to show it all. */
+.term-popover__definition {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Inside the edge, where the scrolling box doesn't clip it. */
+.term-popover__definition:focus-visible {
+  outline-offset: calc(-1 * var(--focus-width));
+}
+
 .term-popover__rule {
+  flex: none;
   width: var(--space-lg);
   margin-bottom: var(--space-sm);
 }

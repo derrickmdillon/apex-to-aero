@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { expectStageDrawn } from "./stage.ts";
 
 // Runs in the "mobile" project only: a phone-width screen with touch.
@@ -305,4 +305,121 @@ test("on a phone, a Learner switches the WEC Car Explorer to the LMGT3 car and p
     page.getByRole("img", { name: /The Reference Car in 3D/ })
   ).toBeInViewport();
   await expectNoSideScroll(page);
+});
+
+/** Scrolls the page so `locator` sits at the middle of the window. */
+async function scrollToMiddle(locator: Locator) {
+  await locator.evaluate((element) => {
+    element.scrollIntoView({ block: "center", behavior: "instant" });
+  });
+}
+
+/** The pit stop Term in the IndyCar Overview: the longest definition there. */
+function pitStopTerm(page: Page): Locator {
+  return page
+    .getByRole("region", { name: "Pit stops" })
+    .getByRole("button", { name: /^pit stops?$/i })
+    .first();
+}
+
+for (const screen of [
+  { name: "an upright phone", width: 360, height: 740 },
+  { name: "the smallest phone", width: 320, height: 640 },
+  { name: "a phone on its side", width: 740, height: 360 },
+]) {
+  test(`on ${screen.name}, a long definition stays within the window and scrolls to its end`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(screen);
+    await page.goto("/journey/indycar");
+    const term = pitStopTerm(page);
+    await scrollToMiddle(term);
+    await term.tap();
+
+    const popover = page.getByRole("dialog", { name: "Pit stop" });
+    await expect(popover).toBeInViewport({ ratio: 1 });
+    await expect(
+      popover.getByRole("link", { name: "Open in the Dictionary" })
+    ).toBeInViewport({ ratio: 1 });
+    await expect(popover.getByText("When a car stops")).toBeInViewport();
+
+    const end = popover.getByText("four people working");
+    await popover.getByText("When a car stops").hover();
+    await page.mouse.wheel(0, 2000);
+    await expect(end).toBeInViewport({ ratio: 0.9 });
+    await expect(popover).toBeInViewport({ ratio: 1 });
+  });
+}
+
+test("on a phone screen, a Learner reads a long definition to its end with the keyboard alone", async ({
+  page,
+}) => {
+  await page.goto("/journey/indycar");
+  const term = pitStopTerm(page);
+  await scrollToMiddle(term);
+  await term.press("Enter");
+
+  const popover = page.getByRole("dialog", { name: "Pit stop" });
+  await expect(popover.getByText("When a car stops")).toBeInViewport();
+  await page.keyboard.press("End");
+  await expect(popover.getByText("four people working")).toBeInViewport({
+    ratio: 0.9,
+  });
+
+  await page.keyboard.press("Tab");
+  await expect(
+    popover.getByRole("link", { name: "Open in the Dictionary" })
+  ).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(popover).toBeHidden();
+  await expect(term).toBeFocused();
+});
+
+/**
+ * The Terms on the page whose following punctuation (a comma, or the 's of
+ * "the chief mechanic's") starts on the line below the Term.
+ */
+async function strandedPunctuation(page: Page): Promise<string[]> {
+  return page.getByRole("main").evaluate((main) => {
+    const stranded: string[] = [];
+    for (const term of main.querySelectorAll(
+      'button[aria-haspopup="dialog"]'
+    )) {
+      const block = term.closest("p, li");
+      if (block === null) continue;
+      const texts = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+      let next = texts.nextNode();
+      while (
+        next !== null &&
+        (term.contains(next) ||
+          term.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_PRECEDING)
+      ) {
+        next = texts.nextNode();
+      }
+      if (next === null || !/^[^\s\p{L}\p{N}]/u.test(next.textContent ?? "")) {
+        continue;
+      }
+      const range = document.createRange();
+      range.setStart(next, 0);
+      range.setEnd(next, 1);
+      const mark = range.getBoundingClientRect();
+      if (mark.top >= term.getBoundingClientRect().bottom - 2) {
+        stranded.push(`${term.textContent}${next.textContent?.slice(0, 12)}`);
+      }
+    }
+    return stranded;
+  });
+}
+
+test("on phones, the punctuation after a Term stays on the Term's line, in every Series", async ({
+  page,
+}) => {
+  for (const width of [320, 360]) {
+    await page.setViewportSize({ width, height: 740 });
+    for (const series of ["f1", "indycar", "nascar-cup", "wec"]) {
+      await page.goto(`/journey/${series}`);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      expect(await strandedPunctuation(page)).toEqual([]);
+    }
+  }
 });

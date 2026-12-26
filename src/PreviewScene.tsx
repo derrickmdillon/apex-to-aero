@@ -27,11 +27,6 @@ function FirstFrame({ onFirstFrame }: { onFirstFrame: () => void }) {
   return null;
 }
 
-/** Metres between neighbouring cars' centre lines on the grid. */
-const LANE = 3.4;
-/** How far each car sits behind the one before it, like a staggered grid. */
-const STAGGER = 1.4;
-
 /** One Reference Car: its exterior Assemblies and contact shadow. */
 function HomeCar({ car }: { car: CarKey }) {
   const materials = useMemo(() => createMaterials(), []);
@@ -65,22 +60,19 @@ const homeCars = referenceCarsIn(catalogue).filter(
   (car) => landingModelsOf(car).length > 0
 );
 
-/**
- * Every registered Reference Car side by side, the first nearest the camera
- * and the rest staggered back across the floor, centred on the origin.
- */
+/** Every hero car, at its place for the stage's shape. */
 function HomeCars() {
-  const middle = (homeCars.length - 1) / 2;
+  const { placeOf } = useThree((state) => viewFor(state.size));
   return (
     <group rotation-y={-0.44}>
-      {homeCars.map((car, i) => (
-        <group
-          key={`${car.series}/${car.class}`}
-          position={[(middle - i) * STAGGER, 0, (i - middle) * -LANE]}
-        >
-          <HomeCar car={car} />
-        </group>
-      ))}
+      {homeCars.map((car, i) => {
+        const { x, z } = placeOf(i, homeCars.length);
+        return (
+          <group key={`${car.series}/${car.class}`} position={[x, 0, z]}>
+            <HomeCar car={car} />
+          </group>
+        );
+      })}
     </group>
   );
 }
@@ -95,36 +87,78 @@ function HomeFloor() {
   );
 }
 
+/** Where a car stands on the floor, in metres: `x` forwards, `z` across. */
+interface Place {
+  readonly x: number;
+  readonly z: number;
+}
+
 /**
- * A camera view: where it looks from and at, the narrowest stage shape it
- * fits without pulling back, and how far right of centre (as a share of the
- * stage width) the cars are moved to clear the hero copy.
+ * One line across the stage, centred on the origin: the first car nearest
+ * the camera and the rest staggered back, like a grid.
+ */
+function inOneLine(index: number, count: number): Place {
+  const fromMiddle = (count - 1) / 2 - index;
+  return { x: fromMiddle * 1.4, z: fromMiddle * 3.1 };
+}
+
+/** Rows of two, one behind the other, centred on the origin. */
+function inPairs(index: number, count: number): Place {
+  const row = Math.floor(index / 2);
+  const lastRow = Math.ceil(count / 2) - 1;
+  const across = index % 2 === 0 ? 1 : -1;
+  return {
+    x: (lastRow / 2 - row) * 7 + across * 0.7,
+    z: across * 2,
+  };
+}
+
+/**
+ * How a stage shows the cars: where each stands, where the camera looks from
+ * and at, the narrowest stage shape that fits without pulling back, and how
+ * far right of centre (as a share of the stage width) the cars are moved to
+ * clear the hero copy.
  */
 interface View {
+  readonly placeOf: (index: number, count: number) => Place;
   readonly position: Vector3;
   readonly target: Vector3;
   readonly aspect: number;
   readonly shift: number;
 }
 
-/** With the hero copy over the stage: the cars sit right of centre. */
+/** With the hero copy over the stage: one line, right of centre. */
 const BESIDE_COPY: View = {
+  placeOf: inOneLine,
   position: new Vector3(10.2, 4.0, 11.0),
   target: new Vector3(0, 0.6, 0),
-  aspect: 3.0,
-  shift: 0.25,
+  aspect: 3.1,
+  shift: 0.26,
 };
 
-/** With the hero copy under the stage (phones): the cars are centred. */
+/**
+ * With the hero copy under an upright phone's stage: in pairs, because that
+ * stage is about as tall as it is wide. Four in one line are tiny there.
+ */
 const ABOVE_COPY: View = {
-  position: new Vector3(8.4, 3.8, 8.2),
-  target: new Vector3(0, 0.8, 0),
-  aspect: 1.4,
-  shift: 0,
+  placeOf: inPairs,
+  position: new Vector3(13.2, 9.2, 11.5),
+  target: new Vector3(0, 0, 0),
+  aspect: 0.99,
+  shift: -0.05,
 };
+
+/** With the hero copy under a wide, low stage (a phone on its side). */
+const ABOVE_COPY_WIDE: View = { ...BESIDE_COPY, shift: 0 };
 
 /** The stage width below which the hero copy moves under the stage. */
 const COPY_UNDER_STAGE_BELOW = 768;
+
+/** The view for a stage of this size, in pixels. */
+function viewFor({ width, height }: { width: number; height: number }): View {
+  if (width >= COPY_UNDER_STAGE_BELOW) return BESIDE_COPY;
+  return width > 2 * height ? ABOVE_COPY_WIDE : ABOVE_COPY;
+}
 
 /**
  * Frames the cars for the stage's shape: right of centre where the hero copy
@@ -138,7 +172,7 @@ function Framing() {
   const invalidate = useThree((state) => state.invalidate);
 
   useLayoutEffect(() => {
-    const view = width < COPY_UNDER_STAGE_BELOW ? ABOVE_COPY : BESIDE_COPY;
+    const view = viewFor({ width, height });
     const pullBack = Math.max(1, view.aspect / (width / height));
     camera.position
       .copy(view.position)
@@ -156,8 +190,8 @@ function Framing() {
 }
 
 /**
- * A studio-lite landing scene: the F1, NASCAR Cup Series and WEC Hypercar
- * Reference Cars side by side, with refined materials and geometry but a
+ * A studio-lite landing scene: the F1, IndyCar, NASCAR Cup Series and WEC
+ * Hypercar Reference Cars together, with refined materials and geometry but a
  * static 1x render with no shadow map, reflection or post-processing.
  */
 export default function PreviewScene({
