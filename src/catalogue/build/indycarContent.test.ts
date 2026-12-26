@@ -282,3 +282,64 @@ describe("the IndyCar Reference Car", () => {
     );
   });
 });
+
+describe("the IndyCar Series Deep Dives", () => {
+  /** The Deep Dive on a subject offered at each Location, by ID. */
+  function offeredAt(subject: string, locations: readonly string[]) {
+    return locations.map(
+      (location) =>
+        realCatalogue()
+          .deepDivesAt(`indycar/${location}`)
+          .find((deepDive) => deepDive.subject === subject)?.id
+    );
+  }
+
+  it("offer strategy at the timing stand and the spotter stand, with the Indianapolis 500 as its worked example", () => {
+    const strategy = realCatalogue().get("deep-dive", "indycar/strategy");
+
+    expect(offeredAt("strategy", ["timing-stand", "spotter-stand"])).toEqual([
+      strategy.id,
+      strategy.id,
+    ]);
+    expect(
+      strategy.sections.filter((section) =>
+        /worked example.*Indianapolis 500/i.test(section.title)
+      )
+    ).toHaveLength(1);
+  });
+
+  it("offer data and performance engineering at the timing stand and remote operations", () => {
+    const id = "indycar/data-performance-engineering";
+
+    expect(
+      offeredAt("data-performance-engineering", [
+        "timing-stand",
+        "remote-operations",
+      ])
+    ).toEqual([id, id]);
+  });
+
+  it("offer simulation at the race shop", () => {
+    expect(offeredAt("simulation", ["race-shop"])).toEqual([
+      "indycar/simulation",
+    ]);
+  });
+
+  it("offer lifing at the garage and the race shop, pointing to every Component with Lifing on the IndyCar Reference Car", () => {
+    const catalogue = realCatalogue();
+    const lifing = catalogue.get("deep-dive", "indycar/lifing");
+    const pointedTo = lifing.sections.flatMap((section) => section.components);
+    const missed = catalogue
+      .list("assembly", "indycar")
+      .flatMap((assembly) => assembly.components)
+      .filter((component) => component.lifing !== null)
+      .map((component) => component.id)
+      .filter((id) => !pointedTo.includes(id));
+
+    expect(offeredAt("lifing", ["garage", "race-shop"])).toEqual([
+      lifing.id,
+      lifing.id,
+    ]);
+    expect(missed).toEqual([]);
+  });
+});
