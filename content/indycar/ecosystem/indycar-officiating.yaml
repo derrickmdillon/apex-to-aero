@@ -1,0 +1,20 @@
+name: INDYCAR Officiating
+type: sanctioning-body
+summary: >-
+  The independent, not-for-profit organisation that enforces the rules
+  INDYCAR writes. It oversees race control, the race stewards and technical
+  inspection, and 2026 was its first season. A board of three governs it:
+  the owners of the chartered teams vote for two members and the FIA
+  appoints the third. The managing director it picks reports to that board,
+  not to INDYCAR.
+sources:
+  - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+    publisher: INDYCAR
+    url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+  - title: "INDYCAR Announces Framework of Independent Officiating"
+    publisher: INDYCAR
+    url: https://www.indycar.com/news/2025/12/12-11-indycar-officiating
+  - title: "Independent Officiating Board Members Extended for 2027"
+    publisher: INDYCAR
+    url: https://www.indycar.com/news/2026/09/09-30-iob-renewal-2027
+verified: false

@@ -13,41 +13,8 @@ import {
 } from "../../deepLinks.ts";
 import { routeFor } from "../../screens.ts";
 import { hasLocationProp } from "../../journey/diorama/locationProps.ts";
-import { createCatalogue, type Catalogue } from "../catalogue.ts";
-import type { Prose, ProseInline } from "../model.ts";
-import { CONTENT_DIR, readContentFiles } from "./files.ts";
-import { parseContent } from "./parse.ts";
+import { plainText, realCatalogue, realContent } from "./realContent.ts";
 import { formatProblems } from "./vitePlugin.ts";
-
-const result = parseContent(readContentFiles(CONTENT_DIR));
-
-/** The text a Learner reads in some prose, with line breaks as spaces. */
-function plainText(prose: Prose): string {
-  const inline = (nodes: readonly ProseInline[]): string =>
-    nodes
-      .map((node) =>
-        node.type === "text" ? node.value : inline(node.children)
-      )
-      .join("");
-  return prose
-    .map((block) =>
-      block.type === "paragraph"
-        ? inline(block.children)
-        : block.items.map(inline).join(" ")
-    )
-    .join(" ")
-    .replace(/\s+/g, " ");
-}
-
-/** The catalogue of the real content files; fails the test if they don't load. */
-function realCatalogue(): Catalogue {
-  if (!result.ok) {
-    throw new Error(
-      `The content files don't load:\n${formatProblems(result.problems)}`
-    );
-  }
-  return createCatalogue(result.content);
-}
 
 /** The name of the Department a Role of the real content belongs to. */
 function departmentOf(role: string): string {
@@ -58,7 +25,7 @@ function departmentOf(role: string): string {
 
 describe("the real content files", () => {
   it("pass every content check", () => {
-    expect(result.ok ? "" : formatProblems(result.problems)).toBe("");
+    expect(realContent.ok ? "" : formatProblems(realContent.problems)).toBe("");
   });
 
   it("describe Formula 1 as of the 2026 Regulation Era, with the FIA as its Sanctioning Body", () => {

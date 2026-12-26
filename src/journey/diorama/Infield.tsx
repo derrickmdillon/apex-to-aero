@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import type { SeriesId } from "../../catalogue/index.ts";
+import { IndycarInfield } from "./IndycarProps.tsx";
 import { NascarCupInfield } from "./NascarCupProps.tsx";
 
 /**
@@ -8,6 +9,7 @@ import { NascarCupInfield } from "./NascarCupProps.tsx";
  * in board coordinates, and add it here.
  */
 const infields: Readonly<Record<SeriesId, ComponentType>> = {
+  indycar: IndycarInfield,
   "nascar-cup": NascarCupInfield,
 };
 

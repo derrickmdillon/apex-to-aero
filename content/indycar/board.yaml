@@ -1,0 +1,20 @@
+# The IndyCar Series Journey diorama (ADR-0003, DESIGN.md "Journey world"):
+# the shared oval board, set at the Indianapolis 500, with the front stretch
+# and pit road at the front (+z), a grandstand beyond them, the garages in the
+# infield with the transporters behind them, and room past the back stretch
+# (-z) for the team's home base. Points are [x, y, z] in scene units.
+shape: oval
+locations:
+  cockpit: [-4, 0.05, 5.5]
+
+  garage: [-3.4, 0.02, -0.4]
+
+  # Kept clear behind the pit wall for timing-stand: [2.5, 0.02, 2]
+
+  # On the grandstand's roof, for spotter-stand: [3.5, 1.64, 9.1]
+
+  # Past the back stretch, for remote-operations: [0.5, 0.02, -12.4]
+
+  # Past the back stretch, for race-shop: [-6, 0.02, -12.2]
+
+  # Past the back stretch, for ecosystem: [7.5, 0.02, -12.4]

@@ -153,7 +153,7 @@ test("on the smallest phones, the series chooser shows every Series and switches
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("/journey/f1");
   const chooser = page.getByRole("navigation", { name: "Series" });
-  for (const series of ["F1", "NASCAR Cup Series", "WEC"]) {
+  for (const series of ["F1", "IndyCar", "NASCAR Cup Series", "WEC"]) {
     await expect(chooser.getByRole("link", { name: series })).toBeInViewport({
       ratio: 1,
     });
@@ -163,6 +163,15 @@ test("on the smallest phones, the series chooser shows every Series and switches
       .getByRole("navigation", { name: "Main" })
       .getByRole("link", { name: "Dictionary" })
   ).toBeInViewport({ ratio: 1 });
+
+  await chooser.getByRole("link", { name: "IndyCar" }).tap();
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "How the IndyCar Series works",
+    })
+  ).toBeVisible();
+  await expectNoSideScroll(page);
 
   await chooser.getByRole("link", { name: "NASCAR Cup Series" }).tap();
   await expect(
@@ -211,6 +220,8 @@ test("the smallest phones (320px) don't scroll sideways on any screen", async ({
     "/journey/f1",
     "/journey/f1?department=f1/aerodynamics",
     "/car-explorer?component=f1/power-unit/turbocharger",
+    "/journey/indycar",
+    "/journey/indycar?department=indycar/trackside-engineering",
     "/journey/nascar-cup",
     "/journey/nascar-cup?department=nascar-cup/pit-crew",
     "/car-explorer/nascar-cup?component=nascar-cup/electronics/ecu",

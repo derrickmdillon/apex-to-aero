@@ -55,6 +55,8 @@ const MARKER_HEIGHT = 3.2;
  * high on the grandstand's roof.
  */
 const markerHeights: Readonly<Record<string, number>> = {
+  "indycar/cockpit": 1.8,
+  "indycar/garage": 2.6,
   "nascar-cup/cockpit": 1.8,
   "nascar-cup/pit-box": 2.7,
   "nascar-cup/spotter-stand": 1.05,

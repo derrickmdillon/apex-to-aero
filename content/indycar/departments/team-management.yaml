@@ -1,0 +1,18 @@
+name: Team Management
+responsibility: >-
+  Leads the team and its people. The Archetypal Team holds a charter for
+  each of its three cars, and gives each car its own crew under shared
+  Departments. One person heads the team, a team manager runs the
+  competition side with them, and a senior engineer oversees the whole
+  engineering group.
+sources:
+  - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+    publisher: INDYCAR
+    url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+  - title: "The McLaren Racing Center: An In-Depth Tour"
+    publisher: McLaren
+    url: https://www.mclaren.com/racing/indycar/2026/tour-mclaren-racing-center/
+  - title: "ECR Boosts Leadership, Engineering Teams Before 2026 Season"
+    publisher: INDYCAR
+    url: https://www.indycar.com/news/2026/01/01-21-ecr-updates
+verified: false

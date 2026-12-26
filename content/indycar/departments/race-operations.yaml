@@ -1,0 +1,18 @@
+name: Race Operations
+responsibility: >-
+  Prepares, repairs and runs the cars, and services them in the pit stops. A
+  Chief Mechanic answers for each car. The team has no separate pit crew
+  Department, because the stops are part of the job: the people who prepare
+  the car through the weekend also practise pit stops and work over the wall
+  on race day. The spotters belong here too.
+sources:
+  - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+    publisher: INDYCAR
+    url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+  - title: "INDYCAR Rear End Mechanic / Performance Development"
+    publisher: Chip Ganassi Racing
+    url: https://chipganassiracing.com/about/jobs/indycar-rear-end-mechanic
+  - title: "How JHR and VeeKay turned pit stops from a weakness into a weapon"
+    publisher: RACER
+    url: https://racer.com/2026/04/21/how-jhr-and-veekay-turned-pitstops-from-a-weakness-into-a-weapon
+verified: false
