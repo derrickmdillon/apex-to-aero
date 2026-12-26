@@ -53,7 +53,7 @@ A team that wants another run on day one has a choice. One line has priority,
 but the car must give up its time to join it. In the other line it keeps its
 time and waits.
 
-Some teams and drivers enter only this race. The 25 full-season cars were
+Some cars enter only this race. The 25 full-season cars were
 joined by eight more in 2026, making exactly 33, so nobody was bumped. When
 more than 33 enter, a Last Chance round decides who takes the final places and
 who goes home. A charter, which guarantees a place at other races, guarantees

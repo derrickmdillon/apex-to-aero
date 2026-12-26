@@ -11,15 +11,18 @@ sources:
   - title: "Independent Officiating Board Members Extended for 2027"
     publisher: INDYCAR
     url: https://www.indycar.com/news/2026/09/09-30-iob-renewal-2027
-  - title: "IndyCar finalizes rule restricting non-charter entries to Indy 500 only after 2026"
-    publisher: RACER
-    url: https://racer.com/2026/04/28/indycar-finalize-rule-limiting-non-charter-entries-to-indy-500-only-after-2026
+  - title: "Arrow McLaren's 2026 Fan Guide to the NTT INDYCAR SERIES"
+    publisher: McLaren
+    url: https://www.mclaren.com/racing/indycar/2026/fan-guide-to-the-ntt-indycar-series/
+  - title: "IndyCar to limit entries to those holding a charter"
+    publisher: Motorsport Week
+    url: https://www.motorsportweek.com/2026/04/26/indycar-to-limit-entries-to-those-holding-a-charter/
 verified: false
 ---
 
-A **charter** guarantees a car a place in every race except the Indianapolis 500. In 2026 there are 25 chartered entries, held by ten teams. A car without
-a charter can still enter other races in 2026, but from 2027 it may enter only
-the Indianapolis 500.
+A **charter** guarantees a car a place in every race except the Indianapolis 500. In 2026 there are 25 charters, held by the ten full-season teams. A car
+without one can still enter other races in 2026, but from 2027 it may enter
+only the Indianapolis 500.
 
 Two organisations stand behind the rules, and their names are easy to mix up:
 
@@ -29,8 +32,5 @@ Two organisations stand behind the rules, and their names are easy to mix up:
   organisation that oversees race control, the race stewards and technical
   inspection.
 
-INDYCAR Officiating was set up in December 2025, and 2026 is its first season.
-The split keeps the people who judge the racing apart from the company that
-owns the series. A board of three governs it: two members are elected by the
-owners of the chartered teams, and one is appointed by the FIA, whose part
-ends there.
+The split is new for 2026. It keeps the people who judge the racing apart from
+the company that owns the series.

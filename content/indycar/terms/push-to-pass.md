@@ -11,6 +11,6 @@ sources:
 verified: false
 ---
 
-Extra turbo boost that a driver can call up for about 60 more horsepower, for
-a limited number of seconds in each race. It is available only on road and
-street courses.
+Extra turbo boost that a driver can call up for more engine power, for a
+limited number of seconds in each race. It is available only on road and street
+courses.

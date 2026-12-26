@@ -1,5 +1,5 @@
 import { scenePalette } from "../../scenePalette.ts";
-import type { Vec3 } from "./board.ts";
+import { NOSE_OUT, type Vec3 } from "./board.ts";
 import { Box, Figure, Screen, SmallFigure, Tyre, Wheel } from "./blocks.tsx";
 import { IndycarCar } from "./IndycarCar.tsx";
 
@@ -9,9 +9,6 @@ import { IndycarCar } from "./IndycarCar.tsx";
  * (DESIGN.md, "Journey world"). `locationProps.ts` registers the props and
  * `Infield.tsx` the dressing.
  */
-
-/** A turn that points a car's nose (+x) towards the viewer (+z). */
-const NOSE_OUT = -Math.PI / 2;
 
 /** The car on the front stretch, its Driver behind the aeroscreen. */
 export function IndycarCockpit() {
@@ -49,7 +46,9 @@ function PitchedRoof({
 }
 
 /** The width of one car's garage. */
-const BAY = 1.75;
+const BAY = 1.42;
+/** The size of the cars in the garage, to fit their bays. */
+const GARAGE_CAR = 0.55;
 
 /**
  * Three garages side by side under pitched roofs, one for each of the team's
@@ -79,7 +78,12 @@ export function IndycarGarage() {
 
       {/* The outer cars, ready to run. */}
       {[-BAY, BAY].map((x) => (
-        <IndycarCar key={x} p={[x, 0.04, 0.35]} turn={NOSE_OUT} scale={0.62} />
+        <IndycarCar
+          key={x}
+          p={[x, 0.04, 0.35]}
+          turn={NOSE_OUT}
+          scale={GARAGE_CAR}
+        />
       ))}
 
       {/* The middle car on stands, its wheels leaning beside it. */}
@@ -89,18 +93,18 @@ export function IndycarGarage() {
       <IndycarCar
         p={[0, 0.2, 0.35]}
         turn={NOSE_OUT}
-        scale={0.62}
+        scale={GARAGE_CAR}
         wheels={false}
       />
       {[-0.2, 0.15].map((z) => (
-        <Wheel key={z} p={[0.68, 0.24, z]} radius={0.2} width={0.2} />
+        <Wheel key={z} p={[0.56, 0.22, z]} radius={0.18} width={0.18} />
       ))}
 
       {/* The crews: one beside each car, and two on the middle one. */}
-      <SmallFigure p={[-1.02, 0.04, 1.2]} scale={0.8} />
-      <SmallFigure p={[-0.55, 0.04, 0.5]} scale={0.8} />
-      <SmallFigure p={[0.6, 0.04, 1.3]} scale={0.8} />
-      <SmallFigure p={[2.42, 0.04, 1.2]} scale={0.8} />
+      <SmallFigure p={[-0.76, 0.04, 1.25]} scale={0.8} />
+      <SmallFigure p={[-0.5, 0.04, 0.45]} scale={0.8} />
+      <SmallFigure p={[0.6, 0.04, 1.35]} scale={0.8} />
+      <SmallFigure p={[2, 0.04, 1.25]} scale={0.8} />
     </group>
   );
 }

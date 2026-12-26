@@ -1,10 +1,10 @@
 name: Car Build
 responsibility: >-
   Builds and rebuilds the cars at the race shop, with its own machining,
-  fabrication, gearbox and assembly areas. Teams don't make their own
-  chassis: the major parts come from approved suppliers and must be used as
-  supplied. So its fabricators make the smaller things a team may design for
-  itself, such as a heel rest shaped to fit one Driver.
+  fabrication, gearbox and assembly areas. Teams don't make their own chassis:
+  the major parts come from approved suppliers and must be used as supplied.
+  The rulebook lists the few areas left open to a team, and many are small,
+  such as the heel rest and the heads of the pedals.
 sources:
   - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
     publisher: INDYCAR

@@ -143,7 +143,9 @@ Inter Variable is self-hosted, so the app needs no font CDN.
   widen the page.
 - `title-*` for card titles and lead copy, sentence case.
 - `label` is the "machined" voice: tags, text links, buttons, tabs. Uppercase,
-  1.5px tracking, never less.
+  1.5px tracking, never less, with one exception: below 480px the series
+  chooser's links use `caption` size and tracking, because four Series don't
+  fit one row of a 320px screen in `label` type.
 - Body is 300 (Light) at 16px; fine print is 300 at 14px. Don't bold body
   copy.
 

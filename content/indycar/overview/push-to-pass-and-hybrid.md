@@ -20,6 +20,9 @@ sources:
   - title: "Paddock Buzz: Hybrid Deployment Strategy Evolving at Indy"
     publisher: FOX Sports
     url: https://www.foxsports.com/articles/motor/paddock-buzz-hybrid-deployment-strategy-evolving-at-indy
+  - title: "Manufacturers and teams look to take the next step in Year 2 of hybrid engines at Indy"
+    publisher: RACER
+    url: https://racer.com/2026/05/15/manufacturers-and-teams-look-to-take-the-next-step-in-year-2-of-hybrid-engines-at-indy
 verified: false
 ---
 
@@ -40,10 +43,12 @@ energy, under braking for example, and spends it with a button on the steering
 wheel. It can be refilled again and again, but there is a limit on how much a
 car may spend in one lap.
 
-At Indianapolis, where drivers are at full throttle for nearly the whole lap,
-the choice is where to store energy and where to spend it. In 2026 some
-recovered it on the straights and spent it in the corners, and others did the
-opposite.
+At the Indianapolis 500 the team chooses one deployment setting beforehand,
+from a gentle release to a hard burst, and must keep it for qualifying and the
+race. The driver then picks the moments to use it. Drivers there are at full
+throttle for nearly the whole lap, so where to store energy matters as much as
+where to spend it: in 2026 some recovered it on the straights and spent it in
+the corners, and others did the opposite.
 
 On a road or street course the driver can also use the hybrid system to
 restart a stalled engine. On an oval that isn't allowed on track.

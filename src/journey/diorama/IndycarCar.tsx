@@ -1,6 +1,6 @@
 import { DoubleSide } from "three";
 import { scenePalette } from "../../scenePalette.ts";
-import type { Vec3 } from "./board.ts";
+import type { Placing, Vec3 } from "./board.ts";
 import { Box, Wheel } from "./blocks.tsx";
 
 /** Half the wheelbase, from the car's middle to each axle. */
@@ -49,13 +49,7 @@ export function IndycarCar({
   turn = 0,
   scale = 0.8,
   wheels = true,
-}: {
-  p?: Vec3;
-  /** Turn about the vertical axis, in radians; 0 faces +x. */
-  turn?: number;
-  scale?: number;
-  wheels?: boolean;
-}) {
+}: Placing & { readonly wheels?: boolean }) {
   const { bodywork, carbon } = scenePalette;
   return (
     <group position={p} rotation-y={turn} scale={scale}>

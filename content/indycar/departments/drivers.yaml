@@ -1,7 +1,7 @@
 name: Drivers
 responsibility: >-
   Drives the team's three cars, one Driver to each. No data may be sent to a
-  car on track, so it is the Driver who works its settings there, talking to
+  car on track, so it is the Driver who works its controls there, talking to
   the team by radio.
 sources:
   - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
