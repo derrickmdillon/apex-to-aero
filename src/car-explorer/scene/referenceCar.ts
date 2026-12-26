@@ -48,6 +48,13 @@ export interface AssemblyModel {
    * corners fan out. Leave it out for none.
    */
   readonly spread?: number;
+  /**
+   * Set while the Assembly is drawn but its content isn't written yet, so a
+   * car can have its full shape first. It moves and fades with the car, but
+   * can't be picked, and the content check doesn't expect its content.
+   * Delete this line when its content file lands: the check fails until then.
+   */
+  readonly awaitingContent?: true;
 }
 
 /** The Content Catalogue ID of one of an Assembly model's Components. */
@@ -87,6 +94,8 @@ export interface KeyedPart extends Movable {
   /** Sideways spread when the car is exploded, in metres. */
   readonly spread: number;
   readonly components: readonly KeyedComponent[];
+  /** Whether a Learner can pick it: not while it waits for its content. */
+  readonly explorable: boolean;
 }
 
 /** The built car. */
@@ -191,6 +200,7 @@ function buildPart(
     materials: components.flatMap((c) => c.materials),
     spread: partSpread,
     components,
+    explorable: model.awaitingContent !== true,
   };
 }
 
@@ -218,7 +228,8 @@ export function buildReferenceCar(
 
 /**
  * The ID of the part an object belongs to, or null for anything else: the
- * Component if its Assembly is open, otherwise the Assembly.
+ * Component if its Assembly is open, otherwise the Assembly. An Assembly
+ * still waiting for its content has nothing to open, so it gives null.
  */
 export function partIdOf(
   car: ReferenceCar,
@@ -227,7 +238,7 @@ export function partIdOf(
 ): string | null {
   const open = car.parts.find((p) => p.id === openAssembly);
   const ids = new Set([
-    ...car.parts.map((p) => p.id),
+    ...car.parts.filter((p) => p.explorable).map((p) => p.id),
     ...(open?.components.map((c) => c.id) ?? []),
   ]);
   for (let o = object; o !== null; o = o.parent) {

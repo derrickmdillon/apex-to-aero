@@ -1056,6 +1056,7 @@ describe("the real content files", () => {
     expect(referenceCarsIn(catalogue)).toEqual(
       expect.arrayContaining([
         { series: "f1", class: "f1" },
+        { series: "indycar", class: "indycar" },
         { series: "nascar-cup", class: "next-gen" },
         { series: "wec", class: "hypercar" },
         { series: "wec", class: "lmgt3" },

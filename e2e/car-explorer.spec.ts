@@ -223,7 +223,11 @@ test("a Learner follows a WEC LMGT3 Assembly link to the LMGT3 car with that Ass
 test("a Learner sees no class switcher in a Series with one Class", async ({
   page,
 }) => {
-  for (const path of ["/car-explorer/f1", "/car-explorer/nascar-cup"]) {
+  for (const path of [
+    "/car-explorer/f1",
+    "/car-explorer/indycar",
+    "/car-explorer/nascar-cup",
+  ]) {
     await page.goto(path);
     await expect(
       page.getByRole("heading", { level: 1, name: "Car Explorer" })
@@ -232,4 +236,28 @@ test("a Learner sees no class switcher in a Series with one Class", async ({
       0
     );
   }
+});
+
+test("a Learner opens the IndyCar Car Explorer, told its superspeedway setup, and selects the aeroscreen", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: /IndyCar Car Explorer/ }).click();
+
+  await expect(page).toHaveURL(/\/car-explorer\/indycar$/);
+  await expect(page.getByText("IndyCar Series · Reference Car")).toBeVisible();
+  await expect(page.getByText(/parts of an IndyCar Series car/)).toBeVisible();
+  await expect(
+    page.getByText(/^Shown in its superspeedway setup/)
+  ).toBeVisible();
+  await expectStageDrawn(page);
+  await expect(page.getByRole("alert")).toBeHidden();
+
+  const parts = page.getByRole("navigation", { name: "Parts" });
+  const aeroscreen = parts.getByRole("button", { name: "Aeroscreen" });
+  await aeroscreen.click();
+  await expect(aeroscreen).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("region", { name: "Aeroscreen" })).toContainText(
+    "Owned by Car Build"
+  );
 });

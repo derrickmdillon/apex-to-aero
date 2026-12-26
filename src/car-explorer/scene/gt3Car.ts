@@ -25,7 +25,7 @@ import {
 } from "./geometry.ts";
 import type { CarMaterials } from "./materials.ts";
 import { part, sideName, sides } from "./parts.ts";
-import { TYRE_RADIUS, type WheelLayout } from "./running.ts";
+import { EIGHTEEN_INCH, TYRE_RADIUS, type WheelLayout } from "./running.ts";
 
 const SEGS = 72;
 
@@ -35,8 +35,8 @@ const AXLES = GT3_AXLES;
 
 /** The wheels: the rear tyres a little wider than the fronts, inside the wings. */
 export const gt3Wheels: WheelLayout = {
-  front: { x: AXLES.front, z: 0.8, width: 0.3, disc: 0.18 },
-  rear: { x: AXLES.rear, z: 0.8, width: 0.33, disc: 0.17 },
+  front: { x: AXLES.front, z: 0.8, width: 0.3, disc: 0.18, ...EIGHTEEN_INCH },
+  rear: { x: AXLES.rear, z: 0.8, width: 0.33, disc: 0.17, ...EIGHTEEN_INCH },
 };
 
 /** The half width of the body's flat sides, inside the wheels' outer faces. */

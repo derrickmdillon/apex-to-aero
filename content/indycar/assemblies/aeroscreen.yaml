@@ -1,0 +1,54 @@
+class: indycar
+name: Aeroscreen
+owner: car-build
+summary: |-
+  The clear screen and titanium frame that surround the cockpit. They protect
+  the driver from debris and from frontal impacts, and INDYCAR calls the
+  aeroscreen a defining feature of its modern cars.
+
+  **Standard.** Every car has the same aeroscreen, and teams must use it and
+  its parts as supplied. They may paint or wrap the frame, but may not add
+  anything between it and the chassis it bolts to.
+
+  **On every type of track** it is the same part. If INDYCAR declares the
+  conditions wet, teams may close some of its cooling inlets and add a strip
+  that stops water dripping from it.
+sources: &aeroscreen
+  - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+    publisher: INDYCAR
+    url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+  - title: "The Technology Behind INDYCAR: From Hybrid Power to the Aeroscreen"
+    publisher: INDYCAR
+    url: https://www.indycar.com/Fan-Info/INDYCAR-101/Technology
+verified: false
+components:
+  - id: screen
+    name: Screen
+    summary: >-
+      The see-through part, made of polycarbonate, a tough plastic. A team may
+      tint or cover only its front part, and only with film or approval from
+      INDYCAR.
+    sources: *aeroscreen
+    verified: false
+  - id: frame
+    name: Frame
+    summary: >-
+      The titanium structure that holds the screen and bolts to the top of the
+      chassis around the cockpit.
+    sources: *aeroscreen
+    verified: false
+  - id: tear-offs
+    name: Tear-offs
+    summary: >-
+      Clear film on the outside of the screen. At a pit stop the aeroscreen
+      attendant may clean the screen or pull off a tear-off.
+    sources: *aeroscreen
+    verified: false
+  - id: cooling-inlets
+    name: Cooling inlets
+    summary: >-
+      The openings that let cooling air in: tubes in the nose, and an inlet in
+      the cover ahead of the screen. Teams may fit filters inside them. A
+      separate duct must feed air to the driver's helmet.
+    sources: *aeroscreen
+    verified: false

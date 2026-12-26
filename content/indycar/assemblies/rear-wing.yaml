@@ -1,0 +1,52 @@
+class: indycar
+name: Rear wing
+owner: vehicle-performance
+summary: |-
+  The wing at the back of the car. The one shown is the superspeedway wing,
+  used in 2026 only at the Indianapolis 500: a single element with no flaps,
+  set low and nearly flat to keep drag down.
+
+  **Standard.** Teams must use the whole wing as supplied, without changing
+  it. What they choose is its angle, within the limits INDYCAR sets.
+
+  **On road and street courses, and on short ovals,** the car wears a
+  different rear wing. It is narrower, at about 1.14 metres across instead of
+  1.33, but stands much taller, with flaps behind its mainplane and deep
+  endplates.
+sources: &wing
+  - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+    publisher: INDYCAR
+    url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+verified: false
+components:
+  - id: mainplane
+    name: Mainplane
+    summary: >-
+      The wing's one element. Its trailing edge sits about 69 centimetres
+      above the bottom of the car. The rules ban painting it: its top surface
+      is covered by a wrap instead.
+    sources: *wing
+    verified: false
+  - id: endplates
+    name: Endplates
+    summary: >-
+      The small plates at the wing's tips. On this wing the tips curve down
+      into them.
+    sources: *wing
+    verified: false
+  - id: pillars
+    name: Pillars
+    summary: >-
+      The supports that hold the wing above the back of the car. Teams may add
+      shims at its mounting blocks to reach the right height, set-back and
+      angle.
+    sources: *wing
+    verified: false
+  - id: adjuster
+    name: Adjuster
+    summary: >-
+      The device that sets the wing's angle. It is mandatory on the
+      superspeedway wing, with lock nuts from the chassis supplier that limit
+      its travel.
+    sources: *wing
+    verified: false

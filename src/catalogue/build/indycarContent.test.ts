@@ -98,3 +98,41 @@ describe("the IndyCar Series Journey at the track", () => {
     }
   });
 });
+
+describe("the IndyCar Reference Car", () => {
+  it("gives the aeroscreen to Car Build, the rear wing to Vehicle Performance and the wheels and tyres to Race Operations, each broken into Components", () => {
+    const catalogue = realCatalogue();
+    const ownedBy = (department: string) =>
+      catalogue
+        .assembliesOwnedBy(department)
+        .filter((assembly) => assembly.components.length > 0)
+        .map((assembly) => assembly.name);
+
+    expect(ownedBy("indycar/car-build")).toContain("Aeroscreen");
+    expect(ownedBy("indycar/vehicle-performance")).toContain("Rear wing");
+    expect(ownedBy("indycar/race-operations")).toContain("Wheels and tyres");
+  });
+
+  it("explains on the rear wing how it changes away from the superspeedway setup shown", () => {
+    const summary = plainText(
+      realCatalogue().get("assembly", "indycar/rear-wing").summary
+    );
+
+    expect(summary).toContain("superspeedway");
+    expect(summary).toContain("road and street courses");
+  });
+
+  it("gives the wheels and their restraints their Lifing, cited to INDYCAR's rulebook", () => {
+    const catalogue = realCatalogue();
+
+    for (const id of ["wheels", "wheel-restraints"]) {
+      const { lifing } = catalogue.get(
+        "component",
+        `indycar/wheels-and-tyres/${id}`
+      );
+      expect(lifing?.sources.map((s) => s.title)).toContainEqual(
+        expect.stringContaining("Rulebook")
+      );
+    }
+  });
+});
