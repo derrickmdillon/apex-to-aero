@@ -18,8 +18,9 @@ sections:
         straight line, uses up a test day just as a day on track does.
 
       INDYCAR also ran two open tests in 2026, at Phoenix and at Indianapolis,
-      and there are separate allowances for new Drivers and for trying out
-      tyres.
+      and there are separate allowances for trying out tyres and for new Drivers.
+      A new Driver must also complete the **Rookie Orientation Program** before
+      racing on an oval.
 
       Between those days, a team prepares with computer models at the race
       shop.

@@ -112,8 +112,8 @@ sections:
     body: |
       Qualifying for the 2026 Indianapolis 500 set the engineers a problem
       that data and simulation could help to answer. On a lap spent almost
-      entirely at full throttle, where should the car store energy, and where
-      should it spend it?
+      entirely at full throttle, where should the car store energy (which is
+      called **regeneration**), and where should it spend it (**deployment**)?
 
       The Series Overview's push to pass and hybrid section gives the rules,
       and the two opposite answers that teams tried. What made it an

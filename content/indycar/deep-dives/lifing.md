@@ -9,7 +9,8 @@ sections:
       much it has had, and replacing it before it runs out. The idea is the
       same in every series. What changes is who sets the limits.
 
-      An IndyCar team buys most of its car and leases its engine, so many of
+      An IndyCar is a **spec car**, built from the same standard parts for every
+      team, and its engine is leased. So many of
       the limits come from someone else: INDYCAR, the engine Manufacturer, or
       the Supplier that made the part. They don't all count the same thing:
 
@@ -55,14 +56,15 @@ sections:
 
   - title: When to change an engine
     body: |
-      An engine that reaches the mileage its Manufacturer has set may be
-      changed out. It doesn't have to be. The team can choose its moment, but
+      Swapping one engine for another is an **engine change-out**. An engine that
+      reaches the mileage its Manufacturer has set may be changed out. It doesn't have to be. The team can choose its moment, but
       the change is final: INDYCAR's seals come off, and the engine can't go
       back in a car.
 
       Changing one early is another matter. It needs approval, and without it
       the car drops places on the grid (the engine's Lifing says how many). The
-      miles left on the old engine are lost as well.
+      miles left on the old engine are lost as well. If the change was the
+      team's own idea, it costs **entrant points** and Driver points too.
 
       A damaged engine isn't always finished. INDYCAR can approve a **repair**
       without a penalty, and the car runs on another engine in the meantime.
@@ -134,6 +136,9 @@ sections:
       the first practice. INDYCAR has it stamped and returned, and it may then
       be used only in the final practice or warm-up. A team's own tests have a
       separate allowance, of four sets a day.
+
+      A set that hasn't been run at all is a set of **sticker tyres**. On a road
+      course the rules make each car race on one such set of alternates.
 
       When to use the sets that are left is a question for the Strategist. The
       strategy Deep Dive takes it up.

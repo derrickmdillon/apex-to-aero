@@ -60,6 +60,11 @@ sections:
       The car that won in 2026 did both. It spent part of its last stint second, sitting in the leader's draft and
       saving still more fuel, and passed when it was ready.
 
+      The air behind a car isn't only a help. Once it is disturbed it is
+      **dirty air**, and it can hold a rival back. The winner in 2025 chose to
+      stay behind two lapped cars at the end, so that their dirty air would
+      stop the car behind him from attacking.
+
       The hybrid system adds power here too, but it isn't a choice left for
       race day. The Series Overview explains the one setting that the team must
       keep for qualifying and the race.
@@ -74,12 +79,15 @@ sections:
 
       - **The gaps go.** The field lines up behind the pace car, so a lead
         built over many laps disappears.
-      - **The pits close.** A car already past the **pit commitment line** when
-        the yellow comes out may still make its stop. A car that isn't must
+      - **The pits close.** With **closed pits**, a car already past the
+        **pit commitment line** when the yellow came out may still make its
+        stop. A car that isn't must
         wait. If it can't, it may take only a splash of fuel, and restarts
         from the back.
       - **Then they open for everyone.** Each Strategist has to choose: stop
-        now, or stay out and keep the place on track.
+        now, or stay out and keep the place on track. Cars that stop rejoin in
+        the order set by the **blend line**, a timing line for cars leaving
+        the pits.
 
       The road race at Indianapolis in May 2026 shows what a wrong choice
       costs. The leader hadn't stopped when a car broke down and brought out a
