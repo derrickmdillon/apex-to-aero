@@ -189,7 +189,7 @@ Inter Variable is self-hosted, so the app needs no font CDN.
   (neighbours overlap by 1px); the Class shown fills `ink` with `canvas`
   text and is marked as the current page, and hover tints the others
   `hairline-faint`. It is shown only when a Series has more than one Class
-  with a Reference Car, so F1 and the NASCAR Cup Series have none.
+  with a Reference Car, so F1, IndyCar and the NASCAR Cup Series have none.
 - **Status and alert messages** on the stage are centred `body` text on
   canvas; the loading message uses `muted`.
 
@@ -216,7 +216,8 @@ one-lime-part rule.
 - **Studio-lite Reference Cars.** The landing hero shows every registered
   Reference Car (F1 nearest, then the NASCAR Cup Series car, then the WEC
   Hypercar, staggered back like a grid; one car per Series, so the LMGT3 car
-  stays in the Car Explorer) with the same procedural, unbranded materials as the Car
+  stays in the Car Explorer, as the IndyCar does until the hero is reframed
+  for four) with the same procedural, unbranded materials as the Car
   Explorer, but only their exterior, recognisable Assemblies, each on its own
   contact shadow. It is a static three-quarter view, not an interactive
   explorer.
@@ -325,6 +326,19 @@ one-lime-part rule.
   paint, a carbon-weave texture on aero parts, rubber tyres, metal
   suspension and dark, glossy window glass. Paint is a neutral off-white,
   silver or graphite, never a team colour.
+- **The IndyCar Reference Car** is shown in its superspeedway setup, to the
+  published dimensions in `docs/research/indycar.md`. What tells it apart
+  from the F1 car: a clear, faintly blue aeroscreen under a heavy, dark,
+  halo-like loop that ties in at the roll hoop; a roll hoop that flows into
+  the engine cover, with no airbox; a flat-sided wedge nose; sidepods cut away
+  above the floor, whose surface sweeps up into a thin blade ahead of each
+  rear tyre; bright five-spoke 15-inch wheels; and thin single-element wings
+  with no flaps. Clear screens use the
+  `clear` material: 20% opaque, with no shadow, so the cockpit shows through.
+- **Parts without content yet:** a car may be drawn whole before every
+  Assembly has its content. Such an Assembly (`awaitingContent`) moves and
+  fades with the car, but isn't in the parts tree, and hovering or clicking
+  it does nothing more than clicking empty space.
 - **Lighting:** ACES Filmic tone mapping, an image-based studio environment
   generated in code (soft panels on a dim dome, no downloaded HDR), plus a
   shadow-casting key light and a cool rim light.

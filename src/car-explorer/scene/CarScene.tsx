@@ -7,7 +7,7 @@ import {
   type ThreeEvent,
 } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Color, Vector3 } from "three";
+import { Color, Vector3, type Material } from "three";
 import type { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import type { CarKey } from "../seriesWithCars.ts";
 import { scenePalette } from "../../scenePalette.ts";
@@ -16,7 +16,12 @@ import {
   type ExplorerEvent,
   type ExplorerState,
 } from "../explorer.ts";
-import { createMaterials, HOLE_MATERIAL } from "./materials.ts";
+import {
+  CLEAR_MATERIAL,
+  CLEAR_OPACITY,
+  createMaterials,
+  HOLE_MATERIAL,
+} from "./materials.ts";
 import {
   detectQuality,
   prefersReducedMotion,
@@ -163,21 +168,28 @@ function ease(current: number, target: number, t: number): number {
     : current + (target - current) * t;
 }
 
+/** How opaque a material is while its piece of the car isn't faded. */
+function solidOpacity(material: Material | undefined): number {
+  return material?.name === CLEAR_MATERIAL ? CLEAR_OPACITY : 1;
+}
+
 /**
  * Eases a piece of the car towards an opacity, fading it out or back in;
  * true while it is still fading.
  */
 function fadeTowards(piece: KeyedPart, target: number, t: number): boolean {
-  const current = piece.materials[0]?.opacity ?? 1;
+  const [first] = piece.materials;
+  const current = (first?.opacity ?? 1) / solidOpacity(first);
   const next = ease(current, target, t);
-  const faded = next < 1;
   for (const material of piece.materials) {
-    if (material.transparent !== faded) {
-      material.transparent = faded;
-      material.depthWrite = !faded;
+    const opacity = next * solidOpacity(material);
+    const seeThrough = opacity < 1;
+    if (material.transparent !== seeThrough) {
+      material.transparent = seeThrough;
+      material.depthWrite = !seeThrough;
       material.needsUpdate = true;
     }
-    material.opacity = next;
+    material.opacity = opacity;
   }
   return next !== target;
 }

@@ -59,6 +59,8 @@ function DepartmentCard({ department }: { department: Department }) {
 const CAR_EXPLORER_ENTRIES: ReadonlySet<string> = new Set([
   "f1/cockpit",
   "f1/garage",
+  "indycar/cockpit",
+  "indycar/garage",
   "nascar-cup/cockpit",
   "nascar-cup/garage",
   "wec/cockpit",

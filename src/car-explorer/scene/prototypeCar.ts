@@ -22,7 +22,7 @@ import {
 } from "./geometry.ts";
 import type { CarMaterials } from "./materials.ts";
 import { part, sideName, sides } from "./parts.ts";
-import { TYRE_RADIUS, type WheelLayout } from "./running.ts";
+import { EIGHTEEN_INCH, TYRE_RADIUS, type WheelLayout } from "./running.ts";
 
 const SEGS = 72;
 
@@ -34,8 +34,8 @@ export const AXLES = { front: 1.6, rear: -1.5 } as const;
  * (29/71-18 and 34/71-18), set just inside the fenders.
  */
 export const prototypeWheels: WheelLayout = {
-  front: { x: AXLES.front, z: 0.84, width: 0.29, disc: 0.17 },
-  rear: { x: AXLES.rear, z: 0.82, width: 0.34, disc: 0.17 },
+  front: { x: AXLES.front, z: 0.84, width: 0.29, disc: 0.17, ...EIGHTEEN_INCH },
+  rear: { x: AXLES.rear, z: 0.82, width: 0.34, disc: 0.17, ...EIGHTEEN_INCH },
 };
 
 /**

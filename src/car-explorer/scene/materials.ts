@@ -2,6 +2,7 @@
 import {
   CanvasTexture,
   Color,
+  DoubleSide,
   MeshPhysicalMaterial,
   MeshStandardMaterial,
   RepeatWrapping,
@@ -24,6 +25,7 @@ const finish = {
   metal: "#b8bbbf",
   mirror: "#ffffff",
   glass: "#262d36",
+  clear: "#a9c4dc",
   void: "#050505",
   duct: "#1c1d1f",
   marking: "#8e8e8e",
@@ -36,11 +38,20 @@ const finish = {
  */
 export const HOLE_MATERIAL = "hole";
 
+/**
+ * The name of the see-through material of a clear screen, and how opaque it
+ * is on an assembled car. Fading the car fades it from there.
+ */
+export const CLEAR_MATERIAL = "clear";
+export const CLEAR_OPACITY = 0.2;
+
 /** Every material the car uses, shared across meshes. */
 export interface CarMaterials {
   paint: MeshPhysicalMaterial;
   /** Paint that darkens where the geometry's vertex colours say so. */
   paintShaded: MeshPhysicalMaterial;
+  /** Paint for thin panels seen from both sides. */
+  paintDoubleSided: MeshPhysicalMaterial;
   carbon: MeshPhysicalMaterial;
   carbonMatte: MeshStandardMaterial;
   tyre: MeshPhysicalMaterial;
@@ -49,6 +60,8 @@ export interface CarMaterials {
   mirror: MeshStandardMaterial;
   /** Dark, glossy window glass. */
   glass: MeshStandardMaterial;
+  /** A clear, faintly blue screen that shows what is behind it. */
+  clear: MeshStandardMaterial;
   void: MeshStandardMaterial;
   /** The dark inside of an inlet or duct: lighter than void, so it has depth. */
   duct: MeshStandardMaterial;
@@ -105,11 +118,20 @@ export function createMaterials(): CarMaterials {
   });
   const hole = standard(finish.void, 0, 0.9);
   hole.name = HOLE_MATERIAL;
+  const clear = standard(finish.clear, 0.1, 0.04);
+  clear.name = CLEAR_MATERIAL;
+  clear.side = DoubleSide;
+  clear.transparent = true;
+  clear.opacity = CLEAR_OPACITY;
+  clear.depthWrite = false;
   const paintShaded = paint.clone();
   paintShaded.vertexColors = true;
+  const paintDoubleSided = paint.clone();
+  paintDoubleSided.side = DoubleSide;
   return {
     paint,
     paintShaded,
+    paintDoubleSided,
     carbon: new MeshPhysicalMaterial({
       color: "#ffffff",
       map: carbonWeave(),
@@ -131,6 +153,7 @@ export function createMaterials(): CarMaterials {
     metal: standard(finish.metal, 1, 0.22),
     mirror: standard(finish.mirror, 1, 0.02),
     glass: standard(finish.glass, 0.1, 0.06),
+    clear,
     void: hole,
     duct: standard(finish.duct, 0.2, 0.55),
     marking: standard(finish.marking, 0, 0.7),

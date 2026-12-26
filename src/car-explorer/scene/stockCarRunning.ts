@@ -11,7 +11,7 @@ import {
 import type { CarMaterials } from "./materials.ts";
 import { part, sideName, sides } from "./parts.ts";
 import { tube } from "./geometry.ts";
-import type { WheelLayout } from "./running.ts";
+import { EIGHTEEN_INCH, type WheelLayout } from "./running.ts";
 import { AXLES, at, DRIVER_Z } from "./stockCar.ts";
 
 const [FRONT_AXLE, REAR_AXLE] = AXLES;
@@ -21,8 +21,8 @@ const [FRONT_AXLE, REAR_AXLE] = AXLES;
  * proud of the body sides so they show in the wheel arches.
  */
 export const stockCarWheels: WheelLayout = {
-  front: { x: FRONT_AXLE, z: 0.89, width: 0.305, disc: 0.17 },
-  rear: { x: REAR_AXLE, z: 0.89, width: 0.305, disc: 0.165 },
+  front: { x: FRONT_AXLE, z: 0.89, width: 0.305, disc: 0.17, ...EIGHTEEN_INCH },
+  rear: { x: REAR_AXLE, z: 0.89, width: 0.305, disc: 0.165, ...EIGHTEEN_INCH },
 };
 
 /** Where the hub sits inside each wheel, on the right side. */

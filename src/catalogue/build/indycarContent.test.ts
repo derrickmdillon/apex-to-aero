@@ -178,3 +178,45 @@ describe("the IndyCar Series Journey at the team's home base and beyond", () => 
     expect(manufacturers).toMatch(/engineers[^.]*not for them/);
   });
 });
+
+describe("the IndyCar Reference Car", () => {
+  it("breaks every Assembly into Components", () => {
+    const empty = realCatalogue()
+      .list("assembly", "indycar")
+      .filter((assembly) => assembly.components.length === 0)
+      .map((assembly) => assembly.name);
+
+    expect(empty).toEqual([]);
+  });
+
+  it("explains on the rear wing what changes on road courses and on short ovals", () => {
+    const summary = plainText(
+      realCatalogue().get("assembly", "indycar/rear-wing").summary
+    );
+
+    expect(summary).toMatch(/road/i);
+    expect(summary).toMatch(/short oval/i);
+  });
+
+  it("compares the aeroscreen with F1's halo, citing a source for the F1 side", () => {
+    const catalogue = realCatalogue();
+    const aeroscreen = catalogue.get("assembly", "indycar/aeroscreen");
+    const halo = catalogue.get("assembly", "f1/halo");
+
+    expect(plainText(aeroscreen.summary)).toMatch(/halo/i);
+    expect(aeroscreen.sources.map((s) => s.url)).toEqual(
+      expect.arrayContaining(halo.sources.map((s) => s.url))
+    );
+  });
+
+  it("gives the tyres, the wheels and their restraints a cited Lifing", () => {
+    const catalogue = realCatalogue();
+    const uncited = ["tyres", "wheels", "wheel-restraints"].filter((id) => {
+      const component = `indycar/wheels-and-tyres/${id}`;
+      const { lifing } = catalogue.get("component", component);
+      return lifing === null || lifing.sources.length === 0;
+    });
+
+    expect(uncited).toEqual([]);
+  });
+});
