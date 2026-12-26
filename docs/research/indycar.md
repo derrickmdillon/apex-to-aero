@@ -357,7 +357,8 @@ Notes:
   article uses it that way, mostly about NASCAR [P34 (2020)], and an INDYCAR page titled "The Pit
   Box" no longer exists. Spec story 62 wants both meanings: teach the official one, and leave out the
   informal one unless a source turns up.
-- **Indianapolis garages** are in "Gasoline Alley" (R7.5.1.4).
+- **"Gasoline Alley"** is the path between the garage area and pit lane at Indianapolis, not the garages
+  themselves [P56]. The rulebook only uses it as a landmark on pit lane (R7.5.1.4). Corrected for #72.
 - The driver's radio must not be encrypted, and INDYCAR may broadcast it (R7.4). Data may not be sent
   _to_ the car (R14.19.7.3).
 
@@ -711,7 +712,7 @@ tell apart.
 | Final 15                     | The round added to the 500's qualifying in 2026.                                                                                                                        | [P9]                        | —                                                           |
 | Fuel saving                  | Using less fuel to skip or shorten a stop.                                                                                                                              | [S20]                       | —                                                           |
 | Full course yellow           | A caution for the whole road or street course.                                                                                                                          | [P1 R7.2.2.2][P11]          | WEC `full-course-yellow`: different, no pace car            |
-| Gasoline Alley               | The garage area at Indianapolis.                                                                                                                                        | [P1 R7.5.1.4]               | —                                                           |
+| Gasoline Alley               | The path between the garage area and pit lane at Indianapolis.                                                                                                          | [P56]                       | —                                                           |
 | Hybrid deployment            | Spending stored energy, by button.                                                                                                                                      | [S27][S6]                   | —                                                           |
 | Impound                      | Limits on work after qualifying, at selected events.                                                                                                                    | [P1 R8.4]                   | NASCAR `impound`; F1 `parc-ferme`                           |
 | Last Chance Qualifying       | Decides the last places in the 500 when more than 33 enter.                                                                                                             | [P1 R8.5.13]                | —                                                           |
@@ -876,6 +877,8 @@ P40, S19 and S26 have been removed; their numbers aren't reused.
 - **P53** "Good Ranchers 250 at Phoenix Raceway: Weekend Schedule". INDYCAR, March 2026. https://www.indycar.com/-/media/Files/2026/NICS/02-PHX/indycar-weekendschedule-PHX26.pdf
 - **P54** "Bommarito Automotive Group 500: Weekend Schedule" (v2). INDYCAR, June 2026. https://www.indycar.com/-/media/Files/2026/NICS/09-STL/indycar-weekendschedule-v2-STL26.pdf
 - **P55** "Borchetta Bourbon Music City Grand Prix: Weekend Schedule" (v4). INDYCAR, 2026-07-19. https://www.indycar.com/-/media/Files/2026/NICS/12-NSH/indycar-weekendschedule-v4-NSH26.pdf
+
+- **P56** "College Experience Program handbook" (2026). Indianapolis Motor Speedway. Added for #72. https://www.indianapolismotorspeedway.com/-/media/IMS/pdf/2026/seasonal/collegehandbook.pdf
 
 ### Secondary
 

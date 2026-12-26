@@ -20,6 +20,12 @@ sources:
   - title: "What to Know About INDYCAR: From Race Control to Championship Points"
     publisher: INDYCAR
     url: https://www.indycar.com/Fan-Info/INDYCAR-101/Additional-Updates
+  - title: "Why INDYCAR Is Different: From Street Circuits to High-Speed Ovals"
+    publisher: INDYCAR
+    url: https://www.indycar.com/Fan-Info/INDYCAR-101/What-Makes-INDYCAR-Different
+  - title: "Pedal to the Metal: Strategy Shifts in Close New Era for ‘500’"
+    publisher: INDYCAR
+    url: https://www.indycar.com/news/2026/05/05-23-500-late-strategy
 verified: false
 ---
 
@@ -39,6 +45,10 @@ The car is the same one everywhere, but its wings and settings change:
   for the straights.
 - **Road and street courses**: larger wings and the most downforce, for grip
   in tight corners.
+
+On ovals drivers make use of the draft: a car that follows another closely has
+less drag, and gains speed. The dirty air behind a car can also make it harder
+to attack.
 
 The engine's power changes too. It makes about 700 horsepower, depending on
 its turbo boost, the extra air pressure from the turbochargers. The limit is

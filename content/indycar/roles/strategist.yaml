@@ -1,7 +1,7 @@
 name: Strategist
 department: strategy
 locations: [timing-stand]
-comparableTo: []
+comparableTo: [f1/strategy-engineer, nascar-cup/strategist, wec/strategist]
 summary: >-
   Runs one car's race from the timing stand and makes the final call on its
   strategy, such as when to stop. One real Strategist says the people on his

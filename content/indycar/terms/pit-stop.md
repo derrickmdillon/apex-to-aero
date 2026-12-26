@@ -23,16 +23,11 @@ verified: false
 ---
 
 When a car stops in its pit box for fuel, fresh tyres or a wing adjustment. Fuel
-goes in while the tyres are changed, and the car is lifted on air jacks built into
-it. "Pit stops" in the Series Overview says who is on the crew and how long a stop
-takes.
+goes in while the tyres are changed, and air jacks built into the car lift it.
 
-The other series do it differently:
-
-- **Formula 1** has no refuelling, so a normal stop is only for tyres.
-- **The NASCAR Cup Series** refuels too, but from hand-held cans. A crew member
-  jacks up the car, and the team may change four tyres or only the two on one
-  side. Nearly all of the crew must wait behind the wall until the car is one
-  pit box away, while an IndyCar crew may take its places a lap early.
+- **Formula 1** has no refuelling.
+- **The NASCAR Cup Series** refuels from hand-held cans, and a crew member jacks up
+  the car. Most of the crew must wait behind the wall until it is one pit box
+  away. An IndyCar crew may be in place a lap early.
 - **WEC** puts the fuel in first. Only then may the crew change the tyres, with at
-  most four people working on the car. The drivers may swap too.
+  most four people working.

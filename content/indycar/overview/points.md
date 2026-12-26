@@ -16,7 +16,8 @@ verified: false
 
 The series has three championships: for **drivers**, for **entrants** and for
 **engine Manufacturers**. An entrant is a single car number, not a whole team,
-so a team with three cars has three entrants in the standings.
+so a team with three cars has three entrants in the standings for
+[entrant points](term:entrant-points).
 
 Drivers and entrants score the same race points. The winner gets 50, then it
 is 40 for second, 35 for third, 32 for fourth and 30 for fifth, falling to 5

@@ -38,8 +38,9 @@ follows the start, except when a lapped car has been ordered to let others
 through. From May 2026 that includes restarts.
 
 The **hybrid system** stores energy and gives it back through an electric
-motor. It works on every track, including Indianapolis. The driver recovers
-energy, under braking for example, and spends it with a button on the steering
+motor. It works on every track, including Indianapolis. The driver
+[recovers energy](term:regeneration), under braking for example, and
+[spends it](term:hybrid-deployment) with a button on the steering
 wheel. It can be refilled again and again, but there is a limit on how much a
 car may spend in one lap.
 
@@ -51,4 +52,4 @@ where to spend it: in 2026 some recovered it on the straights and spent it in
 the corners, and others did the opposite.
 
 On a road or street course the driver can also use the hybrid system to
-restart a stalled engine. On an oval that isn't allowed on track.
+get a stalled engine going again. On an oval that isn't allowed on track.

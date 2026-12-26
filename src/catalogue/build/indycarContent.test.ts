@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import type { Term } from "../model.ts";
 import { plainText, realCatalogue } from "./realContent.ts";
 
 /** The names of the Roles a Learner meets at a Location. */
@@ -281,4 +282,140 @@ describe("the IndyCar Reference Car", () => {
       expect.arrayContaining(halo.sources.map((s) => s.url))
     );
   });
+});
+
+describe("the IndyCar Series Terms", () => {
+  const OTHER_SERIES = ["f1", "nascar-cup", "wec"];
+
+  /** IndyCar entries and the other Series' entries they could be mistaken for. */
+  const OVERLAPS = [
+    ["aeroscreen", "assembly", "f1/halo"],
+    ["alternate-tyre", "term", "f1/compound"],
+    ["caution", "term", "f1/safety-car"],
+    ["chief-mechanic", "term", "nascar-cup/car-chief"],
+    ["chief-mechanic", "term", "nascar-cup/crew-chief"],
+    ["engine-change-out", "term", "f1/grid-penalty"],
+    ["entrant-points", "term", "f1/constructors-championship"],
+    ["entrant-points", "term", "nascar-cup/owner-points"],
+    ["fast-six", "term", "f1/qualifying"],
+    ["fast-six", "term", "wec/hyperpole"],
+    ["impound", "term", "f1/parc-ferme"],
+    ["oversteer", "term", "nascar-cup/loose"],
+    ["pace-car", "term", "f1/safety-car"],
+    ["pit-commitment-line", "term", "nascar-cup/commitment-line"],
+    ["primary-tyre", "term", "f1/compound"],
+    ["push-to-pass", "term", "wec/power-step"],
+    ["short-oval", "term", "nascar-cup/short-track"],
+    ["spec-car", "term", "f1/standard-supply-component"],
+    ["spec-car", "term", "nascar-cup/single-source-part"],
+    ["sticker-tyre", "term", "nascar-cup/stickers-and-scuffs"],
+    ["timing-stand", "location", "f1/pit-wall"],
+    ["timing-stand", "term", "nascar-cup/pit-box"],
+    ["understeer", "term", "nascar-cup/tight"],
+    ["wave-by", "term", "nascar-cup/wave-around"],
+    ["wet-tyre", "term", "nascar-cup/wet-weather-tyre"],
+  ] as const;
+
+  /** Whether a Term names the other entry's Series and shares a source with it. */
+  function comparesWith(
+    term: Term,
+    other: { series: string; sources: readonly { url: string }[] }
+  ): boolean {
+    const series = realCatalogue().get("series", other.series);
+    const text = plainText(term.definition);
+    return (
+      (text.includes(series.name) || text.includes(series.shortName)) &&
+      term.sources.some((source) =>
+        other.sources.some((theirs) => theirs.url === source.url)
+      )
+    );
+  }
+
+  it("say, for a name another Series also uses, how IndyCar differs, citing a source for the other Series", () => {
+    const catalogue = realCatalogue();
+    const silent = catalogue.list("term", "indycar").flatMap((term) =>
+      OTHER_SERIES.flatMap((series) => catalogue.list("term", series))
+        .filter((twin) => twin.name.toLowerCase() === term.name.toLowerCase())
+        .filter((twin) => !comparesWith(term, twin))
+        .map((twin) => `${term.id} vs ${twin.id}`)
+    );
+
+    expect(silent).toEqual([]);
+  });
+
+  it("say how IndyCar differs where another Series has a similar thing under another name, citing a source for it", () => {
+    const catalogue = realCatalogue();
+    const silent = OVERLAPS.filter(
+      ([id, kind, other]) =>
+        !comparesWith(
+          catalogue.get("term", `indycar/${id}`),
+          catalogue.get(kind, other)
+        )
+    ).map(([id, , other]) => `${id} vs ${other}`);
+
+    expect(silent).toEqual([]);
+  });
+
+  it("compare a pit stop with all three other Series, and lead the Learner there from the Overview", () => {
+    const catalogue = realCatalogue();
+    const pitStop = catalogue.get("term", "indycar/pit-stop");
+
+    for (const series of OTHER_SERIES) {
+      expect(
+        comparesWith(pitStop, catalogue.get("term", `${series}/pit-stop`))
+      ).toBe(true);
+    }
+    expect(catalogue.whereTaught("indycar/pit-stop")).toContainEqual({
+      kind: "overview-section",
+      id: "indycar/pit-stops",
+    });
+  });
+
+  it("leave out names no source supports for IndyCar: loose, tight, and pit box for the timing stand", () => {
+    const names = (id: string) => {
+      const term = realCatalogue().get("term", `indycar/${id}`);
+      return [term.name, ...term.alternativeNames].map((n) => n.toLowerCase());
+    };
+
+    expect(names("understeer")).not.toContain("tight");
+    expect(names("oversteer")).not.toContain("loose");
+    expect(names("timing-stand")).not.toContain("pit box");
+  });
+});
+
+describe("the IndyCar Series Roles", () => {
+  it.each([
+    [
+      "race-engineer",
+      ["f1/race-engineer", "nascar-cup/crew-chief", "wec/car-engineer"],
+    ],
+    [
+      "strategist",
+      ["f1/strategy-engineer", "nascar-cup/strategist", "wec/strategist"],
+    ],
+    ["spotter", ["nascar-cup/spotter"]],
+    ["chief-mechanic", ["f1/number-one-mechanic", "nascar-cup/car-chief"]],
+    ["fueler", ["nascar-cup/fueler", "wec/refueller"]],
+    ["data-engineer", ["wec/data-engineer"]],
+    ["simulation-engineer", ["nascar-cup/simulation-engineer"]],
+  ])(
+    "compare the %s with Roles in other Series, declared once and shown from both",
+    (id, others) => {
+      const catalogue = realCatalogue();
+      const role = catalogue.get("role", `indycar/${id}`);
+      const shown = catalogue.comparableRoles(role.id).map((r) => r.id);
+
+      expect([...shown].sort()).toEqual([...others].sort());
+      for (const other of others) {
+        expect(catalogue.comparableRoles(other).map((r) => r.id)).toContain(
+          role.id
+        );
+        const declared = [
+          role.comparableTo.includes(other),
+          catalogue.get("role", other).comparableTo.includes(role.id),
+        ].filter(Boolean);
+        expect(declared).toHaveLength(1);
+      }
+    }
+  );
 });

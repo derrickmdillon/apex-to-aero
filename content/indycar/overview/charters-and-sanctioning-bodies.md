@@ -20,7 +20,9 @@ sources:
 verified: false
 ---
 
-A **charter** guarantees a car a place in every race except the Indianapolis 500. In 2026 there are 25 charters, held by the ten full-season teams. A car
+A **charter** guarantees a car a place in every race except the Indianapolis 500. It also
+opens the way to the Leaders Circle, INDYCAR's programme of benefits. In 2026
+there are 25 charters, held by the ten full-season teams. A car
 without one can still enter other races in 2026, but from 2027 it may enter
 only the Indianapolis 500.
 

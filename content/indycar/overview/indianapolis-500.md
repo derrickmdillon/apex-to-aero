@@ -26,6 +26,12 @@ sources:
   - title: "Paddock Buzz: Hybrid Deployment Strategy Evolving at Indy"
     publisher: FOX Sports
     url: https://www.foxsports.com/articles/motor/paddock-buzz-hybrid-deployment-strategy-evolving-at-indy
+  - title: "Pedal to the Metal: Strategy Shifts in Close New Era for ‘500’"
+    publisher: INDYCAR
+    url: https://www.indycar.com/news/2026/05/05-23-500-late-strategy
+  - title: "Rosenqvist storms through last-lap shootout to claim Indianapolis 500 glory"
+    publisher: RACER
+    url: https://racer.com/2026/05/24/rosenqvist-storms-through-last-lap-shootout-to-claim-indy-500-glory
 verified: false
 ---
 
@@ -52,6 +58,9 @@ A qualifying run here is four laps in a row, and the average speed counts. In
 A team that wants another run on day one has a choice. One line has priority,
 but the car must give up its time to join it. In the other line it keeps its
 time and waits.
+
+The race takes at least five pit stops, so fuel saving matters. A car that uses
+less fuel can run longer between stops, or even make one fewer.
 
 Some cars enter only this race. The 25 full-season cars were
 joined by eight more in 2026, making exactly 33, so nobody was bumped. When

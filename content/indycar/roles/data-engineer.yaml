@@ -1,7 +1,7 @@
 name: Data Engineer
 department: trackside-engineering
 locations: [timing-stand, garage, remote-operations]
-comparableTo: []
+comparableTo: [wec/data-engineer]
 summary: >-
   Looks after the car's electronics and its data. Both the duties and the
   title vary between teams. One real team advertised the job in 2026 as Data

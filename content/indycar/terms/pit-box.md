@@ -24,5 +24,5 @@ takes in both sides of the pit wall, so it includes the ground where the timing
 stand is.
 
 In the NASCAR Cup Series the marked space has the same name, but so does the
-team's cart behind the wall, which the crew chief watches the race from. The
-place that does that job in IndyCar is the timing stand.
+team's cart behind the wall, where the leader of the car's crew watches the
+race. The place that does that job in IndyCar is the timing stand.

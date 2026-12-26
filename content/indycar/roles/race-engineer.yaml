@@ -1,14 +1,15 @@
 name: Race Engineer
 department: trackside-engineering
 locations: [timing-stand, garage, race-shop]
-comparableTo: []
+comparableTo: [f1/race-engineer, nascar-cup/crew-chief, wec/car-engineer]
 summary: >-
   Answers for the performance of one car. Before an event the Race Engineer
   prepares its set-up and a plan for each session. At the track they work
   with the Driver to turn comments about the car into changes; at one real
   team they send the list of jobs to the car chief. In the race they watch
   how the car is performing and adjust its set-up and tyres. The final call
-  on strategy is the Strategist's.
+  on strategy is the Strategist's. The comparable
+  Roles in WEC and the NASCAR Cup Series make that call themselves.
 sources:
   - title: "Barry Wanser Weaves Even More Magic With Tight-Knit Palou Team"
     publisher: INDYCAR
@@ -19,4 +20,10 @@ sources:
   - title: "INDYCAR Race Engineer"
     publisher: Juncos Hollinger Racing
     url: https://www.juncoshollinger.com/job-postings/mechanic-jhr2026-001-cxh75-ze6my
+  - title: "The Woman Behind the Data: A Race Engineer's Journey to the WEC"
+    publisher: Ford
+    url: https://www.fromtheroad.ford.com/us/en/articles/2026/leena-gade-ford-racing-wec
+  - title: "Chase Elliott’s Crew Chief Comes Clean on Agonising Fear Behind Winning Calls"
+    publisher: Yahoo Sports
+    url: https://sports.yahoo.com/articles/chase-elliott-crew-chief-comes-020140861.html
 verified: false

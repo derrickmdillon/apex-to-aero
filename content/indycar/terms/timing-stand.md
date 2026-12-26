@@ -27,5 +27,5 @@ The stand on the pit lane where the Strategist and engineers follow a car's race
 live timing and data, and decide when it stops.
 
 It does the job of the pit wall in Formula 1, the covered stand where a team's
-senior people sit. In the NASCAR Cup Series the crew chief watches from a cart
-that is also called the pit box.
+senior people sit. In the NASCAR Cup Series the leader of the car's crew watches
+from a cart that is also called the pit box.
