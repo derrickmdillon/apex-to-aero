@@ -1,0 +1,99 @@
+class: indycar
+name: Brakes
+owner: race-operations
+summary: |-
+  Carbon discs and pads at all four wheels. The rules require a dual system
+  that works on all of them.
+
+  **Standard.** The discs, pads and calipers come from approved suppliers. No
+  computer may control the brakes in any way, and only the supplied system may
+  adjust their balance.
+
+  **For the Indianapolis 500** every car must use the same set of calipers,
+  pistons and master cylinders, new for 2026. INDYCAR says it makes the brakes
+  more predictable for Drivers slowing down for the pit lane. Plain backing
+  plates take the place of cooling ducts.
+
+  **On road and street courses, and on short ovals,** the cooling ducts are
+  mandatory and the plain plates are banned. Teams may partly block the ducts
+  to control the air going in.
+sources: &s1
+  - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+    publisher: INDYCAR
+    url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+  - title: "What to Know About INDYCAR: From Race Control to Championship Points"
+    publisher: INDYCAR
+    url: https://www.indycar.com/Fan-Info/INDYCAR-101/Additional-Updates
+  - title: "INDYCAR Prepares for Another Historic Championship Season on FOX"
+    publisher: INDYCAR
+    url: https://www.indycar.com/news/2026/02/02-23-competition-update-2026
+verified: false
+components:
+  - id: discs
+    name: Discs
+    summary: >-
+      The carbon discs that the pads squeeze. On ovals teams may choose
+      between two approved designs, but only one is approved for road and
+      street courses.
+    lifing:
+      summary: >-
+        A disc may not be used once it has worn thinner than 0.826 inches,
+        about 21 millimetres.
+      sources: &s2
+        - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+          publisher: INDYCAR
+          url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+    sources: &s3
+      - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+        publisher: INDYCAR
+        url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+      - title: "What to Know About INDYCAR: From Race Control to Championship Points"
+        publisher: INDYCAR
+        url: https://www.indycar.com/Fan-Info/INDYCAR-101/Additional-Updates
+    verified: false
+  - id: pads
+    name: Pads
+    summary: >-
+      The carbon pads, one on each side of every disc. Each approved design of
+      disc has its own matching pad.
+    lifing:
+      summary: >-
+        A pad may not be used once it has worn thinner than 0.433 inches,
+        about 11 millimetres. At the Indianapolis 500, INDYCAR also measures
+        each disc and its pads together, before qualifying and before the
+        race.
+      sources: *s2
+    sources: *s3
+    verified: false
+  - id: calipers
+    name: Calipers
+    summary: >-
+      The aluminium clamps that press the pads against the disc. One approved
+      system may pull the pads back from the disc afterwards. Any other way of
+      doing that is banned.
+    sources: *s3
+    verified: false
+  - id: backing-plates
+    name: Backing plates
+    summary: >-
+      Plain plates behind the brakes, used only in the superspeedway setup,
+      where they replace the ducts that feed cooling air to the brakes
+      elsewhere.
+    sources: *s2
+    verified: false
+  - id: master-cylinders
+    name: Master cylinders
+    summary: >-
+      The cylinders that turn the Driver's push on the pedal into pressure in
+      the brakes. The rules allow two makers' parts at most races, but fix one
+      size for the Indianapolis 500.
+    sources: *s2
+    verified: false
+  - id: bias-adjuster
+    name: Brake bias adjuster
+    summary: >-
+      The control that sets how the braking is shared between the front and
+      rear wheels. It must work in the same way as the supplied one, but its
+      cable is open to the team. Moving the knob needs INDYCAR's approval.
+    sources: *s2
+    verified: false

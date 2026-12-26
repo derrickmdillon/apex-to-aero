@@ -1,0 +1,55 @@
+class: indycar
+name: Front wing
+owner: vehicle-performance
+summary: |-
+  The wing on the nose. The one shown is the superspeedway wing: a single
+  element with small endplates and no flaps, about 1.78 metres across.
+
+  **Standard.** Teams must use the whole wing as supplied, without changing
+  it. They choose its height and angle, within the rules, and may put shims
+  under it to reach them. The only part of it open to their own design is the
+  knob on the adjuster.
+
+  **On road and street courses** the wing is wider, at about 1.94 metres, and
+  its endplates stand taller. A lower flap on each side is mandatory, and the
+  team may add an upper one.
+
+  **On short ovals** the wing is the road course one. Three of the four 2026
+  short ovals leave the upper flap to the team, but Nashville doesn't allow
+  it.
+sources: &s1
+  - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+    publisher: INDYCAR
+    url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+verified: false
+components:
+  - id: mainplane
+    name: Mainplane
+    summary: >-
+      The wing's one element. Teams may add a small extension to its trailing
+      edge, and thin strips called wickers. Either may differ from one side of
+      the wing to the other here, though most of the car's aerodynamic parts
+      must match left and right.
+    sources: *s1
+    verified: false
+  - id: endplates
+    name: Endplates
+    summary: >-
+      The small upright plates at the wing's ends, a design used only on the
+      superspeedway wing. Their angle may differ from left to right.
+    sources: *s1
+    verified: false
+  - id: adjuster
+    name: Adjuster
+    summary: >-
+      The device that sets the wing's angle. The superspeedway wing has one,
+      on the nose. No aerodynamic part may be adjusted while the car is
+      moving, so the angle can only change when it is standing still.
+    sources: &s2
+      - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+        publisher: INDYCAR
+        url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+      - title: "Perfecting an IndyCar pit stop the RLL way"
+        publisher: RACER
+        url: https://racer.com/2026/05/23/perfecting-an-indycar-pit-stop-the-rll-way
+    verified: false

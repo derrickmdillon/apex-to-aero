@@ -1,0 +1,68 @@
+class: indycar
+name: Fuel system
+owner: race-operations
+summary: |-
+  The tank that holds the car's fuel, and the parts that fill it and feed the
+  engine. The tank is inside the survival cell, behind the Driver.
+
+  **Standard, with small open areas.** Most of the system must be used as
+  supplied. Teams may design the collector inside the tank and the fuel lines,
+  and may add filters and pressure sensors.
+
+  "Pit stops" in the Series Overview explains how the car is refuelled.
+sources: &s1
+  - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+    publisher: INDYCAR
+    url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+  - title: "What to Know About INDYCAR: From Race Control to Championship Points"
+    publisher: INDYCAR
+    url: https://www.indycar.com/Fan-Info/INDYCAR-101/Additional-Updates
+verified: false
+components:
+  - id: fuel-cell
+    name: Fuel cell
+    summary: >-
+      The rupture-proof tank. It may hold at most 18.5 US gallons, about 70
+      litres. If it holds more, the only approved way to bring it down is to
+      put sealed, air-filled balls inside.
+    sources: *s1
+    verified: false
+  - id: collector
+    name: Collector
+    summary: >-
+      A pot at the bottom of the fuel cell that gathers the fuel. Its design
+      is open to the team, but it must stay inside the cell, and must fill
+      when INDYCAR checks how much the cell holds.
+    sources: &s2
+      - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+        publisher: INDYCAR
+        url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+    verified: false
+  - id: filler
+    name: Filler
+    summary: >-
+      The round opening in the side of the car where the fuel hose connects,
+      known as the buckeye. The rules require a dry-break coupling, which
+      seals itself when the hose comes off.
+    lifing:
+      summary: >-
+        The coupling's two halves, on the car and on the hose, must both go
+        back to their maker for servicing twice a season: before the team's
+        first race and before the race at Mid-Ohio.
+      sources: *s2
+    sources: &s3
+      - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+        publisher: INDYCAR
+        url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+      - title: "A Beginner's Guide to INDYCAR: Key Terms Every Fan Should Know"
+        publisher: INDYCAR
+        url: https://www.indycar.com/Fan-Info/INDYCAR-101/Glossary
+    verified: false
+  - id: flow-sensor
+    name: Fuel flow sensor
+    summary: >-
+      A sensor that measures the fuel going to the engine. It must be fitted
+      at every race event, and be the last part the fuel passes through before
+      the engine.
+    sources: *s2
+    verified: false

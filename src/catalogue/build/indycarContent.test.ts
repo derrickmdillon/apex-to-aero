@@ -189,13 +189,107 @@ describe("the IndyCar Reference Car", () => {
     expect(empty).toEqual([]);
   });
 
-  it("explains on the rear wing what changes on road courses and on short ovals", () => {
+  it("shares its 17 Assemblies between the four Departments that look after the car", () => {
+    const catalogue = realCatalogue();
+    const owned = (department: string) =>
+      catalogue
+        .assembliesOwnedBy(`indycar/${department}`)
+        .map((assembly) => assembly.name)
+        .sort();
+
+    expect(catalogue.list("assembly", "indycar")).toHaveLength(17);
+    expect(owned("vehicle-performance")).toEqual([
+      "Front suspension",
+      "Front wing",
+      "Rear suspension",
+      "Rear wing",
+      "Underwing",
+    ]);
+    expect(owned("car-build")).toEqual([
+      "Aeroscreen",
+      "Bodywork",
+      "Steering",
+      "Survival cell",
+    ]);
+    expect(owned("race-operations")).toEqual([
+      "Brakes",
+      "Cooling",
+      "Engine",
+      "Fuel system",
+      "Gearbox",
+      "Hybrid system",
+      "Wheels and tyres",
+    ]);
+    expect(owned("trackside-engineering")).toEqual(["Electronics"]);
+  });
+
+  it("says on every Assembly whether it is standard, Manufacturer-supplied or open to the team", () => {
+    const unsaid = realCatalogue()
+      .list("assembly", "indycar")
+      .filter(
+        (assembly) =>
+          !/standard\b|manufacturer-supplied|open to the team/i.test(
+            plainText(assembly.summary)
+          )
+      )
+      .map((assembly) => assembly.name);
+
+    expect(unsaid).toEqual([]);
+  });
+
+  it("teaches the dampers on both suspensions as open to the team, and the weight jacker on the rear only", () => {
+    const catalogue = realCatalogue();
+    const componentsOf = (axle: string) =>
+      catalogue
+        .get("assembly", `indycar/${axle}-suspension`)
+        .components.map((component) => component.name);
+
+    for (const axle of ["front", "rear"]) {
+      const dampers = catalogue.get(
+        "component",
+        `indycar/${axle}-suspension/dampers`
+      );
+      expect(plainText(dampers.summary)).toMatch(/open to the team/i);
+    }
+    expect(componentsOf("rear")).toContain("Weight jacker");
+    expect(componentsOf("front")).not.toContain("Weight jacker");
+  });
+
+  it("explains on the parts that change with the track what road courses and short ovals need", () => {
+    const catalogue = realCatalogue();
+    const silent = [
+      "front-wing",
+      "rear-wing",
+      "underwing",
+      "bodywork",
+      "brakes",
+    ].filter((id) => {
+      const text = plainText(
+        catalogue.get("assembly", `indycar/${id}`).summary
+      );
+      return !/road (and street )?course/i.test(text) || !/oval/i.test(text);
+    });
+
+    expect(silent).toEqual([]);
+  });
+
+  it("shows the leased engine's Lifing: its season mileage and the penalty for an early change, cited to INDYCAR", () => {
+    const catalogue = realCatalogue();
+    const { lifing } = catalogue.get("component", "indycar/engine/block");
+    const text = lifing === null ? "" : plainText(lifing.summary);
+
+    expect(text).toContain("10,000 miles");
+    expect(text).toMatch(/grid places|places on the grid/);
+    expect(lifing?.sources.map((s) => s.publisher)).toContain("INDYCAR");
+  });
+
+  it("says that a team may not open its engine, and who may", () => {
     const summary = plainText(
-      realCatalogue().get("assembly", "indycar/rear-wing").summary
+      realCatalogue().get("assembly", "indycar/engine").summary
     );
 
-    expect(summary).toMatch(/road/i);
-    expect(summary).toMatch(/short oval/i);
+    expect(summary).toMatch(/seal/);
+    expect(summary).toMatch(/open[^.]*Manufacturer[^.]*not the team/i);
   });
 
   it("compares the aeroscreen with F1's halo, citing a source for the F1 side", () => {
@@ -209,11 +303,19 @@ describe("the IndyCar Reference Car", () => {
     );
   });
 
-  it("gives the tyres, the wheels and their restraints a cited Lifing", () => {
+  it("gives every other part with a limit on its use a cited Lifing", () => {
     const catalogue = realCatalogue();
-    const uncited = ["tyres", "wheels", "wheel-restraints"].filter((id) => {
-      const component = `indycar/wheels-and-tyres/${id}`;
-      const { lifing } = catalogue.get("component", component);
+    const uncited = [
+      "wheels-and-tyres/tyres",
+      "wheels-and-tyres/wheels",
+      "wheels-and-tyres/wheel-restraints",
+      "hybrid-system/motor-generator",
+      "hybrid-system/energy-store",
+      "fuel-system/filler",
+      "brakes/discs",
+      "brakes/pads",
+    ].filter((id) => {
+      const { lifing } = catalogue.get("component", `indycar/${id}`);
       return lifing === null || lifing.sources.length === 0;
     });
 

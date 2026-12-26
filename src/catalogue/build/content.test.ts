@@ -1,8 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  assembliesAwaitingContent,
-  registeredCarParts,
-} from "../../car-explorer/scene/referenceCars.ts";
+import { registeredCarParts } from "../../car-explorer/scene/referenceCars.ts";
 import {
   referenceCarFor,
   referenceCarProblems,
@@ -1066,21 +1063,6 @@ describe("the real content files", () => {
       ])
     );
     expect(referenceCarProblems(catalogue, registeredCarParts())).toEqual([]);
-  });
-
-  it("leave only these drawn Assemblies waiting for their content (#71 takes the list to empty)", () => {
-    expect(assembliesAwaitingContent()).toEqual([
-      "indycar/front-wing",
-      "indycar/underwing",
-      "indycar/survival-cell",
-      "indycar/bodywork",
-      "indycar/cooling",
-      "indycar/front-suspension",
-      "indycar/rear-suspension",
-      "indycar/gearbox",
-      "indycar/steering",
-      "indycar/brakes",
-    ]);
   });
 
   it("open the WEC Car Explorer on the Hypercar without a Class in the address, and on the Class the address names", () => {

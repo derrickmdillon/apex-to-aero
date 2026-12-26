@@ -252,6 +252,22 @@ export function buildCallipers(layout: WheelLayout, m: CarMaterials): Group[] {
   );
 }
 
+/** Two pads per wheel, one on each face of the disc under its calliper, laid out by `layout`. */
+export function buildBrakePads(layout: WheelLayout, m: CarMaterials): Group[] {
+  return atEachWheel(layout, "brake-pads", ({ side, wheel: { width, disc } }) =>
+    [1, -1].map((face) => {
+      const pad = new BoxGeometry(0.09, 0.011, 0.045);
+      pad.rotateY(0.6 * side);
+      pad.translate(
+        -disc * 0.5,
+        discY(width) + 0.022 * face,
+        disc * 0.76 * side
+      );
+      return part(face > 0 ? "inner-pad" : "outer-pad", pad, m.rim);
+    })
+  );
+}
+
 /** The brake ducts: the drums around each brake that feed it cooling air, laid out by `layout`. */
 export function buildBrakeDucts(layout: WheelLayout, m: CarMaterials): Group[] {
   return atEachWheel(layout, "brake-duct", ({ wheel }) => [

@@ -333,12 +333,11 @@ one-lime-part rule.
   the engine cover, with no airbox; a flat-sided wedge nose; sidepods cut away
   above the floor, whose surface sweeps up into a thin blade ahead of each
   rear tyre; bright five-spoke 15-inch wheels; and thin single-element wings
-  with no flaps. Clear screens use the
+  with no flaps. Its hidden systems have no published sizes, so they are drawn
+  as recognisable shapes that stay inside the body. Of these only the exhaust
+  mouths, the fuel filler, the front wing's adjuster knob and the rain light
+  show on the assembled car. Clear screens use the
   `clear` material: 20% opaque, with no shadow, so the cockpit shows through.
-- **Parts without content yet:** a car may be drawn whole before every
-  Assembly has its content. Such an Assembly (`awaitingContent`) moves and
-  fades with the car, but isn't in the parts tree, and hovering or clicking
-  it does nothing more than clicking empty space.
 - **Lighting:** ACES Filmic tone mapping, an image-based studio environment
   generated in code (soft panels on a dim dome, no downloaded HDR), plus a
   shadow-casting key light and a cool rim light.

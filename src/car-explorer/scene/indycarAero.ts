@@ -6,6 +6,7 @@
 import {
   BoxGeometry,
   CatmullRomCurve3,
+  CylinderGeometry,
   Shape,
   TubeGeometry,
   Vector3,
@@ -90,6 +91,21 @@ export function buildIndycarFrontEndplates(m: CarMaterials): Mesh[] {
       part(`front-wing-endplate-blade-${sideName(side)}`, blade, m.carbon),
     ];
   });
+}
+
+/** The one adjuster for the front wing, whose knob sits on top of the nose. */
+export function buildIndycarFrontWingAdjuster(m: CarMaterials): Mesh[] {
+  const x = 2.56;
+  return [
+    new CylinderGeometry(0.007, 0.007, 0.13, 16).translate(x, 0.235, 0),
+    new CylinderGeometry(0.016, 0.018, 0.014, 6).translate(x, 0.297, 0),
+  ].map((geometry, i) =>
+    part(
+      i === 0 ? "front-wing-adjuster-rod" : "front-wing-adjuster-knob",
+      geometry,
+      m.metal
+    )
+  );
 }
 
 /** Half the rear wing's width, over its endplates. */
@@ -211,7 +227,7 @@ const EXIT = { from: -1.32, to: -2.02, halfWidth: 0.508 } as const;
 const tunnelRoof = (x: number) =>
   0.045 + 0.173 * smoothstep(EXIT.from + 0.1, EXIT.to - 0.15, x);
 
-/** The two tunnels that rise to the underwing's exit behind the gearbox. */
+/** The roof and inner walls of the two tunnels that rise to the underwing's exit behind the gearbox. */
 export function buildIndycarUnderwingTunnels(m: CarMaterials): Mesh[] {
   const roof = stationLoft(
     [EXIT.from, -1.5, -1.68, -1.85, EXIT.to].map((x) =>
@@ -225,20 +241,45 @@ export function buildIndycarUnderwingTunnels(m: CarMaterials): Mesh[] {
     EXIT.to,
     { steps: 28, segs: 48, capStart: true, capEnd: true }
   );
-  const walls = [-0.505, -0.14, 0.14, 0.505].map((z, i) => {
-    const outline = new Shape();
-    outline.moveTo(EXIT.from, 0.03);
-    outline.lineTo(EXIT.to, 0.03);
-    for (let k = 0; k <= 12; k++) {
-      const x = EXIT.to + ((EXIT.from - EXIT.to) * k) / 12;
-      outline.lineTo(x, tunnelRoof(x) + 0.006);
-    }
-    outline.closePath();
-    const wall = plate(outline, 0.01, 0.003);
-    wall.translate(0, 0, z);
-    return part(`underwing-side-wall-${i + 1}`, wall, m.carbon);
+  return [
+    part("underwing-tunnel-roof", roof, m.carbon),
+    ...sides.map((side) => tunnelWall("underwing-inner-wall", 0.14, side, m)),
+  ];
+}
+
+/** An upright wall that follows the tunnels' roof, `z` from the centre line. */
+function tunnelWall(name: string, z: number, side: 1 | -1, m: CarMaterials) {
+  const outline = new Shape();
+  outline.moveTo(EXIT.from, 0.03);
+  outline.lineTo(EXIT.to, 0.03);
+  for (let k = 0; k <= 12; k++) {
+    const x = EXIT.to + ((EXIT.from - EXIT.to) * k) / 12;
+    outline.lineTo(x, tunnelRoof(x) + 0.006);
+  }
+  outline.closePath();
+  const wall = plate(outline, 0.01, 0.003);
+  wall.translate(0, 0, z * side);
+  return part(`${name}-${sideName(side)}`, wall, m.carbon);
+}
+
+/** The side walls that close the tunnels' outer edges. */
+export function buildIndycarUnderwingSideWalls(m: CarMaterials): Mesh[] {
+  return sides.map((side) => tunnelWall("underwing-side-wall", 0.505, side, m));
+}
+
+/** The skids under the centre of the floor, in a front and a rear length. */
+export function buildIndycarSkids(m: CarMaterials): Mesh[] {
+  return [
+    ["front", 0.86, -0.1],
+    ["rear", -0.13, -1.15],
+  ].map(([name, from, to]) => {
+    const [a, b] = [Number(from), Number(to)];
+    return part(
+      `skid-${name}`,
+      new BoxGeometry(a - b, 0.006, 0.2).translate((a + b) / 2, 0.029, 0),
+      m.metal
+    );
   });
-  return [part("underwing-tunnel-roof", roof, m.carbon), ...walls];
 }
 
 /** The flap along the underwing's trailing edge. */

@@ -141,8 +141,9 @@ function bar(
 
 /**
  * The titanium frame: a heavy loop round the top that runs back into the
- * roll hoop, a rail round the base, a slim pillar up the middle, and solid
- * sides behind the clear screen that join the loop to the chassis.
+ * roll hoop, a rail round the base, a slim pillar up the middle, solid sides
+ * behind the clear screen that join the loop to the chassis, and a flange that
+ * closes the gap between the rail and the chassis below it.
  */
 export function buildAeroscreenFrame(m: CarMaterials): Mesh[] {
   const pillarFoot = onEdge(base, 0).add(new Vector3(-0.035, 0, 0));
@@ -154,7 +155,16 @@ export function buildAeroscreenFrame(m: CarMaterials): Mesh[] {
       m.paintDoubleSided
     )
   );
+  // Down from the rail and slightly inwards, until it is inside the chassis.
+  const flange = surfaceSheet(96, 4, (u, v) => {
+    const p = onEdge(base, 2 * u - 1);
+    const inwards = new Vector3(0.1 - p.x, 0, -p.z).normalize();
+    return p
+      .addScaledVector(inwards, 0.004 + 0.016 * v)
+      .add(new Vector3(0, -0.12 * v, 0));
+  });
   return [
+    part("aeroscreen-lower-flange", flange, m.paintDoubleSided),
     bar(
       "aeroscreen-loop",
       top,

@@ -1,0 +1,83 @@
+class: indycar
+name: Survival cell
+owner: car-build
+summary: |-
+  The strong carbon-fibre shell around the Driver, with crash structures that
+  absorb energy. The rules call it the chassis or the tub. The front
+  suspension and the fuel cell are part of it too, and the engine bolts to its
+  back.
+
+  **Standard.** Every car has the same one. Only its Supplier may repair the
+  structure of the chassis, nose or rear attenuator, unless it approves
+  someone else, and INDYCAR must approve a chassis repair before the car next
+  runs at an event.
+
+  **The car's minimum weight changes with the track:** 789 kilograms on
+  superspeedways, 803 on short ovals and 810 on road and street courses,
+  without the Driver or fuel.
+sources: &s1
+  - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+    publisher: INDYCAR
+    url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+  - title: "What to Know About INDYCAR: From Race Control to Championship Points"
+    publisher: INDYCAR
+    url: https://www.indycar.com/Fan-Info/INDYCAR-101/Additional-Updates
+  - title: "Inside INDYCAR Racing: What Makes the NTT INDYCAR SERIES Race Car Unique?"
+    publisher: INDYCAR
+    url: https://www.indycar.com/Fan-Info/INDYCAR-101/Cars
+verified: false
+components:
+  - id: monocoque
+    name: Monocoque
+    summary: >-
+      The one-piece carbon-fibre structure that the Driver sits in. The rules
+      require the supplied foam panels round the Driver's feet, legs and seat,
+      because they absorb energy in a crash.
+    sources: &s2
+      - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+        publisher: INDYCAR
+        url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+      - title: "What to Know About INDYCAR: From Race Control to Championship Points"
+        publisher: INDYCAR
+        url: https://www.indycar.com/Fan-Info/INDYCAR-101/Additional-Updates
+    verified: false
+  - id: nose
+    name: Nose
+    summary: >-
+      The structure ahead of the Driver's feet, which carries the front wing.
+      Teams may smooth its joint with the chassis but may not tape over it.
+    sources: &s3
+      - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+        publisher: INDYCAR
+        url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+    verified: false
+  - id: roll-hoop
+    name: Roll hoop
+    summary: >-
+      The arch behind the Driver's head. The Driver's helmet must sit at least
+      17.8 centimetres, or 7 inches, below the camera mount on top of it.
+    sources: *s3
+    verified: false
+  - id: headrest
+    name: Headrest
+    summary: >-
+      The padding around the Driver's helmet. INDYCAR must inspect and approve
+      each one before it is used. It marks them with stickers, and can order
+      one to be refurbished.
+    sources: *s3
+    verified: false
+  - id: anti-intrusion-panels
+    name: Anti-intrusion panels
+    summary: >-
+      Panels on the outside of the chassis, there to resist anything pushing
+      in. Teams may blend their edges into the chassis until they can't be
+      seen.
+    sources: *s3
+    verified: false
+  - id: rear-attenuator
+    name: Rear attenuator
+    summary: >-
+      The structure at the very back of the car. On a rookie Driver's car its
+      rear face must be fluorescent yellow, at every event.
+    sources: *s3
+    verified: false
