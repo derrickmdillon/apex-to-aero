@@ -1,7 +1,6 @@
 import { scenePalette } from "../../scenePalette.ts";
 import type { Vec3 } from "./board.ts";
 import { Box } from "./blocks.tsx";
-import { Hauler } from "./NascarCupProps.tsx";
 
 /** Half the length of each straight, in scene units. */
 const STRAIGHT = 7;
@@ -74,10 +73,11 @@ function Grandstand({ p }: { p: Vec3 }) {
 }
 
 /**
- * The NASCAR Cup Series board (DESIGN.md, "Journey world"): an oval with its
- * front stretch towards the viewer, pit road just inside it, a grandstand
- * beyond it, and the infield where the teams' haulers park by the garage.
- * The board runs on past the back stretch for the team's home base.
+ * The oval board (DESIGN.md, "Journey world"), shared by every Series that
+ * races on one: a track with its front stretch towards the viewer, pit road
+ * just inside it and a grandstand beyond it. The infield is left empty for
+ * each Series to dress (`Infield.tsx`). The board runs on past the back
+ * stretch for the team's home base.
  */
 export function Oval() {
   const { board, carbon, structure, structureLight } = scenePalette;
@@ -110,10 +110,6 @@ export function Oval() {
         c={structureLight}
       />
       <Grandstand p={[0, 0, front + TRACK_WIDTH / 2 + 1]} />
-      {/* The teams' haulers, parked in the infield on either side of the garage. */}
-      <Hauler p={[-8.5, 0, -1]} />
-      <Hauler p={[3.5, 0, -1.2]} />
-      <Hauler p={[3.5, 0, -3]} />
     </group>
   );
 }
