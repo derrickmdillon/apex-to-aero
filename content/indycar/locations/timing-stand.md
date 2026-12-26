@@ -85,5 +85,6 @@ Series Overview's pit stops section says who does what, including the
 aeroscreen attendant, a job of its own.
 
 **On road and street courses** the stand works in the same way, but the tyre
-rules give the Strategist more to plan. The Series Overview's tyres section
-explains them.
+rules give the Strategist more to plan. The Series Overview's tyres section explains
+them. The Strategist may also try to gain a place by stopping before a rival,
+which is an undercut, or after one, an overcut.

@@ -5,14 +5,12 @@ locations: [garage, race-shop]
 sections:
   - title: What lifing means in IndyCar
     body: |
-      **Lifing** is deciding how much use a part can safely take, tracking
-      how much it has had, and replacing it before it runs out. The idea is
-      the same in every series. What changes is who sets the limits.
+      The idea of **lifing** is the same in every series. What changes is
+      who sets the limits.
 
-      An IndyCar is a **spec car**, built from the same standard parts for
-      every team, and its engine is leased. So many of the limits come from
-      someone else: INDYCAR, the engine Manufacturer, or the Supplier that
-      made the part. They don't all count the same thing:
+      An IndyCar is a **spec car** with a leased engine, so many of the
+      limits come from someone else: INDYCAR, the engine Manufacturer, or
+      the Supplier that made the part. They don't all count the same thing:
 
       - **Miles**, for the engine and the hybrid unit.
       - **Years**, for the wheels, the wheel restraints and the seat belts.
@@ -61,11 +59,10 @@ sections:
 
   - title: When to change an engine
     body: |
-      Swapping one engine for another is an **engine change-out**. An engine
-      that reaches the mileage its Manufacturer has set may be changed out.
-      It doesn't have to be. The team can choose its moment, but the change
-      is final: INDYCAR's seals come off, and the engine can't go back in a
-      car.
+      An **engine change-out** is free of penalties once the engine reaches
+      the mileage its Manufacturer has set. It isn't compulsory even then.
+      The team can choose its moment, but the change is final: INDYCAR's
+      seals come off, and the engine can't go back in a car.
 
       Changing one early is another matter. It needs approval, and without
       it the car drops places on the grid (the engine's Lifing says how
@@ -152,9 +149,8 @@ sections:
       may then be used only in the final practice or warm-up. A team's own
       tests have a separate allowance, of four sets a day.
 
-      A set that hasn't been run at all is a set of **sticker tyres**. On a
-      road course the rules make each car race on one such set of
-      alternates.
+      On a road course each car must also race on one set of alternates that
+      are **sticker tyres**.
 
       When to use the sets that are left is a question for the Strategist.
       The strategy Deep Dive takes it up.

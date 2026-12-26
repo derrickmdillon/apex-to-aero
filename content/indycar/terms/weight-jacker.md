@@ -1,5 +1,6 @@
 ---
 name: Weight jacker
+alternativeNames: [weightjacker]
 sources:
   - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
     publisher: INDYCAR

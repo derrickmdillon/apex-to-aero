@@ -28,9 +28,8 @@ sections:
 
   - title: Fuel sets the stops
     body: |
-      The number of laps a car can run on a full tank is its **fuel
-      window**, a key part of the plan. The rules cap how much the tank may
-      hold; the fuel cell in the Car Explorer gives the figure.
+      The **fuel window** is a key part of the plan. The rules cap how much
+      the tank may hold; the fuel cell in the Car Explorer gives the figure.
 
       At the Indianapolis 500 a car needs at least five stops, more than at
       any other race of the season. The rules also limit how much fuel each
@@ -47,25 +46,16 @@ sections:
 
   - title: Saving fuel in the draft
     body: |
-      A Driver who uses less fuel on each lap can go further before
-      stopping, and may need one stop fewer. That is **fuel saving**, and it
-      costs speed. At the end of the 2026 Indianapolis 500, two cars saving
-      fuel were lapping nearly 10 mph slower than the cars chasing them.
+      **Fuel saving** can take a stop out of the plan, but it costs speed.
+      At the end of the 2026 Indianapolis 500, two cars saving fuel were
+      lapping nearly 10 mph slower than the cars chasing them.
 
-      On an oval, another car can help. A car close behind another is in its
-      **draft**: it meets less drag. The Driver can use that in two ways:
+      On an oval, another car's **draft** can help. The car that won in 2026
+      spent part of its last stint second, sitting in the leader's draft and
+      saving still more fuel, and passed when it was ready.
 
-      - **To save fuel**, by staying in line behind the car ahead.
-      - **To pass**, by using the extra speed to pull out and go by.
-
-      The car that won in 2026 did both. It spent part of its last stint
-      second, sitting in the leader's draft and saving still more fuel, and
-      passed when it was ready.
-
-      The air behind a car isn't only a help. Once it is disturbed it is
-      **dirty air**, and it can hold a rival back. The winner in 2025 chose
-      to stay behind two lapped cars at the end, so that their dirty air
-      would stop the car behind him from attacking.
+      The air behind a car isn't only a help. **Dirty air** can hold a rival
+      back, and in 2025 that helped to decide the race.
 
       The hybrid system adds power here too. The team fixes how it gives its
       energy back before qualifying, but the Driver still picks the moments
@@ -82,15 +72,12 @@ sections:
 
       - **The gaps go.** The field lines up behind the pace car, so a lead
         built over many laps disappears.
-      - **The pits close.** With **closed pits**, a car already past the
-        **pit commitment line** when the yellow came out may still make its
-        stop. Any other car that stops before the pits open may have only
-        limited work done, which the Overview lists, and restarts from the
-        back.
+      - **The pits close.** With **closed pits**, only a car already past
+        the **pit commitment line** can stop as planned. Any other car that
+        stops goes to the back for the restart.
       - **Then they open for everyone.** Each Strategist has to choose: stop
-        now, or stay out and keep the place on track. Cars that stop rejoin
-        in the order set by the **blend line**, a timing line for cars
-        leaving the pits.
+        now, or stay out and keep the place on track. The **blend line**
+        sets the order in which those that stop rejoin.
 
       The road race at Indianapolis in May 2026 shows what a wrong choice
       costs. The leader hadn't stopped when a car broke down and brought out
@@ -167,11 +154,10 @@ sections:
         a decision of its own. The Series Overview explains the limits. It
         isn't available at Indianapolis or on any other oval.
 
-      The timing of a stop can also gain a place. In an **undercut**, a car
-      stops earlier than its rival, to gain from fresh tyres or clear track.
-      In an **overcut** it stops later. At the Indianapolis road race in May
-      2026, one Driver who had fallen to 25th finished sixth, and gave some
-      of the credit to "a big undercut" at the last stops.
+      The timing of a stop can also gain a place, with an **undercut** or an
+      **overcut**. At the Indianapolis road race in May 2026, one Driver who
+      had fallen to 25th finished sixth, and gave some of the credit to "a
+      big undercut" at the last stops.
 
       Spotters aren't required here (see the spotter stand).
     components:

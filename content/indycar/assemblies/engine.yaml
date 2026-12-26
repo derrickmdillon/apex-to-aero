@@ -40,8 +40,8 @@ components:
         specially for a test run for INDYCAR, the Manufacturer or the tyre
         supplier don't.
 
-        The Manufacturer sets the mileage at which an engine may be changed
-        out. Once it gets there, the team may change it at any time without a
+        The Manufacturer sets the mileage at which an engine may be
+        [changed out](term:engine-change-out). Once it gets there, the team may change it at any time without a
         penalty, but can't fit it again. A full-season car may also fit a
         fresh engine for the Indianapolis 500, if one is available, but must
         then use up the mileage of both.

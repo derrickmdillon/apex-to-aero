@@ -1,7 +1,7 @@
 name: Simulation Engineer
 department: vehicle-performance
 locations: [race-shop, remote-operations]
-comparableTo: []
+comparableTo: [nascar-cup/simulation-engineer]
 summary: >-
   Builds and runs computer models of the car, so the team can try set-up changes
   before it reaches the track. The models are checked against data from the real

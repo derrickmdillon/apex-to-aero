@@ -73,3 +73,21 @@ test("the series chooser switches to IndyCar and back, keeping each Series' Jour
     page.getByRole("heading", { level: 1, name: "Car and cockpit" })
   ).toBeVisible();
 });
+
+test("an IndyCar Role links to a comparable NASCAR Cup Series Role, which links back", async ({
+  page,
+}) => {
+  await openJourneyAt(page, "indycar", "Spotter stand");
+
+  await page
+    .getByRole("article", { name: "Spotter", exact: true })
+    .getByRole("link", { name: "Spotter, NASCAR Cup Series" })
+    .click();
+
+  await expect(
+    page.getByText("NASCAR Cup Series Journey · Department")
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Spotter, IndyCar Series" })
+  ).toBeVisible();
+});

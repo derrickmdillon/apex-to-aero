@@ -2,7 +2,8 @@ name: Drivers
 responsibility: >-
   Drives the team's three cars, one Driver to each. No data may be sent to a
   car on track, so it is the Driver who works its controls there, talking to
-  the team by radio.
+  the team by radio. A rookie must complete the Rookie Orientation Program
+  before racing on an oval.
 sources:
   - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
     publisher: INDYCAR

@@ -40,10 +40,9 @@ sections:
       collects data from every car. The data logger and the engine control
       unit in the Car Explorer say what must be handed over, and by whom.
 
-      While the car runs, **telemetry** sends data to the team as it
-      happens. Nothing may come back: the rules ban sending data of any kind
-      wirelessly to the car or the Driver. An engineer who sees something in
-      the data has to ask the Driver, by radio, to change it.
+      **Telemetry** reaches the team while the car runs, but nothing may be
+      sent back. An engineer who sees something in the data has to ask the
+      Driver, by radio, to change it.
     components:
       - electronics/data-logger
       - electronics/ecu
@@ -114,9 +113,8 @@ sections:
     body: |
       Qualifying for the 2026 Indianapolis 500 set the engineers a problem
       that data and simulation could help to answer. On a lap spent almost
-      entirely at full throttle, where should the car store energy (which is
-      called **regeneration**), and where should it spend it
-      (**deployment**)?
+      entirely at full throttle, where is the best place for
+      **regeneration**, and where for **deployment**?
 
       The Series Overview's push to pass and hybrid section gives the rules,
       and the two opposite answers that teams tried. What made it an

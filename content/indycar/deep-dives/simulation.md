@@ -20,7 +20,7 @@ sections:
       INDYCAR also ran two open tests in 2026, at Phoenix and at
       Indianapolis, and there are separate allowances for trying out tyres
       and for new Drivers. A new Driver must also complete the **Rookie
-      Orientation Program** before racing on an oval.
+      Orientation Program**.
 
       Between those days, a team prepares with computer models at the race
       shop.
@@ -51,15 +51,11 @@ sections:
 
   - title: A driver in the loop
     body: |
-      In a **driver-in-the-loop simulator**, a real Driver sits in a cockpit
-      and drives the model. The Driver's reactions become part of the
-      simulation.
-
-      The engine Manufacturers run simulators for their teams. One of them
-      described its own in 2025: a modified IndyCar cockpit that can turn
-      full circle, in front of a screen nearly 30 feet across, with
-      engineers following the lap times. It runs about four days a week, all
-      year. It has several uses:
+      The engine Manufacturers run **driver-in-the-loop simulators** for
+      their teams. One of them described its own in 2025: a modified IndyCar
+      cockpit that can turn full circle, in front of a screen nearly 30 feet
+      across, with engineers following the lap times. It runs about four
+      days a week, all year. It has several uses:
 
       - **Set-ups.** Changes are quick, so a team can try many more than it
         could in a day on track.
@@ -104,12 +100,9 @@ sections:
 
   - title: Correlation
     body: |
-      A model is only useful if the real car behaves in the same way.
-      Checking one against the other is called **correlation**. The team
-      buying its own simulator names it as one of the uses, together with
-      building future models of the car. One of its Drivers said that the
-      closer a simulator gets to what he experiences in the car, the more
-      valuable it is.
+      None of this helps without **correlation**. The team buying its own
+      simulator names it as one of the uses, together with building future
+      models of the car.
 
       Trusting a model too far can cost time. The former driver tells of a
       day he and a team-mate spent in the simulator before testing at a new
@@ -125,8 +118,7 @@ sections:
       A team can also test the car, or a model of it, without driving it.
       The rules treat each kind of test differently:
 
-      - **Rigs** are allowed, as long as the tyres don't turn. One kind the
-        rulebook names is the seven-post rig.
+      - **Rigs**, such as the **seven-post rig**, are allowed within limits.
       - **Scale models in a wind tunnel** are allowed.
       - **The real car in a wind tunnel** uses up one of the team's test
         days, for at most 12 hours.
