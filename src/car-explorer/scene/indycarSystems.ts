@@ -1,6 +1,7 @@
 // The IndyCar Reference Car's systems under the bodywork: the leased engine,
 // the hybrid system in the bellhousing, the gearbox, the cooling, the fuel
-// system and the electronics. None of their sizes is published, so they are
+// system and the electronics, with the steering and brake controls from the
+// cockpit forward. Only the fuel cell's volume is published, so the rest are
 // drawn as recognisable shapes that fit inside the body (ADR-0002).
 // Car axes: x forward, y up, z to the right. Units are metres.
 import {
@@ -19,12 +20,10 @@ import {
   tube,
   type Station,
 } from "./geometry.ts";
-import { AXLES } from "./indycarRunning.ts";
+import { AXLES, RACK_END } from "./indycarRunning.ts";
 import type { CarMaterials } from "./materials.ts";
 import { part, sideName, sides } from "./parts.ts";
-import { box, rod } from "./shapes.ts";
-
-const at = (x: number, y: number, z: number) => new Vector3(x, y, z);
+import { at, box, rod } from "./shapes.ts";
 
 /** Where each unit behind the cockpit starts and ends, front to back. */
 const ENGINE = { front: -0.24, rear: -0.78 } as const;
@@ -382,7 +381,8 @@ function core(
         `${name}-fin-${i + 1}`,
         [0.042, 0.005, width - 0.012],
         [x, COOLER.y + ((i + 0.5) / fins - 0.5) * height, z],
-        m.metal
+        // Not metal: its bright reflections would show through a faded car.
+        m.marking
       )
     ),
     ...sides.map((end) =>
@@ -447,19 +447,31 @@ export function buildIndycarRadiatorBlanking(m: CarMaterials): Mesh[] {
 
 // Fuel system ----------------------------------------------------------------
 
+/** Where the tall part of the fuel cell stands, against the rear bulkhead. */
 const FUEL_CELL_X = -0.115;
 
-/** The fuel cell, behind the driver and ahead of the engine. */
+/**
+ * The fuel cell, holding the published 18.5 US gallons (70 litres): tall
+ * behind the driver, and low where it runs forward under the seat.
+ */
 export function buildIndycarFuelCell(m: CarMaterials): Mesh[] {
+  const section = (x: number, top: number) =>
+    station(x, 0.285, 0.085, top, { nTop: 4, nBottom: 4 });
   return [
-    box("fuel-cell", [0.15, 0.4, 0.46], [FUEL_CELL_X, 0.29, 0], m.duct),
-    ...[-0.12, 0.12].map((z) =>
-      box(
-        `fuel-cell-strap-${z > 0 ? "right" : "left"}`,
-        [0.156, 0.406, 0.025],
-        [FUEL_CELL_X, 0.29, z],
-        m.metal
-      )
+    part(
+      "fuel-cell",
+      stationLoft(
+        [
+          section(0.245, 0.285),
+          section(0.03, 0.3),
+          section(-0.05, 0.515),
+          section(-0.19, 0.545),
+        ],
+        0.245,
+        -0.19,
+        { steps: 36, segs: 64, capStart: true, capEnd: true }
+      ),
+      m.duct
     ),
   ];
 }
@@ -499,7 +511,7 @@ export function buildIndycarFuelFiller(m: CarMaterials): Mesh[] {
     rod("filler-valve", along(0.05), along(0.064), 0.033, m.void),
     rod(
       "filler-neck",
-      at(FUEL_CELL_X, 0.44, -0.2),
+      at(FUEL_CELL_X, 0.48, -0.22),
       along(-0.02),
       0.035,
       m.carbonMatte
@@ -604,7 +616,7 @@ export function buildIndycarLooms(m: CarMaterials): Mesh[] {
   return [
     run("main-loom", [
       at(0.12, 0.37, -0.42),
-      at(0.3, 0.2, -0.27),
+      at(0.3, 0.2, -0.3),
       at(0.9, 0.17, -0.2),
       at(1.76, 0.2, -0.06),
     ]),
@@ -631,6 +643,22 @@ export function buildIndycarTransponder(m: CarMaterials): Mesh[] {
   ];
 }
 
+/** The marshalling system's light on the dash, ahead of the steering wheel. */
+export function buildIndycarMarshallingLight(m: CarMaterials): Mesh[] {
+  const x = 0.79;
+  return [
+    box("marshalling-light", [0.03, 0.022, 0.13], [x, 0.664, 0], m.carbonMatte),
+    ...[-0.04, 0, 0.04].map((z, i) =>
+      box(
+        `marshalling-lamp-${i + 1}`,
+        [0.006, 0.013, 0.03],
+        [x - 0.015, 0.666, z],
+        m.marking
+      )
+    ),
+  ];
+}
+
 /** The rain light on the rear attenuator. */
 export function buildIndycarRainLight(m: CarMaterials): Mesh[] {
   return [
@@ -639,8 +667,6 @@ export function buildIndycarRainLight(m: CarMaterials): Mesh[] {
 }
 
 // Steering and brake controls ------------------------------------------------
-
-const RACK = { x: 1.6, y: 0.27, halfWidth: 0.17 } as const;
 
 /** The coupling behind the steering wheel that lets the driver take it off. */
 export function buildIndycarQuickRelease(m: CarMaterials): Mesh[] {
@@ -655,7 +681,7 @@ export function buildIndycarQuickRelease(m: CarMaterials): Mesh[] {
 
 /** The steering shaft, and the rack its pinion moves across the chassis. */
 export function buildIndycarRackAndPinion(m: CarMaterials): Mesh[] {
-  const { x, y, halfWidth } = RACK;
+  const [x, y, halfWidth] = RACK_END;
   return [
     tube("steering-shaft", at(0.565, 0.557, 0), at(x, y + 0.02, 0), m, 0.022),
     rod(

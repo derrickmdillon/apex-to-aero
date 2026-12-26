@@ -7,9 +7,7 @@ import { plate, roundedOutline, tube } from "./geometry.ts";
 import { GT3_AXLES, GT3_BODY_HALF_WIDTH } from "./gt3Car.ts";
 import type { CarMaterials } from "./materials.ts";
 import { part, sideName, sides } from "./parts.ts";
-import { box, coil, rod } from "./shapes.ts";
-
-const at = (x: number, y: number, z: number) => new Vector3(x, y, z);
+import { at, box, coil, rod } from "./shapes.ts";
 
 /** The driver sits on the left; the passenger side, on the right, carries the ballast. */
 const DRIVER_Z = -0.36;

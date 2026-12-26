@@ -17,6 +17,9 @@ sources:
   - title: "The Technology Behind INDYCAR: From Hybrid Power to the Aeroscreen"
     publisher: INDYCAR
     url: https://www.indycar.com/Fan-Info/INDYCAR-101/Technology
+  - title: "What to Know About INDYCAR: From Race Control to Championship Points"
+    publisher: INDYCAR
+    url: https://www.indycar.com/Fan-Info/INDYCAR-101/Additional-Updates
 verified: false
 ---
 
@@ -36,6 +39,12 @@ The car is the same one everywhere, but its wings and settings change:
   for the straights.
 - **Road and street courses**: larger wings and the most downforce, for grip
   in tight corners.
+
+The engine's power changes too. It makes about 700 horsepower, depending on
+its turbo boost, the extra air pressure from the turbochargers. The limit is
+1.3 bar on superspeedways, and 1.5 bar on short ovals, on road and street
+courses and in qualifying for the Indianapolis 500. Push to pass raises it to
+1.65 bar.
 
 Some things belong to one kind of track only. The weight jacker, which lets
 the driver adjust the car's balance during a run, may be used only on ovals.

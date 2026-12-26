@@ -7,7 +7,6 @@ import {
   CylinderGeometry,
   SphereGeometry,
   TorusGeometry,
-  Vector3,
   type Mesh,
 } from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
@@ -26,13 +25,11 @@ import {
 } from "./geometry.ts";
 import type { CarMaterials } from "./materials.ts";
 import { part, sideName, sides } from "./parts.ts";
-import { box, coil } from "./shapes.ts";
+import { at, box, coil } from "./shapes.ts";
 import { AXLES, bodyTopAt } from "./prototypeCar.ts";
 import { TYRE_RADIUS } from "./running.ts";
 
 type Material = CarMaterials[keyof CarMaterials];
-
-const at = (x: number, y: number, z: number) => new Vector3(x, y, z);
 
 /** A cylinder of `radius` lying along x, from x0 to x1, at (y, z). */
 function alongX(

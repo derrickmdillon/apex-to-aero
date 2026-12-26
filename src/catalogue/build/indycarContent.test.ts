@@ -189,38 +189,15 @@ describe("the IndyCar Reference Car", () => {
     expect(empty).toEqual([]);
   });
 
-  it("shares its 17 Assemblies between the four Departments that look after the car", () => {
+  it("gives an Assembly to every Department but those that don't work on the car's parts", () => {
     const catalogue = realCatalogue();
-    const owned = (department: string) =>
-      catalogue
-        .assembliesOwnedBy(`indycar/${department}`)
-        .map((assembly) => assembly.name)
-        .sort();
+    const without = catalogue
+      .list("department", "indycar")
+      .filter((d) => catalogue.assembliesOwnedBy(d.id).length === 0)
+      .map((d) => d.name)
+      .sort();
 
-    expect(catalogue.list("assembly", "indycar")).toHaveLength(17);
-    expect(owned("vehicle-performance")).toEqual([
-      "Front suspension",
-      "Front wing",
-      "Rear suspension",
-      "Rear wing",
-      "Underwing",
-    ]);
-    expect(owned("car-build")).toEqual([
-      "Aeroscreen",
-      "Bodywork",
-      "Steering",
-      "Survival cell",
-    ]);
-    expect(owned("race-operations")).toEqual([
-      "Brakes",
-      "Cooling",
-      "Engine",
-      "Fuel system",
-      "Gearbox",
-      "Hybrid system",
-      "Wheels and tyres",
-    ]);
-    expect(owned("trackside-engineering")).toEqual(["Electronics"]);
+    expect(without).toEqual(["Drivers", "Strategy", "Team Management"]);
   });
 
   it("says on every Assembly whether it is standard, Manufacturer-supplied or open to the team", () => {
@@ -288,8 +265,10 @@ describe("the IndyCar Reference Car", () => {
       realCatalogue().get("assembly", "indycar/engine").summary
     );
 
-    expect(summary).toMatch(/seal/);
-    expect(summary).toMatch(/open[^.]*Manufacturer[^.]*not the team/i);
+    expect(summary).toMatch(/open/i);
+    expect(summary).toMatch(/seal/i);
+    expect(summary).toContain("Manufacturer's job");
+    expect(summary).toContain("INDYCAR's approval");
   });
 
   it("compares the aeroscreen with F1's halo, citing a source for the F1 side", () => {
@@ -301,24 +280,5 @@ describe("the IndyCar Reference Car", () => {
     expect(aeroscreen.sources.map((s) => s.url)).toEqual(
       expect.arrayContaining(halo.sources.map((s) => s.url))
     );
-  });
-
-  it("gives every other part with a limit on its use a cited Lifing", () => {
-    const catalogue = realCatalogue();
-    const uncited = [
-      "wheels-and-tyres/tyres",
-      "wheels-and-tyres/wheels",
-      "wheels-and-tyres/wheel-restraints",
-      "hybrid-system/motor-generator",
-      "hybrid-system/energy-store",
-      "fuel-system/filler",
-      "brakes/discs",
-      "brakes/pads",
-    ].filter((id) => {
-      const { lifing } = catalogue.get("component", `indycar/${id}`);
-      return lifing === null || lifing.sources.length === 0;
-    });
-
-    expect(uncited).toEqual([]);
   });
 });

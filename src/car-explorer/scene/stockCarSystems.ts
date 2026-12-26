@@ -12,9 +12,9 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import { strut } from "./geometry.ts";
 import type { CarMaterials } from "./materials.ts";
 import { part, sideName, sides } from "./parts.ts";
-import { box } from "./shapes.ts";
+import { at, box } from "./shapes.ts";
 import { tube, type Point } from "./geometry.ts";
-import { at, DRIVER_Z, greenhouseAt, lowerBodyAt } from "./stockCar.ts";
+import { DRIVER_Z, greenhouseAt, lowerBodyAt } from "./stockCar.ts";
 
 // Underwing --------------------------------------------------------------
 

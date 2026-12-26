@@ -81,6 +81,7 @@ import {
   buildIndycarGearboxCase,
   buildIndycarGears,
   buildIndycarLooms,
+  buildIndycarMarshallingLight,
   buildIndycarMasterCylinders,
   buildIndycarMotorGenerator,
   buildIndycarOilCooler,
@@ -228,7 +229,7 @@ export const indycarAssemblyModels: readonly AssemblyModel[] = [
       {
         id: "rear-attenuator",
         build: buildIndycarRearAttenuator,
-        open: [0.4, 0, 0],
+        open: [-0.35, 0, 0],
       },
     ],
   },
@@ -376,7 +377,7 @@ export const indycarAssemblyModels: readonly AssemblyModel[] = [
   },
   {
     id: "indycar/engine",
-    explode: [-0.55, 1.5, 0],
+    explode: [-0.4, 1.55, 0],
     components: [
       { id: "block", build: buildIndycarEngineBlock, open: [0, 0.1, 0] },
       {
@@ -396,7 +397,7 @@ export const indycarAssemblyModels: readonly AssemblyModel[] = [
   },
   {
     id: "indycar/hybrid-system",
-    explode: [-0.95, 1.5, 0],
+    explode: [-0.95, 1.55, 0],
     components: [
       {
         id: "motor-generator",
@@ -413,7 +414,7 @@ export const indycarAssemblyModels: readonly AssemblyModel[] = [
   },
   {
     id: "indycar/gearbox",
-    explode: [-0.5, 0.2, 0],
+    explode: [-1.4, 1.55, 0],
     components: [
       { id: "case", build: buildIndycarGearboxCase, open: [0, 0, 0] },
       { id: "gears", build: buildIndycarGears, open: [0.1, 0.32, 0] },
@@ -450,7 +451,7 @@ export const indycarAssemblyModels: readonly AssemblyModel[] = [
     explode: [-0.1, 2, 0],
     components: [
       { id: "fuel-cell", build: buildIndycarFuelCell, open: [0, 0, 0] },
-      { id: "collector", build: buildIndycarFuelCollector, open: [0.3, 0, 0] },
+      { id: "collector", build: buildIndycarFuelCollector, open: [0.5, 0, 0] },
       { id: "filler", build: buildIndycarFuelFiller, open: [0, 0.1, -0.15] },
       {
         id: "flow-sensor",
@@ -506,6 +507,11 @@ export const indycarAssemblyModels: readonly AssemblyModel[] = [
       { id: "sensors", build: buildIndycarSensors, open: [0, 0.05, 0] },
       { id: "looms", build: buildIndycarLooms, open: [0, 0, 0] },
       { id: "transponder", build: buildIndycarTransponder, open: [0.12, 0, 0] },
+      {
+        id: "marshalling-light",
+        build: buildIndycarMarshallingLight,
+        open: [0, 0.15, 0],
+      },
       { id: "rain-light", build: buildIndycarRainLight, open: [-0.1, 0, 0] },
     ],
   },

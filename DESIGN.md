@@ -334,9 +334,10 @@ one-lime-part rule.
   above the floor, whose surface sweeps up into a thin blade ahead of each
   rear tyre; bright five-spoke 15-inch wheels; and thin single-element wings
   with no flaps. Its hidden systems have no published sizes, so they are drawn
-  as recognisable shapes that stay inside the body. Of these only the exhaust
-  mouths, the fuel filler, the front wing's adjuster knob and the rain light
-  show on the assembled car. Clear screens use the
+  as recognisable shapes that stay inside the body. Of these the exhaust
+  mouths, the fuel filler, the front wing's adjuster knob, the rain light, the
+  radiator screens in the inlets and, through the aeroscreen, the cockpit
+  controls and dash light show on the assembled car. Clear screens use the
   `clear` material: 20% opaque, with no shadow, so the cockpit shows through.
 - **Lighting:** ACES Filmic tone mapping, an image-based studio environment
   generated in code (soft panels on a dim dome, no downloaded HDR), plus a

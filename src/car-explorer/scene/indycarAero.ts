@@ -270,16 +270,19 @@ export function buildIndycarUnderwingSideWalls(m: CarMaterials): Mesh[] {
 /** The skids under the centre of the floor, in a front and a rear length. */
 export function buildIndycarSkids(m: CarMaterials): Mesh[] {
   return [
-    ["front", 0.86, -0.1],
-    ["rear", -0.13, -1.15],
-  ].map(([name, from, to]) => {
-    const [a, b] = [Number(from), Number(to)];
-    return part(
+    { name: "front", from: 0.86, to: -0.1 },
+    { name: "rear", from: -0.13, to: -1.15 },
+  ].map(({ name, from, to }) =>
+    part(
       `skid-${name}`,
-      new BoxGeometry(a - b, 0.006, 0.2).translate((a + b) / 2, 0.029, 0),
+      new BoxGeometry(from - to, 0.006, 0.2).translate(
+        (from + to) / 2,
+        0.029,
+        0
+      ),
       m.metal
-    );
-  });
+    )
+  );
 }
 
 /** The flap along the underwing's trailing edge. */

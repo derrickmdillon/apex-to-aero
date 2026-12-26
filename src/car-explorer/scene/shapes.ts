@@ -13,6 +13,9 @@ import type { Point } from "./geometry.ts";
 import type { CarMaterials } from "./materials.ts";
 import { part } from "./parts.ts";
 
+/** A point in car space. */
+export const at = (x: number, y: number, z: number) => new Vector3(x, y, z);
+
 /** A rounded box of the given size, centred at `centre`, turned by `tilt` radians about z. */
 export function box(
   name: string,

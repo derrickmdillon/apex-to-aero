@@ -12,6 +12,9 @@ summary: |-
 
   **Extra sensors are limited at race events** to a fixed list. At a team's
   own tests it may add others, as long as INDYCAR can see the data.
+
+  The data system's display is on the steering wheel, and the Steering
+  Assembly explains it.
 sources: &s1
   - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
     publisher: INDYCAR
@@ -64,7 +67,8 @@ components:
     summary: >-
       The bundles of wire that link everything together. The engine's come
       from its Manufacturer and the chassis looms from approved makers, and
-      all must be used as supplied.
+      teams must use them as supplied. They may add only an extension to the
+      connector used to download data.
     sources: *s2
     verified: false
   - id: transponder
@@ -81,6 +85,13 @@ components:
       - title: "What to Know About INDYCAR: From Race Control to Championship Points"
         publisher: INDYCAR
         url: https://www.indycar.com/Fan-Info/INDYCAR-101/Additional-Updates
+    verified: false
+  - id: marshalling-light
+    name: Marshalling light
+    summary: >-
+      A light on the dash, part of the system INDYCAR uses to signal flags to
+      the Driver. It must be fitted where INDYCAR says.
+    sources: *s2
     verified: false
   - id: rain-light
     name: Rain light

@@ -35,8 +35,9 @@ components:
   - id: endplates
     name: Endplates
     summary: >-
-      The small upright plates at the wing's ends, a design used only on the
-      superspeedway wing. Their angle may differ from left to right.
+      The small upright plates at the wing's ends, each with a curved blade on
+      its outer side. This design is used only on the superspeedway wing. The
+      endplates' angle may differ from left to right.
     sources: *s1
     verified: false
   - id: adjuster

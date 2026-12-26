@@ -25,6 +25,7 @@ import {
 } from "./geometry.ts";
 import type { CarMaterials } from "./materials.ts";
 import { part, sideName, sides } from "./parts.ts";
+import { at } from "./shapes.ts";
 import { EIGHTEEN_INCH, TYRE_RADIUS, type WheelLayout } from "./running.ts";
 
 const SEGS = 72;
@@ -219,7 +220,6 @@ function tail(m: CarMaterials): Mesh[] {
 
 /** The steel roll cage inside the cabin, seen through the windows. */
 function rollCage(m: CarMaterials): Mesh[] {
-  const at = (x: number, y: number, z: number) => new Vector3(x, y, z);
   const hoop = -0.75;
   const front = 0.3;
   const perSide = sides.flatMap((side) => {

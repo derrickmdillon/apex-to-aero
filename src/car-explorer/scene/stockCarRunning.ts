@@ -4,10 +4,10 @@
 import { CylinderGeometry, TorusGeometry, Vector3, type Mesh } from "three";
 import type { CarMaterials } from "./materials.ts";
 import { part, sideName, sides } from "./parts.ts";
-import { coil } from "./shapes.ts";
+import { at, coil } from "./shapes.ts";
 import { tube } from "./geometry.ts";
 import { EIGHTEEN_INCH, type WheelLayout } from "./running.ts";
-import { AXLES, at, DRIVER_Z } from "./stockCar.ts";
+import { AXLES, DRIVER_Z } from "./stockCar.ts";
 
 const [FRONT_AXLE, REAR_AXLE] = AXLES;
 

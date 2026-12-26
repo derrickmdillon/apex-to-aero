@@ -47,21 +47,14 @@ components:
     verified: false
   - id: energy-store
     name: Energy store
-    summary: >-
+    summary: |-
       A set of 20 supercapacitors that hold the energy until the Driver wants
       it. They were chosen over a battery because they take in and give out
       energy faster: about 4.5 seconds is enough to fill and empty the store.
-    lifing:
-      summary: |-
-        The motor generator and energy store are lifed together, as one sealed
-        unit. Its miles are reported to INDYCAR, counted in the same way as an
-        engine's.
 
-        Its Supplier sets the mileage at which it may be changed out. A unit
-        may also be changed if it fails, or falls below the performance
-        INDYCAR requires. Every change needs INDYCAR's written approval.
-      sources: *s2
-    sources: *s3
+      It is sealed in one unit with the motor generator, whose Lifing covers
+      both.
+    sources: *s1
     verified: false
   - id: bellhousing
     name: Bellhousing
