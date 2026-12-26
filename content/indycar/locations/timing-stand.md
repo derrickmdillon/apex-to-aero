@@ -35,6 +35,12 @@ sources:
   - title: "IndyCar Trackside Engineer (General Motors job advert, removed July 2026)"
     publisher: Built In
     url: https://builtin.com/job/indycar-trackside-engineer/9657142
+  - title: "Performance Engineer - IndyCar - Mooresville"
+    publisher: Team Penske (via Motorsportjobs)
+    url: https://www.motorsportjobs.com/en/job/performance-engineer-indycar
+  - title: "INDYCAR Damper Technician"
+    publisher: Juncos Hollinger Racing
+    url: https://www.juncoshollinger.com/job-postings/mechanic-jhr2026-001-cxh75-5mtkp
 verified: false
 ---
 
@@ -50,6 +56,12 @@ Who works here varies from team to team. The main jobs are:
 - The **Data Engineer** looks after the car's data. At one real team, Team
   Penske, the job covers the sensors, the telemetry, the radios and the stand
   itself.
+
+Others may join them. A **Performance Engineer** goes through the live data with
+the Race Engineer. A 2025 advert from one real team, Juncos Hollinger
+Racing, has a damper technician work on the stand during sessions, so a
+**Damper Engineer** can be there too. So can a **Team Principal** who calls a
+car's strategy.
 
 The Manufacturer that supplies the engine has **engine engineers** of its own.
 They work closely with the team, but they are the Manufacturer's people, so

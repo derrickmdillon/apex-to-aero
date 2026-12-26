@@ -15,8 +15,8 @@ locations:
   # On the grandstand's roof.
   spotter-stand: [3.5, 1.64, 9.1]
 
-  # Past the back stretch, for remote-operations: [0.5, 0.02, -12.4]
+  remote-operations: [0.5, 0.02, -12.4]
 
-  # Past the back stretch, for race-shop: [-6, 0.02, -12.2]
+  race-shop: [-6, 0.02, -12.2]
 
-  # Past the back stretch, for ecosystem: [7.5, 0.02, -12.4]
+  ecosystem: [7.5, 0.02, -12.4]

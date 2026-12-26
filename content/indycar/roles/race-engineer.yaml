@@ -1,6 +1,6 @@
 name: Race Engineer
 department: trackside-engineering
-locations: [timing-stand, garage]
+locations: [timing-stand, garage, race-shop]
 comparableTo: []
 summary: >-
   Answers for the performance of one car. Before an event the Race Engineer

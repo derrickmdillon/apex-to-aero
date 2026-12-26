@@ -61,17 +61,6 @@ describe("the IndyCar Series content", () => {
 });
 
 describe("the IndyCar Series Journey at the track", () => {
-  it("starts at the car and cockpit, then goes to the garage, the timing stand and the spotter stand", () => {
-    const locations = realCatalogue().list("location", "indycar");
-
-    expect(locations.slice(0, 4).map((l) => l.id)).toEqual([
-      "indycar/cockpit",
-      "indycar/garage",
-      "indycar/timing-stand",
-      "indycar/spotter-stand",
-    ]);
-  });
-
   it("meets the Driver at the cockpit, and the Chief Mechanic and Mechanic in the garage", () => {
     expect(namesAt("indycar/cockpit")).toEqual(["Driver"]);
     expect(namesAt("indycar/garage")).toEqual(
@@ -144,5 +133,48 @@ describe("the IndyCar Series Journey at the track", () => {
     for (const term of ["push-to-pass", "weight-jacker", "aeroscreen"]) {
       expect(catalogue.whereTaught(`indycar/${term}`)).toContainEqual(cockpit);
     }
+  });
+});
+
+describe("the IndyCar Series Journey at the team's home base and beyond", () => {
+  it("moves outward from the car to the track, the home base and the Ecosystem", () => {
+    const locations = realCatalogue().list("location", "indycar");
+
+    expect(locations.map((l) => l.id)).toEqual([
+      "indycar/cockpit",
+      "indycar/garage",
+      "indycar/timing-stand",
+      "indycar/spotter-stand",
+      "indycar/remote-operations",
+      "indycar/race-shop",
+      "indycar/ecosystem",
+    ]);
+  });
+
+  it("meets the team's leaders, its Vehicle Performance engineers and the car's builders at the race shop", () => {
+    expect(namesAt("indycar/race-shop")).toEqual(
+      expect.arrayContaining([
+        "Team Principal",
+        "Team Manager",
+        "Technical Director",
+        "Performance Engineer",
+        "Damper Engineer",
+        "Simulation Engineer",
+        "Fabricator",
+        "Chief Mechanic",
+        "Mechanic",
+      ])
+    );
+  });
+
+  it("explains the engine lease, and the Manufacturers' own engineers, through the Manufacturers in the Ecosystem", () => {
+    const manufacturers = realCatalogue()
+      .list("ecosystem", "indycar")
+      .filter((entity) => entity.type === "manufacturer")
+      .map((entity) => plainText(entity.summary))
+      .join(" ");
+
+    expect(manufacturers).toContain("lease");
+    expect(manufacturers).toMatch(/engineers[^.]*not for them/);
   });
 });

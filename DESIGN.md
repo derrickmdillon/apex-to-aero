@@ -264,7 +264,11 @@ one-lime-part rule.
   row of people at their screens and a fuel tank beside it; in front, the
   car is in its pit box with its crew of seven round it. Its spotter stand,
   on the grandstand's roof, is two separate railed platforms, because the
-  500 requires two spotters. Its car is an open-wheel car
+  500 requires two spotters. Past the back stretch stand its race shop, cut
+  open to show three car bays, workbenches, upstairs offices and a practice
+  pit box; remote operations, an upper floor of engineers facing a wall of
+  monitors over the assembly bays; and an Ecosystem with two separate
+  Sanctioning Body buildings and two engine works. Its car is an open-wheel car
   with a clear, faintly blue aeroscreen, wide sidepods and small, low wings,
   so it isn't mistaken for the F1 car. The WEC board is a paddock like F1's;
   its garage is two bays side by side, the Hypercar in one and the LMGT3 car
