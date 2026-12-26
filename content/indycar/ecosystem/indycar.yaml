@@ -5,11 +5,15 @@ summary: >-
   writes the rulebook, and it alone may change it, even during an event.
   Since 2026 it hands the enforcing of those rules to INDYCAR Officiating,
   but it still interprets the testing, engine, powertrain and hybrid rules
-  itself.
+  itself. It also does the timing and scoring, from a transponder on each car
+  and antennas in the track.
 sources:
   - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
     publisher: INDYCAR
     url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+  - title: "What to Know About INDYCAR: From Race Control to Championship Points"
+    publisher: INDYCAR
+    url: https://www.indycar.com/Fan-Info/INDYCAR-101/Additional-Updates
   - title: "INDYCAR Announces Framework of Independent Officiating"
     publisher: INDYCAR
     url: https://www.indycar.com/news/2025/12/12-11-indycar-officiating

@@ -1,0 +1,26 @@
+name: Simulation Engineer
+department: vehicle-performance
+locations: [race-shop, remote-operations]
+comparableTo: []
+summary: >-
+  Builds and runs computer models of the car, so the team can try set-up changes
+  before it reaches the track. The models are checked against data from the real
+  car. In a driver-in-the-loop simulator, a real driver takes the wheel to
+  prepare for the next track, from a high-speed oval to a street circuit.
+  Both engine Manufacturers have had simulators for their teams to use, and one
+  real team is due to get its own in 2027.
+sources:
+  - title: "ECR Makes Major Investment in In-House Simulator Technology"
+    publisher: INDYCAR
+    url: https://www.indycar.com/news/2026/11/11-03-ecr-simulator
+  - title: "Performance Engineer - IndyCar - Mooresville"
+    publisher: Team Penske (via Motorsportjobs)
+    url: https://www.motorsportjobs.com/en/job/performance-engineer-indycar
+  - title: "Not a Game: New Honda Simulator Helps Drivers Prepare"
+    publisher: INDYCAR
+    url: https://www.indycar.com/news/2025/01/01-24-honda-simulator
+  # From 2021, and cited only for the job title.
+  - title: "IndyCar Math"
+    publisher: Mathematical Association of America
+    url: https://maa.org/math-values/indycar-math/
+verified: false

@@ -1,0 +1,21 @@
+name: Fabricator
+department: car-build
+locations: [race-shop]
+comparableTo: []
+summary: >-
+  Makes the metal parts a team is allowed to make for itself. Most of
+  the car must be used as supplied, so these are often small: a heel rest shaped
+  to one driver's feet, or a heat shield needed in a hurry. The Fabricator also
+  makes equipment, such as car stands and the racks and carts used in the pits,
+  cutting and bending sheet metal in the team's own workshop.
+sources:
+  - title: "IndyCar sponsorship gives fabrication industry exposure on a grand scale"
+    publisher: The Fabricator
+    url: https://www.thefabricator.com/thefabricator/article/shopmanagement/indycar-sponsorship-gives-fabrication-industry-exposure-on-a-grand-scale
+  - title: "The McLaren Racing Center: An In-Depth Tour"
+    publisher: McLaren
+    url: https://www.mclaren.com/racing/indycar/2026/tour-mclaren-racing-center/
+  - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+    publisher: INDYCAR
+    url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+verified: false

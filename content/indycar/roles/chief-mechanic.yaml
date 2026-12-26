@@ -1,6 +1,6 @@
 name: Chief Mechanic
 department: race-operations
-locations: [garage]
+locations: [garage, race-shop]
 comparableTo: []
 summary: >-
   Answers for one car. The rules require every entry to have a Chief

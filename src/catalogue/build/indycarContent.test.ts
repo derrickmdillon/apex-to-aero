@@ -98,3 +98,54 @@ describe("the IndyCar Series Journey at the track", () => {
     }
   });
 });
+
+describe("the IndyCar Series Journey at the team's home base and beyond", () => {
+  it("moves outward from the car to the track, the home base and the Ecosystem", () => {
+    const outward = [
+      "indycar/cockpit",
+      "indycar/garage",
+      "indycar/timing-stand",
+      "indycar/spotter-stand",
+      "indycar/remote-operations",
+      "indycar/race-shop",
+      "indycar/ecosystem",
+    ];
+    const visited = realCatalogue()
+      .list("location", "indycar")
+      .map((l) => l.id);
+
+    expect(visited).toEqual(outward.filter((id) => visited.includes(id)));
+    expect(visited.slice(-3)).toEqual(outward.slice(-3));
+  });
+
+  it("meets the team's leaders, its Vehicle Performance engineers and the car's builders at the race shop", () => {
+    const names = realCatalogue()
+      .rolesAt("indycar/race-shop")
+      .map((role) => role.name);
+
+    expect(names).toEqual(
+      expect.arrayContaining([
+        "Team Principal",
+        "Team Manager",
+        "Technical Director",
+        "Performance Engineer",
+        "Damper Engineer",
+        "Simulation Engineer",
+        "Fabricator",
+        "Chief Mechanic",
+        "Mechanic",
+      ])
+    );
+  });
+
+  it("explains the engine lease, and the Manufacturers' own engineers, through the Manufacturers in the Ecosystem", () => {
+    const manufacturers = realCatalogue()
+      .list("ecosystem", "indycar")
+      .filter((entity) => entity.type === "manufacturer")
+      .map((entity) => plainText(entity.summary))
+      .join(" ");
+
+    expect(manufacturers).toContain("lease");
+    expect(manufacturers).toContain("engineers");
+  });
+});

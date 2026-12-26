@@ -1,6 +1,6 @@
 name: Mechanic
 department: race-operations
-locations: [garage]
+locations: [garage, race-shop]
 comparableTo: []
 summary: >-
   Builds, adjusts, services and repairs one car. A Mechanic fits its
