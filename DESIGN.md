@@ -194,7 +194,7 @@ Inter Variable is self-hosted, so the app needs no font CDN.
   wide and 16px clear of the window's edges. It opens whole below its Term, or
   whole above it; when neither side has room it is shortened to the roomier
   one, and only the definition scrolls, between the Term's name and the
-  Dictionary link. On a window too low for a readable height (a phone on its
+  Dictionary link, over a hairline. On a window too low for a readable height (a phone on its
   side) it covers its Term. Opened from the keyboard, a definition that
   scrolls takes the focus, so the arrow keys read it.
 - **Terms in prose:** punctuation touching a Term (a comma, a possessive 's,
@@ -317,6 +317,8 @@ one-lime-part rule.
   and the board is framed a little higher so the button clears it.
 - **Performance:** the board draws on demand, while the camera flies or the
   marker spins, and not at all while its canvas is scrolled off screen.
+  Everything but the marker stands still, so blocks of one material are
+  merged into one draw (`StillBlocks`); a prop that moves goes outside it.
 - **Series Overview stage:** the Journey's first stage stays a text page;
   the same stage list and Next close it, and the diorama first appears when
   the Learner reaches the first Location.

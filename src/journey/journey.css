@@ -205,6 +205,13 @@
     gap: var(--space-xs);
   }
 
+  /* "Previous section" takes two lines, which leaves Next the wider button */
+  .step-controls .button:not(.button--primary) {
+    flex: none;
+    width: min-content;
+    text-align: center;
+  }
+
   .step-controls .button--primary {
     flex: 1;
     flex-wrap: wrap;

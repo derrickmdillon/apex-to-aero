@@ -1,7 +1,10 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useLayoutEffect, useMemo, useRef } from "react";
 import { Vector3 } from "three";
-import { createMaterials } from "./car-explorer/scene/materials.ts";
+import {
+  createMaterials,
+  type CarMaterials,
+} from "./car-explorer/scene/materials.ts";
 import { buildReferenceCar } from "./car-explorer/scene/referenceCar.ts";
 import {
   landingModelsOf,
@@ -27,9 +30,20 @@ function FirstFrame({ onFirstFrame }: { onFirstFrame: () => void }) {
   return null;
 }
 
+/**
+ * The Car Explorer's materials, with the clear screen drawn in one pass. It
+ * looks the same from where the hero stands, and saves compiling a shader,
+ * which would hold up the first draw.
+ */
+function createHomeMaterials(): CarMaterials {
+  const materials = createMaterials();
+  materials.clear.forceSinglePass = true;
+  return materials;
+}
+
 /** One Reference Car: its exterior Assemblies and contact shadow. */
 function HomeCar({ car }: { car: CarKey }) {
-  const materials = useMemo(() => createMaterials(), []);
+  const materials = useMemo(() => createHomeMaterials(), []);
   const model = useMemo(
     () => buildReferenceCar(landingModelsOf(car), materials),
     [car, materials]

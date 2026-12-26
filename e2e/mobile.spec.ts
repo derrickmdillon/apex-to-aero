@@ -222,6 +222,7 @@ test("the smallest phones (320px) don't scroll sideways on any screen", async ({
     "/car-explorer?component=f1/power-unit/turbocharger",
     "/journey/indycar",
     "/journey/indycar?department=indycar/trackside-engineering",
+    "/car-explorer/indycar?component=indycar/hybrid-system/motor-generator",
     "/journey/nascar-cup",
     "/journey/nascar-cup?department=nascar-cup/pit-crew",
     "/car-explorer/nascar-cup?component=nascar-cup/electronics/ecu",

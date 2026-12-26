@@ -19,6 +19,7 @@ import {
 import { Infield } from "./Infield.tsx";
 import { LocationProp } from "./LocationProp.tsx";
 import { Oval } from "./Oval.tsx";
+import { StillBlocks } from "./StillBlocks.tsx";
 
 /** How quickly the camera closes on its goal, per second (DESIGN.md). */
 const CAMERA_DAMPING = 1.8;
@@ -254,25 +255,27 @@ export default function Diorama({
         start={whole.target}
         onFirstFrame={onFirstFrame}
       />
-      <Ground board={board} />
-      {locations.map((id) => (
-        <group
-          key={id}
-          position={placeOf(board, id)}
-          onClick={(event) => {
-            if (onPick === null) return;
-            event.stopPropagation();
-            onPick(id);
-          }}
-          onPointerOver={(event) => {
-            event.stopPropagation();
-            setPointing(id);
-          }}
-          onPointerOut={() => setPointing((was) => (was === id ? null : was))}
-        >
-          <LocationProp locationId={id} />
-        </group>
-      ))}
+      <StillBlocks>
+        <Ground board={board} />
+        {locations.map((id) => (
+          <group
+            key={id}
+            position={placeOf(board, id)}
+            onClick={(event) => {
+              if (onPick === null) return;
+              event.stopPropagation();
+              onPick(id);
+            }}
+            onPointerOver={(event) => {
+              event.stopPropagation();
+              setPointing(id);
+            }}
+            onPointerOut={() => setPointing((was) => (was === id ? null : was))}
+          >
+            <LocationProp locationId={id} />
+          </group>
+        ))}
+      </StillBlocks>
       {place === null || current === null ? null : (
         <YouAreHere place={place} height={markerHeightOf(current)} />
       )}
