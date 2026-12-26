@@ -5,10 +5,8 @@
 import {
   BoxGeometry,
   CylinderGeometry,
-  Quaternion,
   SphereGeometry,
   TorusGeometry,
-  Vector3,
   type Mesh,
 } from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
@@ -27,27 +25,11 @@ import {
 } from "./geometry.ts";
 import type { CarMaterials } from "./materials.ts";
 import { part, sideName, sides } from "./parts.ts";
+import { at, box, coil } from "./shapes.ts";
 import { AXLES, bodyTopAt } from "./prototypeCar.ts";
 import { TYRE_RADIUS } from "./running.ts";
 
 type Material = CarMaterials[keyof CarMaterials];
-
-const at = (x: number, y: number, z: number) => new Vector3(x, y, z);
-
-/** A rounded box of the given size, centred at `centre`, turned by `tilt` radians about z. */
-function box(
-  name: string,
-  size: Point,
-  centre: Point,
-  material: Material,
-  tilt = 0
-): Mesh {
-  const radius = Math.min(0.01, ...size.map((s) => s / 3));
-  const geometry = new RoundedBoxGeometry(...size, 2, radius);
-  geometry.rotateZ(tilt);
-  geometry.translate(...centre);
-  return part(name, geometry, material);
-}
 
 /** A cylinder of `radius` lying along x, from x0 to x1, at (y, z). */
 function alongX(
@@ -444,23 +426,6 @@ function wishbones(
   });
 }
 
-/** A coil spring wound along the line from a to b. */
-function coil(name: string, a: Vector3, b: Vector3, m: CarMaterials): Mesh[] {
-  const axis = new Vector3().subVectors(b, a);
-  const turn = new Quaternion().setFromUnitVectors(
-    new Vector3(0, 0, 1),
-    axis.clone().normalize()
-  );
-  const turns = 6;
-  return Array.from({ length: turns }, (_, i) => {
-    const centre = a.clone().addScaledVector(axis, (i + 0.5) / turns);
-    const ring = new TorusGeometry(0.04, 0.007, 6, 24);
-    ring.applyQuaternion(turn);
-    ring.translate(centre.x, centre.y, centre.z);
-    return part(`${name}-coil-${i + 1}`, ring, m.rim);
-  });
-}
-
 /**
  * Inboard dampers lying along the car over an axle, with their springs, a
  * pushrod down to each lower wishbone and the anti-roll bar across.
@@ -481,6 +446,7 @@ function dampers(
         `spring-${s}`,
         front.clone().lerp(back, 0.15),
         front.clone().lerp(back, 0.65),
+        { radius: 0.04, wire: 0.007, turns: 6 },
         m
       ),
       part(

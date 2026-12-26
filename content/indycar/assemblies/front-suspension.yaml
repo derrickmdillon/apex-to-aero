@@ -1,0 +1,117 @@
+class: indycar
+name: Front suspension
+owner: vehicle-performance
+summary: |-
+  The parts that connect the front wheels to the car. Each wheel is held by
+  two wishbones. A pushrod carries its movement up to a rocker inside the
+  chassis, which works the damper and spring.
+
+  **Standard, except the dampers.** Teams must use the chassis supplier's
+  suspension parts, and may make only a few of them, such as the rockers and
+  anti-roll bars, to its approved drawings. The dampers are open to the team.
+  No suspension part may be controlled electronically, except the weight
+  jacker at the rear.
+
+  **Teams adjust it for each track.** The angles of the wheels, the ride
+  height, the springs and the dampers can all be changed. The rules also set a
+  slightly different width between the wheels for ovals than for road and
+  street courses.
+sources: &s1
+  - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+    publisher: INDYCAR
+    url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+  - title: "HI22TT Series: Honda's engine for the 2026 IndyCar Series"
+    publisher: Honda Racing
+    url: https://honda.racing/indy-car-series/machines/hi22tt-series-26
+  - title: "Inside INDYCAR Racing: What Makes the NTT INDYCAR SERIES Race Car Unique?"
+    publisher: INDYCAR
+    url: https://www.indycar.com/Fan-Info/INDYCAR-101/Cars
+verified: false
+components:
+  - id: wishbones
+    name: Wishbones
+    summary: >-
+      The V-shaped arms, one above the other, that hold each wheel to the
+      chassis. They must be used as supplied.
+    sources: &s2
+      - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+        publisher: INDYCAR
+        url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+      - title: "HI22TT Series: Honda's engine for the 2026 IndyCar Series"
+        publisher: Honda Racing
+        url: https://honda.racing/indy-car-series/machines/hi22tt-series-26
+    verified: false
+  - id: pushrods
+    name: Pushrods
+    summary: >-
+      The rods that run from the wheel up to the rocker. Teams may design
+      their own rod ends. A sensor on the rod can measure the load passing
+      through it.
+    sources: &s3
+      - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+        publisher: INDYCAR
+        url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+    verified: false
+  - id: rockers
+    name: Rockers
+    summary: >-
+      The pivots that pass the pushrod's movement on to the damper. A team may
+      make its own, but only to the approved drawing and in the same material.
+    sources: *s3
+    verified: false
+  - id: dampers
+    name: Dampers
+    summary: |-
+      Devices that use hydraulic fluid to take energy out of the suspension's
+      movement. Their design is open to the team.
+
+      There are limits. Each corner has exactly one, which must fit a set
+      space and work independently of the others, and the Driver may not
+      adjust it from the cockpit. Separate mass dampers are not allowed.
+    sources: *s3
+    verified: false
+  - id: springs
+    name: Springs
+    summary: >-
+      One coil spring to each corner, made of round steel wire. Carbon and
+      titanium are banned. The springs are designed to be changed quickly.
+    sources: *s2
+    verified: false
+  - id: third-spring
+    name: Third spring
+    summary: >-
+      An extra spring that both front wheels share, on a shaft of its own. The
+      team may choose the spring, but may not add a third damper.
+    sources: *s3
+    verified: false
+  - id: anti-roll-bar
+    name: Anti-roll bar
+    summary: |-
+      A bar that links the left and right suspension and resists the car's
+      roll in a corner. The Driver can adjust it with a lever in the cockpit,
+      which changes the car's balance.
+
+      A team may make the bar to the approved drawing, and design its own
+      adjuster if INDYCAR approves it. In 2026 one real team, Arrow McLaren,
+      replaced an aluminium anti-roll bar lever with a composite one and saved
+      64 grams a car. It didn't say whether that lever works the front bar or
+      the rear.
+    sources: &s4
+      - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+        publisher: INDYCAR
+        url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+      - title: "Engineering the Margins of Victory"
+        publisher: McLaren
+        url: https://www.mclaren.com/racing/indycar/2026/engineering-the-margins-of-victory/
+      - title: "IndyCar racing returns to Phoenix Raceway for 1st time since 2018"
+        publisher: Cronkite News
+        url: https://cronkitenews.azpbs.org/2026/03/06/indycar-phoenix-raceway-return-2018/
+    verified: false
+  - id: uprights-and-hubs
+    name: Uprights and hubs
+    summary: >-
+      The parts at the outer end of the suspension that carry the wheel. They
+      must be used as supplied, though teams may treat or coat the bearings
+      inside.
+    sources: *s3
+    verified: false

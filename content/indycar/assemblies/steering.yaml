@@ -1,0 +1,65 @@
+class: indycar
+name: Steering
+owner: car-build
+summary: |-
+  The parts that turn the front wheels, from the steering wheel to the arms at
+  each side.
+
+  **Standard, except the steering wheel's electronics.** The rack and the
+  steering arms come from the chassis supplier. Teams may choose from its
+  options but may not make their own. They may design the steering wheel's
+  electronics themselves, around the standard display.
+
+  **There is no power steering,** so turning the wheel takes strength. INDYCAR
+  says the effort can be intense, especially on road and street courses with
+  tight corners.
+sources: &s1
+  - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+    publisher: INDYCAR
+    url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+  - title: "Why INDYCAR Is Different: From Street Circuits to High-Speed Ovals"
+    publisher: INDYCAR
+    url: https://www.indycar.com/Fan-Info/INDYCAR-101/What-Makes-INDYCAR-Different
+verified: false
+components:
+  - id: steering-wheel
+    name: Steering wheel
+    summary: |-
+      Where the Driver works most of the car's controls: the pit lane speed
+      limiter, the engine map and the hybrid system, with push to pass on road
+      and street courses and the weight jacker on ovals. Paddles behind it
+      change gear.
+
+      The display must show certain flags. Teams may lengthen the paddles.
+    sources: &s2
+      - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+        publisher: INDYCAR
+        url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+      - title: "A Beginner's Guide to INDYCAR: Key Terms Every Fan Should Know"
+        publisher: INDYCAR
+        url: https://www.indycar.com/Fan-Info/INDYCAR-101/Glossary
+    verified: false
+  - id: quick-release
+    name: Quick release
+    summary: >-
+      The coupling that lets the wheel come off its shaft. The rules require
+      one, and only approved designs may be used.
+    sources: &s3
+      - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+        publisher: INDYCAR
+        url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+    verified: false
+  - id: rack-and-pinion
+    name: Rack and pinion
+    summary: >-
+      The gears that turn the steering wheel's rotation into movement from
+      side to side. The supplier offers more than one, so a team can choose.
+    sources: *s3
+    verified: false
+  - id: steering-arms
+    name: Steering arms
+    summary: >-
+      The links that carry the rack's movement to the front wheels. They must
+      be the chassis supplier's.
+    sources: *s3
+    verified: false

@@ -1,7 +1,7 @@
 // The IndyCar Reference Car's wheels, suspension, steering and brakes. Its
 // 15-inch wheels are smaller than the F1 car's, with much wider rears.
 // Car axes: x forward, y up, z to the right. Units are metres.
-import { CylinderGeometry, Vector3, type Mesh } from "three";
+import { BoxGeometry, CylinderGeometry, Vector3, type Mesh } from "three";
 import { strut, tube, type Point } from "./geometry.ts";
 import type { CarMaterials } from "./materials.ts";
 import { part, sideName, sides } from "./parts.ts";
@@ -14,6 +14,7 @@ import {
   type SpokeDesign,
   type WheelLayout,
 } from "./running.ts";
+import { at, box, coil, rod, type Winding } from "./shapes.ts";
 
 /** Where the axles sit: a 3.05 m wheelbase, inside the 2.985 to 3.086 m allowed. */
 export const AXLES = { front: 1.45, rear: -1.6 } as const;
@@ -66,7 +67,9 @@ const frontPushrod: Link = [
   [AXLES.front, 0.2, 0.66],
   [1.38, 0.52, 0.18],
 ];
-const trackRod: Link = ["track-rod", [1.6, 0.27, 0.17], [1.58, 0.28, 0.69]];
+/** The right-hand end of the steering rack, where a track rod joins it. */
+export const RACK_END: Point = [1.6, 0.27, 0.17];
+const trackRod: Link = ["track-rod", RACK_END, [1.58, 0.28, 0.69]];
 
 const rearWishbones: readonly Link[] = [
   ["lower-wishbone-front-leg", [-1.22, 0.17, 0.18], rearHubs.lower],
@@ -93,9 +96,32 @@ export function buildIndycarFrontPushrods(m: CarMaterials): Mesh[] {
   return members([frontPushrod], m);
 }
 
-/** Front uprights, which carry the wheel and brake. */
+/** An axle's uprights, each with the hub that carries its wheel. */
+function uprightsAndHubs(axle: "front" | "rear", m: CarMaterials): Mesh[] {
+  const { x, z, tyreRadius } = indycarWheels[axle];
+  const upright = (axle === "front" ? frontHubs : rearHubs).lower;
+  const face = upright[2] + 0.055;
+  const hub = (name: string, radius: number, from: number, to: number) =>
+    sides.map((side) =>
+      rod(
+        `${axle}-${name}-${sideName(side)}`,
+        at(x, tyreRadius, from * side),
+        at(x, tyreRadius, to * side),
+        radius,
+        m.metal
+      )
+    );
+  return [
+    ...uprights(upright, UPRIGHT, m),
+    ...hub("bearing-housing", 0.062, face - 0.06, face + 0.012),
+    ...hub("hub", 0.034, face, z + 0.03),
+    ...hub("hub-flange", 0.055, z - 0.005, z + 0.007),
+  ];
+}
+
+/** Front uprights and hubs, which carry the wheel and brake. */
 export function buildIndycarFrontUprights(m: CarMaterials): Mesh[] {
-  return uprights(frontHubs.lower, UPRIGHT, m);
+  return uprightsAndHubs("front", m);
 }
 
 /** Rear upper and lower wishbones, both sides. */
@@ -113,19 +139,244 @@ export function buildIndycarToeLinks(m: CarMaterials): Mesh[] {
   return members([toeLink], m);
 }
 
-/** Rear uprights. */
+/** Rear uprights and hubs. */
 export function buildIndycarRearUprights(m: CarMaterials): Mesh[] {
-  return uprights(rearHubs.lower, UPRIGHT, m);
+  return uprightsAndHubs("rear", m);
 }
 
-/** The track rods, from the rack out to the front uprights. */
-export function buildIndycarTrackRods(m: CarMaterials): Mesh[] {
-  return members([trackRod], m);
+/** The links from the rack, and the arms on the uprights they turn. */
+export function buildIndycarSteeringArms(m: CarMaterials): Mesh[] {
+  const [, , [x, y, z]] = trackRod;
+  return [
+    ...members([trackRod], m),
+    ...sides.map((side) =>
+      box(
+        `steering-arm-${sideName(side)}`,
+        [x - AXLES.front, 0.03, 0.02],
+        [(x + AXLES.front) / 2, y, (z + 0.012) * side],
+        m.metal
+      )
+    ),
+  ];
 }
 
-/** The steering wheel, inside the cockpit behind the aeroscreen. */
+/** The steering wheel inside the cockpit, with the gear paddles behind it. */
 export function buildIndycarSteeringWheel(m: CarMaterials): Mesh[] {
-  return buildSteeringWheel([0.5, 0.58, 0], m);
+  const [x, y] = [0.5, 0.58];
+  return [
+    ...buildSteeringWheel([x, y, 0], m),
+    ...sides.map((side) =>
+      box(
+        `shift-paddle-${sideName(side)}`,
+        [0.005, 0.05, 0.05],
+        [x + 0.035, y + 0.005, 0.085 * side],
+        m.carbon,
+        -0.35
+      )
+    ),
+  ];
+}
+
+/**
+ * The inboard end of one axle's suspension, on the right: a rocker that the
+ * pushrod turns, and a damper from it to the chassis with a spring round it.
+ * The third spring joins the two rockers' work on the centre line, and the
+ * anti-roll bar ties them together.
+ */
+interface Inboard {
+  readonly axle: "front" | "rear";
+  readonly rocker: Point;
+  readonly damper: readonly [Point, Point];
+  readonly third: readonly [Point, Point];
+  readonly bar: Point;
+}
+
+const frontInboard: Inboard = {
+  axle: "front",
+  rocker: [1.38, 0.495, 0.13],
+  damper: [
+    [1.36, 0.485, 0.1],
+    [1.12, 0.485, 0.11],
+  ],
+  third: [
+    [1.36, 0.485, 0],
+    [1.16, 0.485, 0],
+  ],
+  bar: [1.5, 0.43, 0.15],
+};
+
+const rearInboard: Inboard = {
+  axle: "rear",
+  rocker: [-1.45, 0.385, 0.09],
+  damper: [
+    [-1.42, 0.39, 0.072],
+    [-1.16, 0.41, 0.09],
+  ],
+  third: [
+    [-1.42, 0.415, 0],
+    [-1.2, 0.43, 0],
+  ],
+  bar: [-1.12, 0.405, 0.1],
+};
+
+const cornerSpring: Winding = { radius: 0.03, wire: 0.005, turns: 7 };
+const thirdSpringWinding: Winding = { radius: 0.022, wire: 0.004, turns: 7 };
+
+const mirrored = ([x, y, z]: Point, side: 1 | -1) =>
+  new Vector3(x, y, z * side);
+
+function rockers({ axle, rocker, damper }: Inboard, m: CarMaterials): Mesh[] {
+  return sides.flatMap((side) => {
+    const centre = mirrored(rocker, side);
+    return [
+      part(
+        `${axle}-rocker-${sideName(side)}`,
+        new BoxGeometry(0.03, 0.05, 0.075).translate(
+          centre.x,
+          centre.y,
+          centre.z
+        ),
+        m.metal
+      ),
+      rod(
+        `${axle}-rocker-pivot-${sideName(side)}`,
+        centre,
+        mirrored(damper[0], side),
+        0.012,
+        m.rim
+      ),
+    ];
+  });
+}
+
+function dampers({ axle, damper: [a, b] }: Inboard, m: CarMaterials): Mesh[] {
+  return sides.flatMap((side) => {
+    const s = sideName(side);
+    const from = mirrored(a, side);
+    const to = mirrored(b, side);
+    return [
+      rod(`${axle}-damper-rod-${s}`, from, to, 0.007, m.metal),
+      rod(
+        `${axle}-damper-body-${s}`,
+        from.clone().lerp(to, 0.42),
+        to,
+        0.019,
+        m.carbonMatte
+      ),
+      rod(
+        `${axle}-damper-adjuster-${s}`,
+        from.clone().lerp(to, 0.9),
+        from.clone().lerp(to, 0.97),
+        0.023,
+        m.metal
+      ),
+    ];
+  });
+}
+
+function springs({ axle, damper: [a, b] }: Inboard, m: CarMaterials): Mesh[] {
+  return sides.flatMap((side) => {
+    const from = mirrored(a, side);
+    const to = mirrored(b, side);
+    return coil(
+      `${axle}-spring-${sideName(side)}`,
+      from.clone().lerp(to, 0.12),
+      from.clone().lerp(to, 0.75),
+      cornerSpring,
+      m
+    );
+  });
+}
+
+function thirdSpring({ axle, third: [a, b] }: Inboard, m: CarMaterials) {
+  const from = new Vector3(...a);
+  const to = new Vector3(...b);
+  return [
+    rod(`${axle}-third-spring-shaft`, from, to, 0.008, m.metal),
+    ...coil(
+      `${axle}-third-spring`,
+      from.clone().lerp(to, 0.1),
+      from.clone().lerp(to, 0.9),
+      thirdSpringWinding,
+      m
+    ),
+  ];
+}
+
+function antiRollBar({ axle, bar, rocker }: Inboard, m: CarMaterials): Mesh[] {
+  return [
+    rod(
+      `${axle}-anti-roll-bar`,
+      mirrored(bar, 1),
+      mirrored(bar, -1),
+      0.011,
+      m.metal
+    ),
+    ...sides.map((side) =>
+      rod(
+        `${axle}-anti-roll-bar-blade-${sideName(side)}`,
+        mirrored(bar, side),
+        mirrored(rocker, side),
+        0.006,
+        m.metal
+      )
+    ),
+  ];
+}
+
+/** Front rockers, which turn the pushrods' movement into the dampers'. */
+export const buildIndycarFrontRockers = (m: CarMaterials) =>
+  rockers(frontInboard, m);
+/** Front dampers, one to each corner, lying along the top of the chassis. */
+export const buildIndycarFrontDampers = (m: CarMaterials) =>
+  dampers(frontInboard, m);
+/** The coil spring round each front damper. */
+export const buildIndycarFrontSprings = (m: CarMaterials) =>
+  springs(frontInboard, m);
+/** The front third spring, on the centre line between the dampers. */
+export const buildIndycarFrontThirdSpring = (m: CarMaterials) =>
+  thirdSpring(frontInboard, m);
+/** The front anti-roll bar, across the chassis between the rockers. */
+export const buildIndycarFrontAntiRollBar = (m: CarMaterials) =>
+  antiRollBar(frontInboard, m);
+
+/** Rear rockers, above the gearbox. */
+export const buildIndycarRearRockers = (m: CarMaterials) =>
+  rockers(rearInboard, m);
+/** Rear dampers, one to each corner, lying along the top of the gearbox. */
+export const buildIndycarRearDampers = (m: CarMaterials) =>
+  dampers(rearInboard, m);
+/** The coil spring round each rear damper. */
+export const buildIndycarRearSprings = (m: CarMaterials) =>
+  springs(rearInboard, m);
+/** The rear third spring, on the centre line between the dampers. */
+export const buildIndycarRearThirdSpring = (m: CarMaterials) =>
+  thirdSpring(rearInboard, m);
+/** The rear anti-roll bar, across the car above the gearbox. */
+export const buildIndycarRearAntiRollBar = (m: CarMaterials) =>
+  antiRollBar(rearInboard, m);
+
+/** The one weight jacker, on the end of the right rear damper. */
+export function buildIndycarWeightJacker(m: CarMaterials): Mesh[] {
+  const [a, b] = rearInboard.damper;
+  const from = new Vector3(...a);
+  const to = new Vector3(...b);
+  return [
+    rod(
+      "weight-jacker",
+      from.clone().lerp(to, 0.77),
+      from.clone().lerp(to, 0.88),
+      0.031,
+      m.metal
+    ),
+    rod(
+      "weight-jacker-ring",
+      from.clone().lerp(to, 0.8),
+      from.clone().lerp(to, 0.83),
+      0.034,
+      m.rim
+    ),
+  ];
 }
 
 /**
@@ -135,7 +386,7 @@ export function buildIndycarSteeringWheel(m: CarMaterials): Mesh[] {
 export const fiveTwinSpokes: SpokeDesign = (wheel, m) => {
   const face = -wheel.width / 2;
   const reach = 0.212 * rimScale(wheel);
-  const at = (angle: number, radius: number, y: number) =>
+  const polar = (angle: number, radius: number, y: number) =>
     new Vector3(Math.cos(angle) * radius, y, Math.sin(angle) * radius);
   const lip = new CylinderGeometry(
     reach + 0.016,
@@ -148,11 +399,11 @@ export const fiveTwinSpokes: SpokeDesign = (wheel, m) => {
   lip.scale(1, -1, 1).translate(0, face + 0.05, 0);
   const spokes = Array.from({ length: 5 }, (_, i) => {
     const a = (i / 5) * Math.PI * 2 + Math.PI / 2;
-    const fork = at(a, 0.095, face + 0.052);
+    const fork = polar(a, 0.095, face + 0.052);
     return [
-      strut(at(a, 0.04, face + 0.04), fork, 0.058, 0.026),
+      strut(polar(a, 0.04, face + 0.04), fork, 0.058, 0.026),
       ...[-0.27, 0.27].map((turn) =>
-        strut(fork, at(a + turn, reach, face + 0.07), 0.03, 0.022)
+        strut(fork, polar(a + turn, reach, face + 0.07), 0.03, 0.022)
       ),
     ].map((geometry, k) => part(`spoke-${i + 1}-${k + 1}`, geometry, m.metal));
   });

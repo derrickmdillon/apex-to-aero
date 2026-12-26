@@ -5,7 +5,6 @@
 // Car axes: x forward, y up, z to the right. Units are metres.
 import {
   CatmullRomCurve3,
-  CylinderGeometry,
   Vector3,
   type BufferGeometry,
   type Mesh,
@@ -141,8 +140,9 @@ function bar(
 
 /**
  * The titanium frame: a heavy loop round the top that runs back into the
- * roll hoop, a rail round the base, a slim pillar up the middle, and solid
- * sides behind the clear screen that join the loop to the chassis.
+ * roll hoop, a rail round the base, a slim pillar up the middle, solid sides
+ * behind the clear screen that join the loop to the chassis, and a flange that
+ * closes the gap between the rail and the chassis below it.
  */
 export function buildAeroscreenFrame(m: CarMaterials): Mesh[] {
   const pillarFoot = onEdge(base, 0).add(new Vector3(-0.035, 0, 0));
@@ -154,7 +154,16 @@ export function buildAeroscreenFrame(m: CarMaterials): Mesh[] {
       m.paintDoubleSided
     )
   );
+  // Down from the rail and slightly inwards, until it is inside the chassis.
+  const flange = surfaceSheet(96, 4, (u, v) => {
+    const p = onEdge(base, 2 * u - 1);
+    const inwards = new Vector3(0.1 - p.x, 0, -p.z).normalize();
+    return p
+      .addScaledVector(inwards, 0.004 + 0.016 * v)
+      .add(new Vector3(0, -0.12 * v, 0));
+  });
   return [
+    part("aeroscreen-lower-flange", flange, m.paintDoubleSided),
     bar(
       "aeroscreen-loop",
       top,
@@ -185,7 +194,8 @@ export function buildAeroscreenTearOffs(m: CarMaterials): Mesh[] {
 
 /**
  * The inlet at the foot of the screen, a low cowl that rises out of the
- * chassis top with a slot at its front, and the two tubes in the nose.
+ * chassis top with a slot at its front. The nose cap's ducts are left out:
+ * the rules don't allow them in the superspeedway setup.
  */
 export function buildAeroscreenCoolingInlets(m: CarMaterials): Mesh[] {
   const cowl = stationLoft(
@@ -198,17 +208,5 @@ export function buildAeroscreenCoolingInlets(m: CarMaterials): Mesh[] {
     0.9,
     { steps: 16, segs: 72, capStart: true, capEnd: true }
   );
-  const tubes = sides.map((side) =>
-    part(
-      `nose-cooling-tube-${sideName(side)}`,
-      new CylinderGeometry(0.014, 0.014, 0.05, 24)
-        .rotateZ(Math.PI / 2)
-        .translate(2.68, 0.196, 0.055 * side),
-      m.void
-    )
-  );
-  return [
-    part("aeroscreen-cooling-inlet", cowl, [m.paint, m.void, m.paint]),
-    ...tubes,
-  ];
+  return [part("aeroscreen-cooling-inlet", cowl, [m.paint, m.void, m.paint])];
 }

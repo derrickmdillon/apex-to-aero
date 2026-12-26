@@ -12,25 +12,9 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import { strut } from "./geometry.ts";
 import type { CarMaterials } from "./materials.ts";
 import { part, sideName, sides } from "./parts.ts";
+import { at, box } from "./shapes.ts";
 import { tube, type Point } from "./geometry.ts";
-import { at, DRIVER_Z, greenhouseAt, lowerBodyAt } from "./stockCar.ts";
-
-type Material = CarMaterials[keyof CarMaterials];
-
-/** A rounded box of the given size, centred at `centre`, turned by `tilt` radians about z. */
-function box(
-  name: string,
-  size: Point,
-  centre: Point,
-  material: Material,
-  tilt = 0
-): Mesh {
-  const radius = Math.min(0.01, ...size.map((s) => s / 3));
-  const geometry = new RoundedBoxGeometry(...size, 2, radius);
-  geometry.rotateZ(tilt);
-  geometry.translate(...centre);
-  return part(name, geometry, material);
-}
+import { DRIVER_Z, greenhouseAt, lowerBodyAt } from "./stockCar.ts";
 
 // Underwing --------------------------------------------------------------
 

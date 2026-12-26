@@ -6,7 +6,6 @@
 // photographs, as proportions only (docs/research/indycar.md).
 // Car axes: x forward, y up, z to the right. Units are metres.
 import {
-  BoxGeometry,
   BufferGeometry,
   CatmullRomCurve3,
   TubeGeometry,
@@ -87,6 +86,75 @@ export function buildIndycarMonocoque(m: CarMaterials): Mesh[] {
       "monocoque",
       loft(JOINTS.nose, JOINTS.cockpitBack, false, false),
       m.paintShaded
+    ),
+  ];
+}
+
+/**
+ * A patch of the centre section's skin, `lift` proud of it, between two places
+ * along the car. `around` runs from the bottom (0) up the right-hand side to
+ * the top (0.5) and down the left.
+ */
+function spinePatch(
+  [from, to]: readonly [number, number],
+  around: readonly [number, number],
+  lift: number
+): (u: number, v: number) => Vector3 {
+  const section = sectionAlong(spine);
+  return (u, v) => {
+    const x = from + (to - from) * u;
+    const at = section(x);
+    const ring = sectionRing(at, x, 480).points;
+    const place = Math.round((around[0] + (around[1] - around[0]) * v) * 480);
+    const p = ring[place % 480] ?? new Vector3(x, at.mid, 0);
+    const out = new Vector3(0, p.y - at.mid, p.z).normalize();
+    return p.clone().addScaledVector(out, lift);
+  };
+}
+
+/**
+ * The anti-intrusion panels on the chassis sides, beside the driver: painted
+ * and blended in, so they only show once the survival cell is open.
+ */
+export function buildIndycarAntiIntrusionPanels(m: CarMaterials): Mesh[] {
+  return sides.map((side) => {
+    const around = side > 0 ? ([0.15, 0.28] as const) : ([0.72, 0.85] as const);
+    const geometry = surfaceSheet(
+      32,
+      16,
+      spinePatch([-0.12, 0.5], around, 0.002)
+    );
+    return part(
+      `anti-intrusion-panel-${sideName(side)}`,
+      geometry,
+      m.paintDoubleSided
+    );
+  });
+}
+
+/** Where the damper cover lies, between the nose and the aeroscreen. */
+const DAMPER_COVER = { front: 1.6, back: 1.21 } as const;
+
+/** The cover over the front dampers, flush with the top of the chassis. */
+export function buildIndycarDamperCover(m: CarMaterials): Mesh[] {
+  const at = spinePatch(
+    [DAMPER_COVER.front, DAMPER_COVER.back],
+    [0.4, 0.6],
+    0.0015
+  );
+  const steps = Array.from({ length: 24 }, (_, i) => i / 24);
+  const outline = [
+    ...steps.map((t) => at(t, 0)),
+    ...steps.map((t) => at(1, t)),
+    ...steps.map((t) => at(1 - t, 1)),
+    ...steps.map((t) => at(0, 1 - t)),
+  ];
+  return [
+    part("damper-cover", surfaceSheet(32, 32, at), m.paintDoubleSided),
+    part(
+      "damper-cover-shut-line",
+      new TubeGeometry(new CatmullRomCurve3(outline, true), 240, 0.0018, 5),
+      m.seam
     ),
   ];
 }
@@ -477,19 +545,48 @@ export function buildIndycarMirrors(m: CarMaterials): Mesh[] {
   });
 }
 
-/** The radiators, seen through the sidepod inlets. */
-export function buildIndycarRadiators(m: CarMaterials): Mesh[] {
-  return sides.flatMap((side) =>
-    Array.from({ length: 9 }, (_, i) =>
-      part(
-        `radiator-fin-${sideName(side)}-${i + 1}`,
-        new BoxGeometry(0.01, 0.006, 0.26).translate(
-          0.32,
-          0.17 + i * 0.034,
-          0.43 * side
-        ),
-        m.rim
+/** Height of the stability wickers, and of the lower ones on the damper cover. */
+const WICKER = { ramp: 0.0125, cover: 0.0095 } as const;
+
+/** A low, thin strip standing on a surface along the car, tapered at its ends. */
+function wicker(
+  name: string,
+  from: number,
+  to: number,
+  height: number,
+  foot: (x: number) => Vector3,
+  m: CarMaterials
+): Mesh {
+  const strip = surfaceSheet(40, 1, (u, v) => {
+    const taper = Math.min(1, u * 8, (1 - u) * 8);
+    return foot(from + (to - from) * u).add(
+      new Vector3(0, -0.002 + (height * taper + 0.002) * v, 0)
+    );
+  });
+  return part(name, strip, m.duct);
+}
+
+/** The stability wickers: a strip on each tyre ramp and on the damper cover. */
+export function buildIndycarStabilityWickers(m: CarMaterials): Mesh[] {
+  const crown = sectionAlong(spine);
+  return [
+    ...sides.map((side) =>
+      wicker(
+        `stability-wicker-ramp-${sideName(side)}`,
+        -0.62,
+        -1.04,
+        WICKER.ramp,
+        (x) => new Vector3(x, podUpper(x, 0.66), 0.66 * side),
+        m
       )
-    )
-  );
+    ),
+    wicker(
+      "stability-wicker-damper-cover",
+      DAMPER_COVER.front - 0.02,
+      DAMPER_COVER.back + 0.02,
+      WICKER.cover,
+      (x) => new Vector3(x, crown(x).top + 0.002, 0),
+      m
+    ),
+  ];
 }

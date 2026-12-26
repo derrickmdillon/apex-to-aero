@@ -6,9 +6,14 @@ summary: |-
   the driver from debris and from frontal impacts, and INDYCAR calls the
   aeroscreen a defining feature of its modern cars.
 
-  **Standard.** Every car has the same aeroscreen, and teams must use it and
-  its parts as supplied. They may paint or wrap the frame, but may not add
-  anything between it and the chassis it bolts to.
+  **Standard.** Teams must use the aeroscreen and its parts as supplied. They
+  may paint or wrap the frame, but may not add anything between it and the
+  chassis it bolts to.
+
+  **The setup changes with the track.** At the Indianapolis 500 every car must
+  have the standard-weight screen. On short ovals, and on road and street
+  courses, a lightweight screen is mandatory instead, along with more cooling
+  ducts.
 
   **Different from F1's halo.** The halo is an open frame: a hoop around the
   driver's head on a single front pillar. The aeroscreen has a clear screen
@@ -59,8 +64,9 @@ components:
   - id: cooling-inlets
     name: Cooling inlets
     summary: >-
-      The openings that let cooling air in: tubes in the nose, and an inlet in
-      the cover ahead of the screen. Teams may fit filters inside them. A
-      separate duct must feed air to the driver's helmet.
+      The opening in the cover ahead of the screen that lets in cooling air.
+      Teams may fit a filter inside it. A separate duct must feed air to the
+      driver's helmet. The ducts in the nose cap used at other tracks aren't
+      allowed at the Indianapolis 500, so this car has none.
     sources: *indycar
     verified: false

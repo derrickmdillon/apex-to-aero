@@ -1,0 +1,66 @@
+class: indycar
+name: Hybrid system
+owner: race-operations
+summary: |-
+  The unit that stores energy and gives it back as extra power. It fits inside
+  the bellhousing, between the engine and the gearbox. "Push to pass and the
+  hybrid system" in the Series Overview explains how the Driver uses it.
+
+  **Standard.** The system is low-voltage, and the same on every car. The team
+  fits it but may not modify it, and may not break its seals without INDYCAR's
+  approval.
+
+  **INDYCAR limits its use.** It sets how much energy a car may use in a lap,
+  and can change the limit after a practice session. On ovals it may also
+  limit how hard the system recovers energy.
+sources: &s1
+  - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+    publisher: INDYCAR
+    url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+  - title: "HI22TT Series: Honda's engine for the 2026 IndyCar Series"
+    publisher: Honda Racing
+    url: https://honda.racing/indy-car-series/machines/hi22tt-series-26
+verified: false
+components:
+  - id: motor-generator
+    name: Motor generator
+    summary: >-
+      One machine with two jobs. As a generator it turns energy from braking
+      into electricity, and as a motor it adds power to the engine's.
+    lifing:
+      summary: |-
+        The motor generator and energy store are lifed together, as one sealed
+        unit. Its miles are reported to INDYCAR, counted in the same way as an
+        engine's.
+
+        Its Supplier sets the mileage at which it may be changed out. A unit
+        may also be changed if it fails, or falls below the performance
+        INDYCAR requires. Every change needs INDYCAR's written approval.
+      sources: &s2
+        - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+          publisher: INDYCAR
+          url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+    sources: &s3
+      - title: "HI22TT Series: Honda's engine for the 2026 IndyCar Series"
+        publisher: Honda Racing
+        url: https://honda.racing/indy-car-series/machines/hi22tt-series-26
+    verified: false
+  - id: energy-store
+    name: Energy store
+    summary: |-
+      A set of 20 supercapacitors that hold the energy until the Driver wants
+      it. They were chosen over a battery because they take in and give out
+      energy faster: about 4.5 seconds is enough to fill and empty the store.
+
+      It is sealed in one unit with the motor generator, whose Lifing covers
+      both.
+    sources: *s1
+    verified: false
+  - id: bellhousing
+    name: Bellhousing
+    summary: >-
+      The case that joins the engine to the gearbox, with the hybrid system
+      inside. Teams must use it as supplied. After a crash it is tested for
+      cracks when the hybrid unit goes back to its Supplier.
+    sources: *s1
+    verified: false

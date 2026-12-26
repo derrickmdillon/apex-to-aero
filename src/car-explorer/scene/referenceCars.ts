@@ -139,8 +139,7 @@ const referenceCars: Readonly<
 };
 
 /**
- * Every registered car with the ID of each part it draws, leaving out the
- * Assemblies marked as waiting for their content. Only the content
+ * Every registered car with the ID of each part it draws. Only the content
  * check reads this, to keep it equal to `referenceCarsIn`, which the app asks
  * instead.
  */
@@ -148,26 +147,12 @@ export function registeredCarParts(): RegisteredParts[] {
   return Object.entries(referenceCars).flatMap(([series, classes]) =>
     Object.entries(classes).map(([carClass, car]) => ({
       car: { series, class: carClass },
-      parts: car.assemblies
-        .filter((model) => model.awaitingContent !== true)
-        .flatMap((model) => [
-          model.id,
-          ...model.components.map((c) => componentId(model, c)),
-        ]),
+      parts: car.assemblies.flatMap((model) => [
+        model.id,
+        ...model.components.map((c) => componentId(model, c)),
+      ]),
     }))
   );
-}
-
-/**
- * The IDs of the Assemblies drawn on a registered car before their content is
- * written. The content check pins the list, so none is left out unnoticed.
- */
-export function assembliesAwaitingContent(): string[] {
-  return Object.values(referenceCars)
-    .flatMap((classes) => Object.values(classes))
-    .flatMap((car) => car.assemblies)
-    .filter((model) => model.awaitingContent === true)
-    .map((model) => model.id);
 }
 
 /** Thrown when asked for the Reference Car of a Class that has none. */
