@@ -26,7 +26,7 @@ components:
     name: Floor
     summary: >-
       The wide, flat part of the underwing. Its underside is stepped, and
-      INDYCAR checks the height of the step at set points. Only the first 5
+      officials check the height of the step at set points. Only the first 5
       centimetres of the underwing may be painted. Behind that, a clear coat
       is all the rules allow.
     sources: *s1

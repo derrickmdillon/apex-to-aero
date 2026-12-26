@@ -61,8 +61,8 @@ components:
   - id: headrest
     name: Headrest
     summary: >-
-      The padding around the Driver's helmet. INDYCAR must inspect and approve
-      each one before it is used. It marks them with stickers, and can order
+      The padding around the Driver's helmet. Officials must inspect and approve
+      each one before it is used. They mark them with stickers, and can order
       one to be refurbished.
     sources: *s3
     verified: false

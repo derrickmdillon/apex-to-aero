@@ -40,7 +40,7 @@ rules call for a different set-up of the differential, which shares the drive
 between the rear wheels.
 
 The **Fabricators** make the few parts a team is allowed to make for itself,
-and the damper specialists build and test the dampers, one of the few areas left
+and the damper specialists look after the dampers, one of the few areas left
 open to teams.
 
 Some of the preparation is done on computers. A full-season team has only three

@@ -626,10 +626,10 @@ stands.
    stopped when the caution came. The pit lane was open at first, but he stayed out, stopped two laps later
    and restarted 17th [S22].
 5. **Worked example: the 2026 Indianapolis 500** [S20][P46]:
-   - A caution came at about lap 126. Some cars, including Felix Rosenqvist's, stopped then and planned
+   - A caution came at about lap 126, and the field split on lap 130 (corrected for #73). Some cars, including Felix Rosenqvist's, stopped then and planned
      **one more stop**; the leaders stayed out and needed two.
    - Rosenqvist stopped for the last time on lap 166. The leaders stopped again on laps 175 and 176, came out
-     about 16 seconds behind, but could run up to 10 mph faster while he saved fuel in the draft.
+     more than 20 seconds behind (INDYCAR's race report, corrected for #73), but could run up to 10 mph faster while he saved fuel in the draft.
    - A late caution and red flag closed the gap and ended the need to save. After one more caution the race
      came down to **one lap**.
    - Rosenqvist caught the leader's draft off the last corner and won by **0.0233 seconds**, the closest

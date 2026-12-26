@@ -4,9 +4,9 @@ locations: [timing-stand, garage, race-shop]
 comparableTo: [f1/race-engineer, nascar-cup/crew-chief, wec/car-engineer]
 summary: >-
   Answers for the performance of one car. Before an event the Race Engineer
-  prepares its set-up and a plan for each session. At the track they work
-  with the Driver to turn comments about the car into changes; at one real
-  team they send the list of jobs to the car chief. In the race they watch
+  prepares its set-up. At the track they work with the Driver to turn comments
+  about the car into changes. At one real team they also draw up the plan for
+  each session and send the list of jobs to the car chief. In the race they watch
   how the car is performing and adjust its set-up and tyres. The final call
   on strategy is the Strategist's. The comparable
   Roles in WEC and the NASCAR Cup Series make that call themselves.

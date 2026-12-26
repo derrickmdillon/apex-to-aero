@@ -32,7 +32,7 @@ components:
     summary: >-
       A pot at the bottom of the fuel cell that gathers the fuel. Its design
       is open to the team, but it must stay inside the cell, and must fill
-      when INDYCAR checks how much the cell holds.
+      when officials check how much the cell holds.
     sources: &s2
       - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
         publisher: INDYCAR

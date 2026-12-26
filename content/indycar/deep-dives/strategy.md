@@ -81,8 +81,8 @@ sections:
 
       The road race at Indianapolis in May 2026 shows what a wrong choice
       costs. The leader hadn't stopped when a car broke down and brought out
-      a full course yellow. The pit lane was still open at first, but he and
-      the car in second place stayed out. He stopped two laps later,
+      a full course yellow. He and the car in second place could
+      have stopped before the pit lane closed, but stayed out. He stopped two laps later,
       restarted 17th, and recovered to finish fifth. "We just made a
       mistake, made a bad call during that yellow", he said.
 

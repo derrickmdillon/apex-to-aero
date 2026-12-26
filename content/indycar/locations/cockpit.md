@@ -34,7 +34,7 @@ at the Indianapolis 500. The **Driver** sits alone behind the aeroscreen, a
 clear screen on a titanium frame that shields the cockpit from debris. There
 is no power steering, no traction control and no anti-lock braking to help.
 
-The rules ban sending any data to the car, so once it is on track the changes
+The rules ban teams from sending data to the car, so once it is on track the changes
 are made from the cockpit. At Indianapolis the Driver has:
 
 - **The weight jacker**, worked by buttons on the steering wheel. It raises or

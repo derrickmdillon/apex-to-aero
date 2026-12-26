@@ -140,7 +140,7 @@ sections:
       thickness for each, and a part worn thinner than that may not be used.
 
       The Indianapolis 500 adds a different check. Before qualifying and
-      again before the race, INDYCAR measures each disc and its pads
+      again before the race, officials measure each disc and its pads
       together. The stack must be neither too thick nor too thin.
 
       **Tyres** are counted in sets, and a set can carry conditions with it.

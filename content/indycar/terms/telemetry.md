@@ -15,6 +15,6 @@ verified: false
 
 The data a car's sensors send while it runs, such as the state of the engine and
 the tyre pressures, which engineers watch live. It goes one way only: the rules
-ban sending data wirelessly to the car or the driver.
+ban teams from sending data wirelessly to the car or the driver.
 
 Formula 1 uses the word in the same way.
