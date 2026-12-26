@@ -3,11 +3,13 @@ department: team-management
 locations: [garage, race-shop]
 comparableTo: []
 summary: >-
-  Runs the competition side of the team alongside its leader. The Team Manager
-  may be called to INDYCAR's meetings about the rules, with the drivers,
-  spotters and chief mechanics, and helps judge when new mechanics are ready to
-  travel to races. Many years as a mechanic and crew chief can lead to the job.
-  At some teams a director of operations plans the travel to tests and races.
+  Helps run the competition side of the team, and may also be the Strategist for
+  one of its cars. INDYCAR can call the Team Manager to meetings about the
+  rules, with the Drivers, Spotters and Chief Mechanics. The rest of the job
+  varies. At Chip Ganassi Racing, team managers help judge when a new Mechanic is
+  ready to travel to races. ECR's team manager for 2026 had been a Fabricator,
+  Mechanic and crew chief first. At Arrow McLaren in 2024, a director of
+  operations planned the travel to tests and races.
 sources:
   - title: "ECR Boosts Leadership, Engineering Teams Before 2026 Season"
     publisher: INDYCAR
@@ -21,4 +23,7 @@ sources:
   - title: "Arrow McLaren’s Max Neyron walks us through the Strategy Control trailer"
     publisher: The Manual
     url: https://www.themanual.com/?p=1359042
+  - title: "The changes you need to know about going into the new IndyCar season"
+    publisher: RACER
+    url: https://racer.com/2026/02/23/the-changes-you-need-to-know-about-going-into-the-new-indycar-season
 verified: false

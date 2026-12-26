@@ -1,6 +1,6 @@
 import { DoubleSide } from "three";
 import { scenePalette } from "../../scenePalette.ts";
-import type { Placing, Vec3 } from "./board.ts";
+import { NOSE_OUT, type Placing, type Vec3 } from "./board.ts";
 import { Box, Wheel } from "./blocks.tsx";
 
 /** Half the wheelbase, from the car's middle to each axle. */
@@ -129,6 +129,27 @@ export function IndycarCar({
             width={0.36}
           />,
         ])}
+    </group>
+  );
+}
+
+/** An IndyCar being worked on: up on two stands, wheels off, nose out. */
+export function CarOnStands({
+  p = [0, 0, 0],
+  turn = NOSE_OUT,
+  scale = 0.55,
+}: Placing) {
+  return (
+    <group position={p} rotation-y={turn} scale={scale}>
+      {[-1.55, 1.36].map((x) => (
+        <Box
+          key={x}
+          p={[x, 0.18, 0]}
+          s={[0.22, 0.36, 0.91]}
+          c={scenePalette.carbon}
+        />
+      ))}
+      <IndycarCar p={[0, 0.29, 0]} scale={1} wheels={false} />
     </group>
   );
 }

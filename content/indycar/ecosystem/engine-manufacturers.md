@@ -8,9 +8,6 @@ sources:
   - title: "Inside INDYCAR Racing: What Makes the NTT INDYCAR SERIES Race Car Unique?"
     publisher: INDYCAR
     url: https://www.indycar.com/Fan-Info/INDYCAR-101/Cars
-  - title: "Chevrolet, Honda Make Historic, Multiyear Commitment to INDYCAR"
-    publisher: INDYCAR
-    url: https://www.indycar.com/news/2026/02/02-12-chevy-honda-renewal
   - title: "An inside look at the control center behind Honda's IndyCar racing effort"
     publisher: Los Angeles Times (via Yahoo Sports)
     url: https://ca.sports.yahoo.com/news/inside-look-control-center-behind-100000217.html
@@ -20,15 +17,17 @@ sources:
   - title: "Not a Game: New Honda Simulator Helps Drivers Prepare"
     publisher: INDYCAR
     url: https://www.indycar.com/news/2025/01/01-24-honda-simulator
+  - title: "The IndyCar engine: how the Chevrolet and Honda V6 works"
+    publisher: RTR Sports Marketing
+    url: https://rtrsports.com/en/blog/the-engine-used-in-competitions-indycar/
 verified: false
 ---
 
-Two companies make the engines, Chevrolet and Honda, and each team races with
-engines from one of them. The rules let the Manufacturer require the team to
-sign a lease, a purchase agreement or both.
+The makers of the series' engines; the Series Overview names them. Teams don't
+buy their engines. They lease them for the season from one Manufacturer. The
+rules let a Manufacturer make the team sign an agreement for this.
 
-Leasing an engine doesn't give a team a free hand with it. Whatever the
-agreement says, the rulebook decides how the engines are used:
+The rulebook then says how the leased engines are handled:
 
 - **INDYCAR decides who gets which engine.** The Manufacturer puts forward a
   pool of engines, and INDYCAR assigns them to the cars at random.

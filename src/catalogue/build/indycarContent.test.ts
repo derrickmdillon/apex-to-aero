@@ -146,6 +146,6 @@ describe("the IndyCar Series Journey at the team's home base and beyond", () => 
       .join(" ");
 
     expect(manufacturers).toContain("lease");
-    expect(manufacturers).toContain("engineers");
+    expect(manufacturers).toMatch(/engineers[^.]*\.[^.]*not for them/);
   });
 });

@@ -12,35 +12,13 @@ import {
   Tyre,
   Wheel,
 } from "./blocks.tsx";
-import { IndycarCar } from "./IndycarCar.tsx";
+import { CarOnStands, IndycarCar } from "./IndycarCar.tsx";
 
 /*
  * The IndyCar Series' Location props past the back stretch (ADR-0003): the
  * team's home base and the Ecosystem, in the same low-poly block style as its
  * trackside props in `IndycarProps.tsx`. `locationProps.ts` registers them.
  */
-
-/** A car on two stands with its wheels off, nose out. */
-function CarOnStands({ p, scale }: { p: Vec3; scale: number }) {
-  return (
-    <group position={p}>
-      {[-0.4, 0.45].map((z) => (
-        <Box
-          key={z}
-          p={[0, 0.1, z]}
-          s={[0.44, 0.2, 0.1]}
-          c={scenePalette.carbon}
-        />
-      ))}
-      <IndycarCar
-        p={[0, 0.16, 0]}
-        turn={NOSE_OUT}
-        scale={scale}
-        wheels={false}
-      />
-    </group>
-  );
-}
 
 /**
  * The control room at the race shop: two rows of engineers on an upper floor,

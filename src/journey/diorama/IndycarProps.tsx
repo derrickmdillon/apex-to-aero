@@ -1,7 +1,7 @@
 import { scenePalette } from "../../scenePalette.ts";
 import { NOSE_OUT, type Vec3 } from "./board.ts";
 import { Box, Figure, Screen, SmallFigure, Tyre, Wheel } from "./blocks.tsx";
-import { IndycarCar } from "./IndycarCar.tsx";
+import { CarOnStands, IndycarCar } from "./IndycarCar.tsx";
 
 /*
  * The IndyCar Series' Location props (ADR-0003), and the dressing of its
@@ -56,7 +56,7 @@ const GARAGE_CAR = 0.55;
  * stands with its wheels off; each has its own crew.
  */
 export function IndycarGarage() {
-  const { structure, structureLight, carbon } = scenePalette;
+  const { structure, structureLight } = scenePalette;
   return (
     <group>
       <Box p={[0, 0.02, 0.2]} s={[BAY * 3, 0.04, 3.2]} c={structureLight} />
@@ -87,15 +87,7 @@ export function IndycarGarage() {
       ))}
 
       {/* The middle car on stands, its wheels leaning beside it. */}
-      {[-0.5, 1.1].map((z) => (
-        <Box key={z} p={[0, 0.14, z]} s={[0.5, 0.2, 0.12]} c={carbon} />
-      ))}
-      <IndycarCar
-        p={[0, 0.2, 0.35]}
-        turn={NOSE_OUT}
-        scale={GARAGE_CAR}
-        wheels={false}
-      />
+      <CarOnStands p={[0, 0.04, 0.35]} scale={GARAGE_CAR} />
       {[-0.2, 0.15].map((z) => (
         <Wheel key={z} p={[0.56, 0.22, z]} radius={0.18} width={0.18} />
       ))}

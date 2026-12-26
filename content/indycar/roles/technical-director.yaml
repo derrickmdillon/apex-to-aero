@@ -3,15 +3,14 @@ department: team-management
 locations: [race-shop, garage]
 comparableTo: []
 summary: >-
-  The senior engineer, who oversees the engineering department across all the
-  team's cars and gives the race engineers guidance. The title varies: one real team gives this work to a
-  vice president of competition, and another has both a Technical Director and an
-  engineering director.
+  Leads the engineering across all the team's cars. At some teams the Technical
+  Director is also the Race Engineer for one of them. The title varies: one real
+  team, Arrow McLaren, has both a Technical Director and an engineering director.
 sources:
-  - title: "ECR Boosts Leadership, Engineering Teams Before 2026 Season"
-    publisher: INDYCAR
-    url: https://www.indycar.com/news/2026/01/01-21-ecr-updates
   - title: "Inside Line Extra: Biggest 2027 Story at Arrow McLaren?"
     publisher: FOX Sports
     url: https://www.foxsports.com/articles/motor/inside-line-extra-biggest-2027-story-at-arrow-mclaren
+  - title: "The changes you need to know about going into the new IndyCar season"
+    publisher: RACER
+    url: https://racer.com/2026/02/23/the-changes-you-need-to-know-about-going-into-the-new-indycar-season
 verified: false

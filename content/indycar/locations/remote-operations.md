@@ -29,9 +29,9 @@ monitors, with video feeds and live statistics. The team's engineers at the
 track passed on what the crew told them. The room is an office that looks out
 over the floor where the cars are put together.
 
-Other teams work differently. In 2025 Scott Dixon, who drives for Chip Ganassi
-Racing, said 20 people from his team listened in from home on his car alone. At
-Arrow McLaren in 2024, colleagues away from the track could join the briefings
+Other teams work differently. Scott Dixon, who drives for Chip Ganassi Racing,
+said of the team radio in 2025: “Twenty people at home, just on the team side,
+will be listening just on that one car.” At Arrow McLaren in 2024, colleagues away from the track could join the briefings
 and follow the engineers' run sheet live, but the team didn't usually have
 people working at its base while the cars ran.
 
