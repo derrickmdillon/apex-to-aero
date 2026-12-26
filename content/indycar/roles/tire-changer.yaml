@@ -1,0 +1,24 @@
+name: Tire Changer
+department: race-operations
+locations: [timing-stand]
+comparableTo: []
+summary: >-
+  Changes one wheel in a pit stop, as one of four on the crew. The changer
+  at the outside front, often the Chief Mechanic, also guides the car into
+  its pit box and signals the Driver to go. On a road course the two at the
+  front can adjust the front wing as well. It is a race-day job: as with
+  most of the pit crew, Tire Changers are usually the car's own mechanics.
+sources:
+  - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+    publisher: INDYCAR
+    url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+  - title: "Perfecting an IndyCar pit stop the RLL way"
+    publisher: RACER
+    url: https://racer.com/2026/05/23/perfecting-an-indycar-pit-stop-the-rll-way
+  - title: "How JHR and VeeKay turned pit stops from a weakness into a weapon"
+    publisher: RACER
+    url: https://racer.com/2026/04/21/how-jhr-and-veekay-turned-pitstops-from-a-weakness-into-a-weapon
+  - title: "INDYCAR Rear End Mechanic / Performance Development"
+    publisher: Chip Ganassi Racing
+    url: https://chipganassiracing.com/about/jobs/indycar-rear-end-mechanic
+verified: false
