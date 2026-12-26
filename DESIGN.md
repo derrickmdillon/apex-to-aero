@@ -143,7 +143,9 @@ Inter Variable is self-hosted, so the app needs no font CDN.
   widen the page.
 - `title-*` for card titles and lead copy, sentence case.
 - `label` is the "machined" voice: tags, text links, buttons, tabs. Uppercase,
-  1.5px tracking, never less.
+  1.5px tracking, never less, with one exception: below 480px the series
+  chooser's links use `caption` size and tracking, because four Series don't
+  fit one row of a 320px screen in `label` type.
 - Body is 300 (Light) at 16px; fine print is 300 at 14px. Don't bold body
   copy.
 
@@ -161,14 +163,15 @@ Inter Variable is self-hosted, so the app needs no font CDN.
 ## Components
 
 - **Top nav:** 64px black bar with a 1px `hairline-faint` bottom edge. The
-  wordmark is "Apex to Aero" in `label` with an accent rule under it.
-  On the right, the series chooser lists every Series by its short name
-  in `label` (the current one in `ink`, the others `muted`), then a
-  `hairline` divider and the Dictionary link. Below 768px the bar grows to
-  two rows: the wordmark and the Dictionary link, then the series chooser
-  on its own row under a `hairline-faint` rule, so every full short name
-  fits a 320px screen. On phones each of these links is at least
-  `tap-min` (44px) tall, the minimum tap height on phones.
+  wordmark is "Apex to Aero" in `label` with an accent rule under it. On the
+  right, the series chooser lists every Series by its short name in `label`
+  (the current one in `ink`, the others `muted`), then a `hairline` divider
+  and the Dictionary link. Below 768px the bar grows to two rows: the
+  wordmark and the Dictionary link, then the series chooser on its own row
+  under a `hairline-faint` rule, so every full short name fits a 320px
+  screen; below 480px those names drop to `caption` size and tracking (still
+  bold and uppercase), so four Series share one row. On phones each of these
+  links is at least `tap-min` (44px) tall, the minimum tap height on phones.
 - **Hero band:** full-width 3D stage (70vh, minimum 420px) with the h1 in
   `display-xl` and a `title-md` lead overlaid bottom-left. Overlaid copy
   doesn't take pointer events, so the scene stays interactive.
@@ -252,11 +255,16 @@ one-lime-part rule.
   spotter stand on its roof, the garage stalls and haulers in the infield,
   and the team's home base past the back stretch. The oval itself (track,
   pit road and grandstand) is shared; each Series on one supplies its own
-  infield dressing, such as NASCAR's haulers, or none. The WEC board is a
-  paddock like F1's; its garage is two bays side by side, the Hypercar in
-  one and the LMGT3 car in the other, because the team races both. Every
-  Location is always visible in its place, so the Learner sees how they
-  relate.
+  infield dressing, such as NASCAR's haulers, or none. The IndyCar board is
+  the same oval, set at the Indianapolis 500: a row of three garages under
+  pitched roofs, one for each of the team's cars, nose out, with the
+  transporters side by side behind them, each a two-storey base with a tent,
+  and a plain scoring pylon towards turn one. Its car is an open-wheel car
+  with a clear, faintly blue aeroscreen, wide sidepods and small, low wings,
+  so it isn't mistaken for the F1 car. The WEC board is a paddock like F1's;
+  its garage is two bays side by side, the Hypercar in one and the LMGT3 car
+  in the other, because the team races both. Every Location is always
+  visible in its place, so the Learner sees how they relate.
 - **Locations are simple block props,** about 4 units across, built from
   boxes and low-segment cylinders in `structure` and `structure-light`
   greys. Screens use `screen` with a faint glow. Location props don't use

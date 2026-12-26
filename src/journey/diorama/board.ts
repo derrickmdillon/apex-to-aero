@@ -12,6 +12,17 @@ import type { BoardLayout, BoardShape } from "../../catalogue/index.ts";
  */
 export type Vec3 = readonly [number, number, number];
 
+/** Where a prop's car stands and which way it faces, at what size. */
+export interface Placing {
+  readonly p?: Vec3;
+  /** Turn about the vertical axis, in radians; 0 faces +x. */
+  readonly turn?: number;
+  readonly scale?: number;
+}
+
+/** A turn that points a car's nose (+x) towards the viewer (+z). */
+export const NOSE_OUT = -Math.PI / 2;
+
 /** A camera position and the point it looks at. */
 export interface View {
   readonly position: Vec3;
@@ -55,6 +66,8 @@ const MARKER_HEIGHT = 3.2;
  * high on the grandstand's roof.
  */
 const markerHeights: Readonly<Record<string, number>> = {
+  "indycar/cockpit": 1.8,
+  "indycar/garage": 2.6,
   "nascar-cup/cockpit": 1.8,
   "nascar-cup/pit-box": 2.7,
   "nascar-cup/spotter-stand": 1.05,

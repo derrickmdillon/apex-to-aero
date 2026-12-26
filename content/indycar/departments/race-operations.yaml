@@ -1,0 +1,18 @@
+name: Race Operations
+responsibility: >-
+  Prepares, repairs and runs the cars, and services them in the pit stops. A
+  Chief Mechanic answers for each car. There is no separate pit crew
+  Department, because the mechanics also work in the stops. Crews
+  practise for them: at one real team, ECR, every day. The spotters belong
+  here too.
+sources:
+  - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+    publisher: INDYCAR
+    url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+  - title: "INDYCAR Rear End Mechanic / Performance Development"
+    publisher: Chip Ganassi Racing
+    url: https://chipganassiracing.com/about/jobs/indycar-rear-end-mechanic
+  - title: "ECR Boosts Leadership, Engineering Teams Before 2026 Season"
+    publisher: INDYCAR
+    url: https://www.indycar.com/news/2026/01/01-21-ecr-updates
+verified: false

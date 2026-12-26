@@ -1,0 +1,14 @@
+name: Strategy
+responsibility: >-
+  Runs each car's race from the timing stand: when to stop, how to use the
+  fuel and how to look after the tyres. A car's strategist talks the options
+  through with the others on the stand, then makes the final call. Each car
+  is run for its own result, because the series doesn't allow team orders.
+sources:
+  - title: "Why INDYCAR Is Different: From Street Circuits to High-Speed Ovals"
+    publisher: INDYCAR
+    url: https://www.indycar.com/Fan-Info/INDYCAR-101/What-Makes-INDYCAR-Different
+  - title: "Barry Wanser Weaves Even More Magic With Tight-Knit Palou Team"
+    publisher: INDYCAR
+    url: https://www.indycar.com/news/2026/09/09-11-wanser-feature
+verified: false

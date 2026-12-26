@@ -384,7 +384,7 @@ h3 {
 
   .top-nav__series ul {
     justify-content: flex-start;
-    /* sm, not lg: three Series' short names fit one row at 320px. */
+    /* sm, not lg, so the Series' short names keep to one row. */
     gap: var(--space-xxs) var(--space-sm);
     padding: 0;
     border-right: 0;
@@ -396,6 +396,14 @@ h3 {
     display: inline-flex;
     align-items: center;
     min-height: var(--tap-min);
+  }
+}
+
+/* The narrowest phones: caption type fits four Series on one row at 320px. */
+@media (max-width: 479px) {
+  .top-nav__series a {
+    font-size: var(--size-caption);
+    letter-spacing: var(--tracking-caption);
   }
 }
 

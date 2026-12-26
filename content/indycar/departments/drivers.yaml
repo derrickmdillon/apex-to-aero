@@ -1,0 +1,13 @@
+name: Drivers
+responsibility: >-
+  Drives the team's three cars, one Driver to each. No data may be sent to a
+  car on track, so it is the Driver who works its controls there, talking to
+  the team by radio.
+sources:
+  - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+    publisher: INDYCAR
+    url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+  - title: "The McLaren Racing Center: An In-Depth Tour"
+    publisher: McLaren
+    url: https://www.mclaren.com/racing/indycar/2026/tour-mclaren-racing-center/
+verified: false

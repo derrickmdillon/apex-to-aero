@@ -1,0 +1,15 @@
+name: Mechanic
+department: race-operations
+locations: [garage]
+comparableTo: []
+summary: >-
+  Builds, adjusts, services and repairs one car. A Mechanic fits its
+  suspension, drivetrain, brakes and cooling to the engineers' set-up, makes
+  quick repairs during sessions, and strips and inspects the car after each
+  event. Mechanics also keep records of the parts they use, and help in the
+  pit stops when assigned.
+sources:
+  - title: "INDYCAR Rear End Mechanic / Performance Development"
+    publisher: Chip Ganassi Racing
+    url: https://chipganassiracing.com/about/jobs/indycar-rear-end-mechanic
+verified: false
