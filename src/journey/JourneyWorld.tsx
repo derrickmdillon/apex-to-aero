@@ -24,6 +24,8 @@ function Scene({
 }) {
   const [hasWebGL] = useState(isWebGLAvailable);
   const [drawn, setDrawn] = useState(false);
+  const view = `${current}, ${zoomedOut ? "whole map" : "zoomed in"}`;
+  const [arrivedAt, setArrivedAt] = useState<string | null>(null);
   if (!hasWebGL) return <NoWebGL />;
   const board = catalogue.board(series);
   const { name } = catalogue.get("series", series);
@@ -34,6 +36,7 @@ function Scene({
         className="journey-world__scene"
         role="img"
         aria-label={`Map of the ${name} race weekend, at the ${stageTitle(current)}`}
+        aria-busy={arrivedAt !== view}
       >
         <Suspense fallback={null}>
           <Diorama
@@ -42,6 +45,7 @@ function Scene({
             current={current}
             zoomedOut={zoomedOut}
             onFirstFrame={() => setDrawn(true)}
+            onArrive={() => setArrivedAt(view)}
             onPick={onPick}
           />
         </Suspense>

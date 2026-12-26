@@ -79,7 +79,8 @@ h3 {
 }
 
 .text-link::after {
-  content: " →";
+  /* A non-breaking space, so the arrow never wraps onto its own line. */
+  content: "\a0→";
 }
 
 /* Signature accent: a thin solid rule in the accent colour */
@@ -430,6 +431,23 @@ button.term {
   cursor: help;
 }
 
+/*
+ * Punctuation beside a Term stays on its line: a browser may otherwise break
+ * the line on either side of a button. The Term itself still wraps, and
+ * leaves room for the punctuation when it fills the line.
+ */
+.term-line {
+  white-space: nowrap;
+}
+
+.term-line > * {
+  white-space: normal;
+}
+
+.term-line button.term {
+  max-width: calc(100% - 1em);
+}
+
 button.term:hover,
 button.term[aria-expanded="true"] {
   text-decoration-color: var(--color-ink);
@@ -439,6 +457,8 @@ button.term[aria-expanded="true"] {
 .term-popover {
   position: absolute;
   z-index: 10;
+  display: flex;
+  flex-direction: column;
   width: min(360px, calc(100vw - 2 * var(--space-md)));
   padding: var(--space-md);
   background: var(--color-surface-elevated);
@@ -450,7 +470,43 @@ button.term[aria-expanded="true"] {
   text-align: left;
 }
 
+/* The definition scrolls when the window is too short to show it all. */
+.term-popover__definition {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Room for the focus ring beside the text */
+  margin-inline: calc(-1 * var(--space-xs));
+  padding-inline: var(--space-xs);
+}
+
+/* Holds its last margin, so its height is all the text's. */
+.term-popover__definition > .prose {
+  display: flow-root;
+}
+
+/*
+ * While it scrolls, the text fades out at the foot, to show that it goes on.
+ * The fade's own space comes after the text, so the last lines show clear.
+ */
+.term-popover__definition[tabindex="0"]::after {
+  content: "";
+  position: sticky;
+  bottom: 0;
+  display: block;
+  height: var(--space-xl);
+  background: linear-gradient(transparent, var(--color-surface-elevated));
+  pointer-events: none;
+}
+
+/* Inside the edge, where the scrolling box doesn't clip it. */
+.term-popover__definition:focus-visible {
+  outline-offset: calc(-1 * var(--focus-width));
+}
+
 .term-popover__rule {
+  flex: none;
   width: var(--space-lg);
   margin-bottom: var(--space-sm);
 }

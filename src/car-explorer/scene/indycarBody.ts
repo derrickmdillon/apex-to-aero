@@ -101,13 +101,23 @@ function spinePatch(
   lift: number
 ): (u: number, v: number) => Vector3 {
   const section = sectionAlong(spine);
+  // A sheet asks for many points at each x, and a ring this fine is slow to
+  // make: without keeping them, the car took most of a second longer to build.
+  const rings = new Map<number, { mid: number; points: readonly Vector3[] }>();
+  const ringAt = (x: number) => {
+    const made = rings.get(x);
+    if (made !== undefined) return made;
+    const at = section(x);
+    const ring = { mid: at.mid, points: sectionRing(at, x, 480).points };
+    rings.set(x, ring);
+    return ring;
+  };
   return (u, v) => {
     const x = from + (to - from) * u;
-    const at = section(x);
-    const ring = sectionRing(at, x, 480).points;
+    const { mid, points } = ringAt(x);
     const place = Math.round((around[0] + (around[1] - around[0]) * v) * 480);
-    const p = ring[place % 480] ?? new Vector3(x, at.mid, 0);
-    const out = new Vector3(0, p.y - at.mid, p.z).normalize();
+    const p = points[place % 480] ?? new Vector3(x, mid, 0);
+    const out = new Vector3(0, p.y - mid, p.z).normalize();
     return p.clone().addScaledVector(out, lift);
   };
 }

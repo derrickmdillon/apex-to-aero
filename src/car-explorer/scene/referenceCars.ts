@@ -81,8 +81,19 @@ const referenceCars: Readonly<
   indycar: {
     indycar: {
       assemblies: indycarAssemblyModels,
-      // Not on the landing hero yet: a fourth car needs new framing (#74).
-      landing: new Set(),
+      landing: new Set([
+        "indycar/survival-cell",
+        "indycar/aeroscreen",
+        "indycar/front-wing",
+        "indycar/bodywork",
+        "indycar/underwing",
+        "indycar/rear-wing",
+        "indycar/front-suspension",
+        "indycar/rear-suspension",
+        "indycar/steering",
+        "indycar/brakes",
+        "indycar/wheels-and-tyres",
+      ]),
       shadow: {
         body: { x: -0.35, halfLength: 1.75, halfWidth: 0.98 },
         nose: { x: 2.0, length: 0.62, halfWidth: 0.85 },

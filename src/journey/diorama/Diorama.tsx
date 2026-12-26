@@ -19,6 +19,7 @@ import {
 import { Infield } from "./Infield.tsx";
 import { LocationProp } from "./LocationProp.tsx";
 import { Oval } from "./Oval.tsx";
+import { StillBlocks } from "./StillBlocks.tsx";
 
 /** How quickly the camera closes on its goal, per second (DESIGN.md). */
 const CAMERA_DAMPING = 1.8;
@@ -87,12 +88,14 @@ function CameraFlight({
   target,
   start,
   onFirstFrame,
+  onArrive,
 }: {
   position: Vec3;
   target: Vec3;
   /** Where the camera looks before its first flight. */
   start: Vec3;
   onFirstFrame: () => void;
+  onArrive: () => void;
 }) {
   const look = useRef(new Vector3(...start));
   const drawn = useRef(false);
@@ -100,8 +103,12 @@ function CameraFlight({
   const invalidate = useThree((s) => s.invalidate);
   const [px, py, pz] = position;
   const [tx, ty, tz] = target;
+  const flying = useRef(false);
   // A new goal starts a flight.
-  useEffect(() => invalidate(), [px, py, pz, tx, ty, tz, invalidate]);
+  useEffect(() => {
+    flying.current = true;
+    invalidate();
+  }, [px, py, pz, tx, ty, tz, invalidate]);
   useFrame(({ camera }, delta) => {
     const goal = new Vector3(px, py, pz);
     const goalLook = new Vector3(tx, ty, tz);
@@ -114,6 +121,10 @@ function CameraFlight({
     if (settled) {
       camera.position.copy(goal);
       look.current.copy(goalLook);
+      if (flying.current) {
+        flying.current = false;
+        onArrive();
+      }
     } else if (onScreen.current) {
       invalidate();
     }
@@ -218,6 +229,7 @@ export default function Diorama({
   current,
   zoomedOut,
   onFirstFrame,
+  onArrive,
   onPick,
 }: {
   /** The Series' board: its shape and where each Location stands. */
@@ -229,6 +241,8 @@ export default function Diorama({
   /** Show the whole board instead of flying in to `current`. */
   zoomedOut: boolean;
   onFirstFrame: () => void;
+  /** Called when the camera reaches the view it was sent to. */
+  onArrive: () => void;
   /** Called with a Location clicked on the board, or `null` when props don't open on a click. */
   onPick: ((locationId: string) => void) | null;
 }) {
@@ -253,26 +267,29 @@ export default function Diorama({
         target={view.target}
         start={whole.target}
         onFirstFrame={onFirstFrame}
+        onArrive={onArrive}
       />
-      <Ground board={board} />
-      {locations.map((id) => (
-        <group
-          key={id}
-          position={placeOf(board, id)}
-          onClick={(event) => {
-            if (onPick === null) return;
-            event.stopPropagation();
-            onPick(id);
-          }}
-          onPointerOver={(event) => {
-            event.stopPropagation();
-            setPointing(id);
-          }}
-          onPointerOut={() => setPointing((was) => (was === id ? null : was))}
-        >
-          <LocationProp locationId={id} />
-        </group>
-      ))}
+      <StillBlocks>
+        <Ground board={board} />
+        {locations.map((id) => (
+          <group
+            key={id}
+            position={placeOf(board, id)}
+            onClick={(event) => {
+              if (onPick === null) return;
+              event.stopPropagation();
+              onPick(id);
+            }}
+            onPointerOver={(event) => {
+              event.stopPropagation();
+              setPointing(id);
+            }}
+            onPointerOut={() => setPointing((was) => (was === id ? null : was))}
+          >
+            <LocationProp locationId={id} />
+          </group>
+        ))}
+      </StillBlocks>
       {place === null || current === null ? null : (
         <YouAreHere place={place} height={markerHeightOf(current)} />
       )}

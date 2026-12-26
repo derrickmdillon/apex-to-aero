@@ -141,3 +141,21 @@ test("the IndyCar Journey ends in its Ecosystem and then unlocks free roam of ev
   await expectStageDrawn(page);
   await expect(page.getByRole("alert")).toBeHidden();
 });
+
+test("in free roam, a Learner clicks a Location on the whole map to open it", async ({
+  page,
+}) => {
+  await openJourneyAt(page, "indycar", "Ecosystem");
+  await page.getByRole("button", { name: /Finish the Journey/ }).click();
+  await page.getByRole("button", { name: "Whole map" }).click();
+  const map = page.getByRole("img", { name: /^Map of the IndyCar/ });
+  // Busy while its camera flies: a click on the way could open a neighbour.
+  await expect(map).toHaveAttribute("aria-busy", "false", { timeout: 20_000 });
+
+  const box = await map.boundingBox();
+  if (box === null) throw new Error("The map isn't on screen");
+  await page.mouse.click(box.x + box.width * 0.4, box.y + box.height * 0.26);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Race shop" })
+  ).toBeVisible();
+});

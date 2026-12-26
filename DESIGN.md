@@ -190,6 +190,21 @@ Inter Variable is self-hosted, so the app needs no font CDN.
   text and is marked as the current page, and hover tints the others
   `hairline-faint`. It is shown only when a Series has more than one Class
   with a Reference Car, so F1, IndyCar and the NASCAR Cup Series have none.
+- **Term popover:** `surface-elevated` with a `hairline` edge, up to 360px
+  wide and 16px clear of the window's edges. It opens whole below its Term, or
+  whole above it; when neither side has room it is shortened to the roomier
+  one. In a window too low for a readable height (a phone on its side, a
+  zoomed-in desktop) it opens to the left or right of the Term instead, down
+  to 240px wide. Only in a window with no room there either does it cover its
+  Term, and then only when clicked, tapped or opened from the keyboard: a
+  popover under a hovering pointer would take the click meant for the Term.
+- **A shortened popover** scrolls only the definition, between the Term's name
+  and the Dictionary link. The text fades into `surface-elevated` at the foot
+  while there is more to read; this is the one gradient over type. Opened from
+  the keyboard, a definition that scrolls takes the focus, so the arrow keys
+  read it.
+- **Terms in prose:** punctuation touching a Term (a comma, a possessive 's,
+  an opening bracket) stays on the Term's line.
 - **Status and alert messages** on the stage are centred `body` text on
   canvas; the loading message uses `muted`.
 
@@ -214,16 +229,20 @@ one-lime-part rule.
 ### Landing hero
 
 - **Studio-lite Reference Cars.** The landing hero shows every registered
-  Reference Car (F1 nearest, then the NASCAR Cup Series car, then the WEC
-  Hypercar, staggered back like a grid; one car per Series, so the LMGT3 car
-  stays in the Car Explorer, as the IndyCar does until the hero is reframed
-  for four) with the same procedural, unbranded materials as the Car
+  Reference Car (F1 nearest, then the IndyCar, the NASCAR Cup Series car and
+  the WEC Hypercar; one car per Series, so the LMGT3 car stays in the Car
+  Explorer) with the same procedural, unbranded materials as the Car
   Explorer, but only their exterior, recognisable Assemblies, each on its own
   contact shadow. It is a static three-quarter view, not an interactive
   explorer.
-- **Framing:** where the hero copy overlays the stage, the cars sit right of
-  centre to clear it; below 768px, where the copy moves under the stage, they
-  are centred. A stage narrower than its view was framed for pulls the camera
+- **Framing:** the stage's shape decides how the cars stand. On a wide stage
+  they stand in one line, staggered back like a grid, right of centre to clear
+  the overlaid copy. On an upright stage (a phone, or a tablet held upright)
+  they stand in two rows of two seen from higher up, because four cars in one
+  line are tiny there: centred where the copy moves under the stage (below
+  768px), and moved up to clear the copy where it overlays it. A phone on its
+  side keeps the one line, centred.
+  Every width shows all four cars. A stage narrower than its view was framed for pulls the camera
   back so every car always fits, down to a 320px phone.
 - **Budget:** render at 1x pixel density and on demand. Use direct studio
   lighting and a painted contact shadow; omit shadow maps, reflections,
@@ -290,7 +309,8 @@ one-lime-part rule.
   in the world is lime.
 - **Camera:** opens on a high overview of the whole board. Choosing a
   Location (Next, or the list) flies the camera in to a three-quarter view
-  of it, eased with exponential damping (about 1.8/s), never a cut. An
+  of it, eased with exponential damping (about 1.8/s), never a cut. The map
+  is marked busy (`aria-busy`) until the camera arrives. An
   Overview control flies back out.
 - **Panel:** a right-hand sidebar on `surface-soft` with a hairline left
   edge. It lists every Location in order with the current one marked by an
@@ -305,6 +325,8 @@ one-lime-part rule.
   and the board is framed a little higher so the button clears it.
 - **Performance:** the board draws on demand, while the camera flies or the
   marker spins, and not at all while its canvas is scrolled off screen.
+  Everything but the marker stands still, so blocks of one material are
+  merged into one draw (`StillBlocks`); a prop that moves goes outside it.
 - **Series Overview stage:** the Journey's first stage stays a text page;
   the same stage list and Next close it, and the diorama first appears when
   the Learner reaches the first Location.
