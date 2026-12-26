@@ -5,37 +5,38 @@ locations: [timing-stand, spotter-stand]
 sections:
   - title: Who decides
     body: |
-      Each car has its own **Strategist** on the timing stand, who makes the
-      final call. One real Strategist describes
-      the job as managing a process: the people on the stand talk about
-      strategy all through the race, and agree "nine times out of 10". When
-      they don't, he decides.
+      The **Strategist** makes the final call, as the timing stand explains.
+      One real Strategist describes the job as managing a process, not
+      deciding alone. Others bring what the decision needs. At one real
+      team:
 
-      Others bring what the decision needs. At one real team the **Data
-      Engineer** collects and analyses the data behind the fuel calculations,
-      and the **Race Engineer** goes into the weekend with a plan for the race
-      that includes which tyres to use.
+      - The **Data Engineer** collects and analyses the data behind the fuel
+        calculations.
+      - The **Race Engineer** draws up the run plans for the weekend,
+        working from a strategy plan made before the event that covers the
+        use of tyres.
 
       Software helps too, up to a point. One driver explained in 2026 that a
       model may find the fastest strategy on paper but can't predict
       everything that will happen. His example was a street race where
-      cautions filled about half the laps and put the strategy back in the
+      cautions filled about half the race and put the strategy back in the
       hands of the team.
 
-      Each car races for itself. The rules ban **team orders**, so a team with
-      three cars may not use one of them to change the result for another.
+      Each car races for itself. The rules ban **team orders**, so a team
+      with three cars may not use one of them to change the result for
+      another.
 
   - title: Fuel sets the stops
     body: |
-      The number of laps a car can run on a full tank is its **fuel window**,
-      a key part of the plan. The rules cap how much the tank may hold; the fuel
-      cell in the Car Explorer gives the figure.
+      The number of laps a car can run on a full tank is its **fuel
+      window**, a key part of the plan. The rules cap how much the tank may
+      hold; the fuel cell in the Car Explorer gives the figure.
 
-      At the Indianapolis 500 a car needs at least five stops, more than at any
-      other race of the season. The rules also limit how much fuel each car
-      gets for a race. At Indianapolis its pit tank holds only enough to cover
-      the distance at 4 miles per US gallon. On road and street courses the
-      figure is 3 miles per gallon.
+      At the Indianapolis 500 a car needs at least five stops, more than at
+      any other race of the season. The rules also limit how much fuel each
+      car gets for a race. At Indianapolis its pit tank holds only enough to
+      cover the distance at 4 miles per US gallon. On road and street
+      courses the figure is 3 miles per gallon.
 
       The Series Overview's pit stops section explains why the time a full
       stop takes is set by the fuel, not the tyres.
@@ -46,10 +47,10 @@ sections:
 
   - title: Saving fuel in the draft
     body: |
-      A Driver who uses less fuel on each lap can go further before stopping,
-      and may need one stop fewer. That is **fuel saving**, and it costs speed.
-      At the end of the 2026 Indianapolis 500, two cars saving fuel were
-      lapping nearly 10 mph slower than the cars chasing them.
+      A Driver who uses less fuel on each lap can go further before
+      stopping, and may need one stop fewer. That is **fuel saving**, and it
+      costs speed. At the end of the 2026 Indianapolis 500, two cars saving
+      fuel were lapping nearly 10 mph slower than the cars chasing them.
 
       On an oval, another car can help. A car close behind another is in its
       **draft**: it meets less drag. The Driver can use that in two ways:
@@ -57,17 +58,18 @@ sections:
       - **To save fuel**, by staying in line behind the car ahead.
       - **To pass**, by using the extra speed to pull out and go by.
 
-      The car that won in 2026 did both. It spent part of its last stint second, sitting in the leader's draft and
-      saving still more fuel, and passed when it was ready.
+      The car that won in 2026 did both. It spent part of its last stint
+      second, sitting in the leader's draft and saving still more fuel, and
+      passed when it was ready.
 
       The air behind a car isn't only a help. Once it is disturbed it is
-      **dirty air**, and it can hold a rival back. The winner in 2025 chose to
-      stay behind two lapped cars at the end, so that their dirty air would
-      stop the car behind him from attacking.
+      **dirty air**, and it can hold a rival back. The winner in 2025 chose
+      to stay behind two lapped cars at the end, so that their dirty air
+      would stop the car behind him from attacking.
 
-      The hybrid system adds power here too, but it isn't a choice left for
-      race day. The Series Overview explains the one setting that the team must
-      keep for qualifying and the race.
+      The hybrid system adds power here too. The team fixes how it gives its
+      energy back before qualifying, but the Driver still picks the moments
+      to use it. The Series Overview explains both.
     components:
       - fuel-system/flow-sensor
       - hybrid-system/energy-store
@@ -75,101 +77,101 @@ sections:
   - title: When the yellow comes out
     body: |
       A caution can undo a plan in seconds. The Series Overview's cautions
-      section gives the order of events. For a Strategist, three things matter:
+      section gives the order of events. For a Strategist, three things
+      matter:
 
       - **The gaps go.** The field lines up behind the pace car, so a lead
         built over many laps disappears.
       - **The pits close.** With **closed pits**, a car already past the
         **pit commitment line** when the yellow came out may still make its
-        stop. A car that isn't must
-        wait. If it can't, it may take only a splash of fuel, and restarts
-        from the back.
+        stop. Any other car that stops before the pits open may have only
+        limited work done, which the Overview lists, and restarts from the
+        back.
       - **Then they open for everyone.** Each Strategist has to choose: stop
-        now, or stay out and keep the place on track. Cars that stop rejoin in
-        the order set by the **blend line**, a timing line for cars leaving
-        the pits.
+        now, or stay out and keep the place on track. Cars that stop rejoin
+        in the order set by the **blend line**, a timing line for cars
+        leaving the pits.
 
       The road race at Indianapolis in May 2026 shows what a wrong choice
-      costs. The leader hadn't stopped when a car broke down and brought out a
-      full course yellow. The pit lane was still open at first, but he and the
-      car in second place stayed out. He stopped two laps later, restarted
-      17th, and recovered to finish fifth. "We just made a mistake, made a bad
-      call during that yellow", he said.
+      costs. The leader hadn't stopped when a car broke down and brought out
+      a full course yellow. The pit lane was still open at first, but he and
+      the car in second place stayed out. He stopped two laps later,
+      restarted 17th, and recovered to finish fifth. "We just made a
+      mistake, made a bad call during that yellow", he said.
 
       Until then the officials took pit windows into account when timing a
-      full course yellow. Three days after that race they stopped doing so, and
-      the Series Overview explains what they go by now.
+      full course yellow. Three days after that race they stopped doing so,
+      and the Series Overview explains what they go by now.
 
   - title: "Worked example: the 2026 Indianapolis 500"
     body: |
       The race is 200 laps. With 70 to go, the field split into two plans.
 
-      **Lap 130, the split.** The race was under caution. A few cars came in,
-      among them the one that would win. Their teams thought they could reach
-      the finish with only one more stop, by saving fuel. The rest stayed out.
-      They didn't think the fuel would last, and wanted to run flat out and
-      stop twice.
+      **Lap 130, the split.** The race was under caution. Some cars came in,
+      among them the one that would win. Their teams thought they could
+      reach the finish with only one more stop, by saving fuel. The rest
+      stayed out. They didn't think the fuel would last, and wanted to run
+      flat out and stop twice.
 
-      **Laps 164 to 166, the last stop for the savers.** Three of them stopped
-      on consecutive laps, as early as they could and still finish without
-      another stop. The eventual winner went last. That left him with two more
-      laps of fuel than the car he was following.
+      **Laps 164 to 166, the last stop for the savers.** Three of them
+      stopped on consecutive laps, as early as they could and still finish
+      without another stop. The eventual winner went last. That left him
+      with two more laps of fuel than the car he was following.
 
-      **Laps 175 and 176, the last stop for the chasers.** They came out more
-      than 20 seconds behind, but could run nearly 10 mph faster. With fewer
-      than 25 laps left, they still had that gap to close.
+      **Laps 175 and 176, the last stop for the chasers.** They came out
+      more than 20 seconds behind, but could run nearly 10 mph faster. With
+      fewer than 25 laps left, they still had that gap to close.
 
-      **Lap 185.** The eventual winner used his spare fuel to take the lead. The
-      chasers seemed to be running out of laps.
+      **Lap 185.** The eventual winner used his spare fuel to take the lead.
+      The chasers seemed to be running out of laps.
 
-      **Lap 192, the plan is undone.** A crash brought out a caution, then a red
-      flag. The chasers closed right up, and the savers' advantage was gone.
-      There was a restart on lap 196, and one more caution a lap later.
+      **Lap 192, the plan is undone.** A crash brought out a caution, then a
+      red flag. The chasers closed right up, and the savers' advantage was
+      gone. There was a restart on lap 196, and one more caution a lap
+      later.
 
-      **Lap 200.** Everything came down to one lap. The winner started it third,
-      and used the leader's draft out of the last corner to win by 0.0233
-      seconds, the closest finish in the race's history.
+      **Lap 200.** Everything came down to one lap. The winner started it
+      third, and used the leader's draft out of the last corner to win by
+      0.0233 seconds, the closest finish in the race's history.
 
-      A former IndyCar driver, writing afterwards, thought the savers had made
-      the right call on lap 130. Then the late caution put everyone level
-      again, and what had looked like a battle of strategy was settled by the
-      Drivers.
+      A former IndyCar driver, writing afterwards, thought the savers had
+      made the right call on lap 130. Then the late caution put everyone
+      level again, and what had looked like a battle of strategy was settled
+      by the Drivers.
     components:
       - fuel-system/fuel-cell
 
   - title: What the Spotters add
     body: |
-      The timing stand sees the race as numbers: lap times, gaps, fuel. The
-      **Spotters** see the track. The spotter stand, on the Journey's map,
-      explains the job. Some of what they pass on is strategy:
+      The spotter stand explains what the **Spotters** pass on, to the
+      Driver and to the team in the pits. Some of it, such as rain or
+      trouble that could bring out a yellow, is news a Strategist can use.
 
-      - **Who is about to stop.** One of the winning car's Spotters in 2026
-        listed it among the things he tells the Driver.
-      - **Rain on the way.** A 2.5-mile track can be wet at one end and dry at
-        the other.
-      - **Trouble that could bring out a yellow**, before the yellow comes.
-      - **The way out of the pits.** The same Spotter calls merging into the
-        traffic the most critical moment.
+      The Spotters follow the plan too. One of the winning car's Spotters in
+      2026 listens to the car, the team's intercom and the crew all at once.
+      Afterwards he explained the stop on lap 130 in terms of fuel: the team
+      made it "knowing that we could make one more stop on the fuel mileage
+      we had".
 
   - title: Road and street courses
     body: |
-      Away from the ovals, fuel is still part of the plan, but two more things
-      join it:
+      Away from the ovals, fuel is still part of the plan, but two more
+      things join it:
 
-      - **Tyres.** The rules make each car race on both kinds of dry tyre, and
-        the Series Overview's tyres section says how many sets of each. The
-        choice left to the team is the order. Each car has to declare the kind
-        it will start on soon after the last session before the race.
-      - **Push to pass.** Its seconds are limited, so when to spend them is a
-        decision of its own. The Series Overview explains the limits. It isn't
-        available at Indianapolis or on any other oval.
+      - **Tyres.** The rules make each car race on both kinds of dry tyre,
+        and the Series Overview's tyres section says how many sets of each.
+        The choice left to the team is the order. Each car has to declare
+        the kind it will start on soon after the last session before the
+        race.
+      - **Push to pass.** Its seconds are limited, so when to spend them is
+        a decision of its own. The Series Overview explains the limits. It
+        isn't available at Indianapolis or on any other oval.
 
-      The timing of a stop can also gain a place. In an
-      **undercut**, a car stops earlier than its rival, to gain from fresh tyres
-      or clear track. In an **overcut** it stops
-      later. At the Indianapolis road race in May 2026, one Driver who had
-      fallen to 25th finished sixth, and gave some of the credit to "a big
-      undercut" at the last stops.
+      The timing of a stop can also gain a place. In an **undercut**, a car
+      stops earlier than its rival, to gain from fresh tyres or clear track.
+      In an **overcut** it stops later. At the Indianapolis road race in May
+      2026, one Driver who had fallen to 25th finished sixth, and gave some
+      of the credit to "a big undercut" at the last stops.
 
       Spotters aren't required here (see the spotter stand).
     components:

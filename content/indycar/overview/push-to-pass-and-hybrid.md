@@ -44,11 +44,12 @@ wheel. It can be refilled again and again, but there is a limit on how much a
 car may spend in one lap.
 
 At the Indianapolis 500 the team chooses one deployment setting beforehand,
-from a gentle release to a hard burst, and must keep it for qualifying and the
-race. The driver then picks the moments to use it. Drivers there are at full
-throttle for nearly the whole lap, so where to store energy matters as much as
-where to spend it: in 2026 some recovered it on the straights and spent it in
-the corners, and others did the opposite.
+from a slower release to a hard burst, and must keep it for qualifying and the
+race. The slowest setting was raised for 2026, which ended the trickle some
+teams had used the year before. The driver then picks the moments to use it.
+Drivers there are at full throttle for nearly the whole lap, so where to store
+energy matters as much as where to spend it: in 2026 some recovered it on the
+straights and spent it in the corners, and others did the opposite.
 
 On a road or street course the driver can also use the hybrid system to
 restart a stalled engine. On an oval that isn't allowed on track.

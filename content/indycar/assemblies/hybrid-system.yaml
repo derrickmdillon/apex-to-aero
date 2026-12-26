@@ -36,6 +36,10 @@ components:
         Its Supplier sets the mileage at which it may be changed out. A unit
         may also be changed if it fails, or falls below the performance
         INDYCAR requires. Every change needs INDYCAR's written approval.
+
+        If the change is the team's own choice, the car starts nine places
+        further back on an oval, or six on a road course. After a change at a
+        test, it serves the penalty at the next race.
       sources: &s2
         - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
           publisher: INDYCAR

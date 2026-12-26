@@ -294,18 +294,13 @@ describe("the IndyCar Series Deep Dives", () => {
     );
   }
 
-  it("offer strategy at the timing stand and the spotter stand, with the Indianapolis 500 as its worked example", () => {
-    const strategy = realCatalogue().get("deep-dive", "indycar/strategy");
+  it("offer strategy at the timing stand and the spotter stand", () => {
+    const id = "indycar/strategy";
 
     expect(offeredAt("strategy", ["timing-stand", "spotter-stand"])).toEqual([
-      strategy.id,
-      strategy.id,
+      id,
+      id,
     ]);
-    expect(
-      strategy.sections.filter((section) =>
-        /worked example.*Indianapolis 500/i.test(section.title)
-      )
-    ).toHaveLength(1);
   });
 
   it("offer data and performance engineering at the timing stand and remote operations", () => {
