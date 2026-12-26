@@ -1,0 +1,22 @@
+name: Race Engineer
+department: trackside-engineering
+locations: [timing-stand, garage]
+comparableTo: []
+summary: >-
+  Answers for the performance of one car. Before an event the Race Engineer
+  prepares its set-up and a plan for each session. At the track they work
+  with the Driver to turn comments about the car into changes; at one real
+  team they send the list of jobs to the car chief. In the race they watch
+  how the car is performing and adjust its set-up and tyres. The final call
+  on strategy is the Strategist's.
+sources:
+  - title: "Barry Wanser Weaves Even More Magic With Tight-Knit Palou Team"
+    publisher: INDYCAR
+    url: https://www.indycar.com/news/2026/09/09-11-wanser-feature
+  - title: "Race Engineer - IndyCar - Mooresville (Team Penske job advert, expired)"
+    publisher: Motorsportjobs
+    url: https://www.motorsportjobs.com/en/job/race-engineer-indycar-0
+  - title: "INDYCAR Race Engineer"
+    publisher: Juncos Hollinger Racing
+    url: https://www.juncoshollinger.com/job-postings/mechanic-jhr2026-001-cxh75-ze6my
+verified: false

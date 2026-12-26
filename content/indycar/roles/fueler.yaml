@@ -1,0 +1,22 @@
+name: Fueler
+department: race-operations
+locations: [timing-stand]
+comparableTo: []
+summary: >-
+  Plugs the fuel hose into the car in a pit stop, so it refuels while the
+  tyres are changed. The rules allow the Fueler to do nothing else. It is a
+  race-day job: most of the pit crew are the car's own mechanics.
+sources:
+  - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+    publisher: INDYCAR
+    url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+  - title: "Perfecting an IndyCar pit stop the RLL way"
+    publisher: RACER
+    url: https://racer.com/2026/05/23/perfecting-an-indycar-pit-stop-the-rll-way
+  - title: "How JHR and VeeKay turned pit stops from a weakness into a weapon"
+    publisher: RACER
+    url: https://racer.com/2026/04/21/how-jhr-and-veekay-turned-pitstops-from-a-weakness-into-a-weapon
+  - title: "INDYCAR Rear End Mechanic / Performance Development"
+    publisher: Chip Ganassi Racing
+    url: https://chipganassiracing.com/about/jobs/indycar-rear-end-mechanic
+verified: false

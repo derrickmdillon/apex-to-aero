@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { openJourneyAt, walkToStage } from "./journey.ts";
 import { expectStageDrawn } from "./stage.ts";
 
-test("a Learner starts the IndyCar Journey from the landing page, at its Series Overview, and walks to the cockpit and the garage", async ({
+test("a Learner starts the IndyCar Journey from the landing page, at its Series Overview, and walks from the cockpit to the spotter stand", async ({
   page,
 }) => {
   await page.goto("/");
@@ -33,6 +33,20 @@ test("a Learner starts the IndyCar Journey from the landing page, at its Series 
   ).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "Race Operations" })
+  ).toBeVisible();
+  await expectStageDrawn(page);
+
+  await walkToStage(page, "Timing stand");
+  await expect(
+    page.getByRole("heading", { name: "Strategist", exact: true })
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Trackside Engineering" })
+  ).toBeVisible();
+
+  await walkToStage(page, "Spotter stand");
+  await expect(
+    page.getByRole("heading", { name: "Spotter", exact: true })
   ).toBeVisible();
   await expectStageDrawn(page);
   await expect(page.getByRole("alert")).toBeHidden();
