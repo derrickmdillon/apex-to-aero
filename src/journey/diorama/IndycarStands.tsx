@@ -1,7 +1,7 @@
 import { scenePalette } from "../../scenePalette.ts";
 import type { Vec3 } from "./board.ts";
 import { Box, FuelTank, Screen, SmallFigure, Tyre, Wheel } from "./blocks.tsx";
-import { IndycarCar } from "./IndycarCar.tsx";
+import { INDYCAR_AXLE, IndycarCar } from "./IndycarCar.tsx";
 
 /*
  * The IndyCar Series' two stands beside the track (ADR-0003, DESIGN.md
@@ -12,18 +12,20 @@ import { IndycarCar } from "./IndycarCar.tsx";
 
 /** Where the middle of pit road runs, in front of the timing stand. */
 const PIT_ROAD_Z = 1.3;
-/** The size of the car in its pit box, to fit the width of pit road. */
-const PIT_CAR = 0.5;
+/** The scale of the car in its pit box, to fit the width of pit road. */
+const PIT_CAR_SCALE = 0.5;
 /** How far the car stops from the middle of pit road, so its crew fit by the wall. */
 const PIT_CAR_Z = 0.28;
-/** The size of the pit crew, in scale with their car. */
-const CREW = 0.55;
+/** The scale of the pit crew, to match their car. */
+const CREW_SCALE = 0.55;
 /** How far the car's axles are from its middle, along pit road. */
-const PIT_AXLE = 0.6;
+const PIT_AXLE = INDYCAR_AXLE * PIT_CAR_SCALE;
+/** Where the crew on the pit wall side stand, between the wall and the car. */
+const WALL_SIDE_Z = -0.4;
 
 /**
  * The stand itself: a raised, open deck with a long desk of screens, the
- * four people running the car sitting in a row at it, and a tilted canopy.
+ * people running the car in a row at it, and a tilted canopy.
  */
 function StandDeck() {
   const { structure, structureLight, carbon } = scenePalette;
@@ -56,11 +58,11 @@ function StandDeck() {
   );
 }
 
-/** A Tire Changer crouched at a wheel, with the new wheel beside them. */
+/** A Tire Changer standing at a wheel, with the new wheel beside them. */
 function Changer({ p, wheelAt }: { p: Vec3; wheelAt: number }) {
   return (
     <group position={p}>
-      <SmallFigure p={[0, 0, 0]} scale={CREW} />
+      <SmallFigure p={[0, 0, 0]} scale={CREW_SCALE} />
       <Wheel p={[wheelAt, 0.2, 0]} radius={0.19} width={0.16} />
     </group>
   );
@@ -84,16 +86,16 @@ function PitStop() {
           c={structureLight}
         />
       ))}
-      <IndycarCar p={[0, 0.03, PIT_CAR_Z]} scale={PIT_CAR} />
+      <IndycarCar p={[0, 0.03, PIT_CAR_Z]} scale={PIT_CAR_SCALE} />
       {[-PIT_AXLE, PIT_AXLE].map((x) => (
         <group key={x}>
           <Changer p={[x, 0, 0.95]} wheelAt={0.3} />
-          <Changer p={[x, 0, -0.4]} wheelAt={x > 0 ? 0.3 : -0.3} />
+          <Changer p={[x, 0, WALL_SIDE_Z]} wheelAt={x > 0 ? 0.3 : -0.3} />
         </group>
       ))}
-      <SmallFigure p={[-1.15, 0, PIT_CAR_Z]} scale={CREW} />
-      <SmallFigure p={[0.2, 0, -0.4]} scale={CREW} />
-      <SmallFigure p={[-0.2, 0, -0.4]} scale={CREW} />
+      <SmallFigure p={[-1.15, 0, PIT_CAR_Z]} scale={CREW_SCALE} />
+      <SmallFigure p={[0.2, 0, WALL_SIDE_Z]} scale={CREW_SCALE} />
+      <SmallFigure p={[-0.2, 0, WALL_SIDE_Z]} scale={CREW_SCALE} />
       <Box
         p={[-0.98, 0.45, -0.76]}
         s={[1.7, 0.06, 0.06]}

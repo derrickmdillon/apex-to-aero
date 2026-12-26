@@ -32,41 +32,46 @@ sources:
   - title: "An inside look at the control center behind Honda's IndyCar racing effort"
     publisher: Los Angeles Times (via Yahoo Sports)
     url: https://ca.sports.yahoo.com/news/inside-look-control-center-behind-100000217.html
+  - title: "IndyCar Trackside Engineer (General Motors job advert, removed July 2026)"
+    publisher: Built In
+    url: https://builtin.com/job/indycar-trackside-engineer/9657142
 verified: false
 ---
 
 When the cars go out on track, the team works from the pit lane. Behind the
-pit wall each car has its own **timing stand**, also called a pit stand, where
-the people running that car follow INDYCAR's live timing and the car's own
-data.
+pit wall is the **timing stand**, also called a pit stand, where the people
+running a car follow INDYCAR's live timing and the car's own data.
 
-Three people here share the work:
+Who works here varies from team to team. The main jobs are:
 
-- The **Strategist** runs the race and makes the final call on strategy, after
-  talking it through with the others on the stand.
+- The **Strategist** runs the race and makes the final call on strategy.
 - The **Race Engineer** answers for the car's performance: its set-up, its
   plan for each session and what the Driver says about it.
-- The **Data Engineer** keeps the car's sensors, the telemetry, the radios and
-  the stand itself working, and watches the car's systems for faults.
+- The **Data Engineer** looks after the car's data. At one real team, Team
+  Penske, the job covers the sensors, the telemetry, the radios and the stand
+  itself.
 
 The Manufacturer that supplies the engine has **engine engineers** of its own.
-They follow live data from the car, the engine's included, and work closely
-with the team, but they are the Manufacturer's people, so theirs isn't one of
-the team's Roles. They needn't be at the track, either. In 2025 Honda's mostly worked from its base in
-California, but for the Indianapolis 500 most of them came to the track and
-worked from trailers there.
+They work closely with the team, but they are the Manufacturer's people, so
+theirs isn't one of the team's Roles. Where they work varies too:
+
+- **At the track**: a 2026 advert from General Motors, for an engineer to
+  support the teams with Chevrolet engines, has them travel to every race,
+  study the live data and give the engineers feedback as the race runs.
+- **Away from it**: in 2025 Honda's engineers mostly followed the data from
+  their base in California. For the Indianapolis 500 most of them came to the
+  track and worked from trailers there.
 
 The car stops in its **pit box**, and those words can mean two things.
 INDYCAR's guide for fans uses them for the area of the pit lane where a team
 services its car. The rulebook's pit box is wider: it takes in both sides of
 the pit wall.
 
-When the car comes in, the pit crew goes over the wall: four **Tire
-Changers**, an **Air Jack Operator** and a **Fueler**. Most of them are the
-car's own mechanics, and the **Chief Mechanic** is often among them. A seventh
-person, the aeroscreen attendant, looks after the screen and the Driver's
-drink. The Series Overview's pit stops section has the rules for each job.
+When the car comes in, the pit crew goes over the wall. Most of them are the
+car's own mechanics, and the **Chief Mechanic** is often among them. The
+Series Overview's pit stops section says who does what, including the
+aeroscreen attendant, a job of its own.
 
-**On road and street courses** the stand works in the same way, but the
-strategy changes. In a dry race each car must use both primary and alternate
-tyres, so the stand also has to decide when to run each.
+**On road and street courses** the stand works in the same way, but the tyre
+rules give the Strategist more to plan. The Series Overview's tyres section
+explains them.

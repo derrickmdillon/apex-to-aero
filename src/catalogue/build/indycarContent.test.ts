@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { plainText, realCatalogue } from "./realContent.ts";
 
+/** The names of the Roles a Learner meets at a Location. */
+function namesAt(location: string): string[] {
+  return realCatalogue()
+    .rolesAt(location)
+    .map((role) => role.name);
+}
+
 describe("the IndyCar Series content", () => {
   it("describes the IndyCar Series as of the 2026 Regulation Era, with INDYCAR and INDYCAR Officiating as its Sanctioning Bodies and one Class", () => {
     const catalogue = realCatalogue();
@@ -66,10 +73,6 @@ describe("the IndyCar Series Journey at the track", () => {
   });
 
   it("meets the Driver at the cockpit, and the Chief Mechanic and Mechanic in the garage", () => {
-    const catalogue = realCatalogue();
-    const namesAt = (location: string) =>
-      catalogue.rolesAt(location).map((role) => role.name);
-
     expect(namesAt("indycar/cockpit")).toEqual(["Driver"]);
     expect(namesAt("indycar/garage")).toEqual(
       expect.arrayContaining(["Chief Mechanic", "Mechanic"])
@@ -77,10 +80,6 @@ describe("the IndyCar Series Journey at the track", () => {
   });
 
   it("meets the engineers, the Strategist and the pit crew at the timing stand, and the Spotter at the spotter stand", () => {
-    const catalogue = realCatalogue();
-    const namesAt = (location: string) =>
-      catalogue.rolesAt(location).map((role) => role.name);
-
     expect(namesAt("indycar/timing-stand")).toEqual(
       expect.arrayContaining([
         "Race Engineer",
@@ -99,7 +98,7 @@ describe("the IndyCar Series Journey at the track", () => {
     const catalogue = realCatalogue();
     const unsaid = ["tire-changer", "fueler", "air-jack-operator"].filter(
       (role) =>
-        !/usually .*mechanics/.test(
+        !/mechanics/.test(
           plainText(catalogue.get("role", `indycar/${role}`).summary)
         )
     );

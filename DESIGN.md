@@ -260,8 +260,8 @@ one-lime-part rule.
   pitched roofs, one for each of the team's cars, nose out, with the
   transporters side by side behind them, each a two-storey base with a tent,
   and a plain scoring pylon towards turn one. Its timing stand is an open,
-  raised deck under a tilted canopy just behind the pit wall, with four
-  people in a row at their screens and a fuel tank beside it; in front, the
+  raised deck under a tilted canopy just behind the pit wall, with a
+  row of people at their screens and a fuel tank beside it; in front, the
   car is in its pit box with its crew of seven round it. Its spotter stand,
   on the grandstand's roof, is two separate railed platforms, because the
   500 requires two spotters. Its car is an open-wheel car

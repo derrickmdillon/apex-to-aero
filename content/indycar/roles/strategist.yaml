@@ -4,10 +4,10 @@ locations: [timing-stand]
 comparableTo: []
 summary: >-
   Runs one car's race from the timing stand and makes the final call on its
-  strategy, such as when to stop. The Strategist talks about the options
-  with the others on the stand all through the race, and decides when they
-  don't agree. Some combine it with another job: at one real team, the
-  managing director has also been the strategist for one of the cars.
+  strategy, such as when to stop. One real Strategist says the people on his
+  stand talk about strategy constantly and nearly always agree; when they
+  don't, he decides. Some combine it with another job: at the same team, the
+  managing director has also been the Strategist for one of the cars.
 sources:
   - title: "Barry Wanser Weaves Even More Magic With Tight-Knit Palou Team"
     publisher: INDYCAR

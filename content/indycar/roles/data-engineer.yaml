@@ -3,12 +3,12 @@ department: trackside-engineering
 locations: [timing-stand, garage]
 comparableTo: []
 summary: >-
-  Looks after the car's electronics and its data: the sensors, the
-  telemetry, the radios and the timing stand's own systems. During sessions
-  the Data Engineer watches the health of the car's systems, finds faults
-  and repairs them, and supplies data for the fuel strategy. The title
-  varies: one real team advertised the job in 2026 as Data & Systems
-  Engineer.
+  Looks after the car's electronics and its data. Both the duties and the
+  title vary between teams. One real team advertised the job in 2026 as Data
+  & Systems Engineer: there it covers the sensors, the telemetry, the radios
+  and the timing stand's own systems, watching the car's systems for faults
+  during sessions and repairing them, and supplying data for the fuel
+  strategy.
 sources:
   - title: "Data and Systems Engineer - IndyCar (Team Penske job advert, closed)"
     publisher: RacerJobs

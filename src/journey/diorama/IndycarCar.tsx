@@ -3,8 +3,8 @@ import { scenePalette } from "../../scenePalette.ts";
 import type { Placing, Vec3 } from "./board.ts";
 import { Box, Wheel } from "./blocks.tsx";
 
-/** Half the wheelbase, from the car's middle to each axle. */
-const AXLE = 1.2;
+/** Half the wheelbase, from the car's middle to each axle, before scaling. */
+export const INDYCAR_AXLE = 1.2;
 /** How far each wheel's middle sits from the car's centre line. */
 const HALF_TRACK = 0.76;
 
@@ -106,7 +106,7 @@ export function IndycarCar({
       <Box p={[-1.5, 0.3, 0]} s={[0.4, 0.26, 0.2]} c={carbon} />
 
       {/* Suspension arms out to the exposed wheels. */}
-      {[-AXLE, AXLE].map((x) => (
+      {[-INDYCAR_AXLE, INDYCAR_AXLE].map((x) => (
         <Box
           key={x}
           p={[x, 0.32, 0]}
@@ -118,13 +118,13 @@ export function IndycarCar({
         [-HALF_TRACK, HALF_TRACK].flatMap((z) => [
           <Wheel
             key={`front,${z}`}
-            p={[AXLE, 0.31, z]}
+            p={[INDYCAR_AXLE, 0.31, z]}
             radius={0.31}
             width={0.25}
           />,
           <Wheel
             key={`rear,${z}`}
-            p={[-AXLE, 0.34, z]}
+            p={[-INDYCAR_AXLE, 0.34, z]}
             radius={0.34}
             width={0.36}
           />,

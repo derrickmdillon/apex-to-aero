@@ -5,8 +5,8 @@ comparableTo: []
 summary: >-
   Lifts the car in a pit stop, by setting off the air jacks built into it
   from behind the car, and drops it again. The Air Jack Operator also takes
-  the old outside-rear wheel back. It is a race-day job: as with most of the
-  pit crew, it is usually done by one of the car's own mechanics.
+  the old outside-rear wheel back. It is a race-day job: most of the pit
+  crew are the car's own mechanics.
 sources:
   - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
     publisher: INDYCAR
