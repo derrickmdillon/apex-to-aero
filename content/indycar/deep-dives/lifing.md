@@ -34,7 +34,8 @@ sections:
       INDYCAR doesn't rely on the car to say how far it has gone. It multiplies
       the official lap count by the official length of the track. The parade
       and pace laps before a race count too, and so do the first lap out of the
-      pits in each session and the warm-up laps in oval qualifying. The total
+      pits in each session and the
+      laps that build up speed before an oval qualifying run. The total
       is rounded to the nearest mile.
 
       A test may have no official timing. Then the engine Manufacturer must
