@@ -91,6 +91,7 @@ test("a Learner searches for a word every series uses and finds each series' Ter
   await expect(pitStopIn("FIA World Endurance Championship")).toContainText(
     "NASCAR Cup Series"
   );
+  await expect(pitStopIn("IndyCar Series")).toContainText("WEC");
 });
 
 test("a Learner searches the Dictionary by a Term's other name", async ({
@@ -113,4 +114,29 @@ test("a Learner searches the Dictionary by a Term's other name", async ({
   await expect(
     entry.getByRole("complementary", { name: "Sources for Cost cap" })
   ).toContainText("Unconfirmed");
+});
+
+test("in a low window, a Term's definition opens beside the pointer, not under it, so a click still reaches the Term", async ({
+  page,
+}) => {
+  // A 1280 by 720 window zoomed to 200%.
+  await page.setViewportSize({ width: 640, height: 360 });
+  await page.goto("/journey/indycar");
+  const term = page
+    .getByRole("region", { name: "Pit stops" })
+    .getByRole("button", { name: /^pit stops?$/i })
+    .first();
+  await term.evaluate((button) => button.scrollIntoView({ block: "center" }));
+
+  await term.hover();
+  const popover = page.getByRole("dialog", { name: "Pit stop" });
+  await expect(popover).toBeInViewport({ ratio: 1 });
+  await page.mouse.down();
+  await page.mouse.up();
+
+  // Clicked, it stays open once the pointer has gone.
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(400);
+  await expect(popover).toBeVisible();
+  await expect(page).toHaveURL(/\/journey\/indycar$/);
 });

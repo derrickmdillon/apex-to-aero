@@ -38,6 +38,7 @@ import {
   buildRims,
   buildTyres,
   buildWheelNuts,
+  tenSpokes,
 } from "./running.ts";
 
 /**
@@ -164,7 +165,7 @@ export const wecLmgt3AssemblyModels: readonly AssemblyModel[] = [
       },
       {
         id: "wheels",
-        build: (m) => buildRims(gt3Wheels, m),
+        build: (m) => buildRims(gt3Wheels, tenSpokes, m),
         open: [0, 0, 0],
         spread: 0.15,
       },

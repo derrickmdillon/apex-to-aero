@@ -2,22 +2,12 @@
 // cockpit (ADR-0001, ADR-0002, ADR-0004). Like gt3Car.ts, these builders
 // are for the kind of car, not for one Series.
 // Car axes: x forward, y up, z to the right. Units are metres.
-import {
-  CylinderGeometry,
-  Quaternion,
-  TorusGeometry,
-  Vector3,
-  type Mesh,
-} from "three";
-import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { plate, roundedOutline, tube, type Point } from "./geometry.ts";
+import { CylinderGeometry, TorusGeometry, Vector3, type Mesh } from "three";
+import { plate, roundedOutline, tube } from "./geometry.ts";
 import { GT3_AXLES, GT3_BODY_HALF_WIDTH } from "./gt3Car.ts";
 import type { CarMaterials } from "./materials.ts";
 import { part, sideName, sides } from "./parts.ts";
-
-type Material = CarMaterials[keyof CarMaterials];
-
-const at = (x: number, y: number, z: number) => new Vector3(x, y, z);
+import { at, box, coil, rod } from "./shapes.ts";
 
 /** The driver sits on the left; the passenger side, on the right, carries the ballast. */
 const DRIVER_Z = -0.36;
@@ -25,37 +15,6 @@ const PASSENGER_Z = 0.36;
 
 /** Where each hub sits inside its wheel, on the right side. */
 const HUB_Z = 0.64;
-
-/** A rounded box of the given size, centred at `centre`. */
-function box(
-  name: string,
-  size: Point,
-  centre: Point,
-  material: Material
-): Mesh {
-  const radius = Math.min(0.012, ...size.map((s) => s / 3));
-  const geometry = new RoundedBoxGeometry(...size, 2, radius);
-  geometry.translate(...centre);
-  return part(name, geometry, material);
-}
-
-/** A cylinder of `radius` along the line from a to b. */
-function rod(
-  name: string,
-  a: Vector3,
-  b: Vector3,
-  radius: number,
-  material: Material
-): Mesh {
-  const axis = new Vector3().subVectors(b, a);
-  const geometry = new CylinderGeometry(radius, radius, axis.length(), 24);
-  geometry.applyQuaternion(
-    new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), axis.normalize())
-  );
-  const mid = a.clone().lerp(b, 0.5);
-  geometry.translate(mid.x, mid.y, mid.z);
-  return part(name, geometry, material);
-}
 
 // Engine ---------------------------------------------------------------------
 
@@ -170,23 +129,6 @@ export function buildGt3TractionControl(m: CarMaterials): Mesh[] {
 
 // Suspension and steering ----------------------------------------------------
 
-/** A coil spring wound along the line from a to b. */
-function coil(name: string, a: Vector3, b: Vector3, m: CarMaterials): Mesh[] {
-  const axis = new Vector3().subVectors(b, a);
-  const turn = new Quaternion().setFromUnitVectors(
-    new Vector3(0, 0, 1),
-    axis.clone().normalize()
-  );
-  const turns = 6;
-  return Array.from({ length: turns }, (_, i) => {
-    const centre = a.clone().addScaledVector(axis, (i + 0.5) / turns);
-    const ring = new TorusGeometry(0.048, 0.008, 6, 24);
-    ring.applyQuaternion(turn);
-    ring.translate(centre.x, centre.y, centre.z);
-    return part(`${name}-coil-${i + 1}`, ring, m.rim);
-  });
-}
-
 /** Double wishbones, an upright and a coil-over damper at both ends of an axle. */
 function corner(axleX: number, m: CarMaterials): Mesh[] {
   return sides.flatMap((side) => {
@@ -239,6 +181,7 @@ function corner(axleX: number, m: CarMaterials): Mesh[] {
         `spring-${s}`,
         low.clone().lerp(high, 0.2),
         low.clone().lerp(high, 0.8),
+        { radius: 0.048, wire: 0.008, turns: 6 },
         m
       ),
     ];

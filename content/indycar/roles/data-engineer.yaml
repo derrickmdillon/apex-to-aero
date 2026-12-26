@@ -1,0 +1,20 @@
+name: Data Engineer
+department: trackside-engineering
+locations: [timing-stand, garage, remote-operations]
+comparableTo: [wec/data-engineer]
+summary: >-
+  Looks after the car's electronics and its data. Both the duties and the
+  title vary between teams. One real team advertised the job in 2026 as Data
+  & Systems Engineer: there it covers the sensors, the telemetry, the radios
+  and the timing stand's own systems, watching the car's systems for faults
+  during sessions and repairing them, and supplying data for the fuel
+  strategy. A WEC Data Engineer's work is mostly downloading and analysing the
+  data instead.
+sources:
+  - title: "Data and Systems Engineer - IndyCar (Team Penske job advert, closed)"
+    publisher: RacerJobs
+    url: https://www.racerjobs.com/jobs/633771436-data-and-systems-engineer-indycar-at-team-penske
+  - title: "Upfront: The Hypercar pioneers"
+    publisher: Race Engine Technology
+    url: https://www.raceenginetechnology.com/Suppliers/upfront-the-hypercar-pioneers
+verified: false

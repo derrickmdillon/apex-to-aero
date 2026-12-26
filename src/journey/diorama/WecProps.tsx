@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { scenePalette } from "../../scenePalette.ts";
-import type { Vec3 } from "./board.ts";
+import { NOSE_OUT, type Placing, type Vec3 } from "./board.ts";
 import {
   Box,
   DataHall,
@@ -20,17 +20,6 @@ import {
  * about 4 units across, in `structure` greys (DESIGN.md: Location props never
  * use the accent). `locationProps.ts` registers them.
  */
-
-/** Where a car stands and which way it faces, at what size. */
-interface Placing {
-  readonly p?: Vec3;
-  /** Turn about the vertical axis, in radians; 0 faces +x. */
-  readonly turn?: number;
-  readonly scale?: number;
-}
-
-/** A turn that points a car's nose (+x) towards the viewer (+z). */
-const NOSE_TO_PIT_LANE = -Math.PI / 2;
 
 /** Four wheels at the given axle positions and track. */
 function Wheels({
@@ -147,14 +136,14 @@ export function WecGarage() {
   return (
     <group>
       <Bay x={-1.1}>
-        <Prototype p={[0, 0.04, 0.15]} turn={NOSE_TO_PIT_LANE} scale={0.55} />
+        <Prototype p={[0, 0.04, 0.15]} turn={NOSE_OUT} scale={0.55} />
         <Figure p={[-0.8, 0.04, 1.1]} />
         <Figure p={[0.8, 0.04, 0.3]} />
         <Tyre p={[0.74, 0.19, -1.25]} />
         <Tyre p={[0.74, 0.47, -1.25]} />
       </Bay>
       <Bay x={1.1}>
-        <GtCar p={[0, 0.04, 0.15]} turn={NOSE_TO_PIT_LANE} scale={0.55} />
+        <GtCar p={[0, 0.04, 0.15]} turn={NOSE_OUT} scale={0.55} />
         <Figure p={[0.8, 0.04, 1.1]} />
         <Figure p={[-0.8, 0.04, 0.3]} />
         <Tyre p={[-0.74, 0.19, -1.25]} />

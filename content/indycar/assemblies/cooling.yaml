@@ -1,0 +1,50 @@
+class: indycar
+name: Cooling
+owner: race-operations
+summary: |-
+  The parts that keep the engine and gearbox from overheating. They sit in the
+  sidepods, where air flows in through the inlets at the front.
+
+  **Standard, except the plumbing.** The radiators and the oil cooler are
+  approved parts, but the pipes between them are open to the team's own
+  design. Thermostats aren't allowed.
+
+  **Teams adjust it with blanking panels,** which may be used on any kind of
+  track. In the garage they may cool the car with fans that blow in ordinary
+  air, but not with chilled air or water.
+sources: &s1
+  - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+    publisher: INDYCAR
+    url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+verified: false
+components:
+  - id: radiators
+    name: Water radiators
+    summary: >-
+      The radiators that cool the engine's water. Only the approved design may
+      be used, and teams may buy it straight from its maker.
+    sources: *s1
+    verified: false
+  - id: oil-cooler
+    name: Oil cooler
+    summary: >-
+      The cooler for the oil from the engine and the gearbox. Its pipes are
+      open to the team, but must keep a flexible section of at least 15
+      centimetres at the cooler.
+    sources: *s1
+    verified: false
+  - id: screens
+    name: Radiator screens
+    summary: >-
+      The screens that cover the radiators. They must be fitted whenever the
+      car runs, and may have one extra layer over them.
+    sources: *s1
+    verified: false
+  - id: blanking-panels
+    name: Blanking panels
+    summary: >-
+      Panels that close off part of a radiator or its inlet to reduce the air
+      flowing through. Only approved shapes may be used. They are among the
+      few aerodynamic parts that may differ from left to right.
+    sources: *s1
+    verified: false

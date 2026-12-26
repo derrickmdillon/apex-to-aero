@@ -1,4 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
+import { openJourneyAt } from "./journey.ts";
+import { expectStageDrawn } from "./stage.ts";
 
 /** Each Series' Journey stages after its Overview, ending in its Ecosystem. */
 const stagesOf = {
@@ -112,4 +114,48 @@ test("the NASCAR Cup Series Journey ends in its Ecosystem and then unlocks free 
     page.getByRole("heading", { level: 1, name: "Spotter stand" })
   ).toBeVisible();
   await expect(page.getByRole("alert")).toBeHidden();
+});
+
+test("the IndyCar Journey ends in its Ecosystem and then unlocks free roam of every Location", async ({
+  page,
+}) => {
+  await openJourneyAt(page, "indycar", "Ecosystem");
+  for (const heading of ["Sanctioning Bodies", "Manufacturers", "Suppliers"]) {
+    await expect(
+      page.getByRole("heading", { level: 2, name: heading })
+    ).toBeVisible();
+  }
+
+  await page.getByRole("button", { name: /Finish the Journey/ }).click();
+  await expect(page.getByText(/Free roam/)).toBeVisible();
+
+  const stages = page
+    .getByRole("navigation", { name: "Journey progress" })
+    .getByRole("button", { name: /^\d+\. / });
+  // The first stage is the Series Overview, a page rather than a Location.
+  for (const label of (await stages.allTextContents()).slice(1)) {
+    const name = label.replace(/^\d+\.?\s*/, "");
+    await stages.filter({ hasText: name }).click();
+    await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
+  }
+  await expectStageDrawn(page);
+  await expect(page.getByRole("alert")).toBeHidden();
+});
+
+test("in free roam, a Learner clicks a Location on the whole map to open it", async ({
+  page,
+}) => {
+  await openJourneyAt(page, "indycar", "Ecosystem");
+  await page.getByRole("button", { name: /Finish the Journey/ }).click();
+  await page.getByRole("button", { name: "Whole map" }).click();
+  const map = page.getByRole("img", { name: /^Map of the IndyCar/ });
+  // Busy while its camera flies: a click on the way could open a neighbour.
+  await expect(map).toHaveAttribute("aria-busy", "false", { timeout: 20_000 });
+
+  const box = await map.boundingBox();
+  if (box === null) throw new Error("The map isn't on screen");
+  await page.mouse.click(box.x + box.width * 0.4, box.y + box.height * 0.26);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Race shop" })
+  ).toBeVisible();
 });

@@ -5,7 +5,7 @@ A 3D learning app that teaches motorsport terminology, how each racing series wo
 ## Racing structure
 
 **Series**:
-An organised racing competition with its own rules, calendar and title, such as Formula 1, IndyCar, the NASCAR Cup Series, WEC or IMSA. Always use the series' full name; "NASCAR" alone means the sanctioning body.
+An organised racing competition with its own rules, calendar and title, such as Formula 1, IndyCar, the NASCAR Cup Series, WEC or IMSA. Always use the series' full name; "NASCAR" alone means the sanctioning body, and so does "INDYCAR" in capitals; the series is the IndyCar Series, or IndyCar for short.
 _Avoid_: Championship, category
 
 **Class**:
@@ -27,7 +27,7 @@ Every organisation outside a team that shapes how it competes: the sanctioning b
 _Avoid_: Industry, paddock
 
 **Sanctioning Body**:
-The organisation that writes and enforces a series' rules, such as the FIA for Formula 1 or NASCAR for the NASCAR Cup Series. A series may have more than one that write its rules jointly, such as the FIA and the ACO for WEC.
+An organisation that writes or enforces a series' rules, such as the FIA for Formula 1 or NASCAR for the NASCAR Cup Series. A series may have more than one: they may write its rules jointly, such as the FIA and the ACO for WEC, or split the work, such as INDYCAR, which writes the IndyCar Series' rules, and INDYCAR Officiating, which enforces them.
 _Avoid_: Governing body, organiser, regulator
 
 **Manufacturer**:
@@ -45,7 +45,7 @@ A typical team for a series, used to explain how teams are structured. Each seri
 _Avoid_: Real team, example team
 
 **Role**:
-A person's job within a team of one series, such as Driver, Race Engineer or Strategist. A role may link to comparable roles in other series (an F1 Race Engineer is comparable to a NASCAR Crew Chief), but is never shared between series.
+A person's job within a team of one series, such as Driver, Race Engineer or Strategist. A role may link to comparable roles in other series (an F1 Race Engineer is comparable to a NASCAR Crew Chief), but is never shared between series. Someone who works beside a team but for another organisation, such as a manufacturer's engine engineer in IndyCar, does not hold a role; they are taught through that organisation in the ecosystem.
 _Avoid_: Position, job title
 
 **Department**:
@@ -53,7 +53,7 @@ A group of roles that share one engineering or operational responsibility, such 
 _Avoid_: Team (when meaning a sub-group), group, function
 
 **Location**:
-A place where a team's work happens, such as the cockpit, garage, pit wall, spotter stand, remote operations room, factory or race shop. Each series has its own locations, because the places differ (an F1 team works from a pit wall, a NASCAR Cup Series team from a pit box and a spotter stand).
+A place where a team's work happens, such as the cockpit, garage, pit wall, timing stand, spotter stand, remote operations room, factory or race shop. Each series has its own locations, because the places differ (an F1 team works from a pit wall, a NASCAR Cup Series team from a pit box and a spotter stand).
 _Avoid_: Area, scene, room
 
 ## The car

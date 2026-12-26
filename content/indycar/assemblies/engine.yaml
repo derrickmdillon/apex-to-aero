@@ -1,0 +1,89 @@
+class: indycar
+name: Engine
+owner: race-operations
+summary: |-
+  A 2.2-litre V6 with two turbochargers, behind the survival cell. It is also
+  part of the car's structure: it joins the chassis at the front to the
+  gearbox and rear suspension behind.
+
+  **Manufacturer-supplied.** Teams lease it, and "Engine Manufacturers" in the
+  Ecosystem explains how. The team fits it but may not modify it. Opening it
+  is the Manufacturer's job, not the team's, and breaking a seal also takes
+  INDYCAR's approval, with an official present.
+
+  **INDYCAR limits its power.** It may turn at up to 12,000 rpm, and the limit
+  on its turbo boost depends on the track. "Track types" in the Series
+  Overview gives the boost and the power.
+sources: &s1
+  - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+    publisher: INDYCAR
+    url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+  - title: "What to Know About INDYCAR: From Race Control to Championship Points"
+    publisher: INDYCAR
+    url: https://www.indycar.com/Fan-Info/INDYCAR-101/Additional-Updates
+  - title: "HI22TT Series: Honda's engine for the 2026 IndyCar Series"
+    publisher: Honda Racing
+    url: https://honda.racing/indy-car-series/machines/hi22tt-series-26
+verified: false
+components:
+  - id: block
+    name: V6 engine
+    summary: >-
+      The engine itself, with six cylinders in a V. The engines of both
+      Manufacturers follow the same rules on size and weight: 2.2 litres, and
+      at least 112.5 kilograms. The team may use only approved oils in it.
+    lifing:
+      summary: |-
+        A full-season car has 10,000 miles to use from one season's start to
+        the next, spread over its four fresh engines. Miles in the team's own
+        tests, open tests and race events all count. Miles on an engine fitted
+        specially for a test run for INDYCAR, the Manufacturer or the tyre
+        supplier don't.
+
+        The Manufacturer sets the mileage at which an engine may be
+        [changed out](term:engine-change-out). Once it gets there, the team may change it at any time without a
+        penalty, but can't fit it again. A full-season car may also fit a
+        fresh engine for the Indianapolis 500, if one is available, but must
+        then use up the mileage of both.
+
+        A change that INDYCAR hasn't approved costs nine grid places on an
+        oval, or six on a road course. If it was the team's own choice, the
+        car also loses 10 points. Nobody serves the grid penalty at the
+        Indianapolis 500: it moves to the next race. A fifth engine escapes a
+        penalty only if the first four have used up the 10,000 miles.
+      sources: &s2
+        - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+          publisher: INDYCAR
+          url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+    sources: *s1
+    verified: false
+  - id: turbochargers
+    name: Turbochargers
+    summary: >-
+      Two turbochargers that push extra air into the engine. Both
+      Manufacturers use the same model. INDYCAR hands out the sensors that
+      measure the boost, and may swap a car's sensors to check them.
+    sources: &s3
+      - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+        publisher: INDYCAR
+        url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+      - title: "What to Know About INDYCAR: From Race Control to Championship Points"
+        publisher: INDYCAR
+        url: https://www.indycar.com/Fan-Info/INDYCAR-101/Additional-Updates
+    verified: false
+  - id: exhausts
+    name: Exhausts
+    summary: >-
+      The pipes that carry the exhaust gas out through the sidepods. They must
+      stick out of the bodywork, but by no more than 2.5 centimetres, and only
+      an approved system may be used.
+    sources: *s2
+    verified: false
+  - id: clutch
+    name: Clutch
+    summary: >-
+      The coupling between the engine and the rest of the drivetrain, which
+      the Driver works with paddles on the steering wheel. Only one approved
+      assembly may be used, with its standard control unit.
+    sources: *s2
+    verified: false

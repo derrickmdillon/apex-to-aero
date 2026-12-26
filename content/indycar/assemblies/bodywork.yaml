@@ -1,0 +1,91 @@
+class: indycar
+name: Bodywork
+owner: car-build
+summary: |-
+  The panels that cover the car behind and beside the Driver, with the ramps
+  ahead of the rear tyres.
+
+  **Standard.** Teams must use the panels as supplied. They may smooth the
+  joints between most of them, but each must stay a separate part with a joint
+  line that can be seen.
+
+  **The superspeedway setup shown here** has its own tyre ramps, topped with
+  flaps, and stability wickers.
+
+  **On road and street courses, and on short ovals,** none of those three is
+  allowed. The cars use a lower tyre ramp instead, with wickers of its own.
+sources: &s1
+  - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+    publisher: INDYCAR
+    url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+  - title: "INDYCAR Prepares for Another Historic Championship Season on FOX"
+    publisher: INDYCAR
+    url: https://www.indycar.com/news/2026/02/02-23-competition-update-2026
+verified: false
+components:
+  - id: engine-cover
+    name: Engine cover
+    summary: >-
+      The cover over the engine and gearbox, behind the roll hoop. Teams may
+      add small patches to it so that the signals from the tyre pressure
+      sensors get through.
+    sources: &s2
+      - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+        publisher: INDYCAR
+        url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+    verified: false
+  - id: damper-cover
+    name: Damper cover
+    summary: >-
+      The cover on top of the chassis, ahead of the aeroscreen. Part of the
+      car's number goes on it. It also has an inlet that takes in cooling air.
+    sources: *s2
+    verified: false
+  - id: sidepods
+    name: Sidepods
+    summary: >-
+      The wide sections on each side of the car, which house the radiators and
+      other parts of the cooling system.
+    sources: &s3
+      - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+        publisher: INDYCAR
+        url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+      - title: "A Beginner's Guide to INDYCAR: Key Terms Every Fan Should Know"
+        publisher: INDYCAR
+        url: https://www.indycar.com/Fan-Info/INDYCAR-101/Glossary
+    verified: false
+  - id: tyre-ramps
+    name: Tyre ramps
+    summary: >-
+      The surfaces that sweep up ahead of the rear tyres. On superspeedways
+      they reach about 66 centimetres above the bottom of the car, 4
+      centimetres higher than the ramps used elsewhere.
+    sources: *s2
+    verified: false
+  - id: tyre-ramp-flaps
+    name: Tyre ramp flaps
+    summary: |-
+      Carbon-fibre flaps that rise if the car spins, and disrupt the air that
+      could lift it. They are new for the 2026 Indianapolis 500, where every
+      car must have them.
+
+      INDYCAR says its simulations showed a car nearly 9 percent less likely
+      to lift after spinning to face backwards. The underside of each flap has
+      a fluorescent yellow stripe that shows once it has risen.
+    sources: *s1
+    verified: false
+  - id: stability-wickers
+    name: Stability wickers
+    summary: >-
+      Low strips that stand up from the tyre ramps, the damper cover and other
+      panels. They must stand at least about 10 millimetres tall, or 12 on the
+      tyre ramps, and be removable.
+    sources: *s2
+    verified: false
+  - id: mirrors
+    name: Mirrors
+    summary: >-
+      The two mirrors. The rules set the smallest glass allowed, about 15
+      centimetres by 5, and teams may not move them.
+    sources: *s2
+    verified: false

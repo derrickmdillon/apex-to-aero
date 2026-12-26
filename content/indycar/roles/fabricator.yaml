@@ -1,0 +1,22 @@
+name: Fabricator
+department: car-build
+locations: [race-shop]
+comparableTo: []
+summary: >-
+  Makes the parts a team is allowed to make for itself. Most of the car must be
+  used as supplied, so these are often small. At one real team, Rahal Letterman
+  Lanigan Racing, the person who ran the fabrication machines in 2024 was a
+  Mechanic. He cut and bent sheet metal into a heel rest to suit one Driver, a
+  heat shield needed quickly before the Indianapolis 500, and stands to hold the
+  car during testing.
+sources:
+  - title: "IndyCar sponsorship gives fabrication industry exposure on a grand scale"
+    publisher: The Fabricator
+    url: https://www.thefabricator.com/thefabricator/article/shopmanagement/indycar-sponsorship-gives-fabrication-industry-exposure-on-a-grand-scale
+  - title: "The McLaren Racing Center: An In-Depth Tour"
+    publisher: McLaren
+    url: https://www.mclaren.com/racing/indycar/2026/tour-mclaren-racing-center/
+  - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+    publisher: INDYCAR
+    url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+verified: false

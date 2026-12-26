@@ -1,0 +1,36 @@
+name: Strategist
+department: strategy
+locations: [timing-stand]
+comparableTo:
+  [
+    f1/head-of-strategy,
+    f1/strategy-engineer,
+    nascar-cup/strategist,
+    wec/strategist,
+  ]
+summary: >-
+  Runs one car's race from the timing stand and makes the final call on its
+  strategy, such as when to stop. One real Strategist says the people on his
+  stand talk about strategy constantly and nearly always agree; when they
+  don't, he decides. Some combine it with another job: at the same team, the
+  managing director has also been the Strategist for one of the cars. In
+  Formula 1 the Head of Strategy makes that final call, and a Strategy
+  Engineer only passes on the options. A NASCAR Cup Series Strategist also
+  only advises, and the [Crew Chief](term:nascar-cup/crew-chief) decides.
+sources:
+  - title: "Barry Wanser Weaves Even More Magic With Tight-Knit Palou Team"
+    publisher: INDYCAR
+    url: https://www.indycar.com/news/2026/09/09-11-wanser-feature
+  - title: "An inside look at the control center behind Honda's IndyCar racing effort"
+    publisher: Los Angeles Times (via Yahoo Sports)
+    url: https://ca.sports.yahoo.com/news/inside-look-control-center-behind-100000217.html
+  - title: "The insider’s guide to… The Pit Wall"
+    publisher: Formula 1
+    url: https://www.formula1.com/en/latest/article/the-insiders-guide-to-the-pit-wall.CFwHwjTcLNO5Gf4B3Dy4o
+  - title: "How McLaren uses high-tech to make race-deciding strategy calls"
+    publisher: Autosport
+    url: https://www.autosport.com/f1/news/how-mclaren-uses-high-tech-to-make-race-deciding-strategy-calls/10387019/
+  - title: "Chase Elliott’s Crew Chief Comes Clean on Agonising Fear Behind Winning Calls"
+    publisher: Yahoo Sports
+    url: https://sports.yahoo.com/articles/chase-elliott-crew-chief-comes-020140861.html
+verified: false

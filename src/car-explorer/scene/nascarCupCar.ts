@@ -27,6 +27,7 @@ import {
   buildRims,
   buildTyres,
   buildWheelNuts,
+  tenSpokes,
 } from "./running.ts";
 import {
   buildAPostFlaps,
@@ -217,7 +218,7 @@ export const nascarCupAssemblyModels: readonly AssemblyModel[] = [
       },
       {
         id: "wheels",
-        build: (m) => buildRims(stockCarWheels, m),
+        build: (m) => buildRims(stockCarWheels, tenSpokes, m),
         open: [0, 0, 0],
         spread: 0.15,
       },

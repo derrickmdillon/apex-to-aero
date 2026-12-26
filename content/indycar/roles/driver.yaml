@@ -1,0 +1,21 @@
+name: Driver
+department: drivers
+locations: [cockpit, garage]
+comparableTo: []
+summary: >-
+  Races one of the team's three cars. Without power steering, traction
+  control or anti-lock brakes, the Driver needs strength as well as
+  precision, and adjusts the car from the cockpit as its handling changes.
+  Back in the garage area, the Driver's comments on the car guide the
+  engineers' next changes.
+sources:
+  - title: "Why INDYCAR Is Different: From Street Circuits to High-Speed Ovals"
+    publisher: INDYCAR
+    url: https://www.indycar.com/Fan-Info/INDYCAR-101/What-Makes-INDYCAR-Different
+  - title: "Inside Arrow McLaren's new secret weapon in IndyCar"
+    publisher: Motorsport Week
+    url: https://www.motorsportweek.com/2024/08/15/inside-arrow-mclarens-new-secret-weapon-in-indycar/
+  - title: "IndyCar racing returns to Phoenix Raceway for 1st time since 2018"
+    publisher: Cronkite News
+    url: https://cronkitenews.azpbs.org/2026/03/06/indycar-phoenix-raceway-return-2018/
+verified: false

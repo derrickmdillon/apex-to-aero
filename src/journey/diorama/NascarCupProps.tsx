@@ -16,9 +16,9 @@ import {
 } from "./blocks.tsx";
 
 /*
- * The NASCAR Cup Series' Location props (ADR-0003), and the hauler its board
- * parks in the infield, in the same low-poly block style as the Formula 1
- * props (DESIGN.md, "Journey world").
+ * The NASCAR Cup Series' Location props (ADR-0003), and the haulers in its
+ * board's infield, in the same low-poly block style as the Formula 1 props
+ * (DESIGN.md, "Journey world").
  */
 
 /**
@@ -64,7 +64,7 @@ function StockCar({ p = [0, 0, 0] }: { p?: Vec3 }) {
  * A NASCAR Cup Series team's hauler, unmarked: a tractor unit and a long
  * trailer, facing +x, about 5 units long.
  */
-export function Hauler({ p }: { p: Vec3 }) {
+function Hauler({ p }: { p: Vec3 }) {
   const { structure, structureLight, carbon } = scenePalette;
   return (
     <group position={p}>
@@ -83,6 +83,20 @@ export function Hauler({ p }: { p: Vec3 }) {
           />
         ))
       )}
+    </group>
+  );
+}
+
+/**
+ * The NASCAR Cup Series infield: the teams' haulers, parked on either side
+ * of the garage.
+ */
+export function NascarCupInfield() {
+  return (
+    <group>
+      <Hauler p={[-8.5, 0, -1]} />
+      <Hauler p={[3.5, 0, -1.2]} />
+      <Hauler p={[3.5, 0, -3]} />
     </group>
   );
 }

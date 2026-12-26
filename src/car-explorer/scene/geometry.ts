@@ -282,64 +282,96 @@ function signedPow(v: number, e: number): number {
   return Math.sign(v) * Math.pow(Math.abs(v), e);
 }
 
-function densePoint(
-  s: Section,
-  t: number
-): { y: number; z: number; shade: number } {
-  const c = Math.cos(t);
-  const sn = Math.sin(t);
-  const upper = sn >= 0;
-  const n = upper ? s.nTop : s.nBottom;
-  const z = s.cz + s.hw * signedPow(c, 2 / n);
-  const half = upper ? s.top - s.mid : s.mid - s.bottom;
-  let y = s.mid + half * signedPow(sn, 2 / n);
-  let shade = 1;
-  if (upper && s.dip > 0.001) {
-    const u = Math.abs(z - s.cz) / Math.max(s.dipW, 1e-3);
-    const depth = s.dip * (1 - smoothstep(0.62, 1, u));
-    y -= depth;
-    shade = 1 - 0.95 * smoothstep(0.004, 0.05, depth);
+/** How many points an outline is traced with for each point it keeps. */
+const TRACE = 8;
+
+/** A traced outline: the points' heights, sideways places and shades. */
+interface Trace {
+  readonly y: Float64Array;
+  readonly z: Float64Array;
+  readonly shade: Float64Array;
+  /** The length of the outline up to each point. */
+  readonly length: Float64Array;
+  /** The cosine and sine of each point's angle, the same for every section. */
+  readonly cos: Float64Array;
+  readonly sin: Float64Array;
+}
+
+/**
+ * The traces used so far, by point count. A car traces hundreds of thousands
+ * of points as it is built, so they are written over rather than made anew.
+ */
+const traces = new Map<number, Trace>();
+
+function traceOf(points: number): Trace {
+  const made = traces.get(points);
+  if (made !== undefined) return made;
+  const angles = Float64Array.from(
+    { length: points },
+    (_, k) => -Math.PI / 2 + (2 * Math.PI * k) / (points - 1)
+  );
+  const trace: Trace = {
+    y: new Float64Array(points),
+    z: new Float64Array(points),
+    shade: new Float64Array(points),
+    length: new Float64Array(points),
+    cos: angles.map(Math.cos),
+    sin: angles.map(Math.sin),
+  };
+  traces.set(points, trace);
+  return trace;
+}
+
+/** Traces a section's outline into `trace`. */
+function traceSection(s: Section, trace: Trace): void {
+  const { y: ys, z: zs, shade: shades, length, cos, sin } = trace;
+  for (let k = 0; k < cos.length; k++) {
+    const c = cos[k] ?? 0;
+    const sn = sin[k] ?? 0;
+    const upper = sn >= 0;
+    const n = upper ? s.nTop : s.nBottom;
+    const z = s.cz + s.hw * signedPow(c, 2 / n);
+    const half = upper ? s.top - s.mid : s.mid - s.bottom;
+    let y = s.mid + half * signedPow(sn, 2 / n);
+    let shade = 1;
+    if (upper && s.dip > 0.001) {
+      const u = Math.abs(z - s.cz) / Math.max(s.dipW, 1e-3);
+      const depth = s.dip * (1 - smoothstep(0.62, 1, u));
+      y -= depth;
+      shade = 1 - 0.95 * smoothstep(0.004, 0.05, depth);
+    }
+    ys[k] = y;
+    zs[k] = z;
+    shades[k] = shade;
+    length[k] =
+      k === 0
+        ? 0
+        : (length[k - 1] ?? 0) +
+          Math.hypot(y - (ys[k - 1] ?? 0), z - (zs[k - 1] ?? 0));
   }
-  return { y, z, shade };
 }
 
 /** A section's outline at x, resampled evenly by arc length into segs points. */
 export function sectionRing(s: Section, x: number, segs: number): Ring {
-  const dense: { y: number; z: number; shade: number }[] = [];
-  const m = segs * 8;
-  for (let k = 0; k <= m; k++) {
-    dense.push(densePoint(s, -Math.PI / 2 + (2 * Math.PI * k) / m));
-  }
-  return resample(dense, x, segs);
-}
-
-function resample(
-  dense: { y: number; z: number; shade: number }[],
-  x: number,
-  segs: number
-): Ring {
-  const lengths = [0];
-  for (let k = 1; k < dense.length; k++) {
-    const a = dense[k - 1];
-    const b = dense[k];
-    const d = a && b ? Math.hypot(b.y - a.y, b.z - a.z) : 0;
-    lengths.push((lengths[k - 1] ?? 0) + d);
-  }
-  const total = lengths[lengths.length - 1] ?? 1;
+  const trace = traceOf(segs * TRACE + 1);
+  traceSection(s, trace);
+  const last = trace.length.length - 1;
+  const total = trace.length[last] ?? 1;
   const points: Vector3[] = [];
   const shade: number[] = [];
   let k = 1;
   for (let j = 0; j < segs; j++) {
     const target = (total * j) / segs;
-    while (k < dense.length - 1 && (lengths[k] ?? 0) < target) k++;
-    const a = dense[k - 1];
-    const b = dense[k];
-    if (!a || !b) continue;
-    const l0 = lengths[k - 1] ?? 0;
-    const l1 = lengths[k] ?? 1;
+    while (k < last && (trace.length[k] ?? 0) < target) k++;
+    const l0 = trace.length[k - 1] ?? 0;
+    const l1 = trace.length[k] ?? 1;
     const f = l1 > l0 ? (target - l0) / (l1 - l0) : 0;
-    points.push(new Vector3(x, a.y + (b.y - a.y) * f, a.z + (b.z - a.z) * f));
-    shade.push(a.shade + (b.shade - a.shade) * f);
+    const between = (values: Float64Array) => {
+      const from = values[k - 1] ?? 0;
+      return from + ((values[k] ?? 0) - from) * f;
+    };
+    points.push(new Vector3(x, between(trace.y), between(trace.z)));
+    shade.push(between(trace.shade));
   }
   return { points, shade };
 }
@@ -443,6 +475,34 @@ export function wingLoft(
     });
   }
   return loftRings(rings, { start: true, end: true });
+}
+
+/** A sheet through the points `at(u, v)`, with u and v running from 0 to 1. */
+export function surfaceSheet(
+  columns: number,
+  rows: number,
+  at: (u: number, v: number) => Vector3
+): BufferGeometry {
+  const positions: number[] = [];
+  const uvs: number[] = [];
+  const index: number[] = [];
+  for (let j = 0; j <= rows; j++) {
+    for (let i = 0; i <= columns; i++) {
+      const p = at(i / columns, j / rows);
+      positions.push(p.x, p.y, p.z);
+      uvs.push(i / columns, j / rows);
+      if (i === columns || j === rows) continue;
+      const a = j * (columns + 1) + i;
+      const c = a + columns + 1;
+      index.push(a, c, a + 1, a + 1, c, c + 1);
+    }
+  }
+  const geometry = new BufferGeometry();
+  geometry.setAttribute("position", new Float32BufferAttribute(positions, 3));
+  geometry.setAttribute("uv", new Float32BufferAttribute(uvs, 2));
+  geometry.setIndex(index);
+  geometry.computeVertexNormals();
+  return geometry;
 }
 
 // ---------------------------------------------------------------------------

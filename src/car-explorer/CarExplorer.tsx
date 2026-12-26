@@ -420,7 +420,7 @@ export function CarExplorer({
           <p className="car-explorer__note">
             A stylised, unbranded Reference Car built to teach the parts of{" "}
             {named === undefined
-              ? `a ${name} car`
+              ? `${/^[AEIOU]/.test(name) ? "an" : "a"} ${name} car`
               : `a car in the ${named} Class of the ${name}`}
             . It is not any real team's car.
           </p>

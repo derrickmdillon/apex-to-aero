@@ -1,0 +1,125 @@
+class: indycar
+name: Rear suspension
+owner: vehicle-performance
+summary: |-
+  The parts that connect the rear wheels to the car. The layout follows the
+  front: wishbones, pushrods and rockers, working the dampers and springs. It
+  is mounted at the back of the car with the gearbox, not on the survival
+  cell.
+
+  **Standard, except the dampers.** The rules are the same as for the front
+  suspension, which explains them: the dampers are open to the team, and
+  nearly everything else is used as supplied.
+
+  **On ovals** the car may have a weight jacker, which lets the Driver change
+  its balance during a run. **On road and street courses** that isn't allowed.
+sources: &s1
+  - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+    publisher: INDYCAR
+    url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+  - title: "What to Know About INDYCAR: From Race Control to Championship Points"
+    publisher: INDYCAR
+    url: https://www.indycar.com/Fan-Info/INDYCAR-101/Additional-Updates
+  - title: "A Beginner's Guide to INDYCAR: Key Terms Every Fan Should Know"
+    publisher: INDYCAR
+    url: https://www.indycar.com/Fan-Info/INDYCAR-101/Glossary
+verified: false
+components:
+  - id: wishbones
+    name: Wishbones
+    summary: >-
+      The arms that hold each rear wheel, one above the other. Teams may wrap
+      them in heat shielding, as long as it adds less than 2 millimetres to
+      their thickness or width.
+    sources: &s2
+      - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+        publisher: INDYCAR
+        url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+      - title: "HI22TT Series: Honda's engine for the 2026 IndyCar Series"
+        publisher: Honda Racing
+        url: https://honda.racing/indy-car-series/machines/hi22tt-series-26
+    verified: false
+  - id: pushrods
+    name: Pushrods
+    summary: >-
+      The rods from the rear wheels up to the rockers. As at the front, their
+      ends are open to the team's own design.
+    sources: &s3
+      - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+        publisher: INDYCAR
+        url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+    verified: false
+  - id: toe-links
+    name: Toe links
+    summary: >-
+      The rods that set the rear wheels' toe: how far they point inwards or
+      outwards. Thin shims may be used where they are mounted, to set the
+      width between the wheels.
+    sources: *s2
+    verified: false
+  - id: rockers
+    name: Rockers
+    summary: >-
+      The pivots that pass each pushrod's movement on to its damper. Teams may
+      make them to the approved drawing.
+    sources: *s3
+    verified: false
+  - id: dampers
+    name: Dampers
+    summary: >-
+      One to each rear corner, open to the team's own design within the same
+      limits as the front dampers. On ovals, one of the two carries the weight
+      jacker.
+    sources: *s3
+    verified: false
+  - id: springs
+    name: Springs
+    summary: >-
+      A steel coil spring for each rear corner, under the same rules as the
+      front springs.
+    sources: *s2
+    verified: false
+  - id: third-spring
+    name: Third spring
+    summary: >-
+      The spring that both rear wheels share. As at the front, no damper may
+      be added to it.
+    sources: *s3
+    verified: false
+  - id: anti-roll-bar
+    name: Anti-roll bar
+    summary: >-
+      The rear bar that resists roll. The Driver can adjust this one from the
+      cockpit too, with a lever.
+    sources: &s4
+      - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+        publisher: INDYCAR
+        url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+      - title: "IndyCar racing returns to Phoenix Raceway for 1st time since 2018"
+        publisher: Cronkite News
+        url: https://cronkitenews.azpbs.org/2026/03/06/indycar-phoenix-raceway-return-2018/
+    verified: false
+  - id: weight-jacker
+    name: Weight jacker
+    summary: |-
+      A device on one rear damper that moves by up to 12.7 millimetres, half
+      an inch. That shifts weight across the suspension and changes how the
+      car handles.
+
+      Only the Driver may control it, from the steering wheel. Each car may
+      have one, and only on ovals.
+    sources: &s5
+      - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+        publisher: INDYCAR
+        url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+      - title: "A Beginner's Guide to INDYCAR: Key Terms Every Fan Should Know"
+        publisher: INDYCAR
+        url: https://www.indycar.com/Fan-Info/INDYCAR-101/Glossary
+    verified: false
+  - id: uprights-and-hubs
+    name: Uprights and hubs
+    summary: >-
+      The parts that carry the rear wheels. As at the front, they are used as
+      supplied.
+    sources: *s3
+    verified: false

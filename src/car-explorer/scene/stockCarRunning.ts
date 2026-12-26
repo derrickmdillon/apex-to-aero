@@ -1,18 +1,13 @@
 // The NASCAR Cup Series Reference Car's running gear: wheels and tyres,
 // brakes, front and rear suspension and the steering.
 // Car axes: x forward, y up, z to the right. Units are metres.
-import {
-  CylinderGeometry,
-  Quaternion,
-  TorusGeometry,
-  Vector3,
-  type Mesh,
-} from "three";
+import { CylinderGeometry, TorusGeometry, Vector3, type Mesh } from "three";
 import type { CarMaterials } from "./materials.ts";
 import { part, sideName, sides } from "./parts.ts";
+import { at, coil } from "./shapes.ts";
 import { tube } from "./geometry.ts";
-import type { WheelLayout } from "./running.ts";
-import { AXLES, at, DRIVER_Z } from "./stockCar.ts";
+import { EIGHTEEN_INCH, type WheelLayout } from "./running.ts";
+import { AXLES, DRIVER_Z } from "./stockCar.ts";
 
 const [FRONT_AXLE, REAR_AXLE] = AXLES;
 
@@ -21,8 +16,8 @@ const [FRONT_AXLE, REAR_AXLE] = AXLES;
  * proud of the body sides so they show in the wheel arches.
  */
 export const stockCarWheels: WheelLayout = {
-  front: { x: FRONT_AXLE, z: 0.89, width: 0.305, disc: 0.17 },
-  rear: { x: REAR_AXLE, z: 0.89, width: 0.305, disc: 0.165 },
+  front: { x: FRONT_AXLE, z: 0.89, width: 0.305, disc: 0.17, ...EIGHTEEN_INCH },
+  rear: { x: REAR_AXLE, z: 0.89, width: 0.305, disc: 0.165, ...EIGHTEEN_INCH },
 };
 
 /** Where the hub sits inside each wheel, on the right side. */
@@ -77,23 +72,6 @@ function controlArms(axleX: number, m: CarMaterials): Mesh[] {
   });
 }
 
-/** A coil spring wound along the line from a to b. */
-function coil(name: string, a: Vector3, b: Vector3, m: CarMaterials): Mesh[] {
-  const axis = new Vector3().subVectors(b, a);
-  const turn = new Quaternion().setFromUnitVectors(
-    new Vector3(0, 0, 1),
-    axis.clone().normalize()
-  );
-  const turns = 7;
-  return Array.from({ length: turns }, (_, i) => {
-    const centre = a.clone().addScaledVector(axis, (i + 0.5) / turns);
-    const ring = new TorusGeometry(0.05, 0.008, 6, 24);
-    ring.applyQuaternion(turn);
-    ring.translate(centre.x, centre.y, centre.z);
-    return part(`${name}-coil-${i + 1}`, ring, m.rim);
-  });
-}
-
 /** A coil-over damper on both sides of an axle. */
 function coilOvers(axleX: number, m: CarMaterials): Mesh[] {
   return sides.flatMap((side) => {
@@ -106,6 +84,7 @@ function coilOvers(axleX: number, m: CarMaterials): Mesh[] {
         `spring-${s}`,
         low.clone().lerp(high, 0.2),
         low.clone().lerp(high, 0.8),
+        { radius: 0.05, wire: 0.008, turns: 7 },
         m
       ),
     ];

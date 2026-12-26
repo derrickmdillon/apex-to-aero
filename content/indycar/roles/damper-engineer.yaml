@@ -1,0 +1,21 @@
+name: Damper Engineer
+department: vehicle-performance
+locations: [garage, race-shop, timing-stand]
+comparableTo: []
+summary: >-
+  Develops and tunes the dampers, which control how the suspension moves. Most of
+  the suspension must be used as supplied, but teams may develop their own
+  dampers. Some teams have a whole group for this. At Juncos Hollinger Racing, a
+  2025 job advert had a damper technician building and testing the dampers, and
+  working on the timing stand during sessions to suggest changes. The Driver can't adjust the dampers from the cockpit.
+sources:
+  - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+    publisher: INDYCAR
+    url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+  - title: "INDYCAR Damper Technician"
+    publisher: Juncos Hollinger Racing
+    url: https://www.juncoshollinger.com/job-postings/mechanic-jhr2026-001-cxh75-5mtkp
+  - title: "2026 Preview: Arrow McLaren"
+    publisher: INDYCAR
+    url: https://www.indycar.com/news/2026/02/02-04-nics-preview-mclaren
+verified: false
