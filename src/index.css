@@ -481,10 +481,23 @@ button.term[aria-expanded="true"] {
   padding-inline: var(--space-xs);
 }
 
-/* Focusable only when it scrolls: the hairline shows the text goes on. */
-.term-popover__definition[tabindex] {
-  margin-bottom: var(--space-sm);
-  border-bottom: 1px solid var(--color-hairline);
+/* Holds its last margin, so its height is all the text's. */
+.term-popover__definition > .prose {
+  display: flow-root;
+}
+
+/*
+ * While it scrolls, the text fades out at the foot, to show that it goes on.
+ * The fade's own space comes after the text, so the last lines show clear.
+ */
+.term-popover__definition[tabindex="0"]::after {
+  content: "";
+  position: sticky;
+  bottom: 0;
+  display: block;
+  height: var(--space-xl);
+  background: linear-gradient(transparent, var(--color-surface-elevated));
+  pointer-events: none;
 }
 
 /* Inside the edge, where the scrolling box doesn't clip it. */

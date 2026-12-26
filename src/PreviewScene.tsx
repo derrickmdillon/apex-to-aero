@@ -130,8 +130,8 @@ function inPairs(index: number, count: number): Place {
 /**
  * How a stage shows the cars: where each stands, where the camera looks from
  * and at, the narrowest stage shape that fits without pulling back, and how
- * far right of centre (as a share of the stage width) the cars are moved to
- * clear the hero copy.
+ * far right of centre (`shift`, a share of the stage's width) and how far up
+ * (`lift`, a share of its height) the cars are moved to clear the hero copy.
  */
 interface View {
   readonly placeOf: (index: number, count: number) => Place;
@@ -139,6 +139,7 @@ interface View {
   readonly target: Vector3;
   readonly aspect: number;
   readonly shift: number;
+  readonly lift: number;
 }
 
 /** With the hero copy over the stage: one line, right of centre. */
@@ -148,6 +149,7 @@ const BESIDE_COPY: View = {
   target: new Vector3(0, 0.6, 0),
   aspect: 3.1,
   shift: 0.26,
+  lift: 0,
 };
 
 /**
@@ -160,17 +162,33 @@ const ABOVE_COPY: View = {
   target: new Vector3(0, 0, 0),
   aspect: 0.99,
   shift: -0.05,
+  lift: 0,
 };
 
 /** With the hero copy under a wide, low stage (a phone on its side). */
 const ABOVE_COPY_WIDE: View = { ...BESIDE_COPY, shift: 0 };
+
+/**
+ * With the hero copy over an upright tablet's stage: in pairs too, moved up
+ * to clear the copy. A line would need the camera so far back that the cars
+ * were tiny.
+ */
+const ABOVE_OVERLAID_COPY: View = {
+  ...ABOVE_COPY,
+  position: new Vector3(17.4, 12.1, 15.2),
+  aspect: 0.95,
+  shift: 0,
+  lift: 0.15,
+};
 
 /** The stage width below which the hero copy moves under the stage. */
 const COPY_UNDER_STAGE_BELOW = 768;
 
 /** The view for a stage of this size, in pixels. */
 function viewFor({ width, height }: { width: number; height: number }): View {
-  if (width >= COPY_UNDER_STAGE_BELOW) return BESIDE_COPY;
+  if (width >= COPY_UNDER_STAGE_BELOW) {
+    return width > 1.2 * height ? BESIDE_COPY : ABOVE_OVERLAID_COPY;
+  }
   return width > 2 * height ? ABOVE_COPY_WIDE : ABOVE_COPY;
 }
 
@@ -194,8 +212,15 @@ function Framing() {
       .multiplyScalar(pullBack)
       .add(view.target);
     camera.lookAt(view.target);
-    // Moving the view window left moves the picture, and the cars, right.
-    camera.setViewOffset(width, height, -view.shift * width, 0, width, height);
+    // Moving the view window left and down moves the cars right and up.
+    camera.setViewOffset(
+      width,
+      height,
+      -view.shift * width,
+      view.lift * height,
+      width,
+      height
+    );
     camera.updateProjectionMatrix();
     invalidate();
   }, [width, height, camera, invalidate]);
@@ -217,7 +242,7 @@ export default function PreviewScene({
     <Canvas
       dpr={1}
       frameloop="demand"
-      camera={{ position: [10.2, 4.0, 11.0], fov: 32, near: 0.1, far: 50 }}
+      camera={{ position: [10.2, 4.0, 11.0], fov: 32, near: 1, far: 100 }}
     >
       <color attach="background" args={[scenePalette.background]} />
       <hemisphereLight

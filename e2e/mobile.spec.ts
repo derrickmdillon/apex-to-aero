@@ -1,3 +1,4 @@
+import { readdirSync } from "node:fs";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { expectStageDrawn } from "./stage.ts";
 
@@ -315,25 +316,48 @@ async function scrollToMiddle(locator: Locator) {
   });
 }
 
-/** The pit stop Term in the IndyCar Overview: the longest definition there. */
-function pitStopTerm(page: Page): Locator {
+/** A Term in the IndyCar Overview with one of its longest definitions. */
+function longTerm(page: Page): Locator {
   return page
     .getByRole("region", { name: "Pit stops" })
     .getByRole("button", { name: /^pit stops?$/i })
     .first();
 }
 
+/** The open definition's first and last blocks of text, whatever they say. */
+function definitionIn(popover: Locator) {
+  const blocks = popover
+    .getByRole("group", { name: /^Definition of/ })
+    .locator("p, li");
+  return { start: blocks.first(), end: blocks.last() };
+}
+
+/** The definition's last line shows, clear above the Dictionary link. */
+async function expectLastLineShown(popover: Locator) {
+  const { end } = definitionIn(popover);
+  const link = popover.getByRole("link", { name: "Open in the Dictionary" });
+  await expect(async () => {
+    const [text, foot] = await Promise.all([
+      end.boundingBox(),
+      link.boundingBox(),
+    ]);
+    if (text === null || foot === null) throw new Error("Nothing is shown");
+    expect(text.y + text.height).toBeLessThanOrEqual(foot.y);
+  }).toPass({ timeout: 5_000 });
+}
+
 for (const screen of [
   { name: "an upright phone", width: 360, height: 740 },
   { name: "the smallest phone", width: 320, height: 640 },
   { name: "a phone on its side", width: 740, height: 360 },
+  { name: "a very small window", width: 320, height: 256 },
 ]) {
   test(`on ${screen.name}, a long definition stays within the window and scrolls to its end`, async ({
     page,
   }) => {
     await page.setViewportSize(screen);
     await page.goto("/journey/indycar");
-    const term = pitStopTerm(page);
+    const term = longTerm(page);
     await scrollToMiddle(term);
     await term.tap();
 
@@ -342,12 +366,12 @@ for (const screen of [
     await expect(
       popover.getByRole("link", { name: "Open in the Dictionary" })
     ).toBeInViewport({ ratio: 1 });
-    await expect(popover.getByText("When a car stops")).toBeInViewport();
+    const { start } = definitionIn(popover);
+    await expect(start).toBeInViewport();
 
-    const end = popover.getByText("four people working");
-    await popover.getByText("When a car stops").hover();
+    await start.hover();
     await page.mouse.wheel(0, 2000);
-    await expect(end).toBeInViewport({ ratio: 0.9 });
+    await expectLastLineShown(popover);
     await expect(popover).toBeInViewport({ ratio: 1 });
   });
 }
@@ -356,16 +380,15 @@ test("on a phone screen, a Learner reads a long definition to its end with the k
   page,
 }) => {
   await page.goto("/journey/indycar");
-  const term = pitStopTerm(page);
+  const term = longTerm(page);
   await scrollToMiddle(term);
   await term.press("Enter");
 
   const popover = page.getByRole("dialog", { name: "Pit stop" });
-  await expect(popover.getByText("When a car stops")).toBeInViewport();
+  const { start } = definitionIn(popover);
+  await expect(start).toBeInViewport();
   await page.keyboard.press("End");
-  await expect(popover.getByText("four people working")).toBeInViewport({
-    ratio: 0.9,
-  });
+  await expectLastLineShown(popover);
 
   await page.keyboard.press("Tab");
   await expect(
@@ -376,12 +399,36 @@ test("on a phone screen, a Learner reads a long definition to its end with the k
   await expect(term).toBeFocused();
 });
 
+test("a Learner reading a long definition by keyboard can still close it with Escape after the window grows", async ({
+  page,
+}) => {
+  await page.goto("/journey/indycar");
+  const term = longTerm(page);
+  await scrollToMiddle(term);
+  await term.press("Enter");
+  const popover = page.getByRole("dialog", { name: "Pit stop" });
+  await expect(popover).toBeVisible();
+
+  await page.setViewportSize({ width: 360, height: 1600 });
+  await expectLastLineShown(popover);
+  await page.keyboard.press("Escape");
+  await expect(popover).toBeHidden();
+  await expect(term).toBeFocused();
+});
+
 /**
- * The Terms on the page whose following punctuation (a comma, or the 's of
- * "the chief mechanic's") starts on the line below the Term.
+ * The Terms on screen parted from punctuation that touches them: a comma or
+ * possessive 's that starts the line below the Term, or an opening bracket or
+ * quotation mark left at the end of the line above it.
  */
 async function strandedPunctuation(page: Page): Promise<string[]> {
   return page.getByRole("main").evaluate((main) => {
+    const boxOf = (text: Node, at: number) => {
+      const range = document.createRange();
+      range.setStart(text, at);
+      range.setEnd(text, at + 1);
+      return range.getBoundingClientRect();
+    };
     const stranded: string[] = [];
     for (const term of main.querySelectorAll(
       'button[aria-haspopup="dialog"]'
@@ -389,38 +436,57 @@ async function strandedPunctuation(page: Page): Promise<string[]> {
       const block = term.closest("p, li");
       if (block === null) continue;
       const texts = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
-      let next = texts.nextNode();
-      while (
-        next !== null &&
-        (term.contains(next) ||
-          term.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_PRECEDING)
-      ) {
-        next = texts.nextNode();
+      let before: Node | null = null;
+      let after: Node | null = null;
+      while (after === null && texts.nextNode()) {
+        const text = texts.currentNode;
+        if (term.contains(text) || text.textContent === "") continue;
+        const precedes =
+          term.compareDocumentPosition(text) & Node.DOCUMENT_POSITION_PRECEDING;
+        if (precedes) before = text;
+        else after = text;
       }
-      if (next === null || !/^[^\s\p{L}\p{N}]/u.test(next.textContent ?? "")) {
-        continue;
+      const box = term.getBoundingClientRect();
+      const name = term.textContent;
+      const next = after?.textContent ?? "";
+      if (after !== null && /^[^\s\p{L}\p{N}]/u.test(next)) {
+        if (boxOf(after, 0).top >= box.bottom - 2) {
+          stranded.push(`${name} | ${next.slice(0, 12)}`);
+        }
       }
-      const range = document.createRange();
-      range.setStart(next, 0);
-      range.setEnd(next, 1);
-      const mark = range.getBoundingClientRect();
-      if (mark.top >= term.getBoundingClientRect().bottom - 2) {
-        stranded.push(`${term.textContent}${next.textContent?.slice(0, 12)}`);
+      const previous = before?.textContent ?? "";
+      if (before !== null && /(?:^|\s)["'\p{Ps}\p{Pi}]+$/u.test(previous)) {
+        if (boxOf(before, previous.length - 1).bottom <= box.top + 2) {
+          stranded.push(`${previous.slice(-12)} | ${name}`);
+        }
       }
     }
     return stranded;
   });
 }
 
-test("on phones, the punctuation after a Term stays on the Term's line, in every Series", async ({
+/** The path of every Series' Department pages. */
+const departmentPaths = readdirSync("content").flatMap((series) =>
+  readdirSync(`content/${series}/departments`).map(
+    (file) =>
+      `/journey/${series}?department=${series}/${file.replace(/\.yaml$/, "")}`
+  )
+);
+
+test("on phones, punctuation touching a Term stays on its line: in every Series' Overview and Departments, and the Dictionary", async ({
   page,
 }) => {
-  for (const width of [320, 360]) {
-    await page.setViewportSize({ width, height: 740 });
-    for (const series of ["f1", "indycar", "nascar-cup", "wec"]) {
-      await page.goto(`/journey/${series}`);
-      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-      expect(await strandedPunctuation(page)).toEqual([]);
+  const overviews = readdirSync("content").map(
+    (series) => `/journey/${series}`
+  );
+  for (const path of [...overviews, ...departmentPaths, "/dictionary"]) {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    for (const width of [320, 360, 390, 412]) {
+      await page.setViewportSize({ width, height: 740 });
+      expect(await strandedPunctuation(page), `${path} at ${width}`).toEqual(
+        []
+      );
     }
   }
 });

@@ -193,10 +193,16 @@ Inter Variable is self-hosted, so the app needs no font CDN.
 - **Term popover:** `surface-elevated` with a `hairline` edge, up to 360px
   wide and 16px clear of the window's edges. It opens whole below its Term, or
   whole above it; when neither side has room it is shortened to the roomier
-  one, and only the definition scrolls, between the Term's name and the
-  Dictionary link, over a hairline. On a window too low for a readable height (a phone on its
-  side) it covers its Term. Opened from the keyboard, a definition that
-  scrolls takes the focus, so the arrow keys read it.
+  one. In a window too low for a readable height (a phone on its side, a
+  zoomed-in desktop) it opens to the left or right of the Term instead, down
+  to 240px wide. Only in a window with no room there either does it cover its
+  Term, and then only when clicked, tapped or opened from the keyboard: a
+  popover under a hovering pointer would take the click meant for the Term.
+- **A shortened popover** scrolls only the definition, between the Term's name
+  and the Dictionary link. The text fades into `surface-elevated` at the foot
+  while there is more to read; this is the one gradient over type. Opened from
+  the keyboard, a definition that scrolls takes the focus, so the arrow keys
+  read it.
 - **Terms in prose:** punctuation touching a Term (a comma, a possessive 's,
   an opening bracket) stays on the Term's line.
 - **Status and alert messages** on the stage are centred `body` text on
@@ -229,12 +235,13 @@ one-lime-part rule.
   Explorer, but only their exterior, recognisable Assemblies, each on its own
   contact shadow. It is a static three-quarter view, not an interactive
   explorer.
-- **Framing:** where the hero copy overlays the stage, the cars stand in one
-  line, staggered back like a grid, right of centre to clear the copy. Below
-  768px, where the copy moves under the stage, they are centred, and stand in
-  two rows of two seen from higher up: an upright phone's stage is about as
-  tall as it is wide, and four cars in one line are tiny there. A stage more
-  than twice as wide as it is tall (a phone on its side) keeps the one line.
+- **Framing:** the stage's shape decides how the cars stand. On a wide stage
+  they stand in one line, staggered back like a grid, right of centre to clear
+  the overlaid copy. On an upright stage (a phone, or a tablet held upright)
+  they stand in two rows of two seen from higher up, because four cars in one
+  line are tiny there: centred where the copy moves under the stage (below
+  768px), and moved up to clear the copy where it overlays it. A phone on its
+  side keeps the one line, centred.
   Every width shows all four cars. A stage narrower than its view was framed for pulls the camera
   back so every car always fits, down to a 320px phone.
 - **Budget:** render at 1x pixel density and on demand. Use direct studio
@@ -302,7 +309,8 @@ one-lime-part rule.
   in the world is lime.
 - **Camera:** opens on a high overview of the whole board. Choosing a
   Location (Next, or the list) flies the camera in to a three-quarter view
-  of it, eased with exponential damping (about 1.8/s), never a cut. An
+  of it, eased with exponential damping (about 1.8/s), never a cut. The map
+  is marked busy (`aria-busy`) until the camera arrives. An
   Overview control flies back out.
 - **Panel:** a right-hand sidebar on `surface-soft` with a hairline left
   edge. It lists every Location in order with the current one marked by an

@@ -41,8 +41,8 @@ function Entry({ term }: { term: Term }) {
         <p className="dictionary__none">Not taught in a lesson yet.</p>
       ) : (
         <ul className="dictionary__places">
-          {taught.map((place) => (
-            <PlaceLink key={`${place.kind}:${place.name}`} place={place} />
+          {taught.map((place, i) => (
+            <PlaceLink key={i} place={place} />
           ))}
         </ul>
       )}
@@ -50,8 +50,8 @@ function Entry({ term }: { term: Term }) {
         <>
           <h4 className="label dictionary__subhead">Named in</h4>
           <ul className="dictionary__places">
-            {related.map((place) => (
-              <PlaceLink key={place.name} place={place} />
+            {related.map((place, i) => (
+              <PlaceLink key={i} place={place} />
             ))}
           </ul>
         </>

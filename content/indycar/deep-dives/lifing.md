@@ -27,9 +27,9 @@ sections:
 
   - title: The leased engine, mile by mile
     body: |
-      The engine's Lifing in the Car Explorer gives the season's allowance:
-      how many engines a full-season car has, and how many miles they must
-      cover. Keeping count of those miles takes care.
+      A full-season car has 10,000 miles to use in a season, spread over its
+      four fresh engines. The engine's Lifing in the Car Explorer says which
+      miles count. Keeping count of them takes care.
 
       INDYCAR doesn't rely on the car to say how far it has gone. It
       multiplies the official lap count by the official length of the track.
