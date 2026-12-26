@@ -155,10 +155,10 @@ test("in IndyCar, a Learner goes from the race shop to the Assemblies its Depart
 }) => {
   await openJourneyAt(page, "indycar", "Race shop");
   await expect(
-    page.getByRole("link", { name: "Rear wing", exact: true }).first()
+    page.getByRole("link", { name: /^Rear wing/ }).first()
   ).toBeVisible();
   await page
-    .getByRole("link", { name: "Aeroscreen", exact: true })
+    .getByRole("link", { name: /^Aeroscreen/ })
     .first()
     .click();
 
