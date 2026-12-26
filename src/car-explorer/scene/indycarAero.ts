@@ -28,6 +28,8 @@ const thin = airfoil(40, 0.035, 0.1);
 
 /** Half the front wing's width inside and outside its endplates. */
 const FRONT = { inside: 0.714, outside: 0.888 } as const;
+/** The front endplates' thickness: they sit just outside FRONT.inside. */
+const FIN = 0.01;
 
 /** The front wing's one element, drooping from the nose out to the endplates. */
 export function buildIndycarFrontMainplane(m: CarMaterials): Mesh[] {
@@ -50,41 +52,42 @@ export function buildIndycarFrontMainplane(m: CarMaterials): Mesh[] {
 }
 
 /**
- * The front wing's endplates: an upright fin, and outside it a ramp that
- * rises towards the front tyre.
+ * The front wing's endplates: an upright fin, and outside it a blade that
+ * carries on from the wing's tip and curls up ahead of the front tyre.
  */
 export function buildIndycarFrontEndplates(m: CarMaterials): Mesh[] {
+  const middle = FRONT.inside + FIN / 2;
   return sides.flatMap((side) => {
     const fin = plate(
       roundedOutline([
         [2.6, 0.092, 0.01],
-        [2.57, 0.15, 0.03],
-        [2.22, 0.3, 0.12],
+        [2.57, 0.16, 0.03],
+        [2.26, 0.27, 0.12],
         [2.08, 0.334, 0.02],
         [2.09, 0.092, 0.02],
       ]),
-      0.01,
+      FIN,
       0.003
     );
-    fin.translate(0, 0, FRONT.inside * side);
-    const ramp = wingLoft(
+    fin.translate(0, 0, middle * side);
+    const blade = wingLoft(
       thin,
-      FRONT.inside * side,
+      middle * side,
       FRONT.outside * side,
-      16,
+      20,
       (z) => {
-        const out = (Math.abs(z) - FRONT.inside) / 0.174;
+        const out = (Math.abs(z) - middle) / (FRONT.outside - middle);
         return {
-          x: 2.56 - 0.1 * out,
-          y: 0.1,
-          chord: 0.46 - 0.12 * out,
-          angle: 20,
+          x: 2.54 - 0.1 * out * out,
+          y: 0.13 - 0.02 * out,
+          chord: 0.42 - 0.07 * out,
+          angle: 15 + 7 * out,
         };
       }
     );
     return [
       part(`front-wing-endplate-${sideName(side)}`, fin, m.carbon),
-      part(`front-wing-endplate-ramp-${sideName(side)}`, ramp, m.paint),
+      part(`front-wing-endplate-blade-${sideName(side)}`, blade, m.carbon),
     ];
   });
 }

@@ -53,6 +53,7 @@ import {
   buildRims,
   buildTyres,
   buildWheelNuts,
+  tenSpokes,
 } from "./running.ts";
 
 /**
@@ -263,7 +264,7 @@ export const wecHypercarAssemblyModels: readonly AssemblyModel[] = [
       },
       {
         id: "wheels",
-        build: (m) => buildRims(prototypeWheels, m),
+        build: (m) => buildRims(prototypeWheels, tenSpokes, m),
         open: [0, 0, 0],
         spread: 0.15,
       },

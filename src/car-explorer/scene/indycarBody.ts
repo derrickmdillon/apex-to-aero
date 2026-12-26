@@ -9,18 +9,22 @@ import {
   BoxGeometry,
   BufferGeometry,
   CatmullRomCurve3,
-  Matrix4,
   TubeGeometry,
   Vector3,
   type Mesh,
 } from "three";
 import {
+  loftRings,
   loftSteps,
+  monotone,
   sectionAlong,
   sectionRing,
+  smoothstep,
   station,
   stationLoft,
   strut,
+  surfaceSheet,
+  type Ring,
   type Station,
 } from "./geometry.ts";
 import type { CarMaterials } from "./materials.ts";
@@ -95,30 +99,62 @@ export function buildIndycarNose(m: CarMaterials): Mesh[] {
   ];
 }
 
-/** How far back the roll hoop leans, in metres per metre of height. */
-const HOOP_LEAN = 0.3;
+/**
+ * The roll hoop's right half, from its foot in the engine cover to its top:
+ * its height, its distance from the centre line, where its front edge is and
+ * how far back it reaches. The legs grow into long, thin skins that flow
+ * into the engine cover, so it reads as part of the car's structure.
+ */
+const hoopHalf: readonly {
+  y: number;
+  z: number;
+  front: number;
+  chord: number;
+}[] = [
+  { y: 0.58, z: 0.215, front: -0.17, chord: 0.8 },
+  { y: 0.7, z: 0.178, front: -0.2, chord: 0.62 },
+  { y: 0.82, z: 0.138, front: -0.23, chord: 0.38 },
+  { y: 0.92, z: 0.098, front: -0.255, chord: 0.2 },
+  { y: 0.981, z: 0.058, front: -0.27, chord: 0.13 },
+  { y: 0.998, z: 0, front: -0.275, chord: 0.11 },
+];
 
 /** The bare roll hoop behind the driver's head, the car's highest point. */
 export function buildIndycarRollHoop(m: CarMaterials): Mesh[] {
-  const curve = new CatmullRomCurve3(
-    [
-      [0.6, 0.155],
-      [0.8, 0.13],
-      [0.93, 0.09],
-      [0.985, 0.045],
-      [0.994, 0],
-      [0.985, -0.045],
-      [0.93, -0.09],
-      [0.8, -0.13],
-      [0.6, -0.155],
-    ].map(([y = 0, z = 0]) => new Vector3(0, y, z))
+  const left = hoopHalf.slice(0, -1).map((p) => ({ ...p, z: -p.z }));
+  const all = [...hoopHalf].reverse();
+  const whole = [...left, ...all];
+  const along = whole.map((_, i) => i);
+  const track = (pick: (p: (typeof whole)[number]) => number) =>
+    monotone(along, whole.map(pick));
+  const path = new CatmullRomCurve3(
+    whole.map(({ y, z }) => new Vector3(0, y, z))
   );
-  // A round tube, stretched fore and aft into a blade, then leaned back.
-  const hoop = new TubeGeometry(curve, 96, 0.021, 16)
-    .scale(2, 1, 1)
-    .applyMatrix4(new Matrix4().makeShear(0, 0, HOOP_LEAN, 0, 0, 0))
-    .translate(-0.55, 0, 0);
-  return [part("roll-hoop", hoop, m.paint)];
+  const front = track((p) => p.front);
+  const chord = track((p) => p.chord);
+  const steps = 120;
+  const rings = Array.from({ length: steps + 1 }, (_, i): Ring => {
+    const t = i / steps;
+    const at = path.getPoint(t);
+    const outwards = path.getTangent(t).cross(new Vector3(1, 0, 0));
+    const place = t * (whole.length - 1);
+    const length = chord(place);
+    return {
+      // Blunt at the front and drawn out to a fine edge behind.
+      points: Array.from({ length: 36 }, (__, k) => {
+        const a = (k / 36) * Math.PI * 2;
+        const back = (1 - Math.cos(a)) / 2;
+        const thick = 0.024 * Math.sin(a) * (1 - 0.65 * back);
+        return at
+          .clone()
+          .addScaledVector(outwards, thick)
+          .add(new Vector3(front(place) - length * back, 0, 0));
+      }),
+    };
+  });
+  return [
+    part("roll-hoop", loftRings(rings, { start: true, end: true }), m.paint),
+  ];
 }
 
 /** The padding round the back of the driver's helmet. */
@@ -154,11 +190,12 @@ export function buildIndycarRearAttenuator(m: CarMaterials): Mesh[] {
 
 /** The low spine that fairs the roll hoop into the engine cover. */
 const hump: Station[] = [
-  station(-0.32, 0.12, 0.5, 0.815, { nTop: 2 }),
-  station(-0.42, 0.14, 0.48, 0.82, { nTop: 1.9 }),
-  station(-0.8, 0.135, 0.42, 0.7, { nTop: 1.8 }),
-  station(-1.25, 0.1, 0.36, 0.545, { nTop: 1.8 }),
-  station(-1.75, 0.05, 0.3, 0.395, { nTop: 2 }),
+  station(-0.4, 0.15, 0.46, 0.92, { nTop: 2 }),
+  station(-0.5, 0.175, 0.42, 0.9, { nTop: 2 }),
+  station(-0.65, 0.2, 0.38, 0.822, { nTop: 2 }),
+  station(-0.85, 0.205, 0.35, 0.725, { nTop: 1.9 }),
+  station(-1.25, 0.16, 0.3, 0.56, { nTop: 1.8 }),
+  station(-1.8, 0.09, 0.26, 0.395, { nTop: 2 }),
 ];
 
 /** The engine cover: low and narrow, with no airbox above it. */
@@ -171,52 +208,128 @@ export function buildIndycarEngineCover(m: CarMaterials): Mesh[] {
     ]),
     part(
       "engine-cover-spine",
-      stationLoft(hump, -0.32, -1.75, {
+      stationLoft(hump, -0.4, -1.8, {
         steps: 60,
         segs: 48,
         capStart: true,
         capEnd: true,
       }),
-      m.paint
+      [m.paint, m.duct, m.paint]
     ),
     seam("engine-cover-shut-line", spine, JOINTS.cockpitBack, m),
   ];
 }
 
-/** Where a sidepod starts, at its inlet, and where it ends. */
-const SIDEPOD = { front: 0.6, rear: -1.62 } as const;
+/**
+ * Where a sidepod starts, at its inlet; where its panel meets the tyre
+ * ramp's; and where the ramp stops, just ahead of the rear tyre.
+ */
+const SIDEPOD = { front: 0.6, joint: -0.62, rear: -1.2 } as const;
 /** How far out from the centre line a sidepod's inner edge is buried. */
 const SIDEPOD_INNER = 0.17;
+/** The tyre ramp's published top, above the floor. */
+const RAMP_TOP = 0.682;
 
-/** A sidepod section reaching from inside the chassis out to `outer`. */
-function podStation(
-  x: number,
-  outer: number,
-  bottom: number,
-  top: number,
-  side: 1 | -1,
-  extra: Partial<Station> = {}
-): Station {
-  return station(x, (outer - SIDEPOD_INNER) / 2, bottom, top, {
-    cz: ((outer + SIDEPOD_INNER) / 2) * side,
-    nTop: 3.6,
-    nBottom: 8,
-    ...extra,
-  });
+/** A value along the car, smooth through the given x and value pairs. */
+function alongX(...pairs: readonly (readonly [number, number])[]) {
+  const sorted = [...pairs].sort(([a], [b]) => a - b);
+  return monotone(
+    sorted.map(([x]) => x),
+    sorted.map(([, value]) => value)
+  );
 }
 
-function sidepodStations(side: 1 | -1): Station[] {
-  return [
-    podStation(SIDEPOD.front, 0.76, 0.165, 0.5, side, { nTop: 5 }),
-    podStation(0.57, 0.785, 0.145, 0.532, side, { nTop: 5 }),
-    podStation(0.42, 0.82, 0.105, 0.575, side, { nTop: 4.5 }),
-    podStation(0.1, 0.85, 0.06, 0.605, side, { nTop: 4 }),
-    podStation(-0.3, 0.855, 0.05, 0.575, side, { nTop: 3.6 }),
-    podStation(-0.75, 0.79, 0.05, 0.485, side, { nTop: 3 }),
-    podStation(-1.1, 0.6, 0.05, 0.375, side, { nTop: 2.8 }),
-    podStation(-1.4, 0.36, 0.06, 0.29, side, { nTop: 2.6 }),
-    podStation(SIDEPOD.rear, 0.22, 0.09, 0.24, side, { nTop: 2.6 }),
-  ];
+/** The sidepod's outer edge, which only ever widens towards the ramp. */
+const podOuter = alongX(
+  [0.6, 0.77],
+  [0.45, 0.815],
+  [0.1, 0.865],
+  [-0.4, 0.895],
+  [-0.8, 0.945],
+  [-1.08, 0.985],
+  [-1.2, 0.985]
+);
+/** The top of the sidepod beside the engine cover, falling to the back. */
+const podTop = alongX(
+  [0.6, 0.495],
+  [0.45, 0.545],
+  [0.15, 0.592],
+  [-0.2, 0.562],
+  [-0.5, 0.485],
+  [-0.8, 0.41],
+  [-1.2, 0.345]
+);
+/** The sidepod's lowest surface, under the inlet and then on the floor. */
+const podFloor = alongX([0.6, 0.15], [0.42, 0.08], [0.2, 0.035], [-1.2, 0.035]);
+/** Its widest line: the sidepod is cut away below this. */
+const podLip = alongX([0.6, 0.32], [0, 0.35], [-0.7, 0.36], [-1.2, 0.38]);
+/** Where the cut-away below the lip reaches the floor. */
+const podFoot = alongX([0.6, 0.58], [0.2, 0.52], [-0.6, 0.45], [-1.2, 0.4]);
+
+/** The top surface: the sidepod's, sweeping up outboard into the ramp. */
+function podUpper(x: number, z: number): number {
+  const base = podTop(x);
+  const sweep = Math.min(Math.max((-0.3 - x) / 0.9, 0), 1) ** 2;
+  return base + (RAMP_TOP - base) * sweep * smoothstep(0.42, 0.68, z);
+}
+
+/** How far the underside has risen to leave the ramp a thin blade. */
+const hollowed = (x: number) => smoothstep(-0.7, -1.17, x);
+/** The blade's thickness, closing to an edge at the very back. */
+const bladeAt = (x: number) =>
+  0.001 + 0.023 * smoothstep(SIDEPOD.rear, SIDEPOD.rear + 0.05, x);
+
+/**
+ * The one skin of a sidepod and its tyre ramp, cut at x: over the top from
+ * the chassis to the outer lip, then back underneath, cut away above the
+ * floor and, towards the rear tyre, hollowed until only a blade is left.
+ */
+function podRing(x: number, side: 1 | -1): Ring {
+  const outer = podOuter(x);
+  const across = (s: number) => SIDEPOD_INNER + (outer - SIDEPOD_INNER) * s;
+  const hollow = hollowed(x);
+  const lip =
+    podLip(x) + (podUpper(x, outer) - bladeAt(x) / 2 - podLip(x)) * hollow;
+  const round = 4 + 8 * smoothstep(-0.4, -1.1, x);
+  const eased = Array.from({ length: 49 }, (_, i) =>
+    Math.sin((i / 48) * (Math.PI / 2))
+  );
+  // The inlet's upper lip reaches further forward than its foot.
+  const rake = 0.28 * smoothstep(0.3, SIDEPOD.front, x);
+  const point = (z: number, y: number) =>
+    new Vector3(x + rake * (y - 0.32), y, z * side);
+  const over = eased.map((s) => {
+    const z = across(s);
+    const shoulder = (1 - s ** round) ** (1 / round);
+    return point(z, lip + (podUpper(x, z) - lip) * shoulder);
+  });
+  const under = [...eased]
+    .reverse()
+    .slice(1)
+    .map((s) => {
+      const z = across(s);
+      const foot = podFoot(x);
+      const rise = Math.max(0, (z - foot) / (outer - foot)) ** 0.8;
+      const solid = podFloor(x) + (podLip(x) - podFloor(x)) * rise;
+      const blade = podUpper(x, z) - bladeAt(x);
+      return point(z, solid + (Math.min(blade, lip) - solid) * hollow);
+    });
+  return {
+    points: [...over, ...under],
+    // The hollow under the ramp darkens, so the blade above it stands out.
+    shade: [...over.map(() => 1), ...under.map(() => 1 - 0.88 * hollow)],
+  };
+}
+
+/** The sidepod's skin between two places along the car. */
+function podSkin(from: number, to: number, side: 1 | -1) {
+  const steps = loftSteps(from, to);
+  return loftRings(
+    Array.from({ length: steps + 1 }, (_, i) =>
+      podRing(from + ((to - from) * i) / steps, side)
+    ),
+    { start: false, end: false }
+  );
 }
 
 /** Turns a closed surface inside out, so it is seen from within. */
@@ -235,87 +348,96 @@ function insideOut(geometry: BufferGeometry): BufferGeometry {
 
 /** The dark duct behind a sidepod's inlet, so the inlet is a real opening. */
 function inletDuct(side: 1 | -1, m: CarMaterials) {
-  const duct = stationLoft(
-    [
-      podStation(SIDEPOD.front, 0.76, 0.165, 0.5, side, { nTop: 5 }),
-      podStation(0.3, 0.72, 0.15, 0.48, side, { nTop: 5 }),
-    ],
-    SIDEPOD.front,
-    0.3,
-    { steps: 8, segs: 72, capStart: false, capEnd: true }
+  const mouth = podRing(SIDEPOD.front, side).points;
+  const back = mouth.map((p) =>
+    p.clone().add(new Vector3(-0.3, 0.02 * Math.sign(0.3 - p.y), 0))
   );
+  const duct = loftRings([{ points: mouth }, { points: back }], {
+    start: false,
+    end: true,
+  });
   return part(`sidepod-duct-${sideName(side)}`, insideOut(duct), m.carbonMatte);
 }
 
-/** Both sidepods: wide and rounded, high at the front, with deep inlets. */
+/** The sidepod's slim tail, tucked in between the rear wheels. */
+function sidepodTail(side: 1 | -1, m: CarMaterials) {
+  const tail = (x: number, outer: number, top: number) =>
+    station(x, (outer - 0.1) / 2, 0.055, top, {
+      cz: ((outer + 0.1) / 2) * side,
+      nTop: 2.8,
+      nBottom: 6,
+    });
+  return part(
+    `sidepod-tail-${sideName(side)}`,
+    stationLoft(
+      [
+        tail(-0.6, 0.48, 0.42),
+        tail(-0.95, 0.45, 0.365),
+        tail(-1.25, 0.37, 0.32),
+        tail(-1.55, 0.24, 0.26),
+      ],
+      -0.6,
+      -1.55,
+      { steps: 40, segs: 56, capStart: true, capEnd: true }
+    ),
+    m.paint
+  );
+}
+
+/** A shut line round the sidepod's skin at x. */
+function podSeam(name: string, x: number, side: 1 | -1, m: CarMaterials) {
+  const centre = new Vector3(x, 0.32, 0.5 * side);
+  const points = podRing(x, side).points.map((p) =>
+    p.addScaledVector(p.clone().sub(centre).normalize(), 0.0008)
+  );
+  return part(
+    name,
+    new TubeGeometry(new CatmullRomCurve3(points, true), 240, 0.0018, 5, true),
+    m.seam
+  );
+}
+
+/** Both sidepods: broad at the shoulder and cut away above the floor. */
 export function buildIndycarSidepods(m: CarMaterials): Mesh[] {
   return sides.flatMap((side) => [
     part(
       `sidepod-${sideName(side)}`,
-      stationLoft(sidepodStations(side), SIDEPOD.front, SIDEPOD.rear, {
-        steps: 90,
-        segs: 72,
-        capStart: false,
-        capEnd: true,
-      }),
-      m.paint
+      podSkin(SIDEPOD.front, SIDEPOD.joint, side),
+      m.paintShaded
     ),
     inletDuct(side, m),
-    seam(`sidepod-shut-line-${sideName(side)}`, sidepodStations(side), 0.32, m),
+    sidepodTail(side, m),
   ]);
 }
 
-/** The tyre ramps' published outer edge and top, and where they stop. */
-const RAMP = { inner: 0.5, outer: 0.985, top: 0.682, rear: -1.2 } as const;
-
-function rampStation(
-  x: number,
-  inner: number,
-  outer: number,
-  top: number,
-  side: 1 | -1
-) {
-  return station(x, (outer - inner) / 2, 0.055, top, {
-    cz: ((outer + inner) / 2) * side,
-    nTop: 9,
-    nBottom: 12,
-    mid: 0.055 + (top - 0.055) * 0.3,
-  });
-}
-
 /**
- * The tyre ramps: tall panels that sweep up from the sidepods to lift the
- * air over each rear tyre.
+ * The tyre ramps: the sidepods' own surface carried on, sweeping up and out
+ * into a blade that lifts the air over each rear tyre.
  */
 export function buildIndycarTyreRamps(m: CarMaterials): Mesh[] {
-  return sides.map((side) =>
+  return sides.flatMap((side) => [
     part(
       `tyre-ramp-${sideName(side)}`,
-      stationLoft(
-        [
-          rampStation(-0.18, 0.55, 0.74, 0.2, side),
-          rampStation(-0.5, 0.56, 0.862, 0.32, side),
-          rampStation(-0.8, 0.54, 0.94, 0.44, side),
-          rampStation(-1.02, 0.52, RAMP.outer, 0.562, side),
-          rampStation(RAMP.rear, RAMP.inner, RAMP.outer, RAMP.top, side),
-        ],
-        -0.18,
-        RAMP.rear,
-        { steps: 60, segs: 96, capStart: true, capEnd: true }
-      ),
-      [m.paint, m.paint, m.duct]
-    )
-  );
+      podSkin(SIDEPOD.joint, SIDEPOD.rear, side),
+      m.paintShaded
+    ),
+    podSeam(`tyre-ramp-shut-line-${sideName(side)}`, SIDEPOD.joint, side, m),
+  ]);
 }
 
 /** The flaps on top of the tyre ramps, which rise if the car spins. */
 export function buildIndycarTyreRampFlaps(m: CarMaterials): Mesh[] {
-  return sides.map((side) => {
-    const flap = new BoxGeometry(0.17, 0.008, 0.36);
-    flap.rotateZ(-0.59);
-    flap.translate(-1.11, 0.6245, 0.742 * side);
-    return part(`tyre-ramp-flap-${sideName(side)}`, flap, m.carbon);
-  });
+  return sides.map((side) =>
+    part(
+      `tyre-ramp-flap-${sideName(side)}`,
+      surfaceSheet(24, 12, (u, v) => {
+        const x = -1.05 - 0.125 * v;
+        const z = 0.69 + 0.24 * (side > 0 ? u : 1 - u);
+        return new Vector3(x, podUpper(x, z) + 0.002, z * side);
+      }),
+      m.carbon
+    )
+  );
 }
 
 /** The mirrors, on stalks from the sidepods. */
@@ -354,10 +476,10 @@ export function buildIndycarRadiators(m: CarMaterials): Mesh[] {
     Array.from({ length: 9 }, (_, i) =>
       part(
         `radiator-fin-${sideName(side)}-${i + 1}`,
-        new BoxGeometry(0.01, 0.006, 0.4).translate(
-          0.33,
-          0.19 + i * 0.032,
-          0.48 * side
+        new BoxGeometry(0.01, 0.006, 0.26).translate(
+          0.32,
+          0.17 + i * 0.034,
+          0.43 * side
         ),
         m.rim
       )

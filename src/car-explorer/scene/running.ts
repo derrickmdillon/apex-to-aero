@@ -78,7 +78,7 @@ function tyreProfile({ width, tyreRadius, rimRadius }: AxleWheels): Vector2[] {
 }
 
 /** How a wheel's radii scale from the 18-inch wheel they are drawn at. */
-const rimScale = ({ rimRadius }: AxleWheels) => rimRadius / RIM_RADIUS;
+export const rimScale = ({ rimRadius }: AxleWheels) => rimRadius / RIM_RADIUS;
 
 function rimProfile(wheel: AxleWheels): Vector2[] {
   const h = wheel.width / 2;
@@ -95,7 +95,11 @@ function rimProfile(wheel: AxleWheels): Vector2[] {
   ].map(([a = 0, b = 0]) => new Vector2(a * k, b));
 }
 
-function spokes(wheel: AxleWheels, m: CarMaterials) {
+/** Draws a wheel's spokes, in wheel space (see `atEachWheel`). */
+export type SpokeDesign = (wheel: AxleWheels, m: CarMaterials) => Mesh[];
+
+/** Ten slim, dark spokes, for the cars on 18-inch wheels. */
+export const tenSpokes: SpokeDesign = (wheel, m) => {
   const y = -wheel.width / 2 + 0.055;
   const k = rimScale(wheel);
   return Array.from({ length: 10 }, (_, i) => {
@@ -118,7 +122,7 @@ function spokes(wheel: AxleWheels, m: CarMaterials) {
       m.rim
     );
   });
-}
+};
 
 /** What a wheel-mounted builder knows about the corner it draws. */
 interface Corner {
@@ -169,7 +173,11 @@ export function buildTyres(layout: WheelLayout, m: CarMaterials): Group[] {
 }
 
 /** Four wheel rims, with hubs, spokes and polished lips, laid out by `layout`. */
-export function buildRims(layout: WheelLayout, m: CarMaterials): Group[] {
+export function buildRims(
+  layout: WheelLayout,
+  spokes: SpokeDesign,
+  m: CarMaterials
+): Group[] {
   return atEachWheel(layout, "rim", ({ wheel }) => [
     part("rim", new LatheGeometry(rimProfile(wheel), 96), m.rim),
     part(
@@ -304,19 +312,21 @@ export function members(links: readonly Link[], m: CarMaterials): Mesh[] {
   );
 }
 
-function uprights(hub: Point, m: CarMaterials): Mesh[] {
-  return sides.map((side) => {
-    const at = onSide(hub, side);
-    return part(
+const F1_UPRIGHT = { height: 0.36, y: 0.36 } as const;
+
+/** Both sides' uprights: `height` tall, centred at `y`, just outboard of `hub`. */
+export function uprights(
+  [x, , z]: Point,
+  { height, y }: { height: number; y: number },
+  m: CarMaterials
+): Mesh[] {
+  return sides.map((side) =>
+    part(
       `upright-${sideName(side)}`,
-      new BoxGeometry(0.1, 0.36, 0.05).translate(
-        at.x,
-        0.36,
-        at.z + 0.03 * side
-      ),
+      new BoxGeometry(0.1, height, 0.05).translate(x, y, (z + 0.03) * side),
       m.carbonMatte
-    );
-  });
+    )
+  );
 }
 
 /** Front upper and lower wishbones, both sides. */
@@ -331,7 +341,7 @@ export function buildPushrods(m: CarMaterials): Mesh[] {
 
 /** Front uprights, which carry the wheel and brake. */
 export function buildFrontUprights(m: CarMaterials): Mesh[] {
-  return uprights(front.hub, m);
+  return uprights(front.hub, F1_UPRIGHT, m);
 }
 
 /** Rockers and spring-dampers inside the front of the chassis. */
@@ -367,19 +377,19 @@ export function buildToeLinks(m: CarMaterials): Mesh[] {
 
 /** Rear uprights. */
 export function buildRearUprights(m: CarMaterials): Mesh[] {
-  return uprights(rear.hub, m);
+  return uprights(rear.hub, F1_UPRIGHT, m);
 }
 
-/** Steering wheel rim and its display, inside the cockpit opening. */
-export function buildSteeringWheel(m: CarMaterials): Mesh[] {
+/** Steering wheel rim and its display, centred at `at` in the cockpit. */
+export function buildSteeringWheel([x, y, z]: Point, m: CarMaterials): Mesh[] {
   const rim = new TorusGeometry(0.13, 0.014, 10, 48);
   rim.scale(1, 0.62, 1);
   rim.rotateY(Math.PI / 2);
   rim.rotateZ(-0.35);
-  rim.translate(0.5, 0.5, 0);
+  rim.translate(x, y, z);
   const display = new BoxGeometry(0.03, 0.07, 0.14);
   display.rotateZ(-0.35);
-  display.translate(0.505, 0.5, 0);
+  display.translate(x + 0.005, y, z);
   return [
     part("steering-wheel", rim, m.carbonMatte),
     part("steering-wheel-display", display, m.void),

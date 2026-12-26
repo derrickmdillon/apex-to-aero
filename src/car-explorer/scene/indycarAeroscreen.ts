@@ -1,60 +1,70 @@
-// The IndyCar Reference Car's aeroscreen: a clear screen wrapped round the
-// cockpit on a titanium frame. No dimensions are published for it, so its
-// size is judged from photographs, as proportions only.
+// The IndyCar Reference Car's aeroscreen: a clear screen under a heavy,
+// halo-like titanium loop that ties in at the roll hoop. No dimensions are
+// published for it, so its size is judged from photographs, as proportions
+// only.
 // Car axes: x forward, y up, z to the right. Units are metres.
 import {
-  BufferGeometry,
   CatmullRomCurve3,
   CylinderGeometry,
-  Float32BufferAttribute,
-  TubeGeometry,
   Vector3,
+  type BufferGeometry,
   type Mesh,
 } from "three";
-import { station, stationLoft, strut } from "./geometry.ts";
+import {
+  loftRings,
+  smoothstep,
+  station,
+  stationLoft,
+  strut,
+  surfaceSheet,
+  type Point,
+  type Ring,
+} from "./geometry.ts";
 import type { CarMaterials } from "./materials.ts";
 import { part, sideName, sides } from "./parts.ts";
 
-/** One edge of the screen in plan: a squared-off U, open at the back. */
-interface Edge {
-  /** How far forward its front reaches from its open end. */
-  readonly rear: number;
-  readonly front: number;
-  readonly halfWidth: number;
-  /** Heights at the front and at the open end. */
-  readonly yFront: number;
-  readonly yRear: number;
+/**
+ * Half of each edge of the aeroscreen, from the middle of its front round to
+ * the roll hoop. The two run in step, so the same place on each is joined by
+ * the screen between them.
+ */
+const topEdge: readonly Point[] = [
+  [0.64, 0.918, 0],
+  [0.615, 0.92, 0.1],
+  [0.52, 0.927, 0.192],
+  [0.36, 0.937, 0.238],
+  [0.15, 0.946, 0.25],
+  [-0.05, 0.945, 0.232],
+  [-0.2, 0.924, 0.17],
+  [-0.34, 0.885, 0.095],
+];
+const baseEdge: readonly Point[] = [
+  [0.99, 0.643, 0],
+  [0.96, 0.645, 0.105],
+  [0.85, 0.651, 0.2],
+  [0.66, 0.66, 0.262],
+  [0.4, 0.672, 0.302],
+  [0.1, 0.684, 0.318],
+  [-0.14, 0.686, 0.312],
+  [-0.38, 0.62, 0.21],
+];
+
+/** A whole edge, from its left end round the front to its right end. */
+function wholeEdge(half: readonly Point[]): CatmullRomCurve3 {
+  const right = half.map(([x, y, z]) => new Vector3(x, y, z));
+  const left = half.slice(1).map(([x, y, z]) => new Vector3(x, y, -z));
+  return new CatmullRomCurve3([...left.reverse(), ...right]);
 }
 
-const base: Edge = {
-  rear: -0.08,
-  front: 0.98,
-  halfWidth: 0.305,
-  yFront: 0.645,
-  yRear: 0.685,
-};
-const top: Edge = {
-  rear: -0.16,
-  front: 0.62,
-  halfWidth: 0.262,
-  yFront: 0.925,
-  yRear: 0.955,
-};
+const top = wholeEdge(topEdge);
+const base = wholeEdge(baseEdge);
 
-/** How square the screen's front corners are: 2 is an ellipse. */
-const SQUARENESS = 2.7;
+/** How far round each side the clear screen reaches, from 0 to 1. */
+const CLEAR = 0.6;
 
 /** A point on an edge; `around` runs from -1 (left end) to 1 (right end). */
-function onEdge(edge: Edge, around: number): Vector3 {
-  const a = (around * Math.PI) / 2;
-  const forward = Math.abs(Math.cos(a)) ** (2 / SQUARENESS);
-  const across = Math.abs(Math.sin(a)) ** (2 / SQUARENESS) * Math.sign(a);
-  return new Vector3(
-    edge.rear + (edge.front - edge.rear) * forward,
-    edge.yRear + (edge.yFront - edge.yRear) * forward,
-    edge.halfWidth * across
-  );
-}
+const onEdge = (edge: CatmullRomCurve3, around: number) =>
+  edge.getPoint((around + 1) / 2);
 
 /** A point on the screen: `up` runs from 0 at its base to 1 at its top. */
 function onScreen(around: number, up: number, outwards: number): Vector3 {
@@ -70,34 +80,13 @@ function sheet(
   up: readonly [number, number],
   outwards: number
 ): BufferGeometry {
-  const columns = 96;
-  const rows = 12;
-  const positions: number[] = [];
-  const uvs: number[] = [];
-  const index: number[] = [];
-  for (let j = 0; j <= rows; j++) {
-    for (let i = 0; i <= columns; i++) {
-      const u = i / columns;
-      const v = j / rows;
-      const p = onScreen(
-        around[0] + (around[1] - around[0]) * u,
-        up[0] + (up[1] - up[0]) * v,
-        outwards
-      );
-      positions.push(p.x, p.y, p.z);
-      uvs.push(u, v);
-      if (i === columns || j === rows) continue;
-      const a = j * (columns + 1) + i;
-      const c = a + columns + 1;
-      index.push(a, c, a + 1, a + 1, c, c + 1);
-    }
-  }
-  const geometry = new BufferGeometry();
-  geometry.setAttribute("position", new Float32BufferAttribute(positions, 3));
-  geometry.setAttribute("uv", new Float32BufferAttribute(uvs, 2));
-  geometry.setIndex(index);
-  geometry.computeVertexNormals();
-  return geometry;
+  return surfaceSheet(72, 12, (u, v) =>
+    onScreen(
+      around[0] + (around[1] - around[0]) * u,
+      up[0] + (up[1] - up[0]) * v,
+      outwards
+    )
+  );
 }
 
 /** A clear part casts no shadow, so the cockpit behind it stays lit. */
@@ -110,49 +99,74 @@ function clearPart(name: string, geometry: BufferGeometry, m: CarMaterials) {
 
 /** The clear polycarbonate screen. */
 export function buildAeroscreenScreen(m: CarMaterials): Mesh[] {
-  return [clearPart("aeroscreen-screen", sheet([-1, 1], [0, 0.94], 0), m)];
-}
-
-function rail(name: string, edge: Edge, radius: number, m: CarMaterials) {
-  const points = Array.from({ length: 41 }, (_, i) =>
-    onEdge(edge, -1 + i / 20)
-  );
-  return part(
-    name,
-    new TubeGeometry(new CatmullRomCurve3(points), 160, radius, 12, false),
-    m.rim
-  );
+  return [clearPart("aeroscreen-screen", sheet([-CLEAR, CLEAR], [0, 1], 0), m)];
 }
 
 /**
- * The titanium frame: a rail round the base, a hoop round the top, a slim
- * pillar up the middle, and a post at each side behind the driver.
+ * A flattened bar swept along an edge. `reach` is how wide it is at each
+ * place round the edge, laid flat towards the cockpit.
+ */
+function bar(
+  name: string,
+  edge: CatmullRomCurve3,
+  reach: (around: number) => number,
+  height: number,
+  m: CarMaterials
+): Mesh {
+  const rings = Array.from({ length: 97 }, (_, i): Ring => {
+    const around = -1 + i / 48;
+    const centre = onEdge(edge, around);
+    const along = edge.getTangent((around + 1) / 2);
+    const inwards = new Vector3(along.z, 0, -along.x).normalize();
+    if (inwards.dot(new Vector3(0.1 - centre.x, 0, -centre.z)) < 0)
+      inwards.negate();
+    const up = new Vector3().crossVectors(along, inwards).normalize();
+    const half = reach(around) / 2;
+    centre.addScaledVector(inwards, half - 0.012);
+    return {
+      points: Array.from({ length: 24 }, (__, k) => {
+        const a = (k / 24) * Math.PI * 2;
+        const square = (v: number) => Math.sign(v) * Math.abs(v) ** 0.7;
+        return centre
+          .clone()
+          .addScaledVector(inwards, half * square(Math.cos(a)))
+          .addScaledVector(up, (height / 2) * square(Math.sin(a)));
+      }),
+    };
+  });
+  return part(name, loftRings(rings, { start: true, end: true }), m.rim);
+}
+
+/**
+ * The titanium frame: a heavy loop round the top that runs back into the
+ * roll hoop, a rail round the base, a slim pillar up the middle, and solid
+ * sides behind the clear screen that join the loop to the chassis.
  */
 export function buildAeroscreenFrame(m: CarMaterials): Mesh[] {
   const pillarFoot = onEdge(base, 0).add(new Vector3(-0.035, 0, 0));
-  const pillarHead = onEdge(top, 0).add(new Vector3(-0.02, 0, 0));
-  const posts = sides.map((side) =>
+  const pillarHead = onEdge(top, 0).add(new Vector3(-0.03, 0, 0));
+  const cheeks = sides.map((side) =>
     part(
-      `aeroscreen-post-${sideName(side)}`,
-      strut(onEdge(base, side), onEdge(top, side), 0.03, 0.055),
-      m.rim
+      `aeroscreen-side-${sideName(side)}`,
+      sheet(side > 0 ? [CLEAR, 1] : [-1, -CLEAR], [0, 1], 0.001),
+      m.paintDoubleSided
     )
   );
-  // The top hoop is a deep band that follows the screen's own surface.
-  const band = part("aeroscreen-top-band", sheet([-1, 1], [0.86, 1], 0.004), [
-    m.rim,
-  ]);
-  band.geometry.addGroup(0, Infinity, 0);
   return [
-    rail("aeroscreen-base-rail", base, 0.02, m),
-    rail("aeroscreen-top-hoop", top, 0.017, m),
-    band,
+    bar(
+      "aeroscreen-loop",
+      top,
+      (around) => 0.11 - 0.035 * smoothstep(0.1, 0.6, Math.abs(around)),
+      0.05,
+      m
+    ),
+    bar("aeroscreen-base-rail", base, () => 0.03, 0.026, m),
     part(
       "aeroscreen-centre-pillar",
       strut(pillarFoot, pillarHead, 0.02, 0.045),
       m.rim
     ),
-    ...posts,
+    ...cheeks,
   ];
 }
 
@@ -161,23 +175,26 @@ export function buildAeroscreenTearOffs(m: CarMaterials): Mesh[] {
   return [
     clearPart(
       "aeroscreen-tear-off",
-      sheet([-0.62, 0.62], [0.08, 0.84], 0.006),
+      sheet([-0.45, 0.45], [0.08, 0.88], 0.006),
       m
     ),
   ];
 }
 
-/** The inlet at the foot of the screen, and the two tubes in the nose. */
+/**
+ * The inlet at the foot of the screen, a low cowl that rises out of the
+ * chassis top with a slot at its front, and the two tubes in the nose.
+ */
 export function buildAeroscreenCoolingInlets(m: CarMaterials): Mesh[] {
-  const scoop = stationLoft(
+  const cowl = stationLoft(
     [
-      station(1.16, 0.12, 0.6, 0.662, { nTop: 4 }),
-      station(1.08, 0.135, 0.6, 0.668, { nTop: 4 }),
-      station(0.9, 0.13, 0.6, 0.65, { nTop: 4 }),
+      station(1.2, 0.16, 0.5, 0.632, { nTop: 2.6 }),
+      station(1.1, 0.19, 0.5, 0.65, { nTop: 2.6 }),
+      station(0.9, 0.23, 0.5, 0.657, { nTop: 3 }),
     ],
-    1.16,
+    1.2,
     0.9,
-    { steps: 12, segs: 48, capStart: true, capEnd: true }
+    { steps: 16, segs: 72, capStart: true, capEnd: true }
   );
   const tubes = sides.map((side) =>
     part(
@@ -189,7 +206,7 @@ export function buildAeroscreenCoolingInlets(m: CarMaterials): Mesh[] {
     )
   );
   return [
-    part("aeroscreen-cooling-inlet", scoop, [m.carbon, m.void, m.carbon]),
+    part("aeroscreen-cooling-inlet", cowl, [m.paint, m.void, m.paint]),
     ...tubes,
   ];
 }

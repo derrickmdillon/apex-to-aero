@@ -1,17 +1,19 @@
 // The IndyCar Reference Car's wheels, suspension, steering and brakes. Its
 // 15-inch wheels are smaller than the F1 car's, with much wider rears.
 // Car axes: x forward, y up, z to the right. Units are metres.
-import {
-  BoxGeometry,
-  CylinderGeometry,
-  TorusGeometry,
-  Vector3,
-  type Mesh,
-} from "three";
-import { tube, type Point } from "./geometry.ts";
+import { CylinderGeometry, Vector3, type Mesh } from "three";
+import { strut, tube, type Point } from "./geometry.ts";
 import type { CarMaterials } from "./materials.ts";
 import { part, sideName, sides } from "./parts.ts";
-import { members, type Link, type WheelLayout } from "./running.ts";
+import {
+  buildSteeringWheel,
+  members,
+  rimScale,
+  uprights,
+  type Link,
+  type SpokeDesign,
+  type WheelLayout,
+} from "./running.ts";
 
 /** Where the axles sit: a 3.05 m wheelbase, inside the 2.985 to 3.086 m allowed. */
 export const AXLES = { front: 1.45, rear: -1.6 } as const;
@@ -79,15 +81,7 @@ const rearPushrod: Link = [
 ];
 const toeLink: Link = ["toe-link", [-1.84, 0.27, 0.09], [-1.8, 0.28, 0.61]];
 
-function uprights([x, , z]: Point, m: CarMaterials): Mesh[] {
-  return sides.map((side) =>
-    part(
-      `upright-${sideName(side)}`,
-      new BoxGeometry(0.1, 0.32, 0.05).translate(x, 0.32, (z + 0.02) * side),
-      m.carbonMatte
-    )
-  );
-}
+const UPRIGHT = { height: 0.32, y: 0.32 } as const;
 
 /** Front upper and lower wishbones, both sides. */
 export function buildIndycarFrontWishbones(m: CarMaterials): Mesh[] {
@@ -101,7 +95,7 @@ export function buildIndycarFrontPushrods(m: CarMaterials): Mesh[] {
 
 /** Front uprights, which carry the wheel and brake. */
 export function buildIndycarFrontUprights(m: CarMaterials): Mesh[] {
-  return uprights(frontHubs.lower, m);
+  return uprights(frontHubs.lower, UPRIGHT, m);
 }
 
 /** Rear upper and lower wishbones, both sides. */
@@ -121,7 +115,7 @@ export function buildIndycarToeLinks(m: CarMaterials): Mesh[] {
 
 /** Rear uprights. */
 export function buildIndycarRearUprights(m: CarMaterials): Mesh[] {
-  return uprights(rearHubs.lower, m);
+  return uprights(rearHubs.lower, UPRIGHT, m);
 }
 
 /** The track rods, from the rack out to the front uprights. */
@@ -131,20 +125,39 @@ export function buildIndycarTrackRods(m: CarMaterials): Mesh[] {
 
 /** The steering wheel, inside the cockpit behind the aeroscreen. */
 export function buildIndycarSteeringWheel(m: CarMaterials): Mesh[] {
-  const tilt = -0.35;
-  const rim = new TorusGeometry(0.125, 0.014, 10, 48);
-  rim
-    .scale(1, 0.66, 1)
-    .rotateY(Math.PI / 2)
-    .rotateZ(tilt);
-  rim.translate(0.5, 0.58, 0);
-  const display = new BoxGeometry(0.03, 0.08, 0.14).rotateZ(tilt);
-  display.translate(0.505, 0.58, 0);
-  return [
-    part("steering-wheel", rim, m.carbonMatte),
-    part("steering-wheel-display", display, m.void),
-  ];
+  return buildSteeringWheel([0.5, 0.58, 0], m);
 }
+
+/**
+ * Five broad, bright spokes that each fork towards the rim, dished in from a
+ * polished lip, so the small 15-inch wheel stands out inside its deep tyre.
+ */
+export const fiveTwinSpokes: SpokeDesign = (wheel, m) => {
+  const face = -wheel.width / 2;
+  const reach = 0.212 * rimScale(wheel);
+  const at = (angle: number, radius: number, y: number) =>
+    new Vector3(Math.cos(angle) * radius, y, Math.sin(angle) * radius);
+  const lip = new CylinderGeometry(
+    reach + 0.016,
+    reach - 0.004,
+    0.05,
+    72,
+    1,
+    true
+  );
+  lip.scale(1, -1, 1).translate(0, face + 0.05, 0);
+  const spokes = Array.from({ length: 5 }, (_, i) => {
+    const a = (i / 5) * Math.PI * 2 + Math.PI / 2;
+    const fork = at(a, 0.095, face + 0.052);
+    return [
+      strut(at(a, 0.04, face + 0.04), fork, 0.058, 0.026),
+      ...[-0.27, 0.27].map((turn) =>
+        strut(fork, at(a + turn, reach, face + 0.07), 0.03, 0.022)
+      ),
+    ].map((geometry, k) => part(`spoke-${i + 1}-${k + 1}`, geometry, m.metal));
+  });
+  return [part("rim-dish", lip, m.metal), ...spokes.flat()];
+};
 
 /**
  * The plain backing plates behind the brakes, which take the place of the

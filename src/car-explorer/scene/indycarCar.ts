@@ -44,6 +44,7 @@ import {
   buildIndycarToeLinks,
   buildIndycarTrackRods,
   buildIndycarWheelRestraints,
+  fiveTwinSpokes,
   indycarWheels,
 } from "./indycarRunning.ts";
 import type { AssemblyModel } from "./referenceCar.ts";
@@ -110,7 +111,7 @@ export const indycarAssemblyModels: readonly AssemblyModel[] = [
       {
         id: "wheels",
         build: (m) => [
-          ...buildRims(indycarWheels, m),
+          ...buildRims(indycarWheels, fiveTwinSpokes, m),
           ...buildWheelNuts(indycarWheels, m),
         ],
         open: [0, 0, 0],

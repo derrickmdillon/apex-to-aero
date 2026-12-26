@@ -75,6 +75,7 @@ import {
   buildTyres,
   buildWheelNuts,
   f1Wheels,
+  tenSpokes,
 } from "./running.ts";
 
 /** Both a radiator and its inlet vanes, so the radiators read through the inlet. */
@@ -284,7 +285,7 @@ export const f1AssemblyModels: readonly AssemblyModel[] = [
     components: [
       {
         id: "steering-wheel",
-        build: buildSteeringWheel,
+        build: (m) => buildSteeringWheel([0.5, 0.5, 0], m),
         open: [-0.25, 0.3, 0],
       },
       { id: "steering-column", build: buildSteeringColumn, open: [0, 0, 0] },
@@ -335,7 +336,7 @@ export const f1AssemblyModels: readonly AssemblyModel[] = [
       },
       {
         id: "rims",
-        build: (m) => buildRims(f1Wheels, m),
+        build: (m) => buildRims(f1Wheels, tenSpokes, m),
         open: [0, 0, 0],
         spread: 0.15,
       },

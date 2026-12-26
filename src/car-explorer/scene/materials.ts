@@ -50,6 +50,8 @@ export interface CarMaterials {
   paint: MeshPhysicalMaterial;
   /** Paint that darkens where the geometry's vertex colours say so. */
   paintShaded: MeshPhysicalMaterial;
+  /** Paint for thin panels seen from both sides. */
+  paintDoubleSided: MeshPhysicalMaterial;
   carbon: MeshPhysicalMaterial;
   carbonMatte: MeshStandardMaterial;
   tyre: MeshPhysicalMaterial;
@@ -124,9 +126,12 @@ export function createMaterials(): CarMaterials {
   clear.depthWrite = false;
   const paintShaded = paint.clone();
   paintShaded.vertexColors = true;
+  const paintDoubleSided = paint.clone();
+  paintDoubleSided.side = DoubleSide;
   return {
     paint,
     paintShaded,
+    paintDoubleSided,
     carbon: new MeshPhysicalMaterial({
       color: "#ffffff",
       map: carbonWeave(),
