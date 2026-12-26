@@ -1,6 +1,6 @@
 /*
  * The Locations that have a diorama prop. Each Series builds its own places
- * (ADR-0003) in its own props file (`F1Props.tsx`, `NascarCupProps.tsx`);
+ * (ADR-0003) in its own props file (such as `F1Props.tsx`);
  * to add a Location, list its ID here and `LocationProp.tsx` won't compile
  * until it maps the ID to a prop. The content check fails for a Location
  * missing from this list, so every Location is drawn.
@@ -13,6 +13,13 @@ const LOCATIONS_WITH_PROPS = [
   "f1/remote-operations",
   "f1/factory",
   "f1/ecosystem",
+  "indycar/cockpit",
+  "indycar/garage",
+  "indycar/timing-stand",
+  "indycar/spotter-stand",
+  "indycar/remote-operations",
+  "indycar/race-shop",
+  "indycar/ecosystem",
   "nascar-cup/cockpit",
   "nascar-cup/garage",
   "nascar-cup/pit-box",

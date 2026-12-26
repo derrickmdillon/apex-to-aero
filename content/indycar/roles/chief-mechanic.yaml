@@ -1,0 +1,28 @@
+name: Chief Mechanic
+department: race-operations
+locations: [garage, timing-stand, race-shop]
+comparableTo: [f1/number-one-mechanic, nascar-cup/car-chief]
+summary: >-
+  Answers for one car. The rules require every entry to have a Chief
+  Mechanic, who is responsible for the car meeting the rules, goes with it
+  through every technical inspection and speaks for the team there. Teams
+  often say crew chief for the same job, but it is the car's Strategist who
+  calls the race. In the pit stops the Chief Mechanic often changes the
+  outside-front tyre.
+sources:
+  - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+    publisher: INDYCAR
+    url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+  - title: "INDYCAR Rear End Mechanic / Performance Development"
+    publisher: Chip Ganassi Racing
+    url: https://chipganassiracing.com/about/jobs/indycar-rear-end-mechanic
+  - title: "Barry Wanser Weaves Even More Magic With Tight-Knit Palou Team"
+    publisher: INDYCAR
+    url: https://www.indycar.com/news/2026/09/09-11-wanser-feature
+  - title: "Perfecting an IndyCar pit stop the RLL way"
+    publisher: RACER
+    url: https://racer.com/2026/05/23/perfecting-an-indycar-pit-stop-the-rll-way
+  - title: "ECR Boosts Leadership, Engineering Teams Before 2026 Season"
+    publisher: INDYCAR
+    url: https://www.indycar.com/news/2026/01/01-21-ecr-updates
+verified: false

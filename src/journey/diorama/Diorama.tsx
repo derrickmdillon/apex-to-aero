@@ -7,7 +7,7 @@ import {
   type RefObject,
 } from "react";
 import { Vector3, type Mesh } from "three";
-import type { BoardLayout, BoardShape } from "../../catalogue/index.ts";
+import type { BoardLayout } from "../../catalogue/index.ts";
 import { scenePalette } from "../../scenePalette.ts";
 import {
   boardView,
@@ -16,6 +16,7 @@ import {
   placeOf,
   type Vec3,
 } from "./board.ts";
+import { Infield } from "./Infield.tsx";
 import { LocationProp } from "./LocationProp.tsx";
 import { Oval } from "./Oval.tsx";
 
@@ -168,13 +169,18 @@ function Paddock() {
   );
 }
 
-/** The ground a board of this shape is built on. */
-function Ground({ shape }: { shape: BoardShape }) {
-  switch (shape) {
+/** The ground a Series' board is built on, with its infield on an oval. */
+function Ground({ board }: { board: BoardLayout }) {
+  switch (board.shape) {
     case "paddock":
       return <Paddock />;
     case "oval":
-      return <Oval />;
+      return (
+        <>
+          <Oval />
+          <Infield series={board.series} />
+        </>
+      );
   }
 }
 
@@ -248,7 +254,7 @@ export default function Diorama({
         start={whole.target}
         onFirstFrame={onFirstFrame}
       />
-      <Ground shape={board.shape} />
+      <Ground board={board} />
       {locations.map((id) => (
         <group
           key={id}

@@ -445,6 +445,34 @@ export function wingLoft(
   return loftRings(rings, { start: true, end: true });
 }
 
+/** A sheet through the points `at(u, v)`, with u and v running from 0 to 1. */
+export function surfaceSheet(
+  columns: number,
+  rows: number,
+  at: (u: number, v: number) => Vector3
+): BufferGeometry {
+  const positions: number[] = [];
+  const uvs: number[] = [];
+  const index: number[] = [];
+  for (let j = 0; j <= rows; j++) {
+    for (let i = 0; i <= columns; i++) {
+      const p = at(i / columns, j / rows);
+      positions.push(p.x, p.y, p.z);
+      uvs.push(i / columns, j / rows);
+      if (i === columns || j === rows) continue;
+      const a = j * (columns + 1) + i;
+      const c = a + columns + 1;
+      index.push(a, c, a + 1, a + 1, c, c + 1);
+    }
+  }
+  const geometry = new BufferGeometry();
+  geometry.setAttribute("position", new Float32BufferAttribute(positions, 3));
+  geometry.setAttribute("uv", new Float32BufferAttribute(uvs, 2));
+  geometry.setIndex(index);
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
 // ---------------------------------------------------------------------------
 // Plates and struts
 

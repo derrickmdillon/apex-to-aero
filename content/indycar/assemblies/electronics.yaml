@@ -1,0 +1,102 @@
+class: indycar
+name: Electronics
+owner: trackside-engineering
+summary: |-
+  The control units, sensors and wiring that run the car and record what it
+  does. "Electronics suppliers" in the Ecosystem explains who makes them.
+
+  **Standard.** Every car has the same data system and engine control unit,
+  and INDYCAR sets how the data system is configured. The team can read the
+  car's data as it runs, but may not send any back, so nobody in the pits can
+  change a setting.
+
+  **Extra sensors are limited at race events** to a fixed list. At a team's
+  own tests it may add others, as long as INDYCAR can see the data.
+
+  The data system's display is on the steering wheel, and the Steering
+  Assembly explains it.
+sources: &s1
+  - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+    publisher: INDYCAR
+    url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+  - title: "What to Know About INDYCAR: From Race Control to Championship Points"
+    publisher: INDYCAR
+    url: https://www.indycar.com/Fan-Info/INDYCAR-101/Additional-Updates
+  - title: "HI22TT Series: Honda's engine for the 2026 IndyCar Series"
+    publisher: Honda Racing
+    url: https://honda.racing/indy-car-series/machines/hi22tt-series-26
+verified: false
+components:
+  - id: data-logger
+    name: Data logger
+    summary: >-
+      The unit that records the car's data. After the first and last practice
+      sessions and after qualifying, the team must send INDYCAR the full data
+      from the run that included its fastest lap, within an hour.
+    sources: &s2
+      - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+        publisher: INDYCAR
+        url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+    verified: false
+  - id: ecu
+    name: Engine control unit
+    summary: >-
+      The computer that controls the engine, the same model for both
+      Manufacturers. Its data goes to INDYCAR after every session, and comes
+      from the Manufacturer rather than the team.
+    sources: *s1
+    verified: false
+  - id: battery
+    name: Battery
+    summary: >-
+      The car's one battery, separate from the hybrid system's energy store.
+      Only one model is allowed. The car's electrics must stay at 13 volts or
+      more whenever it is on track.
+    sources: *s2
+    verified: false
+  - id: sensors
+    name: Sensors
+    summary: >-
+      The devices that measure what the car is doing, such as wheel speed,
+      tyre pressure, ride height and the load in the pushrods. On the engine,
+      a team may fit them only if the Manufacturer agrees.
+    sources: *s2
+    verified: false
+  - id: looms
+    name: Looms
+    summary: >-
+      The bundles of wire that link everything together. The engine's come
+      from its Manufacturer and the chassis looms from approved makers, and
+      teams must use them as supplied. They may add only an extension to the
+      connector used to download data.
+    sources: *s2
+    verified: false
+  - id: transponder
+    name: Timing transponder
+    summary: >-
+      The radio unit that identifies the car to the timing system as it passes
+      over loops in the track. It sits 36 inches, about 91 centimetres, from
+      the tip of the nose. It also works the other way: timing officials can
+      send information to the car through it.
+    sources: &s3
+      - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+        publisher: INDYCAR
+        url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+      - title: "What to Know About INDYCAR: From Race Control to Championship Points"
+        publisher: INDYCAR
+        url: https://www.indycar.com/Fan-Info/INDYCAR-101/Additional-Updates
+    verified: false
+  - id: marshalling-light
+    name: Marshalling light
+    summary: >-
+      A light on the dash, part of the system INDYCAR uses to signal flags to
+      the Driver. It must be fitted where INDYCAR says.
+    sources: *s2
+    verified: false
+  - id: rain-light
+    name: Rain light
+    summary: >-
+      The light on the rear attenuator. Only the supplied light may be used,
+      in the position INDYCAR sets.
+    sources: *s2
+    verified: false

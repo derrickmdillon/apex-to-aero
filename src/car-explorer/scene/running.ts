@@ -17,28 +17,46 @@ import { strut, type Point } from "./geometry.ts";
 import type { CarMaterials } from "./materials.ts";
 import { assembly, part, sideName, sides } from "./parts.ts";
 
-/** Tyre outer radius: 18-inch wheel, 0.72 m tyre. */
+/** Tyre outer radius on an 18-inch wheel: a 0.72 m tyre. */
 export const TYRE_RADIUS = 0.36;
+/** The rim radius the wheel's own shape is drawn at; others scale from it. */
 const RIM_RADIUS = 0.2286;
+
+/** An 18-inch wheel and its tyre, for a WheelLayout's axles. */
+export const EIGHTEEN_INCH = {
+  tyreRadius: TYRE_RADIUS,
+  rimRadius: RIM_RADIUS,
+} as const;
 
 type Axle = "front" | "rear";
 
-/** Where a car's wheels sit: each axle's x, the wheels' z, tyre width and brake disc radius. */
-export type WheelLayout = Readonly<
-  Record<Axle, { x: number; z: number; width: number; disc: number }>
->;
+/** One axle's wheels, in metres: where they sit and how big they are. */
+export interface AxleWheels {
+  readonly x: number;
+  /** The middle of the right-hand tyre, from the car's centre line. */
+  readonly z: number;
+  /** The tyre's width. */
+  readonly width: number;
+  readonly tyreRadius: number;
+  readonly rimRadius: number;
+  /** The brake disc's radius. */
+  readonly disc: number;
+}
+
+/** Where a car's wheels sit, and their sizes. */
+export type WheelLayout = Readonly<Record<Axle, AxleWheels>>;
 
 /** The F1 car's axle positions, tyre widths and brake disc radii (Article C11.3). */
 export const f1Wheels = {
-  front: { x: 1.8, z: 0.85, width: 0.305, disc: 0.165 },
-  rear: { x: -1.8, z: 0.81, width: 0.38, disc: 0.135 },
+  front: { x: 1.8, z: 0.85, width: 0.305, disc: 0.165, ...EIGHTEEN_INCH },
+  rear: { x: -1.8, z: 0.81, width: 0.38, disc: 0.135, ...EIGHTEEN_INCH },
 } as const satisfies WheelLayout;
 
 /** Tyre profile for a lathe around y: bead, bulged sidewall, slick tread. */
-function tyreProfile(width: number): Vector2[] {
+function tyreProfile({ width, tyreRadius, rimRadius }: AxleWheels): Vector2[] {
   const h = width / 2;
-  const r = RIM_RADIUS;
-  const R = TYRE_RADIUS;
+  const r = rimRadius;
+  const R = tyreRadius;
   const control = [
     [r + 0.006, -h + 0.016],
     [r + 0.03, -h + 0.002],
@@ -59,8 +77,12 @@ function tyreProfile(width: number): Vector2[] {
   return new SplineCurve(control).getPoints(90);
 }
 
-function rimProfile(width: number): Vector2[] {
-  const h = width / 2;
+/** How a wheel's radii scale from the 18-inch wheel they are drawn at. */
+export const rimScale = ({ rimRadius }: AxleWheels) => rimRadius / RIM_RADIUS;
+
+function rimProfile(wheel: AxleWheels): Vector2[] {
+  const h = wheel.width / 2;
+  const k = rimScale(wheel);
   return [
     [0.2, -h + 0.025],
     [0.232, -h + 0.02],
@@ -70,11 +92,16 @@ function rimProfile(width: number): Vector2[] {
     [0.212, h - 0.06],
     [0.226, h - 0.035],
     [0.234, h - 0.022],
-  ].map(([a = 0, b = 0]) => new Vector2(a, b));
+  ].map(([a = 0, b = 0]) => new Vector2(a * k, b));
 }
 
-function spokes(width: number, m: CarMaterials) {
-  const y = -width / 2 + 0.055;
+/** Draws a wheel's spokes, in wheel space (see `atEachWheel`). */
+export type SpokeDesign = (wheel: AxleWheels, m: CarMaterials) => Mesh[];
+
+/** Ten slim, dark spokes, for the cars on 18-inch wheels. */
+export const tenSpokes: SpokeDesign = (wheel, m) => {
+  const y = -wheel.width / 2 + 0.055;
+  const k = rimScale(wheel);
   return Array.from({ length: 10 }, (_, i) => {
     const a = (i / 10) * Math.PI * 2;
     const dir = new Vector3(Math.cos(a), 0, Math.sin(a));
@@ -87,7 +114,7 @@ function spokes(width: number, m: CarMaterials) {
           .setY(y - 0.012),
         dir
           .clone()
-          .multiplyScalar(0.214)
+          .multiplyScalar(0.214 * k)
           .setY(y + 0.012),
         0.04,
         0.02
@@ -95,14 +122,12 @@ function spokes(width: number, m: CarMaterials) {
       m.rim
     );
   });
-}
+};
 
 /** What a wheel-mounted builder knows about the corner it draws. */
 interface Corner {
-  readonly axle: Axle;
   readonly side: 1 | -1;
-  readonly width: number;
-  readonly disc: number;
+  readonly wheel: AxleWheels;
 }
 
 /**
@@ -118,13 +143,10 @@ function atEachWheel(
   return (["front", "rear"] as const).flatMap((axle) =>
     sides.map((side) => {
       const a = layout[axle];
-      const oriented = assembly(
-        "oriented",
-        ...make({ axle, side, width: a.width, disc: a.disc })
-      );
+      const oriented = assembly("oriented", ...make({ side, wheel: a }));
       oriented.rotation.x = (-Math.PI / 2) * side;
       const wheel = assembly(`${name}-${axle}-${sideName(side)}`, oriented);
-      wheel.position.set(a.x, TYRE_RADIUS, a.z * side);
+      wheel.position.set(a.x, a.tyreRadius, a.z * side);
       return wheel;
     })
   );
@@ -132,51 +154,60 @@ function atEachWheel(
 
 /** The four tyres, with their sidewall markings, laid out by `layout`. */
 export function buildTyres(layout: WheelLayout, m: CarMaterials): Group[] {
-  return atEachWheel(layout, "tyre", ({ width }) => [
-    part("tyre", new LatheGeometry(tyreProfile(width), 96), m.tyre),
+  return atEachWheel(layout, "tyre", ({ wheel }) => [
+    part("tyre", new LatheGeometry(tyreProfile(wheel), 96), m.tyre),
     part(
       "sidewall-band",
-      new TorusGeometry(0.302, 0.004, 8, 120)
+      new TorusGeometry(
+        wheel.rimRadius + 0.56 * (wheel.tyreRadius - wheel.rimRadius),
+        0.004,
+        8,
+        120
+      )
         .rotateX(Math.PI / 2)
         .scale(1, 0.4, 1)
-        .translate(0, -width / 2 - 0.0058, 0),
+        .translate(0, -wheel.width / 2 - 0.0058, 0),
       m.marking
     ),
   ]);
 }
 
 /** Four wheel rims, with hubs, spokes and polished lips, laid out by `layout`. */
-export function buildRims(layout: WheelLayout, m: CarMaterials): Group[] {
-  return atEachWheel(layout, "rim", ({ width }) => [
-    part("rim", new LatheGeometry(rimProfile(width), 96), m.rim),
+export function buildRims(
+  layout: WheelLayout,
+  spokes: SpokeDesign,
+  m: CarMaterials
+): Group[] {
+  return atEachWheel(layout, "rim", ({ wheel }) => [
+    part("rim", new LatheGeometry(rimProfile(wheel), 96), m.rim),
     part(
       "rim-lip",
-      new TorusGeometry(0.232, 0.005, 8, 96)
+      new TorusGeometry(0.232 * rimScale(wheel), 0.005, 8, 96)
         .rotateX(Math.PI / 2)
-        .translate(0, -width / 2 + 0.022, 0),
+        .translate(0, -wheel.width / 2 + 0.022, 0),
       m.metal
     ),
     part(
       "hub",
       new CylinderGeometry(0.06, 0.07, 0.05, 32).translate(
         0,
-        -width / 2 + 0.05,
+        -wheel.width / 2 + 0.05,
         0
       ),
       m.rim
     ),
-    ...spokes(width, m),
+    ...spokes(wheel, m),
   ]);
 }
 
 /** The single wheel nut at the centre of each wheel, laid out by `layout`. */
 export function buildWheelNuts(layout: WheelLayout, m: CarMaterials): Group[] {
-  return atEachWheel(layout, "wheel-nut", ({ width }) => [
+  return atEachWheel(layout, "wheel-nut", ({ wheel }) => [
     part(
       "wheel-nut",
       new CylinderGeometry(0.032, 0.032, 0.04, 6).translate(
         0,
-        -width / 2 + 0.025,
+        -wheel.width / 2 + 0.025,
         0
       ),
       m.metal
@@ -189,7 +220,7 @@ const discY = (width: number) => width / 2 - 0.09;
 
 /** The four carbon brake discs inside the wheels, laid out by `layout`. */
 export function buildBrakeDiscs(layout: WheelLayout, m: CarMaterials): Group[] {
-  return atEachWheel(layout, "brake-disc", ({ width, disc }) => [
+  return atEachWheel(layout, "brake-disc", ({ wheel: { width, disc } }) => [
     part(
       "brake-disc",
       new CylinderGeometry(disc, disc, 0.032, 48).translate(0, discY(width), 0),
@@ -209,30 +240,54 @@ export function buildBrakeDiscs(layout: WheelLayout, m: CarMaterials): Group[] {
 
 /** One calliper per wheel, gripping the top-rear of its disc, laid out by `layout`. */
 export function buildCallipers(layout: WheelLayout, m: CarMaterials): Group[] {
-  return atEachWheel(layout, "brake-calliper", ({ width, disc, side }) => {
-    const calliper = new BoxGeometry(0.11, 0.07, 0.05);
-    calliper.rotateY(0.6 * side);
-    calliper.translate(-disc * 0.55, discY(width), disc * 0.85 * side);
-    return [part("brake-calliper", calliper, m.metal)];
-  });
+  return atEachWheel(
+    layout,
+    "brake-calliper",
+    ({ side, wheel: { width, disc } }) => {
+      const calliper = new BoxGeometry(0.11, 0.07, 0.05);
+      calliper.rotateY(0.6 * side);
+      calliper.translate(-disc * 0.55, discY(width), disc * 0.85 * side);
+      return [part("brake-calliper", calliper, m.metal)];
+    }
+  );
+}
+
+/** Two pads per wheel, one on each face of the disc under its calliper, laid out by `layout`. */
+export function buildBrakePads(layout: WheelLayout, m: CarMaterials): Group[] {
+  return atEachWheel(layout, "brake-pads", ({ side, wheel: { width, disc } }) =>
+    [1, -1].map((face) => {
+      const pad = new BoxGeometry(0.09, 0.011, 0.045);
+      pad.rotateY(0.6 * side);
+      pad.translate(
+        -disc * 0.5,
+        discY(width) + 0.022 * face,
+        disc * 0.76 * side
+      );
+      return part(face > 0 ? "inner-pad" : "outer-pad", pad, m.rim);
+    })
+  );
 }
 
 /** The brake ducts: the drums around each brake that feed it cooling air, laid out by `layout`. */
 export function buildBrakeDucts(layout: WheelLayout, m: CarMaterials): Group[] {
-  return atEachWheel(layout, "brake-duct", ({ width }) => [
+  return atEachWheel(layout, "brake-duct", ({ wheel }) => [
     part(
       "brake-duct",
-      new CylinderGeometry(0.195, 0.195, width - 0.11, 48, 1, true).translate(
-        0,
-        0.03,
-        0
-      ),
+      new CylinderGeometry(
+        0.195 * rimScale(wheel),
+        0.195 * rimScale(wheel),
+        wheel.width - 0.11,
+        48,
+        1,
+        true
+      ).translate(0, 0.03, 0),
       m.carbonMatte
     ),
   ]);
 }
 
-type Link = readonly [string, Point, Point];
+/** A suspension member: its name, then its inboard and outboard ends on the right. */
+export type Link = readonly [string, Point, Point];
 
 const front = {
   wishbones: [
@@ -261,7 +316,7 @@ const rear = {
 const onSide = ([x, y, z]: Point, side: 1 | -1) => new Vector3(x, y, z * side);
 
 /** Both sides' copies of the given suspension members, as carbon struts. */
-function members(links: readonly Link[], m: CarMaterials): Mesh[] {
+export function members(links: readonly Link[], m: CarMaterials): Mesh[] {
   return sides.flatMap((side) =>
     links.map(([name, a, b]) =>
       part(
@@ -273,19 +328,21 @@ function members(links: readonly Link[], m: CarMaterials): Mesh[] {
   );
 }
 
-function uprights(hub: Point, m: CarMaterials): Mesh[] {
-  return sides.map((side) => {
-    const at = onSide(hub, side);
-    return part(
+const F1_UPRIGHT = { height: 0.36, y: 0.36 } as const;
+
+/** Both sides' uprights: `height` tall, centred at `y`, just outboard of `hub`. */
+export function uprights(
+  [x, , z]: Point,
+  { height, y }: { height: number; y: number },
+  m: CarMaterials
+): Mesh[] {
+  return sides.map((side) =>
+    part(
       `upright-${sideName(side)}`,
-      new BoxGeometry(0.1, 0.36, 0.05).translate(
-        at.x,
-        0.36,
-        at.z + 0.03 * side
-      ),
+      new BoxGeometry(0.1, height, 0.05).translate(x, y, (z + 0.03) * side),
       m.carbonMatte
-    );
-  });
+    )
+  );
 }
 
 /** Front upper and lower wishbones, both sides. */
@@ -300,7 +357,7 @@ export function buildPushrods(m: CarMaterials): Mesh[] {
 
 /** Front uprights, which carry the wheel and brake. */
 export function buildFrontUprights(m: CarMaterials): Mesh[] {
-  return uprights(front.hub, m);
+  return uprights(front.hub, F1_UPRIGHT, m);
 }
 
 /** Rockers and spring-dampers inside the front of the chassis. */
@@ -336,19 +393,19 @@ export function buildToeLinks(m: CarMaterials): Mesh[] {
 
 /** Rear uprights. */
 export function buildRearUprights(m: CarMaterials): Mesh[] {
-  return uprights(rear.hub, m);
+  return uprights(rear.hub, F1_UPRIGHT, m);
 }
 
-/** Steering wheel rim and its display, inside the cockpit opening. */
-export function buildSteeringWheel(m: CarMaterials): Mesh[] {
+/** Steering wheel rim and its display, centred at `at` in the cockpit. */
+export function buildSteeringWheel([x, y, z]: Point, m: CarMaterials): Mesh[] {
   const rim = new TorusGeometry(0.13, 0.014, 10, 48);
   rim.scale(1, 0.62, 1);
   rim.rotateY(Math.PI / 2);
   rim.rotateZ(-0.35);
-  rim.translate(0.5, 0.5, 0);
+  rim.translate(x, y, z);
   const display = new BoxGeometry(0.03, 0.07, 0.14);
   display.rotateZ(-0.35);
-  display.translate(0.505, 0.5, 0);
+  display.translate(x + 0.005, y, z);
   return [
     part("steering-wheel", rim, m.carbonMatte),
     part("steering-wheel-display", display, m.void),

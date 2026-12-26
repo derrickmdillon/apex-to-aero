@@ -1,0 +1,24 @@
+# The IndyCar Series, described as of the 2026 Regulation Era. The title
+# sponsor is left out of its name; "INDYCAR" in capitals is only the
+# Sanctioning Body.
+name: IndyCar Series
+# The name the UI uses where space is short, such as the series chooser.
+shortName: IndyCar
+regulationEra: 2026
+# The first writes the rules, the second enforces them.
+sanctioningBodies: [indycar, indycar-officiating]
+classes:
+  - id: indycar
+    name: IndyCar
+    # The setup its Reference Car is shown in; the Car Explorer says so.
+    setup: >-
+      Shown in its superspeedway setup, as raced at the Indianapolis 500, with
+      small wings for low drag.
+sources:
+  - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+    publisher: INDYCAR
+    url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+  - title: "Inside INDYCAR Racing: What Makes the NTT INDYCAR SERIES Race Car Unique?"
+    publisher: INDYCAR
+    url: https://www.indycar.com/Fan-Info/INDYCAR-101/Cars
+verified: false

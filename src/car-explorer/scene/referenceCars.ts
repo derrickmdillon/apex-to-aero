@@ -5,6 +5,8 @@
 import type { SeriesId } from "../../catalogue/model.ts";
 import type { CarKey, RegisteredParts } from "../seriesWithCars.ts";
 import { f1AssemblyModels } from "./f1Car.ts";
+import { indycarAssemblyModels } from "./indycarCar.ts";
+import { indycarWheels } from "./indycarRunning.ts";
 import { nascarCupAssemblyModels } from "./nascarCupCar.ts";
 import { stockCarWheels } from "./stockCarRunning.ts";
 import { prototypeWheels } from "./prototypeCar.ts";
@@ -74,6 +76,18 @@ const referenceCars: Readonly<
         "f1/wheels-and-tyres",
       ]),
       shadow: f1Shadow,
+    },
+  },
+  indycar: {
+    indycar: {
+      assemblies: indycarAssemblyModels,
+      // Not on the landing hero yet: a fourth car needs new framing (#74).
+      landing: new Set(),
+      shadow: {
+        body: { x: -0.35, halfLength: 1.75, halfWidth: 0.98 },
+        nose: { x: 2.0, length: 0.62, halfWidth: 0.85 },
+        tyres: tyrePairs(indycarWheels.front, indycarWheels.rear),
+      },
     },
   },
   "nascar-cup": {

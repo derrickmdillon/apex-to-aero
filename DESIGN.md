@@ -143,7 +143,9 @@ Inter Variable is self-hosted, so the app needs no font CDN.
   widen the page.
 - `title-*` for card titles and lead copy, sentence case.
 - `label` is the "machined" voice: tags, text links, buttons, tabs. Uppercase,
-  1.5px tracking, never less.
+  1.5px tracking, never less, with one exception: below 480px the series
+  chooser's links use `caption` size and tracking, because four Series don't
+  fit one row of a 320px screen in `label` type.
 - Body is 300 (Light) at 16px; fine print is 300 at 14px. Don't bold body
   copy.
 
@@ -161,14 +163,15 @@ Inter Variable is self-hosted, so the app needs no font CDN.
 ## Components
 
 - **Top nav:** 64px black bar with a 1px `hairline-faint` bottom edge. The
-  wordmark is "Apex to Aero" in `label` with an accent rule under it.
-  On the right, the series chooser lists every Series by its short name
-  in `label` (the current one in `ink`, the others `muted`), then a
-  `hairline` divider and the Dictionary link. Below 768px the bar grows to
-  two rows: the wordmark and the Dictionary link, then the series chooser
-  on its own row under a `hairline-faint` rule, so every full short name
-  fits a 320px screen. On phones each of these links is at least
-  `tap-min` (44px) tall, the minimum tap height on phones.
+  wordmark is "Apex to Aero" in `label` with an accent rule under it. On the
+  right, the series chooser lists every Series by its short name in `label`
+  (the current one in `ink`, the others `muted`), then a `hairline` divider
+  and the Dictionary link. Below 768px the bar grows to two rows: the
+  wordmark and the Dictionary link, then the series chooser on its own row
+  under a `hairline-faint` rule, so every full short name fits a 320px
+  screen; below 480px those names drop to `caption` size and tracking (still
+  bold and uppercase), so four Series share one row. On phones each of these
+  links is at least `tap-min` (44px) tall, the minimum tap height on phones.
 - **Hero band:** full-width 3D stage (70vh, minimum 420px) with the h1 in
   `display-xl` and a `title-md` lead overlaid bottom-left. Overlaid copy
   doesn't take pointer events, so the scene stays interactive.
@@ -186,7 +189,7 @@ Inter Variable is self-hosted, so the app needs no font CDN.
   (neighbours overlap by 1px); the Class shown fills `ink` with `canvas`
   text and is marked as the current page, and hover tints the others
   `hairline-faint`. It is shown only when a Series has more than one Class
-  with a Reference Car, so F1 and the NASCAR Cup Series have none.
+  with a Reference Car, so F1, IndyCar and the NASCAR Cup Series have none.
 - **Status and alert messages** on the stage are centred `body` text on
   canvas; the loading message uses `muted`.
 
@@ -213,7 +216,8 @@ one-lime-part rule.
 - **Studio-lite Reference Cars.** The landing hero shows every registered
   Reference Car (F1 nearest, then the NASCAR Cup Series car, then the WEC
   Hypercar, staggered back like a grid; one car per Series, so the LMGT3 car
-  stays in the Car Explorer) with the same procedural, unbranded materials as the Car
+  stays in the Car Explorer, as the IndyCar does until the hero is reframed
+  for four) with the same procedural, unbranded materials as the Car
   Explorer, but only their exterior, recognisable Assemblies, each on its own
   contact shadow. It is a static three-quarter view, not an interactive
   explorer.
@@ -250,11 +254,27 @@ one-lime-part rule.
   back. The NASCAR Cup Series board is an oval: the front stretch and pit
   road towards the viewer, a grandstand beyond the front stretch with the
   spotter stand on its roof, the garage stalls and haulers in the infield,
-  and the team's home base past the back stretch. The WEC board is a
-  paddock like F1's; its garage is two bays side by side, the Hypercar in
-  one and the LMGT3 car in the other, because the team races both. Every
-  Location is always visible in its place, so the Learner sees how they
-  relate.
+  and the team's home base past the back stretch. The oval itself (track,
+  pit road and grandstand) is shared; each Series on one supplies its own
+  infield dressing, such as NASCAR's haulers, or none. The IndyCar board is
+  the same oval, set at the Indianapolis 500: a row of three garages under
+  pitched roofs, one for each of the team's cars, nose out, with the
+  transporters side by side behind them, each a two-storey base with a tent,
+  and a plain scoring pylon towards turn one. Its timing stand is an open,
+  raised deck under a tilted canopy just behind the pit wall, with a
+  row of people at their screens and a fuel tank beside it; in front, the
+  car is in its pit box with its crew of seven round it. Its spotter stand,
+  on the grandstand's roof, is two separate railed platforms, because the
+  500 requires two spotters. Past the back stretch stand its race shop, cut
+  open to show three car bays, workbenches, upstairs offices and a practice
+  pit box; remote operations, an upper floor of engineers facing a wall of
+  monitors over the assembly bays; and an Ecosystem with two separate
+  Sanctioning Body buildings and two engine works. Its car is an open-wheel car
+  with a clear, faintly blue aeroscreen, wide sidepods and small, low wings,
+  so it isn't mistaken for the F1 car. The WEC board is a paddock like F1's;
+  its garage is two bays side by side, the Hypercar in one and the LMGT3 car
+  in the other, because the team races both. Every Location is always
+  visible in its place, so the Learner sees how they relate.
 - **Locations are simple block props,** about 4 units across, built from
   boxes and low-segment cylinders in `structure` and `structure-light`
   greys. Screens use `screen` with a faint glow. Location props don't use
@@ -306,6 +326,19 @@ one-lime-part rule.
   paint, a carbon-weave texture on aero parts, rubber tyres, metal
   suspension and dark, glossy window glass. Paint is a neutral off-white,
   silver or graphite, never a team colour.
+- **The IndyCar Reference Car** is shown in its superspeedway setup, to the
+  published dimensions in `docs/research/indycar.md`. What tells it apart
+  from the F1 car: a clear, faintly blue aeroscreen under a heavy, dark,
+  halo-like loop that ties in at the roll hoop; a roll hoop that flows into
+  the engine cover, with no airbox; a flat-sided wedge nose; sidepods cut away
+  above the floor, whose surface sweeps up into a thin blade ahead of each
+  rear tyre; bright five-spoke 15-inch wheels; and thin single-element wings
+  with no flaps. Its hidden systems have no published sizes, so they are drawn
+  as recognisable shapes that stay inside the body. Of these the exhaust
+  mouths, the fuel filler, the front wing's adjuster knob, the rain light, the
+  radiator screens in the inlets and, through the aeroscreen, the cockpit
+  controls and dash light show on the assembled car. Clear screens use the
+  `clear` material: 20% opaque, with no shadow, so the cockpit shows through.
 - **Lighting:** ACES Filmic tone mapping, an image-based studio environment
   generated in code (soft panels on a dim dome, no downloaded HDR), plus a
   shadow-casting key light and a cool rim light.

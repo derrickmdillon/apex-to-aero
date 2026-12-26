@@ -1,0 +1,58 @@
+class: indycar
+name: Gearbox
+owner: race-operations
+summary: |-
+  The six-speed gearbox at the back of the car, with the differential and the
+  shafts that drive the rear wheels.
+
+  **Standard, except for coatings.** The gears and other parts must come from
+  the one gearbox supplier. Teams may develop only the treatments and coatings
+  on them, with their shapes unchanged, and a few small items such as the oil
+  filter.
+
+  **On ovals** the team must fit a blocker to the differential, or use a part
+  called a spool in its place. **On road and street courses** the rules don't
+  require that.
+sources: &s1
+  - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+    publisher: INDYCAR
+    url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+  - title: "What to Know About INDYCAR: From Race Control to Championship Points"
+    publisher: INDYCAR
+    url: https://www.indycar.com/Fan-Info/INDYCAR-101/Additional-Updates
+verified: false
+components:
+  - id: case
+    name: Gearbox case
+    summary: >-
+      The housing that holds the gears and the differential. INDYCAR can ask
+      for places to fit seals where it joins the bellhousing, and on its
+      covers.
+    sources: &s2
+      - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+        publisher: INDYCAR
+        url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+    verified: false
+  - id: gears
+    name: Gears
+    summary: >-
+      Six forward gears. All six must work whenever the car runs at an event,
+      and the ratios must come from the supplier. The Driver changes gear with
+      paddles on the steering wheel, through a system that is standard too.
+    sources: *s1
+    verified: false
+  - id: differential
+    name: Differential
+    summary: >-
+      The device that shares the drive between the two rear wheels. Teams can
+      tune it by rearranging the plates inside it and choosing from the
+      supplier's springs, but every part must stay as supplied.
+    sources: *s2
+    verified: false
+  - id: driveshafts
+    name: Driveshafts
+    summary: >-
+      The shafts that carry the drive out to the rear wheels. They come from
+      the chassis supplier, and must be used as supplied.
+    sources: *s2
+    verified: false

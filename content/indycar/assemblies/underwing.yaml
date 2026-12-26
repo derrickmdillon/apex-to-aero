@@ -1,0 +1,64 @@
+class: indycar
+name: Underwing
+owner: vehicle-performance
+summary: |-
+  The shaped floor under the car, made in two halves and about two metres
+  wide. It ends in two tunnels that rise to an exit at the back.
+
+  **Standard.** Teams must use the underwing as supplied. They may reduce the
+  gap where its halves meet, and must follow set drawings for the skids
+  beneath it.
+
+  **The parts bolted to it change with the track.** For the Indianapolis 500
+  it must have a set of superspeedway covers, and a flap along the trailing
+  edge.
+
+  **On road and street courses, and on short ovals,** neither is allowed, and
+  other panels are fitted instead. Side walls are mandatory on road and street
+  courses and at Milwaukee, but banned at the other three short ovals.
+sources: &s1
+  - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+    publisher: INDYCAR
+    url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+verified: false
+components:
+  - id: deck
+    name: Floor
+    summary: >-
+      The wide, flat part of the underwing. Its underside is stepped, and
+      INDYCAR checks the height of the step at set points. Only the first 5
+      centimetres of the underwing may be painted. Behind that, a clear coat
+      is all the rules allow.
+    sources: *s1
+    verified: false
+  - id: tunnels
+    name: Tunnels
+    summary: >-
+      The two channels that rise towards the back of the car. The height of
+      their exit is fixed at about 19 centimetres, to within little more than
+      a millimetre.
+    sources: *s1
+    verified: false
+  - id: side-walls
+    name: Side walls
+    summary: >-
+      The upright walls along the outside of the tunnels. Teams may also add
+      upright strips called strakes wherever the side walls are used.
+    sources: *s1
+    verified: false
+  - id: trailing-edge-flap
+    name: Trailing edge flap
+    summary: >-
+      The flap along the back edge of the underwing. In 2026 it is used only
+      at the Indianapolis 500, where every car must have it.
+    sources: *s1
+    verified: false
+  - id: skids
+    name: Skids
+    summary: >-
+      The strips on the very bottom of the car. The rules measure heights on
+      the car from the bottom of the skids. They must follow the chassis
+      supplier's drawing, but a team may choose from a list of materials that
+      includes brass, carbon and stainless steel.
+    sources: *s1
+    verified: false

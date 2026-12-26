@@ -1,0 +1,70 @@
+class: indycar
+name: Wheels and tyres
+owner: race-operations
+summary: |-
+  The four exposed wheels, their tyres, and the restraints that tie them to
+  the car. The wheels are 15 inches across, and the rears are wider than the
+  fronts: up to 14 inches against 10. The rear tyres are taller too.
+
+  **Standard.** INDYCAR approves only two wheel designs, and teams must use
+  them unmodified, with no covers or inserts. All the tyres come from the
+  series' one tyre supplier.
+
+  **The tyres change with the track.** "Tyres" in the Series Overview covers
+  the kinds of tyre and when each must be raced.
+sources: &wheels
+  - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+    publisher: INDYCAR
+    url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+  - title: "What to Know About INDYCAR: From Race Control to Championship Points"
+    publisher: INDYCAR
+    url: https://www.indycar.com/Fan-Info/INDYCAR-101/Additional-Updates
+verified: false
+components:
+  - id: tyres
+    name: Tyres
+    summary: >-
+      Each tyre must be used at the corner of the car it is made for. Teams
+      may fill them only with nitrogen or compressed air, and tyre warmers are
+      banned.
+    lifing:
+      summary: |-
+        Tyres are allotted by the set for each event. An entry gets 31 sets of
+        primaries for the Indianapolis 500, against five sets of primaries and
+        five of alternates at most road and street races.
+
+        After an event nearly all of them go back to the supplier, and any set
+        not returned is taken off the next event's allotment.
+      sources: *wheels
+    sources: *wheels
+    verified: false
+  - id: wheels
+    name: Wheels
+    summary: >-
+      The rims the tyres are mounted on. Each has its own serial number, which
+      the team must send to INDYCAR for approval.
+    lifing:
+      summary: |-
+        A wheel may be used for six years, or the equivalent of six years in
+        service, and longer only with INDYCAR's approval. A wheel raced only at
+        the Indianapolis 500 counts as having used half a year of its life.
+
+        Wheels must also pass an inspection that finds hidden damage without
+        harming them, before the team's first event and again before the Indianapolis road course event.
+      sources: *wheels
+    sources: *wheels
+    verified: false
+  - id: wheel-restraints
+    name: Wheel restraints
+    summary: >-
+      Restraints for the wheels, part of what the rulebook calls the Energy
+      Management System. Teams must use them as supplied, and inspectors check
+      them at the track.
+    lifing:
+      summary: >-
+        No restraint may be more than two years old. They are colour-coded by
+        the year they were made, and must be replaced if damaged or when
+        INDYCAR says so.
+      sources: *wheels
+    sources: *wheels
+    verified: false

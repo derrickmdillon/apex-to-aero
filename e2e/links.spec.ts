@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { openJourneyAt } from "./journey.ts";
 
 test("a Learner opens the Car Explorer from the car and cockpit Location", async ({
   page,
@@ -125,4 +126,59 @@ test("in the NASCAR Cup Series, a Learner goes from an Assembly to its owning De
   await expect(
     page.getByRole("region", { name: "Wheels and tyres" })
   ).toContainText("Owned by Race Operations");
+});
+
+test("in IndyCar, a Learner goes from the garage to an Assembly its crew looks after, and back to the owning Department", async ({
+  page,
+}) => {
+  await openJourneyAt(page, "indycar", "Garage and transporter");
+  await expect(
+    page.getByRole("link", { name: "Open the Car Explorer" })
+  ).toHaveAttribute("href", "/car-explorer/indycar");
+  await page.getByRole("link", { name: "Wheels and tyres" }).first().click();
+
+  await expect(page).toHaveURL(/\/car-explorer\/indycar\?/);
+  const panel = page.getByRole("region", { name: "Wheels and tyres" });
+  await expect(panel).toContainText("Owned by Race Operations");
+  await panel.getByRole("link", { name: /^Race Operations/ }).click();
+
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Race Operations" })
+  ).toBeVisible();
+  await expect(
+    page.getByText("IndyCar Series Journey · Department")
+  ).toBeVisible();
+});
+
+test("in IndyCar, a Learner goes from the race shop to the Assemblies its Departments own, and back to their Departments", async ({
+  page,
+}) => {
+  await openJourneyAt(page, "indycar", "Race shop");
+  await expect(
+    page.getByRole("link", { name: /^Rear wing/ }).first()
+  ).toBeVisible();
+  await page
+    .getByRole("link", { name: /^Aeroscreen/ })
+    .first()
+    .click();
+
+  const aeroscreen = page.getByRole("region", { name: "Aeroscreen" });
+  await expect(aeroscreen).toContainText("Owned by Car Build");
+  await page
+    .getByRole("navigation", { name: "Parts" })
+    .getByRole("button", { name: "Rear wing" })
+    .click();
+  await page
+    .getByRole("region", { name: "Rear wing" })
+    .getByRole("link", { name: /^Vehicle Performance/ })
+    .click();
+
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Vehicle Performance" })
+  ).toBeVisible();
+  await expect(
+    page
+      .getByRole("region", { name: "Assemblies it owns" })
+      .getByRole("link", { name: "Rear wing" })
+  ).toBeVisible();
 });

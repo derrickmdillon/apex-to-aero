@@ -14,6 +14,7 @@ import {
 } from "./geometry.ts";
 import type { CarMaterials } from "./materials.ts";
 import { part, sideName, sides } from "./parts.ts";
+import { at } from "./shapes.ts";
 
 const SEGS = 96;
 
@@ -70,9 +71,6 @@ function loft(stations: Station[], from: number, to: number) {
 function frameTube(name: string, a: Vector3, b: Vector3, m: CarMaterials) {
   return tube(name, a, b, m, TUBE);
 }
-
-/** A point in car space. */
-export const at = (x: number, y: number, z: number) => new Vector3(x, y, z);
 
 /**
  * A box frame between two stations: a lower and upper rail on each side,

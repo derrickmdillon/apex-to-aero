@@ -1,0 +1,18 @@
+name: Car Build
+responsibility: >-
+  Builds and rebuilds the cars at the race shop, with its own machining,
+  fabrication, gearbox and assembly areas. Teams don't make their own chassis:
+  the major parts come from approved suppliers and must be used as supplied.
+  The rulebook lists the few areas left open to a team, and many are small,
+  such as the heel rest and the heads of the pedals.
+sources:
+  - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+    publisher: INDYCAR
+    url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+  - title: "The McLaren Racing Center: An In-Depth Tour"
+    publisher: McLaren
+    url: https://www.mclaren.com/racing/indycar/2026/tour-mclaren-racing-center/
+  - title: "IndyCar sponsorship gives fabrication industry exposure on a grand scale"
+    publisher: The Fabricator
+    url: https://www.thefabricator.com/thefabricator/article/shopmanagement/indycar-sponsorship-gives-fabrication-industry-exposure-on-a-grand-scale
+verified: false
