@@ -259,7 +259,12 @@ one-lime-part rule.
   the same oval, set at the Indianapolis 500: a row of three garages under
   pitched roofs, one for each of the team's cars, nose out, with the
   transporters side by side behind them, each a two-storey base with a tent,
-  and a plain scoring pylon towards turn one. Its car is an open-wheel car
+  and a plain scoring pylon towards turn one. Its timing stand is an open,
+  raised deck under a tilted canopy just behind the pit wall, with a
+  row of people at their screens and a fuel tank beside it; in front, the
+  car is in its pit box with its crew of seven round it. Its spotter stand,
+  on the grandstand's roof, is two separate railed platforms, because the
+  500 requires two spotters. Its car is an open-wheel car
   with a clear, faintly blue aeroscreen, wide sidepods and small, low wings,
   so it isn't mistaken for the F1 car. The WEC board is a paddock like F1's;
   its garage is two bays side by side, the Hypercar in one and the LMGT3 car

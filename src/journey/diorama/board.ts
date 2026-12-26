@@ -68,6 +68,8 @@ const MARKER_HEIGHT = 3.2;
 const markerHeights: Readonly<Record<string, number>> = {
   "indycar/cockpit": 1.8,
   "indycar/garage": 2.6,
+  "indycar/timing-stand": 2.9,
+  "indycar/spotter-stand": 1.05,
   "nascar-cup/cockpit": 1.8,
   "nascar-cup/pit-box": 2.7,
   "nascar-cup/spotter-stand": 1.05,
