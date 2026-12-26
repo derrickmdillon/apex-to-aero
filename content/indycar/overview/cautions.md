@@ -22,12 +22,14 @@ a **local yellow**, which bans passing in one part of the track only, or a
 Under a full course yellow, or any yellow on an oval, the race follows a set
 order:
 
-- The pit lane closes at once. A car that has to stop anyway may only have
-  damage repaired, its tyres changed if one is damaged and up to two seconds
-  of fuel, and it restarts at the back.
+- The [pit lane closes](term:closed-pits) at once. Only a car already past the
+  pit commitment line may still make a normal stop. Any other car that has to
+  stop anyway may only have damage repaired, its tyres changed if one is
+  damaged and up to two seconds of fuel, and it restarts at the back.
 - The pace car picks up the leader, and the field forms a single line behind
   it.
-- The pit lane opens, and teams can make their stops.
+- The pit lane opens, and teams can make their stops. The blend line decides
+  where each car rejoins the queue.
 - Any cars between the pace car and the leader are waved by, to go round and
   join the back of the line.
 

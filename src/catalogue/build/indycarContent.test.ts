@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import type { Series, Term } from "../model.ts";
 import { plainText, realCatalogue } from "./realContent.ts";
 
 /** The names of the Roles a Learner meets at a Location. */
@@ -280,5 +281,100 @@ describe("the IndyCar Reference Car", () => {
     expect(aeroscreen.sources.map((s) => s.url)).toEqual(
       expect.arrayContaining(halo.sources.map((s) => s.url))
     );
+  });
+});
+
+describe("the IndyCar Series Terms", () => {
+  /** The other Series, each with the URLs its own content cites. */
+  function otherSeries() {
+    const catalogue = realCatalogue();
+    return catalogue
+      .allSeries()
+      .filter((series) => series.id !== "indycar")
+      .map((series) => ({
+        series,
+        terms: catalogue.list("term", series.id),
+        cites: new Set(
+          (["term", "location", "role", "assembly"] as const)
+            .flatMap((kind) => catalogue.list(kind, series.id))
+            .flatMap((entity) => entity.sources.map((source) => source.url))
+        ),
+      }));
+  }
+
+  function names(series: Series, term: Term): boolean {
+    const text = plainText(term.definition);
+    return text.includes(series.name) || text.includes(series.shortName);
+  }
+
+  function namesOf(term: Term): string[] {
+    return [term.name, ...term.alternativeNames].map((n) => n.toLowerCase());
+  }
+
+  it("say how IndyCar differs where a Term shares a name with another Series' Term", () => {
+    const silent = realCatalogue()
+      .list("term", "indycar")
+      .flatMap((term) =>
+        otherSeries().flatMap(({ series, terms }) =>
+          terms
+            .filter((twin) =>
+              namesOf(twin).some((name) => namesOf(term).includes(name))
+            )
+            .filter(() => !names(series, term))
+            .map((twin) => `${term.id} vs ${twin.id}`)
+        )
+      );
+
+    expect(silent).toEqual([]);
+  });
+
+  it("cite, for every other Series they compare with, a source that Series' content cites", () => {
+    const uncited = realCatalogue()
+      .list("term", "indycar")
+      .flatMap((term) =>
+        otherSeries()
+          .filter(({ series }) => names(series, term))
+          .filter(({ cites }) => !term.sources.some((s) => cites.has(s.url)))
+          .map(({ series }) => `${term.id} on ${series.name}`)
+      );
+
+    expect(uncited).toEqual([]);
+  });
+
+  it("compare a pit stop with every other Series, and are led to from the Overview's pit stops section", () => {
+    const catalogue = realCatalogue();
+    const pitStop = catalogue.get("term", "indycar/pit-stop");
+
+    expect(
+      otherSeries()
+        .filter(({ series }) => !names(series, pitStop))
+        .map(({ series }) => series.name)
+    ).toEqual([]);
+    expect(catalogue.whereTaught(pitStop.id)).toContainEqual({
+      kind: "overview-section",
+      id: "indycar/pit-stops",
+    });
+  });
+});
+
+describe("the IndyCar Series Roles", () => {
+  it("declare each comparison with another Series' Role once, and show it from both", () => {
+    const catalogue = realCatalogue();
+    const links = catalogue
+      .list("role", "indycar")
+      .flatMap((role) =>
+        catalogue.comparableRoles(role.id).map((other) => ({ role, other }))
+      );
+    const wrong = links
+      .filter(
+        ({ role, other }) =>
+          role.comparableTo.includes(other.id) ===
+            other.comparableTo.includes(role.id) ||
+          !catalogue.comparableRoles(other.id).includes(role)
+      )
+      .map(({ role, other }) => `${role.id} and ${other.id}`);
+
+    expect(links).not.toEqual([]);
+    expect(wrong).toEqual([]);
   });
 });

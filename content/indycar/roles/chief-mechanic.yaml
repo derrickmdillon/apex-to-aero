@@ -1,7 +1,7 @@
 name: Chief Mechanic
 department: race-operations
 locations: [garage, timing-stand, race-shop]
-comparableTo: []
+comparableTo: [f1/number-one-mechanic, nascar-cup/car-chief]
 summary: >-
   Answers for one car. The rules require every entry to have a Chief
   Mechanic, who is responsible for the car meeting the rules, goes with it

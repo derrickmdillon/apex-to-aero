@@ -91,6 +91,7 @@ test("a Learner searches for a word every series uses and finds each series' Ter
   await expect(pitStopIn("FIA World Endurance Championship")).toContainText(
     "NASCAR Cup Series"
   );
+  await expect(pitStopIn("IndyCar Series")).toContainText("WEC");
 });
 
 test("a Learner searches the Dictionary by a Term's other name", async ({

@@ -22,13 +22,14 @@ One supplier makes every tyre. There are three kinds:
 - **Primary**: the harder tyre, with black sidewalls. It lasts longer.
 - **Alternate**: the softer tyre, with red sidewalls. It gives more grip and
   faster laps, but wears out sooner.
-- **Wet**: a grooved tyre with grey sidewalls, for road and street courses
+- **[Wet](term:wet-tyre)**: a grooved tyre with grey sidewalls, for road and street courses
   only.
 
 In a dry race on a road or street course, teams must use both dry tyres, and
 each required set must do at least two laps:
 
-- **Road courses**: one new set of alternates and one set of primaries.
+- **Road courses**: one new set, called a [sticker set](term:sticker-tyre), of
+  alternates and one set of primaries.
 - **Street circuits**: two sets of alternates and one of primaries. The second
   set of alternates is new for 2026, to make teams vary their strategy.
 

@@ -41,7 +41,8 @@ are made from the cockpit. At Indianapolis the Driver has:
   lowers one corner of the rear suspension, which shifts the balance as the
   car's handling changes.
 - **The anti-roll bars**, front and rear, adjusted with levers in the cockpit.
-  They change how stiff the car is and how it turns.
+  They change how stiff the car is, and whether it tends towards understeer or
+  oversteer.
 - **The hybrid system**, which stores energy and gives it back at the push of a
   button. How it gives the energy back isn't the Driver's to change here: the
   team chooses one deployment setting beforehand and must keep it for

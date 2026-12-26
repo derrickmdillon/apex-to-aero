@@ -43,3 +43,6 @@ before.
 
 A mistake in the pits can cost a penalty: a drive through the pit lane at the
 speed limit, or a stop in the pit box, which may be for a set time.
+
+Stops work differently in Formula 1, the NASCAR Cup Series and WEC. The Term
+[pit stop](term:pit-stop) compares them.

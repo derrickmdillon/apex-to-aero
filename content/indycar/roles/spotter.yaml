@@ -1,7 +1,7 @@
 name: Spotter
 department: race-operations
 locations: [spotter-stand]
-comparableTo: []
+comparableTo: [nascar-cup/spotter]
 summary: >-
   The Driver's eyes on an oval, from high above the track. Tells the Driver
   by radio how close other cars are and what is happening ahead, and tells
