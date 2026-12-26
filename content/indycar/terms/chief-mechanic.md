@@ -30,6 +30,8 @@ The person responsible for one car meeting the rules, who goes with it through
 every technical inspection. Every entry must have one. Teams often say crew
 chief for the same job.
 
-In the NASCAR Cup Series those are two different people. The car chief does the
-job closest to this one. The crew chief leads the car's whole team and calls its
+In the NASCAR Cup Series those are two different people. The
+[car chief](term:nascar-cup/car-chief) does the
+job closest to this one. The
+[crew chief](term:nascar-cup/crew-chief) leads the car's whole team and calls its
 race, which in IndyCar is the Strategist's work.

@@ -22,8 +22,8 @@ verified: false
 
 Between sessions, the cars live in the garage area. The Archetypal Team races
 three cars at the Indianapolis 500, and where a track has garages, each entry
-can have one. At Indianapolis, Gasoline Alley links the garages to the pit
-lane. Each car also has its own crew, led by its **Chief Mechanic**.
+can have one. Each car also has its own crew, led by its **Chief Mechanic**. At
+Indianapolis the cars reach the pit lane along a path called Gasoline Alley.
 
 The **Mechanics** build up the car to the engineers' specification, adjust and
 repair it between runs, and strip, inspect and clean it after the event. The

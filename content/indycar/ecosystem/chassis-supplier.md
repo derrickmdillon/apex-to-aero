@@ -15,8 +15,8 @@ verified: false
 ---
 
 One Supplier makes the chassis for every team, along with the aero kit: the
-wings, underwing and bodywork. The same company makes much of the suspension. This
-makes the IndyCar a spec car. A single standard chassis keeps costs down and the
+wings, underwing and bodywork. The same company makes much of the suspension. Because every team has the same chassis and aero kit, the IndyCar is a spec
+car. A single standard chassis keeps costs down and the
 racing close.
 
 Teams must use these parts as supplied, apart from a short list of areas the

@@ -60,7 +60,8 @@ but the car must give up its time to join it. In the other line it keeps its
 time and waits.
 
 The race takes at least five pit stops, so fuel saving matters. A car that uses
-less fuel can run longer between stops, or even make one fewer.
+less fuel can run longer between stops, and may need one stop fewer than its
+rivals.
 
 Some cars enter only this race. The 25 full-season cars were
 joined by eight more in 2026, making exactly 33, so nobody was bumped. When

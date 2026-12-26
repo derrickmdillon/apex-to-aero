@@ -7,5 +7,6 @@ sources:
 verified: false
 ---
 
-A thin strip fixed along the edge of a wing, or standing up from a body panel. The
-rules say where each may be fitted, and teams must use them as supplied.
+A thin strip fixed along the edge of a wing, or standing up from a body panel. Wickers
+come from the chassis Supplier, and the rules let teams change little about them,
+though they may paint some.

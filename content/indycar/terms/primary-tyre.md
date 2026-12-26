@@ -20,5 +20,4 @@ verified: false
 The harder of the two dry tyres, with black sidewalls. It lasts longer than the
 alternate tyre but gives less grip.
 
-Formula 1 brings three dry compounds to each event, hard, medium and soft, where
-IndyCar has only the primary and the alternate.
+The alternate tyre Term compares the two with Formula 1's compounds.

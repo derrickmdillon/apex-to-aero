@@ -18,9 +18,9 @@ verified: false
 
 Before meeting the team, it helps to know what it is working towards. The
 IndyCar Series is a single-seater, open-wheel series based in North America.
-IndyCar is often called a spec series, because every
-car is built on the same chassis, with an engine from one of two
-Manufacturers, Chevrolet or Honda, and a hybrid system. The 2026 season has 18
+It is often called a spec series, because every car must use the same chassis
+and aero kit. The engine comes from one of two Manufacturers, Chevrolet or
+Honda, and every car has a hybrid system. The 2026 season has 18
 races, on ovals, road courses and street circuits, and its biggest is the
 Indianapolis 500.
 

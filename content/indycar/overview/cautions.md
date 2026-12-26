@@ -23,9 +23,9 @@ Under a full course yellow, or any yellow on an oval, the race follows a set
 order:
 
 - The [pit lane closes](term:closed-pits) at once. Only a car already past the
-  pit commitment line may still make a normal stop. Any other car that has to stop anyway may only have
-  damage repaired, its tyres changed if one is damaged and up to two seconds
-  of fuel, and it restarts at the back.
+  pit commitment line may still make a normal stop. Any other car that has to
+  stop anyway may only have damage repaired, its tyres changed if one is
+  damaged and up to two seconds of fuel, and it restarts at the back.
 - The pace car picks up the leader, and the field forms a single line behind
   it.
 - The pit lane opens, and teams can make their stops. The blend line decides

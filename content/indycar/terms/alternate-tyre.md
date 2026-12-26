@@ -21,5 +21,5 @@ The softer of the two dry tyres, with red sidewalls. It gives more grip and
 faster laps than the primary tyre, but wears out sooner. "Tyres" in the Series
 Overview says when teams must race it.
 
-In Formula 1 the choice is between three dry compounds for each event, labelled
-hard, medium and soft.
+IndyCar has only these two kinds of dry tyre. Formula 1 brings three dry compounds
+to each event, labelled hard, medium and soft.
