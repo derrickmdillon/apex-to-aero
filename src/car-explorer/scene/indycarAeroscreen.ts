@@ -41,11 +41,11 @@ const topEdge: readonly Point[] = [
 const baseEdge: readonly Point[] = [
   [0.99, 0.643, 0],
   [0.96, 0.645, 0.105],
-  [0.85, 0.651, 0.2],
-  [0.66, 0.66, 0.262],
-  [0.4, 0.672, 0.302],
-  [0.1, 0.684, 0.318],
-  [-0.14, 0.686, 0.312],
+  [0.85, 0.656, 0.2],
+  [0.66, 0.667, 0.262],
+  [0.4, 0.68, 0.302],
+  [0.1, 0.692, 0.318],
+  [-0.14, 0.692, 0.312],
   [-0.38, 0.62, 0.21],
 ];
 
@@ -121,7 +121,9 @@ function bar(
     if (inwards.dot(new Vector3(0.1 - centre.x, 0, -centre.z)) < 0)
       inwards.negate();
     const up = new Vector3().crossVectors(along, inwards).normalize();
-    const half = reach(around) / 2;
+    // Both ends taper away into the bodywork.
+    const taper = 1 - 0.85 * smoothstep(0.86, 1, Math.abs(around));
+    const half = (reach(around) / 2) * taper;
     centre.addScaledVector(inwards, half - 0.012);
     return {
       points: Array.from({ length: 24 }, (__, k) => {
@@ -130,7 +132,7 @@ function bar(
         return centre
           .clone()
           .addScaledVector(inwards, half * square(Math.cos(a)))
-          .addScaledVector(up, (height / 2) * square(Math.sin(a)));
+          .addScaledVector(up, (height / 2) * taper * square(Math.sin(a)));
       }),
     };
   });
@@ -188,8 +190,8 @@ export function buildAeroscreenTearOffs(m: CarMaterials): Mesh[] {
 export function buildAeroscreenCoolingInlets(m: CarMaterials): Mesh[] {
   const cowl = stationLoft(
     [
-      station(1.2, 0.16, 0.5, 0.632, { nTop: 2.6 }),
-      station(1.1, 0.19, 0.5, 0.65, { nTop: 2.6 }),
+      station(1.2, 0.16, 0.53, 0.632, { nTop: 2.6 }),
+      station(1.1, 0.19, 0.51, 0.65, { nTop: 2.6 }),
       station(0.9, 0.23, 0.5, 0.657, { nTop: 3 }),
     ],
     1.2,

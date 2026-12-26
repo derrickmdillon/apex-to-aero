@@ -149,3 +149,36 @@ test("in IndyCar, a Learner goes from the garage to an Assembly its crew looks a
     page.getByText("IndyCar Series Journey · Department")
   ).toBeVisible();
 });
+
+test("in IndyCar, a Learner goes from the race shop to the Assemblies its Departments own, and back to their Departments", async ({
+  page,
+}) => {
+  await openJourneyAt(page, "indycar", "Race shop");
+  await expect(
+    page.getByRole("link", { name: "Rear wing", exact: true }).first()
+  ).toBeVisible();
+  await page
+    .getByRole("link", { name: "Aeroscreen", exact: true })
+    .first()
+    .click();
+
+  const aeroscreen = page.getByRole("region", { name: "Aeroscreen" });
+  await expect(aeroscreen).toContainText("Owned by Car Build");
+  await page
+    .getByRole("navigation", { name: "Parts" })
+    .getByRole("button", { name: "Rear wing" })
+    .click();
+  await page
+    .getByRole("region", { name: "Rear wing" })
+    .getByRole("link", { name: /^Vehicle Performance/ })
+    .click();
+
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Vehicle Performance" })
+  ).toBeVisible();
+  await expect(
+    page
+      .getByRole("region", { name: "Assemblies it owns" })
+      .getByRole("link", { name: "Rear wing" })
+  ).toBeVisible();
+});

@@ -1,4 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
+import { openJourneyAt } from "./journey.ts";
+import { expectStageDrawn } from "./stage.ts";
 
 /** Each Series' Journey stages after its Overview, ending in its Ecosystem. */
 const stagesOf = {
@@ -111,5 +113,31 @@ test("the NASCAR Cup Series Journey ends in its Ecosystem and then unlocks free 
   await expect(
     page.getByRole("heading", { level: 1, name: "Spotter stand" })
   ).toBeVisible();
+  await expect(page.getByRole("alert")).toBeHidden();
+});
+
+test("the IndyCar Journey ends in its Ecosystem and then unlocks free roam of every Location", async ({
+  page,
+}) => {
+  await openJourneyAt(page, "indycar", "Ecosystem");
+  for (const heading of ["Sanctioning Bodies", "Manufacturers", "Suppliers"]) {
+    await expect(
+      page.getByRole("heading", { level: 2, name: heading })
+    ).toBeVisible();
+  }
+
+  await page.getByRole("button", { name: /Finish the Journey/ }).click();
+  await expect(page.getByText(/Free roam/)).toBeVisible();
+
+  const stages = page
+    .getByRole("navigation", { name: "Journey progress" })
+    .getByRole("button", { name: /^\d+\. / });
+  // The first stage is the Series Overview, a page rather than a Location.
+  for (const label of (await stages.allTextContents()).slice(1)) {
+    const name = label.replace(/^\d+\.?\s*/, "");
+    await stages.filter({ hasText: name }).click();
+    await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
+  }
+  await expectStageDrawn(page);
   await expect(page.getByRole("alert")).toBeHidden();
 });

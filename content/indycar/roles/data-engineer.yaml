@@ -1,6 +1,6 @@
 name: Data Engineer
 department: trackside-engineering
-locations: [timing-stand, garage]
+locations: [timing-stand, garage, remote-operations]
 comparableTo: []
 summary: >-
   Looks after the car's electronics and its data. Both the duties and the

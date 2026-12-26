@@ -10,39 +10,51 @@ summary: |-
   its parts as supplied. They may paint or wrap the frame, but may not add
   anything between it and the chassis it bolts to.
 
-  **On every type of track** it is the same part. If INDYCAR declares the
-  conditions wet, teams may close some of its cooling inlets and add a strip
-  that stops water dripping from it.
-sources: &aeroscreen
+  **Different from F1's halo.** The halo is an open frame: a hoop around the
+  driver's head on a single front pillar. The aeroscreen has a clear screen
+  as well as a frame, so it also covers the front of the cockpit.
+
+  If INDYCAR declares the conditions wet, teams may close some of the cooling
+  inlets and fit an anti-drip rail.
+sources:
   - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
     publisher: INDYCAR
     url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
   - title: "The Technology Behind INDYCAR: From Hybrid Power to the Aeroscreen"
     publisher: INDYCAR
     url: https://www.indycar.com/Fan-Info/INDYCAR-101/Technology
+  - title: "FIA 2026 F1 Regulations – Section C: Technical (Issue 17)"
+    publisher: FIA
+    url: https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf
 verified: false
 components:
   - id: screen
     name: Screen
     summary: >-
-      The see-through part, made of polycarbonate, a tough plastic. A team may
-      tint or cover only its front part, and only with film or approval from
-      INDYCAR.
-    sources: *aeroscreen
+      The see-through part, made of polycarbonate, a tough plastic. Teams may
+      tint or cover it except for about the last 10 inches, at the back. Only
+      two named films are permitted, unless INDYCAR approves another first.
+    sources: &indycar
+      - title: "NTT INDYCAR SERIES Rulebook (edition of 10 September 2026)"
+        publisher: INDYCAR
+        url: https://epaddock.indycar.com/docs/default-source/rules-regulations-and-policies/indycar-rulebook.pdf
+      - title: "The Technology Behind INDYCAR: From Hybrid Power to the Aeroscreen"
+        publisher: INDYCAR
+        url: https://www.indycar.com/Fan-Info/INDYCAR-101/Technology
     verified: false
   - id: frame
     name: Frame
     summary: >-
       The titanium structure that holds the screen and bolts to the top of the
       chassis around the cockpit.
-    sources: *aeroscreen
+    sources: *indycar
     verified: false
   - id: tear-offs
     name: Tear-offs
     summary: >-
-      Clear film on the outside of the screen. At a pit stop the aeroscreen
-      attendant may clean the screen or pull off a tear-off.
-    sources: *aeroscreen
+      Clear film on the outside of the screen, pulled off to leave a clean
+      surface. "Pit stops" in the Series Overview says who may do it, and when.
+    sources: *indycar
     verified: false
   - id: cooling-inlets
     name: Cooling inlets
@@ -50,5 +62,5 @@ components:
       The openings that let cooling air in: tubes in the nose, and an inlet in
       the cover ahead of the screen. Teams may fit filters inside them. A
       separate duct must feed air to the driver's helmet.
-    sources: *aeroscreen
+    sources: *indycar
     verified: false

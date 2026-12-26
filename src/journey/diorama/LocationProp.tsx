@@ -7,6 +7,11 @@ import {
   F1PitWall,
   F1RemoteOperations,
 } from "./F1Props.tsx";
+import {
+  IndycarEcosystem,
+  IndycarRaceShop,
+  IndycarRemoteOperations,
+} from "./IndycarHomeProps.tsx";
 import { IndycarCockpit, IndycarGarage } from "./IndycarProps.tsx";
 import { IndycarSpotterStand, IndycarTimingStand } from "./IndycarStands.tsx";
 import {
@@ -45,6 +50,9 @@ const props: Readonly<Record<PropLocationId, ComponentType>> = {
   "indycar/garage": IndycarGarage,
   "indycar/timing-stand": IndycarTimingStand,
   "indycar/spotter-stand": IndycarSpotterStand,
+  "indycar/remote-operations": IndycarRemoteOperations,
+  "indycar/race-shop": IndycarRaceShop,
+  "indycar/ecosystem": IndycarEcosystem,
   "nascar-cup/cockpit": NascarCupCockpit,
   "nascar-cup/garage": NascarCupGarage,
   "nascar-cup/pit-box": NascarCupPitBox,

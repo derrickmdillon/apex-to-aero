@@ -27,6 +27,15 @@ components:
       Each tyre must be used at the corner of the car it is made for. Teams
       may fill them only with nitrogen or compressed air, and tyre warmers are
       banned.
+    lifing:
+      summary: |-
+        Tyres are allotted by the set for each event. An entry gets 31 sets of
+        primaries for the Indianapolis 500, against five sets of primaries and
+        five of alternates at most road and street races.
+
+        After an event nearly all of them go back to the supplier, and any set
+        not returned is taken off the next event's allotment.
+      sources: *wheels
     sources: *wheels
     verified: false
   - id: wheels

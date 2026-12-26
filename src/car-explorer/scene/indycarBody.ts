@@ -303,17 +303,24 @@ function podRing(x: number, side: 1 | -1): Ring {
     const shoulder = (1 - s ** round) ** (1 / round);
     return point(z, lip + (podUpper(x, z) - lip) * shoulder);
   });
-  const under = [...eased]
-    .reverse()
-    .slice(1)
-    .map((s) => {
-      const z = across(s);
-      const foot = podFoot(x);
-      const rise = Math.max(0, (z - foot) / (outer - foot)) ** 0.8;
-      const solid = podFloor(x) + (podLip(x) - podFloor(x)) * rise;
-      const blade = podUpper(x, z) - bladeAt(x);
-      return point(z, solid + (Math.min(blade, lip) - solid) * hollow);
-    });
+  // Back from the lip to the foot, then along the floor to the chassis.
+  const foot = podFoot(x);
+  const inwards = [
+    ...Array.from(
+      { length: 28 },
+      (_, i) => outer + ((foot - outer) * (i + 1)) / 28
+    ),
+    ...Array.from(
+      { length: 12 },
+      (_, i) => foot + ((SIDEPOD_INNER - foot) * (i + 1)) / 12
+    ),
+  ];
+  const under = inwards.map((z) => {
+    const rise = Math.max(0, (z - foot) / (outer - foot)) ** 0.8;
+    const solid = podFloor(x) + (podLip(x) - podFloor(x)) * rise;
+    const blade = podUpper(x, z) - bladeAt(x);
+    return point(z, solid + (Math.min(blade, lip) - solid) * hollow);
+  });
   return {
     points: [...over, ...under],
     // The hollow under the ramp darkens, so the blade above it stands out.

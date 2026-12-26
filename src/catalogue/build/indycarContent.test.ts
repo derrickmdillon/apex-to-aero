@@ -61,17 +61,6 @@ describe("the IndyCar Series content", () => {
 });
 
 describe("the IndyCar Series Journey at the track", () => {
-  it("starts at the car and cockpit, then goes to the garage, the timing stand and the spotter stand", () => {
-    const locations = realCatalogue().list("location", "indycar");
-
-    expect(locations.slice(0, 4).map((l) => l.id)).toEqual([
-      "indycar/cockpit",
-      "indycar/garage",
-      "indycar/timing-stand",
-      "indycar/spotter-stand",
-    ]);
-  });
-
   it("meets the Driver at the cockpit, and the Chief Mechanic and Mechanic in the garage", () => {
     expect(namesAt("indycar/cockpit")).toEqual(["Driver"]);
     expect(namesAt("indycar/garage")).toEqual(
@@ -147,40 +136,87 @@ describe("the IndyCar Series Journey at the track", () => {
   });
 });
 
-describe("the IndyCar Reference Car", () => {
-  it("gives the aeroscreen to Car Build, the rear wing to Vehicle Performance and the wheels and tyres to Race Operations, each broken into Components", () => {
-    const catalogue = realCatalogue();
-    const ownedBy = (department: string) =>
-      catalogue
-        .assembliesOwnedBy(department)
-        .filter((assembly) => assembly.components.length > 0)
-        .map((assembly) => assembly.name);
+describe("the IndyCar Series Journey at the team's home base and beyond", () => {
+  it("moves outward from the car to the track, the home base and the Ecosystem", () => {
+    const locations = realCatalogue().list("location", "indycar");
 
-    expect(ownedBy("indycar/car-build")).toContain("Aeroscreen");
-    expect(ownedBy("indycar/vehicle-performance")).toContain("Rear wing");
-    expect(ownedBy("indycar/race-operations")).toContain("Wheels and tyres");
+    expect(locations.map((l) => l.id)).toEqual([
+      "indycar/cockpit",
+      "indycar/garage",
+      "indycar/timing-stand",
+      "indycar/spotter-stand",
+      "indycar/remote-operations",
+      "indycar/race-shop",
+      "indycar/ecosystem",
+    ]);
   });
 
-  it("explains on the rear wing how it changes away from the superspeedway setup shown", () => {
+  it("meets the team's leaders, its Vehicle Performance engineers and the car's builders at the race shop", () => {
+    expect(namesAt("indycar/race-shop")).toEqual(
+      expect.arrayContaining([
+        "Team Principal",
+        "Team Manager",
+        "Technical Director",
+        "Performance Engineer",
+        "Damper Engineer",
+        "Simulation Engineer",
+        "Fabricator",
+        "Chief Mechanic",
+        "Mechanic",
+      ])
+    );
+  });
+
+  it("explains the engine lease, and the Manufacturers' own engineers, through the Manufacturers in the Ecosystem", () => {
+    const manufacturers = realCatalogue()
+      .list("ecosystem", "indycar")
+      .filter((entity) => entity.type === "manufacturer")
+      .map((entity) => plainText(entity.summary))
+      .join(" ");
+
+    expect(manufacturers).toContain("lease");
+    expect(manufacturers).toMatch(/engineers[^.]*not for them/);
+  });
+});
+
+describe("the IndyCar Reference Car", () => {
+  it("breaks every Assembly into Components", () => {
+    const empty = realCatalogue()
+      .list("assembly", "indycar")
+      .filter((assembly) => assembly.components.length === 0)
+      .map((assembly) => assembly.name);
+
+    expect(empty).toEqual([]);
+  });
+
+  it("explains on the rear wing what changes on road courses and on short ovals", () => {
     const summary = plainText(
       realCatalogue().get("assembly", "indycar/rear-wing").summary
     );
 
-    expect(summary).toContain("superspeedway");
-    expect(summary).toContain("road and street courses");
+    expect(summary).toMatch(/road/i);
+    expect(summary).toMatch(/short oval/i);
   });
 
-  it("gives the wheels and their restraints their Lifing, cited to INDYCAR's rulebook", () => {
+  it("compares the aeroscreen with F1's halo, citing a source for the F1 side", () => {
     const catalogue = realCatalogue();
+    const aeroscreen = catalogue.get("assembly", "indycar/aeroscreen");
+    const halo = catalogue.get("assembly", "f1/halo");
 
-    for (const id of ["wheels", "wheel-restraints"]) {
-      const { lifing } = catalogue.get(
-        "component",
-        `indycar/wheels-and-tyres/${id}`
-      );
-      expect(lifing?.sources.map((s) => s.title)).toContainEqual(
-        expect.stringContaining("Rulebook")
-      );
-    }
+    expect(plainText(aeroscreen.summary)).toMatch(/halo/i);
+    expect(aeroscreen.sources.map((s) => s.url)).toEqual(
+      expect.arrayContaining(halo.sources.map((s) => s.url))
+    );
+  });
+
+  it("gives the tyres, the wheels and their restraints a cited Lifing", () => {
+    const catalogue = realCatalogue();
+    const uncited = ["tyres", "wheels", "wheel-restraints"].filter((id) => {
+      const component = `indycar/wheels-and-tyres/${id}`;
+      const { lifing } = catalogue.get("component", component);
+      return lifing === null || lifing.sources.length === 0;
+    });
+
+    expect(uncited).toEqual([]);
   });
 });

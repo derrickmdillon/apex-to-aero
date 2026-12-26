@@ -1,0 +1,24 @@
+name: Team Principal
+department: team-management
+locations: [race-shop, timing-stand]
+comparableTo: []
+summary: >-
+  Leads the whole team. Some Team Principals also call the strategy for one of
+  the cars, from the timing stand. At one real team, Arrow McLaren, a sporting
+  director works under the Team Principal, and at another, Andretti Global, the
+  Team Principal's office is at the race shop. Not every team uses the title: ECR
+  is run by a team president.
+sources:
+  - title: "Ryan Hunter-Reay named Sporting Director with Arrow McLaren"
+    publisher: McLaren
+    url: https://www.mclaren.com/racing/indycar/2026/ryan-hunter-reay-named-sporting-director-with-arrow-mclaren/
+  - title: "Inside The Garage: Andretti Hopeful That New Digs Will Set Stage For Success"
+    publisher: FOX Sports
+    url: https://www.foxsports.com/stories/indycar/inside-garage-andretti-new-headquarters-foundation-for-success
+  - title: "ECR Boosts Leadership, Engineering Teams Before 2026 Season"
+    publisher: INDYCAR
+    url: https://www.indycar.com/news/2026/01/01-21-ecr-updates
+  - title: "How JHR and VeeKay turned pit stops from a weakness into a weapon"
+    publisher: RACER
+    url: https://racer.com/2026/04/21/how-jhr-and-veekay-turned-pitstops-from-a-weakness-into-a-weapon
+verified: false

@@ -265,7 +265,11 @@ one-lime-part rule.
   row of people at their screens and a fuel tank beside it; in front, the
   car is in its pit box with its crew of seven round it. Its spotter stand,
   on the grandstand's roof, is two separate railed platforms, because the
-  500 requires two spotters. Its car is an open-wheel car
+  500 requires two spotters. Past the back stretch stand its race shop, cut
+  open to show three car bays, workbenches, upstairs offices and a practice
+  pit box; remote operations, an upper floor of engineers facing a wall of
+  monitors over the assembly bays; and an Ecosystem with two separate
+  Sanctioning Body buildings and two engine works. Its car is an open-wheel car
   with a clear, faintly blue aeroscreen, wide sidepods and small, low wings,
   so it isn't mistaken for the F1 car. The WEC board is a paddock like F1's;
   its garage is two bays side by side, the Hypercar in one and the LMGT3 car
@@ -324,10 +328,12 @@ one-lime-part rule.
   silver or graphite, never a team colour.
 - **The IndyCar Reference Car** is shown in its superspeedway setup, to the
   published dimensions in `docs/research/indycar.md`. What tells it apart
-  from the F1 car: a clear, faintly blue aeroscreen in a dark titanium frame,
-  a bare roll hoop with no airbox, a flat-sided wedge nose, wide sidepods
-  that sweep up into a tall ramp ahead of each rear tyre, smaller 15-inch
-  wheels, and thin single-element wings with no flaps. Clear screens use the
+  from the F1 car: a clear, faintly blue aeroscreen under a heavy, dark,
+  halo-like loop that ties in at the roll hoop; a roll hoop that flows into
+  the engine cover, with no airbox; a flat-sided wedge nose; sidepods cut away
+  above the floor, whose surface sweeps up into a thin blade ahead of each
+  rear tyre; bright five-spoke 15-inch wheels; and thin single-element wings
+  with no flaps. Clear screens use the
   `clear` material: 20% opaque, with no shadow, so the cockpit shows through.
 - **Parts without content yet:** a car may be drawn whole before every
   Assembly has its content. Such an Assembly (`awaitingContent`) moves and

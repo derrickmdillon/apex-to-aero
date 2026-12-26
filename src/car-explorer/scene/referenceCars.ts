@@ -158,6 +158,18 @@ export function registeredCarParts(): RegisteredParts[] {
   );
 }
 
+/**
+ * The IDs of the Assemblies drawn on a registered car before their content is
+ * written. The content check pins the list, so none is left out unnoticed.
+ */
+export function assembliesAwaitingContent(): string[] {
+  return Object.values(referenceCars)
+    .flatMap((classes) => Object.values(classes))
+    .flatMap((car) => car.assemblies)
+    .filter((model) => model.awaitingContent === true)
+    .map((model) => model.id);
+}
+
 /** Thrown when asked for the Reference Car of a Class that has none. */
 export class UnregisteredCarError extends Error {
   constructor(car: CarKey) {
